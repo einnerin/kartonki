@@ -43,7 +43,7 @@ object WordDataEnglishBusiness {
             languagePair = "en-ru",
             orderIndex = 422,
             name = "Бизнес и предпринимательство",
-            description = "Стратегия, стартапы, метрики, agile",
+            description = "Стратегия, стартапы, метрики, гибкие методологии",
             topic = "Бизнес и предпринимательство",
             level = 3,
         ),

@@ -44,7 +44,7 @@ object WordDataEnglishPsychologyBiases {
         WordSetEntity(
             id = 466,
             name = "Психология",
-            description = "Когнитивные искажения и предубеждения: confirmation bias, anchoring, sunk cost fallacy, dunning-kruger effect",
+            description = "Когнитивные искажения: ловушки мышления",
             languagePair = "en-ru",
             orderIndex = 466,
             topic = "Психология",

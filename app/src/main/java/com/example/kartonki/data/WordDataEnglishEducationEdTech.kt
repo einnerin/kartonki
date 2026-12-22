@@ -54,7 +54,7 @@ object WordDataEnglishEducationEdTech {
         WordSetEntity(
             id = 472,
             name = "Образование",
-            description = "Онлайн-обучение и EdTech: форматы (MOOC, blended learning), инструменты (LMS, virtual classroom), методики (flipped classroom, gamification, scaffolding), контент (OER, microcredential, digital badge)",
+            description = "Онлайн-обучение: форматы, платформы и современные методики",
             languagePair = "en-ru",
             orderIndex = 472,
             topic = "Образование",

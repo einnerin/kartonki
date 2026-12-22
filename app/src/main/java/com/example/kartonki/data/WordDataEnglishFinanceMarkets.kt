@@ -53,7 +53,7 @@ object WordDataEnglishFinanceMarkets {
         WordSetEntity(
             id = 468,
             name = "Финансы",
-            description = "Рынки капитала и инвестиции: акции и облигации, опционы, биржевые игроки, метрики (IPO, ETF, broker, P/E ratio)",
+            description = "Рынки капитала и инвестиции: акции, облигации, биржа, показатели",
             languagePair = "en-ru",
             orderIndex = 468,
             topic = "Финансы",

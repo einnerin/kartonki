@@ -27,7 +27,7 @@ object WordDataEnglishFoodSpices {
         WordSetEntity(
             id = 461,
             name = "Еда и кулинария",
-            description = "Специи, пряности и травы: cumin, thyme, fenugreek, sumac",
+            description = "Специи, пряности и травы",
             languagePair = "en-ru",
             orderIndex = 461,
             topic = "Еда и кулинария",

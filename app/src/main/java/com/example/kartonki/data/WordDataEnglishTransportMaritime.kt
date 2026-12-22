@@ -37,7 +37,7 @@ object WordDataEnglishTransportMaritime {
         WordSetEntity(
             id = 467,
             name = "Транспорт",
-            description = "Морской и водный транспорт: суда, части корабля, порт, навигация (freighter, hull, marina, mooring)",
+            description = "Морской транспорт: суда, части корабля, порт, навигация",
             languagePair = "en-ru",
             orderIndex = 467,
             topic = "Транспорт",

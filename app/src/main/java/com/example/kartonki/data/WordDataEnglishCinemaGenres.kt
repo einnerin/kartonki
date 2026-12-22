@@ -42,7 +42,7 @@ object WordDataEnglishCinemaGenres {
             languagePair = "en-ru",
             orderIndex = 456,
             name = "Кино и сериалы",
-            description = "Жанры и сабжанры: rom-com, neo-noir, mockumentary",
+            description = "Жанры и поджанры кино: от ромкома до псевдодокументалки",
             topic = "Кино и сериалы",
             level = 2,
         ),

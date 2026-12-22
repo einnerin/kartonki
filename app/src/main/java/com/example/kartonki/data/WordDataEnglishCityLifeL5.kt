@@ -45,7 +45,7 @@ object WordDataEnglishCityLifeL5 {
         WordSetEntity(
             id = 369, languagePair = "en-ru", orderIndex = 369,
             name = "Городская жизнь и услуги",
-            description = "Уровень носителя: governance, public administration, юридическая лексика",
+            description = "Уровень носителя: государственное управление, администрация, юридическая лексика",
             topic = "Городская жизнь и услуги", level = 5),
     )
 

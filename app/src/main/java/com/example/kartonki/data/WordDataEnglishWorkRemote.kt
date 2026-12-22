@@ -59,7 +59,7 @@ object WordDataEnglishWorkRemote {
         WordSetEntity(
             id = 470,
             name = "Работа и карьера",
-            description = "Удалёнка, фриланс и agile: современные практики цифровой работы (remote work, freelance, scrum, work-life balance)",
+            description = "Удалённая работа и фриланс: современные рабочие практики",
             languagePair = "en-ru",
             orderIndex = 470,
             topic = "Работа и карьера",

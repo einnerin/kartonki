@@ -46,7 +46,7 @@ object WordDataEnglishEntertainmentL5 {
         WordSetEntity(
             id = 359, languagePair = "en-ru", orderIndex = 359,
             name = "Развлечения и досуг",
-            description = "Уровень носителя: theory, criticism, philosophy of art, industry economics",
+            description = "Уровень носителя: теория и критика искусства, экономика индустрии",
             topic = "Развлечения и досуг", level = 5,
         ),
     )

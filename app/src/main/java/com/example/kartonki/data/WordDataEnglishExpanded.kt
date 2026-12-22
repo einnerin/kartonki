@@ -40,7 +40,7 @@ object WordDataEnglishExpanded {
         WordSetEntity(id = 231, name = "Еда и кулинария", description = "Гастрономия и профессиональная кухня", orderIndex = 114, languagePair = "en-ru", topic = "Еда и кулинария", level = 3),
         WordSetEntity(id = 232, name = "Природа и экология", description = "Ландшафты, растения и животные", orderIndex = 115, languagePair = "en-ru", topic = "Природа и экология", level = 2),
         WordSetEntity(id = 233, name = "Природа и экология", description = "Экология и природные процессы", orderIndex = 116, languagePair = "en-ru", topic = "Природа и экология", level = 3),
-        WordSetEntity(id = 234, name = "Технологии", description = "Базовая лексика IT и компьютеров", orderIndex = 117, languagePair = "en-ru", topic = "Технологии", level = 2),
+        WordSetEntity(id = 234, name = "Технологии", description = "Базовая компьютерная лексика", orderIndex = 117, languagePair = "en-ru", topic = "Технологии", level = 2),
         WordSetEntity(id = 235, name = "Технологии", description = "Программирование и системное администрирование", orderIndex = 118, languagePair = "en-ru", topic = "Технологии", level = 3),
         WordSetEntity(id = 236, name = "Политика", description = "Базовая политическая лексика", orderIndex = 119, languagePair = "en-ru", topic = "Политика", level = 2),
         WordSetEntity(id = 237, name = "Политика", description = "Политические системы и термины", orderIndex = 120, languagePair = "en-ru", topic = "Политика", level = 3),

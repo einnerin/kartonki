@@ -36,7 +36,7 @@ object WordDataEnglishEntertainmentGaming {
         WordSetEntity(
             id = 459, languagePair = "en-ru", orderIndex = 459,
             name = "Развлечения и досуг",
-            description = "Видеоигры и геймерская культура: жанры, gameplay, киберспорт, фан-сленг",
+            description = "Видеоигры и геймерская культура: жанры, игровой процесс, киберспорт, сленг",
             topic = "Развлечения и досуг", level = 2,
         ),
     )

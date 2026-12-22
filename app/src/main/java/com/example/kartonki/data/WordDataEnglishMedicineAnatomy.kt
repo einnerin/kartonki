@@ -34,7 +34,7 @@ object WordDataEnglishMedicineAnatomy {
         WordSetEntity(
             id = 462,
             name = "Медицина",
-            description = "Внутренние органы и системы тела: liver, kidney, trachea, aorta",
+            description = "Внутренние органы и системы тела",
             languagePair = "en-ru",
             orderIndex = 462,
             topic = "Медицина",

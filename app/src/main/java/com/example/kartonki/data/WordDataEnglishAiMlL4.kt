@@ -25,7 +25,7 @@ object WordDataEnglishAiMlL4 {
             languagePair = "en-ru",
             orderIndex = 418,
             name = "Искусственный интеллект",
-            description = "Профессиональный уровень: MLOps, distillation, alignment, RLHF, drift",
+            description = "Профессиональный уровень: эксплуатация моделей, безопасность и согласование ИИ",
             topic = "Искусственный интеллект",
             level = 4,
         ),

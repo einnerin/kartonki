@@ -45,7 +45,7 @@ object WordDataEnglishSciencePhysics {
         WordSetEntity(
             id = 465,
             name = "Наука",
-            description = "Физика: механика, электричество, оптика и термодинамика — momentum, voltage, refraction, conduction",
+            description = "Физика: механика, электричество, оптика, термодинамика",
             languagePair = "en-ru",
             orderIndex = 465,
             topic = "Наука",

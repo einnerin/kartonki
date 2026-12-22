@@ -50,7 +50,7 @@ object WordDataEnglishInternetPlatforms {
             languagePair = "en-ru",
             orderIndex = 454,
             name = "Интернет и соцсети",
-            description = "Платформы и форматы контента: TikTok, Discord, стримы",
+            description = "Платформы и форматы контента: соцсети, мессенджеры, стримы",
             topic = "Интернет и соцсети",
             level = 2,
         ),

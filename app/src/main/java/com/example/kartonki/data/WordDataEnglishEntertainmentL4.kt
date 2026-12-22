@@ -41,7 +41,7 @@ object WordDataEnglishEntertainmentL4 {
         WordSetEntity(
             id = 358, languagePair = "en-ru", orderIndex = 358,
             name = "Развлечения и досуг",
-            description = "Углублённый: производство, фестивали, gaming-индустрия, streaming, креативные индустрии",
+            description = "Углублённый уровень: производство, фестивали, игровая индустрия, стриминг",
             topic = "Развлечения и досуг", level = 4),
     )
 

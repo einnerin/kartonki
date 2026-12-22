@@ -58,7 +58,7 @@ object WordDataEnglishPhilosophySchools {
         WordSetEntity(
             id = 469,
             name = "Философия",
-            description = "Школы и направления философии: античные течения, метафизика, этические доктрины (stoicism, idealism, hedonism, virtue ethics)",
+            description = "Философские школы и этические учения",
             languagePair = "en-ru",
             orderIndex = 469,
             topic = "Философия",

@@ -61,19 +61,19 @@ object WordDataEnglishDating {
         WordSetEntity(
             id = 447, languagePair = "en-ru", orderIndex = 447,
             name = "Свидания и романтика",
-            description = "Современный дейтинг: situationship, rebound, lovebomb",
+            description = "Современные свидания: неопределённые отношения, отношения «на отскоке»",
             topic = "Свидания и романтика", level = 3,
         ),
         WordSetEntity(
             id = 448, languagePair = "en-ru", orderIndex = 448,
             name = "Свидания и романтика",
-            description = "Психология пары: limerence, codependency, polyamory",
+            description = "Психология пары: влюблённость, созависимость, открытые отношения",
             topic = "Свидания и романтика", level = 4,
         ),
         WordSetEntity(
             id = 449, languagePair = "en-ru", orderIndex = 449,
             name = "Свидания и романтика",
-            description = "Философия любви: agape, eros, philia, swain, paramour",
+            description = "Философия любви: виды любви и старинная романтическая лексика",
             topic = "Свидания и романтика", level = 5,
         ),
     )

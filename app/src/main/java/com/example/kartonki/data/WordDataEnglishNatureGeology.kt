@@ -37,7 +37,7 @@ object WordDataEnglishNatureGeology {
         WordSetEntity(
             id = 463,
             name = "Природа и экология",
-            description = "Геология, горные породы и минералы: granite, quartz, lava, fossil",
+            description = "Геология: горные породы, минералы, окаменелости",
             languagePair = "en-ru",
             orderIndex = 463,
             topic = "Природа и экология",

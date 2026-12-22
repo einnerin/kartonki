@@ -48,7 +48,7 @@ object WordDataEnglishShoppingL5 {
     val sets: List<WordSetEntity> = listOf(
         WordSetEntity(
             id = 357, name = "Шоппинг и покупки",
-            description = "Уровень носителя: business strategy, consumer law, marketing psychology, brand equity",
+            description = "Уровень носителя: бизнес-стратегия, права потребителей, психология маркетинга",
             languagePair = "en-ru",
             topic = "Шоппинг и покупки", level = 5),
     )

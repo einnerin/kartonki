@@ -57,7 +57,7 @@ object WordDataEnglishJournalismDigital {
         WordSetEntity(
             id = 471,
             name = "Журналистика",
-            description = "Fact-checking и цифровая журналистика: дезинформация, deepfake-эпоха, новые форматы (debunk, retraction, native advertising, OSINT)",
+            description = "Цифровая журналистика: проверка фактов, дезинформация, новые форматы",
             languagePair = "en-ru",
             orderIndex = 471,
             topic = "Журналистика",

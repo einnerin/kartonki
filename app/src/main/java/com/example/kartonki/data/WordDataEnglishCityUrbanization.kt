@@ -25,7 +25,7 @@ object WordDataEnglishCityUrbanization {
         WordSetEntity(
             id = 460,
             name = "Город",
-            description = "Типы районов и урбанизация: slum, gentrifier, NIMBY, CBD",
+            description = "Типы районов и урбанизация: трущобы, джентрификация, деловой центр",
             languagePair = "en-ru",
             orderIndex = 460,
             topic = "Город",

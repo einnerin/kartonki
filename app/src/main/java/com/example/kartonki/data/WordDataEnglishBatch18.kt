@@ -33,7 +33,7 @@ object WordDataEnglishBatch18 {
             languagePair = "en-ru",
             topic = "Настольные игры", level = 4),
         WordSetEntity(id = 304, name = "Настольные игры",
-            description = "Meeple, kingmaker, fiddly и salty",
+            description = "Жаргон настольщиков: фишки, игровые роли, отзывы об играх",
             languagePair = "en-ru",
             topic = "Настольные игры", level = 5),
     )

@@ -25,7 +25,7 @@ object WordDataEnglishAiMlL3 {
             languagePair = "en-ru",
             orderIndex = 417,
             name = "Искусственный интеллект",
-            description = "Углублённый уровень: backpropagation, RAG, generator, latent, transformer-архитектуры",
+            description = "Углублённый уровень: обучение нейросетей, архитектуры моделей, поиск по знаниям",
             topic = "Искусственный интеллект",
             level = 3,
         ),

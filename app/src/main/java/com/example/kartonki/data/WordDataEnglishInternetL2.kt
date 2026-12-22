@@ -36,7 +36,7 @@ object WordDataEnglishInternetL2 {
             languagePair = "en-ru",
             orderIndex = 391,
             name = "Интернет и соцсети",
-            description = "Engagement, безопасность, маркетинг и сообщества",
+            description = "Вовлечённость, безопасность, маркетинг и сообщества",
             topic = "Интернет и соцсети",
             level = 2,
         ),

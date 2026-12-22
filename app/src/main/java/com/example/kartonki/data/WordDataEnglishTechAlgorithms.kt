@@ -56,7 +56,7 @@ object WordDataEnglishTechAlgorithms {
         WordSetEntity(
             id = 464,
             name = "Технологии",
-            description = "Структуры данных и алгоритмы: array, stack, hash table, binary search, complexity",
+            description = "Структуры данных и алгоритмы",
             languagePair = "en-ru",
             orderIndex = 464,
             topic = "Технологии",

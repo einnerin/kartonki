@@ -213,14 +213,19 @@ class SeedDataAuditTest {
      * No two words may share the same ID across all seed files.
      * Duplicate IDs cause silent data loss via INSERT OR REPLACE.
      */
-    // Set names and topics are UI text in the learner's native language (Russian):
-    // no Latin letters — «Искусственный интеллект», not «AI и ML». Decided 2026-12-23.
-    @Test fun `set names and topics are in Russian, no Latin letters`() {
+    // OUR built-in sets speak the learner's native language (Russian): no Latin letters
+    // in name/topic — «Искусственный интеллект», not «AI и ML» — nor in en-ru descriptions.
+    // Decided 2026-12-23. Seed data only: user-made sets (UGC) may be named any way.
+    // he-ru descriptions are not checked while Hebrew is paused (59 still carry Latin).
+    @Test fun `built-in set names, topics and en-ru descriptions are in Russian`() {
         val latin = Regex("[A-Za-z]")
         val bad = WordRegistry.allSets
-            .filter { latin.containsMatchIn(it.name) || latin.containsMatchIn(it.topic) }
-            .map { "set ${it.id}: name=\"${it.name}\" topic=\"${it.topic}\"" }
-        fail("Set names/topics with Latin letters", bad)
+            .filter {
+                latin.containsMatchIn(it.name) || latin.containsMatchIn(it.topic) ||
+                    (it.languagePair == "en-ru" && latin.containsMatchIn(it.description))
+            }
+            .map { "set ${it.id}: name=\"${it.name}\" topic=\"${it.topic}\" description=\"${it.description}\"" }
+        fail("Built-in sets with Latin letters", bad)
     }
 
     @Test fun `no duplicate word IDs across all seed files`() {

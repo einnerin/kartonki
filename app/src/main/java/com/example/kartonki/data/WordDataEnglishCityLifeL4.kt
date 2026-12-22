@@ -46,7 +46,7 @@ object WordDataEnglishCityLifeL4 {
             languagePair = "en-ru",
             orderIndex = 368,
             name = "Городская жизнь и услуги",
-            description = "Профессиональный: бюрократия, городское планирование, civic services",
+            description = "Профессиональный уровень: бюрократия, городское планирование, муниципальные услуги",
             topic = "Городская жизнь и услуги",
             level = 4,
         ),

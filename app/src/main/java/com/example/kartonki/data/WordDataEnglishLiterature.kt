@@ -57,7 +57,7 @@ object WordDataEnglishLiterature {
         WordSetEntity(
             id = 433, languagePair = "en-ru", orderIndex = 433,
             name = "Литература и книги",
-            description = "Стопа и метрика, виллaнелла, элегия, мрачные жанры, магнум-опус",
+            description = "Стихосложение, поэтические формы, мрачные жанры",
             topic = "Литература и книги", level = 4,
         ),
         WordSetEntity(

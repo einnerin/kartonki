@@ -53,7 +53,7 @@ object WordDataEnglishMusicGenres {
             languagePair = "en-ru",
             orderIndex = 457,
             name = "Музыка",
-            description = "Жанры и направления: jazz, indie, electronic, metal",
+            description = "Музыкальные жанры и направления",
             topic = "Музыка",
             level = 2,
         ),

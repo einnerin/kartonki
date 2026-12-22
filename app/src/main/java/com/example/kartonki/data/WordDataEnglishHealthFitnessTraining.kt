@@ -40,7 +40,7 @@ object WordDataEnglishHealthFitnessTraining {
         WordSetEntity(
             id = 453, languagePair = "en-ru", orderIndex = 453,
             name = "Здоровье и фитнес",
-            description = "Виды тренировок и фитнес-форматы: HIIT-протоколы, единоборства, групповые занятия",
+            description = "Виды тренировок: интервальные, единоборства, групповые занятия",
             topic = "Здоровье и фитнес", level = 2,
         ),
     )
