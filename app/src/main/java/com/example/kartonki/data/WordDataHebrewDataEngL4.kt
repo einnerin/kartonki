@@ -36,9 +36,9 @@ object WordDataHebrewDataEngL4 {
     val sets: List<WordSetEntity> = listOf(
         WordSetEntity(
             id = 1764, languagePair = "he-ru", orderIndex = 1764,
-            name = "Data Engineering",
+            name = "Инженерия данных",
             description = "Продакшен: real-time, serving, governance, мониторинг качества",
-            topic = "Data Engineering", level = 4,
+            topic = "Инженерия данных", level = 4,
         ),
     )
 

@@ -24,9 +24,9 @@ object WordDataEnglishAiMlL2 {
             id = 416,
             languagePair = "en-ru",
             orderIndex = 416,
-            name = "AI и ML",
+            name = "Искусственный интеллект",
             description = "Продвинутый уровень: эпохи, градиенты, эмбеддинги, тонкая настройка",
-            topic = "AI и ML",
+            topic = "Искусственный интеллект",
             level = 2,
         ),
     )

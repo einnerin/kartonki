@@ -27,9 +27,9 @@ object WordDataEnglishAiMlL1 {
             id = 415,
             languagePair = "en-ru",
             orderIndex = 415,
-            name = "AI и ML",
+            name = "Искусственный интеллект",
             description = "Базовая лексика ИИ: данные, модели, обучение, чат-боты",
-            topic = "AI и ML",
+            topic = "Искусственный интеллект",
             level = 1,
         ),
     )

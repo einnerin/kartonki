@@ -33,9 +33,9 @@ object WordDataHebrewQaL2 {
     val sets: List<WordSetEntity> = listOf(
         WordSetEntity(
             id = 1761, languagePair = "he-ru", orderIndex = 1761,
-            name = "QA и тестирование",
+            name = "Тестирование ПО",
             description = "Основы QA: типы тестов, баги, тест-планы, ручное тестирование",
-            topic = "QA и тестирование", level = 2,
+            topic = "Тестирование ПО", level = 2,
         ),
     )
 

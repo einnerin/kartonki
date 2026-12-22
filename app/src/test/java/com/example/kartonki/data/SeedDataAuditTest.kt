@@ -213,6 +213,16 @@ class SeedDataAuditTest {
      * No two words may share the same ID across all seed files.
      * Duplicate IDs cause silent data loss via INSERT OR REPLACE.
      */
+    // Set names and topics are UI text in the learner's native language (Russian):
+    // no Latin letters — «Искусственный интеллект», not «AI и ML». Decided 2026-12-23.
+    @Test fun `set names and topics are in Russian, no Latin letters`() {
+        val latin = Regex("[A-Za-z]")
+        val bad = WordRegistry.allSets
+            .filter { latin.containsMatchIn(it.name) || latin.containsMatchIn(it.topic) }
+            .map { "set ${it.id}: name=\"${it.name}\" topic=\"${it.topic}\"" }
+        fail("Set names/topics with Latin letters", bad)
+    }
+
     @Test fun `no duplicate word IDs across all seed files`() {
         val dupes = WordRegistry.allWords.groupBy { it.id }.filter { (_, v) -> v.size > 1 }
         fail("Duplicate word IDs (silent data loss in DB)",

@@ -24,9 +24,9 @@ object WordDataEnglishAiMlL4 {
             id = 418,
             languagePair = "en-ru",
             orderIndex = 418,
-            name = "AI и ML",
+            name = "Искусственный интеллект",
             description = "Профессиональный уровень: MLOps, distillation, alignment, RLHF, drift",
-            topic = "AI и ML",
+            topic = "Искусственный интеллект",
             level = 4,
         ),
     )

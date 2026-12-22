@@ -36,9 +36,9 @@ object WordDataHebrewAiMlL3 {
     val sets: List<WordSetEntity> = listOf(
         WordSetEntity(
             id = 1755, languagePair = "he-ru", orderIndex = 1755,
-            name = "AI и ML",
+            name = "Искусственный интеллект",
             description = "Основы машинного обучения: модели, датасеты, обучение, инференс",
-            topic = "AI и ML", level = 3,
+            topic = "Искусственный интеллект", level = 3,
         ),
     )
 

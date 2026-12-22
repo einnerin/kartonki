@@ -24,9 +24,9 @@ object WordDataEnglishAiMlL5 {
             id = 419,
             languagePair = "en-ru",
             orderIndex = 419,
-            name = "AI и ML",
+            name = "Искусственный интеллект",
             description = "Уровень носителя: stochastic, KV cache, positional encoding, mesa-optimization, manifold",
-            topic = "AI и ML",
+            topic = "Искусственный интеллект",
             level = 5,
         ),
     )
