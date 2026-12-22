@@ -1,5 +1,6 @@
 package com.example.kartonki.ui.screen.study
 
+import com.example.kartonki.ui.theme.ruPlural
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -56,7 +57,7 @@ fun DismissedProblemWordsScreen(
             onDismissRequest = { confirmRestoreAll = false },
             title = { Text("Восстановить все скрытые слова?") },
             text = {
-                Text("${state.words.size} слов вернутся в список проблемных, " +
+                Text("${state.words.size} ${ruPlural(state.words.size, "слово вернётся", "слова вернутся", "слов вернутся")} в список проблемных, " +
                         "если их статистика по-прежнему этому соответствует.")
             },
             confirmButton = {
@@ -122,7 +123,7 @@ fun DismissedProblemWordsScreen(
                 else -> {
                     Column(Modifier.fillMaxSize()) {
                         Text(
-                            text = "${state.words.size} слов скрыто. " +
+                            text = "Скрыто ${state.words.size} ${ruPlural(state.words.size, "слово", "слова", "слов")}. " +
                                     "Нажми на стрелку справа, чтобы вернуть слово в проблемные.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,

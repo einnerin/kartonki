@@ -14,7 +14,7 @@ import com.example.kartonki.domain.model.Rarity
  * the strings hard-coded «карт» for any count, producing «1 карт» / «21 карт» /
  * «1 очков» everywhere a number prefixed a noun.
  */
-private fun ruPlural(n: Int, one: String, few: String, many: String): String {
+internal fun ruPlural(n: Int, one: String, few: String, many: String): String {
     val mod100 = n % 100
     if (mod100 in 11..14) return many
     return when (n % 10) {

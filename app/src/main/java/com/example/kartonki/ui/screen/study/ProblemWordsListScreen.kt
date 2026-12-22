@@ -1,5 +1,6 @@
 package com.example.kartonki.ui.screen.study
 
+import com.example.kartonki.ui.theme.ruPlural
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -126,7 +127,7 @@ fun ProblemWordsListScreen(
                     enabled = state.selectedCount > 0,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text("Начать (${state.selectedCount} слов)", fontWeight = FontWeight.Bold)
+                    Text("Начать (${state.selectedCount} ${ruPlural(state.selectedCount, "слово", "слова", "слов")})", fontWeight = FontWeight.Bold)
                 }
             }
         },
@@ -150,7 +151,7 @@ fun ProblemWordsListScreen(
                     Column(Modifier.fillMaxSize()) {
                         // Summary
                         Text(
-                            text = "Найдено ${state.words.size} проблемных слов. " +
+                            text = "Найдено ${state.words.size} ${ruPlural(state.words.size, "проблемное слово", "проблемных слова", "проблемных слов")}. " +
                                    "Убери галочку, чтобы пропустить слово в этой сессии.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,

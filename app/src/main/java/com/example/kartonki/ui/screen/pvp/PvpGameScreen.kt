@@ -1,5 +1,6 @@
 package com.example.kartonki.ui.screen.pvp
 
+import com.example.kartonki.ui.theme.ruPlural
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -595,7 +596,7 @@ internal fun MultiplierRow(
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = "${player.score} очков",
+                        text = "${player.score} ${ruPlural(player.score, "очко", "очка", "очков")}",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
                     )
