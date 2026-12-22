@@ -159,15 +159,17 @@ fun StudyScreen(
             RarityFilterChips(
                 activeFilters = uiState.activeFilters,
                 onToggle = { viewModel.toggleFilter(it) },
-                trailingContent = if (uiState.problemWordCount > 0) {
-                    {
-                        ProblemWordsChip(
-                            count = uiState.problemWordCount,
-                            onClick = onNavigateToProblemWords,
-                        )
-                    }
-                } else null,
             )
+            // Own row, not trailingContent of the star chips: on a regular 1080px-wide
+            // phone the five star chips leave it ~40dp, and «Ошибки: 22» wrapped
+            // syllable-by-syllable into a vertical column.
+            if (uiState.problemWordCount > 0) {
+                ProblemWordsChip(
+                    count = uiState.problemWordCount,
+                    onClick = onNavigateToProblemWords,
+                    modifier = Modifier.padding(start = 12.dp, top = 2.dp, bottom = 4.dp),
+                )
+            }
             SearchBar(
                 visible = searchActive,
                 query = searchQuery,
@@ -371,14 +373,16 @@ private fun ProblemWordsChip(
                 indication = null,
                 onClick = onClick,
             )
-            .padding(horizontal = 10.dp, vertical = 4.dp),
+            .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Text("🔴", fontSize = 10.sp)
         Text(
             text = "Ошибки: $count",
-            style = MaterialTheme.typography.labelSmall,
+            style = MaterialTheme.typography.labelMedium,
+            maxLines = 1,
+            softWrap = false,
             color = ProblemRed,
             fontWeight = FontWeight.Bold,
         )
