@@ -7,6 +7,16 @@ object StudyConstants {
     const val MILLIS_PER_DAY = 24L * 60 * 60 * 1000
 
     /**
+     * When the word was last answered in a lesson / problem session. Every such answer
+     * sets nextReviewAt = now + LEVEL_INTERVALS_DAYS[newLevel] (and markMastered does the
+     * same with MAX_LEVEL), so subtracting the level's interval recovers «now» exactly —
+     * no extra column needed. Rows never answered in a lesson (PvP-only: nextReviewAt=0)
+     * come out ≤ 0, i.e. oldest.
+     */
+    fun lastStudiedAt(level: Int, nextReviewAt: Long): Long =
+        nextReviewAt - LEVEL_INTERVALS_DAYS[level.coerceIn(0, MAX_LEVEL)] * MILLIS_PER_DAY
+
+    /**
      * Default number of DISTINCT quiz types a word must be answered correctly in
      * across problem-word sessions before it is considered "mastered".
      *

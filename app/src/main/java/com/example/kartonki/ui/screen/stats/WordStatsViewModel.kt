@@ -57,7 +57,11 @@ class WordStatsViewModel @Inject constructor(
             WordStatSort.MOST_ERRORS      -> filtered.sortedByDescending { it.errorRate }
             WordStatSort.EASIEST          -> filtered.filter { it.encounters > 0 }.sortedBy { it.errorRate }
             WordStatSort.MOST_ENCOUNTERS  -> filtered.sortedByDescending { it.encounters }
-            WordStatSort.RECENTLY_STUDIED -> filtered.sortedByDescending { it.nextReviewAt }
+            // Not nextReviewAt itself: a well-known word (30-day interval) studied a month
+            // ago would sort above a word missed today.
+            WordStatSort.RECENTLY_STUDIED -> filtered.sortedByDescending {
+                com.example.kartonki.ui.screen.study.StudyConstants.lastStudiedAt(it.level, it.nextReviewAt)
+            }
         }
     }
 
