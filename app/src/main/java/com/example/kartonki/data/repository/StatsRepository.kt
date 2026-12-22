@@ -19,13 +19,16 @@ class StatsRepository @Inject constructor(
     private val pvpMatchDao: PvpMatchDao,
     private val wordDao: WordDao,
 ) {
-    suspend fun getPlayerStats(): PlayerStats {
+    /** [learnedThreshold] — the «изучено» setting, see StudyConstants.isLearned. */
+    suspend fun getPlayerStats(learnedThreshold: Int = 1): PlayerStats {
         val allProgress = progressDao.getAll()
         val totalCorrect   = allProgress.sumOf { it.correctCount }
         val totalIncorrect = allProgress.sumOf { it.incorrectCount }
         val totalAnswers   = totalCorrect + totalIncorrect
         val accuracy       = if (totalAnswers > 0) totalCorrect.toFloat() / totalAnswers else 0f
-        val wordsLearned   = allProgress.count { it.level >= 3 }
+        val wordsLearned   = allProgress.count {
+            com.example.kartonki.ui.screen.study.StudyConstants.isLearned(it.level, learnedThreshold)
+        }
 
         val sortedDays = studyStreakDao.getAll().map { it.date }.sorted()
         val currentStreak = calculateCurrentStreak(sortedDays.sortedDescending())
@@ -105,7 +108,7 @@ class StatsRepository @Inject constructor(
 
     /**
      * Filters all progress rows by the "problem" criteria — high error rate
-     * and enough encounters — and returns matching (errorRate, word) pairs
+     * and enough wrong answers — and returns matching (errorRate, word) pairs
      * sorted worst-first. No `take` here: callers decide whether to limit.
      *
      * Both [getProblemWords] and [getProblemWordCount] funnel through this so
@@ -114,7 +117,7 @@ class StatsRepository @Inject constructor(
     private suspend fun problemPairs(
         source: String,
         languagePair: String,
-        minEncounters: Int,
+        minErrors: Int,
         minErrorRate: Float,
         dismissedIds: Set<Long>,
     ): List<Pair<Float, com.example.kartonki.data.db.entity.WordEntity>> {
@@ -139,7 +142,10 @@ class StatsRepository @Inject constructor(
                 }
                 else -> (p.correctCount + p.incorrectCount) to p.incorrectCount
             }
-            if (encounters < minEncounters) return@mapNotNull null
+            // N WRONG answers (the setting «Неверных ответов для попадания в список ошибок»),
+            // not N answers of any kind: otherwise 1 slip out of 2 answers already
+            // qualified. The error-rate guard keeps well-known words out.
+            if (errors < minErrors) return@mapNotNull null
             val errorRate = errors.toFloat() / encounters
             if (errorRate <= minErrorRate) return@mapNotNull null
             Triple(p.wordId, errorRate, Unit)
@@ -158,7 +164,7 @@ class StatsRepository @Inject constructor(
 
     /**
      * Returns up to [limit] words with a high error rate (> [minErrorRate]) and
-     * at least [minEncounters] attempts, sorted worst-first.
+     * at least [minErrors] wrong answers, sorted worst-first.
      *
      * @param source "both" | "pve_only" | "pvp_only"
      * @param dismissedIds word IDs the user permanently removed from the
@@ -168,12 +174,12 @@ class StatsRepository @Inject constructor(
     suspend fun getProblemWords(
         source: String = "both",
         languagePair: String,
-        minEncounters: Int = 2,
+        minErrors: Int = 2,
         minErrorRate: Float = 0.30f,
         limit: Int = 25,
         dismissedIds: Set<Long> = emptySet(),
     ): List<Word> {
-        return problemPairs(source, languagePair, minEncounters, minErrorRate, dismissedIds)
+        return problemPairs(source, languagePair, minErrors, minErrorRate, dismissedIds)
             .take(limit)
             .map { (_, entity) ->
                 val rarity = runCatching { Rarity.valueOf(entity.rarity) }.getOrElse { Rarity.COMMON }
@@ -205,10 +211,10 @@ class StatsRepository @Inject constructor(
     suspend fun getProblemWordCount(
         source: String = "both",
         languagePair: String,
-        minEncounters: Int = 2,
+        minErrors: Int = 2,
         minErrorRate: Float = 0.30f,
         dismissedIds: Set<Long> = emptySet(),
-    ): Int = problemPairs(source, languagePair, minEncounters, minErrorRate, dismissedIds).size
+    ): Int = problemPairs(source, languagePair, minErrors, minErrorRate, dismissedIds).size
 
     private fun calculateCurrentStreak(sortedDesc: List<Long>): Int {
         if (sortedDesc.isEmpty()) return 0

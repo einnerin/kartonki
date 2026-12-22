@@ -13,6 +13,16 @@ object StudyConstants {
      * no extra column needed. Rows never answered in a lesson (PvP-only: nextReviewAt=0)
      * come out ≤ 0, i.e. oldest.
      */
+    /**
+     * THE definition of «изучено» (learned) everywhere — set list, set screen, player
+     * stats: the word's level is at least [threshold] = the «Верных ответов, чтобы слово
+     * считалось изученным» setting (default 1 → level > 0). Level is +1 per correct,
+     * −1 per wrong answer, so a forgotten word stops counting. Achievements («Знаток»,
+     * «Полиглот») deliberately keep their own level-3+ rule — revisit separately.
+     */
+    fun isLearned(level: Int, threshold: Int): Boolean =
+        level >= threshold.coerceIn(1, MAX_LEVEL)
+
     fun lastStudiedAt(level: Int, nextReviewAt: Long): Long =
         nextReviewAt - LEVEL_INTERVALS_DAYS[level.coerceIn(0, MAX_LEVEL)] * MILLIS_PER_DAY
 

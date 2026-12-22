@@ -30,4 +30,15 @@ class StudyConstantsTest {
     @Test fun `PvP-only row without lesson answers sorts as oldest`() {
         assertTrue(StudyConstants.lastStudiedAt(level = 0, nextReviewAt = 0L) <= 0L)
     }
+
+    @Test fun `learned means level at least the threshold, default level above 0`() {
+        assertTrue(!StudyConstants.isLearned(level = 0, threshold = 1))
+        assertTrue(StudyConstants.isLearned(level = 1, threshold = 1))
+        assertTrue(!StudyConstants.isLearned(level = 2, threshold = 3))
+        assertTrue(StudyConstants.isLearned(level = 3, threshold = 3))
+        // A threshold above MAX_LEVEL (old «10» option) must stay reachable.
+        assertTrue(StudyConstants.isLearned(level = 5, threshold = 10))
+        // Threshold 0/negative never makes level 0 count as learned.
+        assertTrue(!StudyConstants.isLearned(level = 0, threshold = 0))
+    }
 }

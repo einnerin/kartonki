@@ -11,6 +11,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -28,6 +29,7 @@ class WordSetDetailViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val wordSetRepository: WordSetRepository,
     private val progressRepository: ProgressRepository,
+    private val prefs: com.example.kartonki.data.preferences.UserPreferencesRepository,
     private val analytics: com.example.kartonki.analytics.AnalyticsManager,
 ) : ViewModel() {
 
@@ -48,7 +50,7 @@ class WordSetDetailViewModel @Inject constructor(
             val set = wordSetRepository.getSetById(setId)
             val words = wordSetRepository.getWordsInSet(setId)
             val progress = progressRepository.getProgressForSet(setId)
-            val introduced = progress.count { p -> p.level > 0 }
+            val introduced = countLearned(progress)
             _uiState.update {
                 it.copy(
                     isLoading = false,
@@ -90,8 +92,13 @@ class WordSetDetailViewModel @Inject constructor(
     fun refreshProgress() {
         viewModelScope.launch {
             val progress = progressRepository.getProgressForSet(setId)
-            val introduced = progress.count { p -> p.level > 0 }
+            val introduced = countLearned(progress)
             _uiState.update { it.copy(introducedWords = introduced) }
         }
+    }
+
+    private suspend fun countLearned(progress: List<com.example.kartonki.data.db.entity.ProgressEntity>): Int {
+        val threshold = prefs.studyCorrectToCount.first()
+        return progress.count { StudyConstants.isLearned(it.level, threshold) }
     }
 }

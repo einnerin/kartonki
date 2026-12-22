@@ -517,7 +517,7 @@ fun SettingsScreen(
 
             // ── Study ──────────────────────────────────────────────────────────
             SectionHeader("Обучение")
-            SettingsRow(label = "Верных ответов для освоения слова") {
+            SettingsRow(label = "Верных ответов, чтобы слово считалось изученным") {
                 Text(
                     "${state.studyCorrectToCount}",
                     style = MaterialTheme.typography.bodyMedium,
@@ -529,9 +529,12 @@ fun SettingsScreen(
 
             if (state.showStudyCorrectToCountPicker) {
                 IntPickerDialog(
-                    title = "Верных ответов для освоения слова",
-                    subtitle = "Сколько раз нужно правильно ответить на слово в обычных занятиях, чтобы оно засчиталось в прогресс набора",
-                    options = listOf(1, 2, 3, 5, 10),
+                    title = "Верных ответов, чтобы слово считалось изученным",
+                    subtitle = "Каждый верный ответ на уроке поднимает уровень слова на 1, ошибка — опускает. " +
+                        "Слово считается изученным, пока его уровень не ниже этого числа. " +
+                        "Влияет на «Изучено» в наборах и в статистике.",
+                    // Level is 0..5 (StudyConstants.MAX_LEVEL) — higher values could never be reached.
+                    options = listOf(1, 2, 3, 4, 5),
                     selected = state.studyCorrectToCount,
                     onSelect = viewModel::onStudyCorrectToCountSelected,
                     onDismiss = viewModel::onDismissStudyCorrectToCountPicker,
@@ -598,7 +601,8 @@ fun SettingsScreen(
             if (state.showMinEncountersPicker) {
                 IntPickerDialog(
                     title = "Неверных ответов для попадания в список ошибок",
-                    subtitle = "Слово попадёт в список ошибок, если накопилось не менее этого числа неверных ответов",
+                    subtitle = "Слово попадёт в список ошибок, если на нём накопилось не меньше стольких неверных ответов " +
+                        "и ошибки составляют больше 30% всех ответов на него.",
                     options = listOf(1, 2, 3, 5, 10),
                     selected = state.problemWordsMinEncounters,
                     onSelect = viewModel::onMinEncountersSelected,

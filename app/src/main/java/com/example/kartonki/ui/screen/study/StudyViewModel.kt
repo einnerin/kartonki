@@ -248,7 +248,7 @@ class StudyViewModel @Inject constructor(
             val minEnc = prefs.problemWordsMinEncounters.first()
             val dismissed = prefs.getDismissedProblemWordIds()
             statsRepository.getProblemWordCount(
-                source = source, languagePair = languagePair, minEncounters = minEnc, dismissedIds = dismissed)
+                source = source, languagePair = languagePair, minErrors = minEnc, dismissedIds = dismissed)
         } else 0
         val wasHintShown = prefs.isProblemChipHintShown()
         val showHint = problemCount > 0 && !wasHintShown

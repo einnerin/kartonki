@@ -1,5 +1,6 @@
 package com.example.kartonki.data.repository
 
+import com.example.kartonki.ui.screen.study.StudyConstants
 import com.example.kartonki.data.db.dao.ProgressDao
 import com.example.kartonki.data.db.entity.ProgressEntity
 import kotlinx.coroutines.flow.Flow
@@ -25,14 +26,13 @@ class ProgressRepository @Inject constructor(private val progressDao: ProgressDa
 
     /**
      * Fetches progress for all words in the given sets in a single query.
-     * Returns a map from setId → count of words where correctCount >= [threshold].
-     * Default threshold of 1 preserves original behaviour (any correct answer counts).
+     * Returns a map from setId → count of LEARNED words (StudyConstants.isLearned).
      */
     suspend fun getIntroducedCountsForSets(setIds: List<Long>, threshold: Int = 1): Map<Long, Int> {
         val rows = progressDao.getProgressLevelsForSets(setIds)
         val result = mutableMapOf<Long, Int>()
         for (row in rows) {
-            if (row.correctCount >= threshold) result[row.setId] = (result[row.setId] ?: 0) + 1
+            if (StudyConstants.isLearned(row.level, threshold)) result[row.setId] = (result[row.setId] ?: 0) + 1
         }
         return result
     }

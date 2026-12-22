@@ -38,7 +38,7 @@ class HomeViewModel @Inject constructor(
             val dismissed = prefs.getDismissedProblemWordIds()
             val pair = prefs.languagePair.first()
             val count = statsRepository.getProblemWordCount(
-                source = source, languagePair = pair, minEncounters = minEnc, dismissedIds = dismissed)
+                source = source, languagePair = pair, minErrors = minEnc, dismissedIds = dismissed)
             _uiState.value = HomeUiState(problemWordCount = count)
         }
     }

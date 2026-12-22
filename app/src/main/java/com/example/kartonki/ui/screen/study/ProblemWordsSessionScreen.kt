@@ -277,7 +277,7 @@ private fun ProblemWordsCompleteContent(
                         // (StudyConstants); the old «сколько раз ответить» setting no longer exists.
                         text = "Слово уходит из списка, когда ты правильно ответишь на него " +
                                "в ${StudyConstants.MASTERY_DISTINCT_TYPES} разных типах заданий. В настройках можно выбрать, " +
-                               "сколько попыток нужно для попадания в список, откуда учитывать " +
+                               "сколько ошибок нужно для попадания в список, откуда учитывать " +
                                "ошибки (уроки или PvP), и полностью отключить этот режим.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,

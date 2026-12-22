@@ -123,7 +123,7 @@ class ProblemWordsSessionViewModel @Inject constructor(
             prefs.clearSessionExcludedWordIds()
             val dismissedIds = prefs.getDismissedProblemWordIds()
             val allWords = statsRepository.getProblemWords(
-                source = source, languagePair = pair, minEncounters = minEncounters,
+                source = source, languagePair = pair, minErrors = minEncounters,
                 limit = 200, dismissedIds = dismissedIds,
             )
             val words = if (excludedIds.isEmpty()) allWords

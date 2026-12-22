@@ -180,7 +180,9 @@ class UserPreferencesRepository @Inject constructor(
     fun setProblemWordsCorrectToLearn(n: Int) = prefs.edit().putInt(Keys.PROBLEM_WORDS_CORRECT_TO_LEARN, n).apply()
 
     /** How many correct answers a word needs before it counts toward set progress bar. Default 1. */
-    val studyCorrectToCount: Flow<Int> = prefsFlow().map { it.getInt("study_correct_to_count", 1) }
+    // Learned-threshold for StudyConstants.isLearned. Clamped to 1..5 (MAX_LEVEL): older
+    // builds offered 10, which a 0..5 level can never reach.
+    val studyCorrectToCount: Flow<Int> = prefsFlow().map { it.getInt("study_correct_to_count", 1).coerceIn(1, 5) }
     fun setStudyCorrectToCount(n: Int) = prefs.edit().putInt("study_correct_to_count", n).apply()
 
     fun isProblemWordsHintShown(): Boolean = prefs.getBoolean(Keys.PROBLEM_WORDS_HINT_SHOWN, false)

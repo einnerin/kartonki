@@ -75,7 +75,7 @@ class WordStatsViewModel @Inject constructor(
         // Must use the same minEncounters AND languagePair as ProblemWordsListViewModel —
         // otherwise the count shown here disagrees with what the list screen displays.
         val problemCount = statsRepository.getProblemWordCount(
-            source = source, languagePair = pair, minEncounters = minEnc, dismissedIds = dismissed)
+            source = source, languagePair = pair, minErrors = minEnc, dismissedIds = dismissed)
         _uiState.update { state ->
             state.copy(
                 isLoading = false,

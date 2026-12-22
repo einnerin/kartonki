@@ -47,7 +47,7 @@ class ProblemWordsListViewModel @Inject constructor(
             val dismissed = prefs.getDismissedProblemWordIds()
             val pair      = prefs.languagePair.first()
             val words     = statsRepository.getProblemWords(
-                source = source, languagePair = pair, minEncounters = minEnc,
+                source = source, languagePair = pair, minErrors = minEnc,
                 limit = 200, dismissedIds = dismissed,
             )
             val selectedIds = words.map { it.id }.toSet()
