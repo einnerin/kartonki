@@ -41,6 +41,8 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.kartonki.domain.model.Word
+import com.example.kartonki.ui.theme.LocalAppStrings
+import com.example.kartonki.ui.theme.localizedName
 
 // ─── Answer state ─────────────────────────────────────────────────────────────
 
@@ -225,7 +227,7 @@ fun PvpHandCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = word.rarity.displayName,
+                text = word.rarity.localizedName(LocalAppStrings.current),
                 style = MaterialTheme.typography.labelSmall,
                 color = rarityColor,
             )

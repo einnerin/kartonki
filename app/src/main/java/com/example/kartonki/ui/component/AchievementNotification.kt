@@ -104,7 +104,7 @@ fun AchievementNotificationDialog(
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Text(
-                            text = "🏆  Награда: Legendary карточка",
+                            text = "🏆  Награда: легендарная карточка",
                             style = MaterialTheme.typography.labelSmall,
                             color = RarityLegendary.copy(alpha = 0.8f),
                         )
