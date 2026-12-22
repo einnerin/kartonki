@@ -83,7 +83,7 @@ class CollectionRepository @Inject constructor(
             // Resolve every preset deck's wordOriginals in ONE query per language
             // (was N+1: one query per (deck × word), 300+ statements total).
             // languagePair scoping keeps cross-language originals from colliding.
-            val presetWordEntities = WordRegistry.allPrebuiltDecks
+            val presetWordEntities = WordRegistry.enabledPrebuiltDecks
                 .groupBy { it.languagePair }
                 .flatMap { (lang, decks) ->
                     val originals = decks.flatMap { it.wordOriginals }.distinct()
@@ -113,7 +113,7 @@ class CollectionRepository @Inject constructor(
     }
 
     /**
-     * Deletes all existing preset decks, recreates them from [WordRegistry.allPrebuiltDecks],
+     * Deletes all existing preset decks, recreates them from [WordRegistry.enabledPrebuiltDecks],
      * and ensures the collection contains all words those decks reference.
      */
     private suspend fun migratePresetDecks() = db.withTransaction {
@@ -129,7 +129,7 @@ class CollectionRepository @Inject constructor(
         // Pre-resolve all (lang, original) pairs in one query per language —
         // avoids the per-word DB lookup loop (was 21 × ~30 decks = 600 queries).
         val originalsByLang: Map<String, Map<String, WordEntity>> =
-            WordRegistry.allPrebuiltDecks
+            WordRegistry.enabledPrebuiltDecks
                 .groupBy { it.languagePair }
                 .mapValues { (lang, decks) ->
                     val originals = decks.flatMap { it.wordOriginals }.distinct()
@@ -139,7 +139,7 @@ class CollectionRepository @Inject constructor(
                 }
 
         val collectedIds = mutableListOf<CollectionEntity>()
-        for (deckSeed in WordRegistry.allPrebuiltDecks) {
+        for (deckSeed in WordRegistry.enabledPrebuiltDecks) {
             val deckId = deckDao.insertDeck(
                 DeckEntity(name = deckSeed.name, level = deckSeed.level, isPreset = true, languagePair = deckSeed.languagePair)
             )

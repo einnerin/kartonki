@@ -346,13 +346,18 @@ fun SettingsScreen(
             // (onShowLanguagePicker / onNativeLanguageSelected) stay in place,
             // so the row can be re-added later without re-plumbing.
             SectionHeader(s.settingsLanguageSection)
+            // With a single enabled study language there is nothing to pick:
+            // show it as plain text instead of a dead-end one-item dialog.
+            val canPickStudyLanguage = STUDY_LANGUAGES.size > 1
             SettingsRow(label = s.settingsStudyLanguage) {
                 Text(
                     STUDY_LANGUAGES[state.languagePair] ?: state.languagePair,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = if (canPickStudyLanguage) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.onSurface,
                     fontWeight = FontWeight.Medium,
-                    modifier = Modifier.clickable { viewModel.onShowStudyLanguagePicker() },
+                    modifier = if (canPickStudyLanguage) Modifier.clickable { viewModel.onShowStudyLanguagePicker() }
+                               else Modifier,
                 )
             }
 

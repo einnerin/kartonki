@@ -2,6 +2,7 @@ package com.example.kartonki.data.preferences
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.example.kartonki.data.LanguageAvailability
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -90,7 +91,8 @@ class UserPreferencesRepository @Inject constructor(
     val lockPortraitOrientation: Flow<Boolean> = prefsFlow().map { it.getBoolean(Keys.LOCK_PORTRAIT_ORIENTATION, false) }
     val username: Flow<String>          = prefsFlow().map { it.getString(Keys.USERNAME, "Игрок") ?: "Игрок" }
     val avatarChoice: Flow<String>      = prefsFlow().map { it.getString(Keys.AVATAR_CHOICE, "🎮") ?: "🎮" }
-    val languagePair: Flow<String>      = prefsFlow().map { it.getString(Keys.LANGUAGE_PAIR, "en-ru") ?: "en-ru" }
+    // Coerced: a pair stored before it was disabled (e.g. he-ru) falls back to the default.
+    val languagePair: Flow<String>      = prefsFlow().map { LanguageAvailability.coerce(it.getString(Keys.LANGUAGE_PAIR, null)) }
     val nativeLanguage: Flow<String>    = prefsFlow().map { it.getString(Keys.NATIVE_LANGUAGE, "ru") ?: "ru" }
     /**
      * Progress toward the next 100-token grant (0..2). Resets at midnight along
@@ -113,7 +115,7 @@ class UserPreferencesRepository @Inject constructor(
     fun setLockPortraitOrientation(lock: Boolean) = prefs.edit().putBoolean(Keys.LOCK_PORTRAIT_ORIENTATION, lock).apply()
     fun setUsername(name: String)        = prefs.edit().putString(Keys.USERNAME, name).apply()
     fun setAvatarChoice(choice: String)  = prefs.edit().putString(Keys.AVATAR_CHOICE, choice).apply()
-    fun setLanguagePair(pair: String)    = prefs.edit().putString(Keys.LANGUAGE_PAIR, pair).apply()
+    fun setLanguagePair(pair: String)    = prefs.edit().putString(Keys.LANGUAGE_PAIR, LanguageAvailability.coerce(pair)).apply()
     fun setNativeLanguage(lang: String)  = prefs.edit().putString(Keys.NATIVE_LANGUAGE, lang).apply()
 
     /** Same midnight-reset semantics as [activityCount] flow. */
@@ -122,7 +124,7 @@ class UserPreferencesRepository @Inject constructor(
         return if (lastDate == todayStr()) prefs.getInt(Keys.ACTIVITY_COUNT, 0) else 0
     }
     fun getTokensBalance(): Int    = prefs.getInt(Keys.TOKENS_BALANCE, 0)
-    fun getLanguagePair(): String  = prefs.getString(Keys.LANGUAGE_PAIR, "en-ru") ?: "en-ru"
+    fun getLanguagePair(): String  = LanguageAvailability.coerce(prefs.getString(Keys.LANGUAGE_PAIR, null))
 
     fun setActivityCount(n: Int)  = prefs.edit().putInt(Keys.ACTIVITY_COUNT, n).apply()
     fun setTokensBalance(n: Int)  = prefs.edit().putInt(Keys.TOKENS_BALANCE, n.coerceAtLeast(0)).apply()

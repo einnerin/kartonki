@@ -6,6 +6,7 @@ import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.kartonki.data.LanguageAvailability
 import com.example.kartonki.data.preferences.UserPreferencesRepository
 import com.example.kartonki.data.remote.AccountDeletionRepository
 import com.example.kartonki.data.remote.FirebaseAuthManager
@@ -36,10 +37,14 @@ val NATIVE_LANGUAGES: LinkedHashMap<String, String> = linkedMapOf(
     "ar" to "العربية",
 )
 
-val STUDY_LANGUAGES: LinkedHashMap<String, String> = linkedMapOf(
+private val ALL_STUDY_LANGUAGES: LinkedHashMap<String, String> = linkedMapOf(
     "en-ru" to "Английский 🇬🇧",
     "he-ru" to "Иврит 🇮🇱",
 )
+
+/** Study languages offered in Settings — only pairs enabled in [LanguageAvailability]. */
+val STUDY_LANGUAGES: Map<String, String> =
+    ALL_STUDY_LANGUAGES.filterKeys { LanguageAvailability.isEnabled(it) }
 
 val CONTEXT_QUIZ_MODES: LinkedHashMap<String, String> = linkedMapOf(
     "foreign" to "На изучаемом языке",

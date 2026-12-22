@@ -53,8 +53,10 @@ class WordLoader @Inject constructor(
         val dbWordCount = wordDao.getWordCount()
         if (storedVersion >= WordDataVersion.CURRENT && dbWordCount > 0) return
 
-        val allSets = WordRegistry.allSets
-        val allWords = WordRegistry.allWords
+        // Only enabled language pairs reach the DB. Disabling a pair makes its
+        // sets orphans below, so they (and their words) are removed on the next load.
+        val allSets = WordRegistry.enabledSets
+        val allWords = WordRegistry.enabledWords
         val pvpIds = buildDefaultPvpIds(allWords)
         val wordsWithFlag = allWords.map { w ->
             if (w.id in pvpIds) w.copy(isDefaultPvpCard = true) else w.copy(isDefaultPvpCard = false)

@@ -17,6 +17,15 @@
 
 См. `docs/claude/release-plan.md` для плана релиза.
 
+## ⏸ Иврит (he-ru) скрыт из приложения — с 2026-12-22
+
+Носителя для проверки иврита не нашли, поэтому приложение работает только с парой **ru → en**.
+- Переключатель — `LanguageAvailability.ENABLED_PAIRS` (`app/src/main/java/com/example/kartonki/data/LanguageAvailability.kt`). Сейчас там только `"en-ru"`.
+- Данные иврита (`WordDataHebrew*.kt`) **остаются в коде** и по-прежнему проверяются валидаторами и `SeedDataAuditTest` (через `WordRegistry.allWords`). В БД устройства попадают только `WordRegistry.enabled*`.
+- Сохранённый у пользователя `he-ru` при чтении подменяется на `en-ru`; строки иврита в БД удаляются как orphan'ы при следующей загрузке слов.
+- **Вернуть иврит:** добавить `"he-ru"` в `ENABLED_PAIRS` + bump `WordDataVersion`. ID слов детерминированы — прогресс и коллекция пере-привяжутся.
+- **Не брать he-ru задачи** (огласовка, семантика, новые сеты), пока пользователь не скажет, что иврит возвращается.
+
 ## Технический стек
 
 | Слой | Технология |
@@ -47,7 +56,7 @@
 | **Карта всего pipeline'а одной страницей** | [`docs/claude/pipeline-overview.md`](docs/claude/pipeline-overview.md) — компоненты, жизненные циклы, навигация |
 | **Подготовка релиза в Play Store (отложено)** | [`docs/claude/release-plan.md`](docs/claude/release-plan.md) — текущий статус + TODO для release-подготовки |
 | **Аналитика (работает, скелет для расширения)** | [`docs/claude/analytics-plan.md`](docs/claude/analytics-plan.md) — схема событий и архитектура |
-| **Переработка he-ru наборов (активная задача)** | [`docs/claude/he-ru-restructure-plan.md`](docs/claude/he-ru-restructure-plan.md) — **читать первым** |
+| Переработка he-ru наборов (⏸ на паузе, см. выше) | [`docs/claude/he-ru-restructure-plan.md`](docs/claude/he-ru-restructure-plan.md) |
 | **FILL_IN_BLANK exclusions (активная задача)** | [`docs/claude/fill-in-blank-pipeline.md`](docs/claude/fill-in-blank-pipeline.md) — защита квиза от неоднозначных дистракторов, pipeline LLM + safety net |
 | **Рефакторинг существующих наборов** | [`docs/claude/rework-plan.md`](docs/claude/rework-plan.md) — там прогресс старых задач |
 | Добавить / изменить набор слов | [`docs/claude/word-sets.md`](docs/claude/word-sets.md) |
@@ -107,7 +116,7 @@ python scripts/validate/generate_fill_in_blank_exclusions.py \
 5. **Валидаторы прошли.** Если не уверен — `bash scripts/validate/validate_all.sh <setId>` до коммита.
 6. **Коммит-сообщение на русском** + строка:
    ```
-   Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+   Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
    ```
 7. **`git push origin main`** — публикуй сразу, не копи локальные коммиты.
 

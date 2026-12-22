@@ -49,6 +49,23 @@ object WordRegistry {
         _allWordsRaw.filter { it.setId !in skeletonSetIds || it.setId == 0L }
     }
 
+    // ── What actually ships to the device ─────────────────────────────────────
+    // [allSets]/[allWords]/[allPrebuiltDecks] stay complete so tests and
+    // validators keep covering paused languages; the app loads only the
+    // pairs enabled in [LanguageAvailability].
+
+    val enabledSets: List<WordSetEntity> by lazy {
+        allSets.filter { LanguageAvailability.isEnabled(it.languagePair) }
+    }
+
+    val enabledWords: List<WordEntity> by lazy {
+        allWords.filter { LanguageAvailability.isEnabled(it.languagePair) }
+    }
+
+    val enabledPrebuiltDecks: List<DeckSeed> by lazy {
+        allPrebuiltDecks.filter { LanguageAvailability.isEnabled(it.languagePair) }
+    }
+
     private val _allSetsRaw: List<WordSetEntity> by lazy {
         WordDataEnglish.sets + WordDataEnglishExpanded.sets +
                 WordDataEnglishBatch3.sets +
