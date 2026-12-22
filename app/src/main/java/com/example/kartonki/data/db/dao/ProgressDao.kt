@@ -149,17 +149,16 @@ interface ProgressDao {
     """)
     suspend fun getLearnedTopicCountForLang(languagePair: String): Int
 
+    /**
+     * Correctly answered single words (no spaces — «police station» is a phrase, not a
+     * word) at least [minLength] characters long — the «Буквоед» achievement. Used to
+     * count every progress row, so one wrong answer on a long phrase unlocked it.
+     */
     @Query("""
         SELECT COUNT(*) FROM progress p
         INNER JOIN words w ON p.wordId = w.id
-        WHERE length(w.original) >= :minLength
+        WHERE p.correctCount > 0 AND length(w.original) >= :minLength
+          AND instr(w.original, ' ') = 0 AND w.languagePair = :languagePair
     """)
-    suspend fun getProgressWithLongWordCount(minLength: Int): Int
-
-    @Query("""
-        SELECT COUNT(*) FROM progress p
-        INNER JOIN words w ON p.wordId = w.id
-        WHERE length(w.original) >= :minLength AND w.languagePair = :languagePair
-    """)
-    suspend fun getProgressWithLongWordCountForLang(minLength: Int, languagePair: String): Int
+    suspend fun getLearnedLongWordCountForLang(minLength: Int, languagePair: String): Int
 }

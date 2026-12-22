@@ -104,4 +104,26 @@ class ProgressDaoTest {
         assertEquals(5, dao.getLearnedTopicCountForLang("en-ru"))
         assertEquals(0, dao.getLearnedTopicCountForLang("he-ru"))
     }
+
+    /** «Буквоед»: a correct answer on a single long word; phrases and wrong answers don't count. */
+    @Test
+    fun learnedLongWordCount_needsCorrectAnswerOnSingleWord() = runBlocking {
+        val dao = db.progressDao()
+        db.wordDao().insertAll(
+            listOf(
+                WordEntity(id = 1, original = "police station", translation = "полицейский участок", rarity = "COMMON"),
+                WordEntity(id = 2, original = "perspicacious", translation = "проницательный", rarity = "LEGENDARY"),
+            )
+        )
+        listOf(1L, 2L).forEach { dao.insertIfAbsent(it) }
+
+        // A phrase of 14 chars, answered correctly — not a word.
+        dao.applyStudyResult(1L, correctDelta = 1, incorrectDelta = 0, level = 1, nextReviewAt = 0L)
+        // A long word, answered WRONG — merely seen.
+        dao.applyStudyResult(2L, correctDelta = 0, incorrectDelta = 1, level = 0, nextReviewAt = 0L)
+        assertEquals(0, dao.getLearnedLongWordCountForLang(13, "en-ru"))
+
+        dao.applyStudyResult(2L, correctDelta = 1, incorrectDelta = 0, level = 1, nextReviewAt = 0L)
+        assertEquals(1, dao.getLearnedLongWordCountForLang(13, "en-ru"))
+    }
 }

@@ -323,7 +323,7 @@ class AchievementRepository @Inject constructor(
 
     private suspend fun checkLongWord(lang: String) {
         if (isUnlocked(AchievementId.LONG_WORD, lang)) return
-        if (progressDao.getProgressWithLongWordCountForLang(13, lang) >= 1) unlock(AchievementId.LONG_WORD, lang)
+        if (progressDao.getLearnedLongWordCountForLang(13, lang) >= 1) unlock(AchievementId.LONG_WORD, lang)
     }
 
     // ── Internals ─────────────────────────────────────────────────────────────

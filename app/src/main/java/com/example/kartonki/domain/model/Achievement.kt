@@ -284,7 +284,7 @@ enum class AchievementId(
     ),
     LONG_WORD(
         title = "Буквоед",
-        description = "Выучить слово длиннее 12 символов",
+        description = "Правильно ответить на слово длиннее 12 букв",
         icon = "🔤",
         rewardWords = mapOf(
             "en-ru" to "perspicacious",
