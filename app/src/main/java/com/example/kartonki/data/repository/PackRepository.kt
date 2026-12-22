@@ -159,23 +159,6 @@ class PackRepository @Inject constructor(
         return words
     }
 
-    private fun WordEntity.toDomain(): Word = Word(
-        id = id,
-        original = original,
-        translation = translation,
-        definition = definition,
-        definitionNative = definitionNative,
-        example = example,
-        exampleNative = exampleNative,
-        rarity = Rarity.valueOf(rarity),
-        languagePair = languagePair,
-        pos = pos,
-        semanticGroup = semanticGroup,
-        transliteration = transliteration,
-        isFillInBlankSafe = isFillInBlankSafe,
-        fillInBlankExclusions = fillInBlankExclusions,
-    )
-
     companion object {
         val NORMAL_WEIGHTS = linkedMapOf(
             "COMMON"    to 0.60f,

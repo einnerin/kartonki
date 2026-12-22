@@ -37,7 +37,7 @@ import com.example.kartonki.data.db.entity.WordSetEntity
         PvpMatchEntity::class,
         RetainedFavoriteEntity::class,
     ],
-    version = 45,
+    version = 46,
     exportSchema = true,
 )
 @TypeConverters(WordConverters::class)
@@ -455,6 +455,16 @@ abstract class AppDatabase : RoomDatabase() {
         val MIGRATION_44_45 = object : Migration(44, 45) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE progress ADD COLUMN isMastered INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
+        /**
+         * Adds words.senseNote — the sense hint for ambiguous headwords («key» → «в музыке»).
+         * Nullable, no default needed; WordLoader refills words on the WordDataVersion bump.
+         */
+        val MIGRATION_45_46 = object : Migration(45, 46) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE words ADD COLUMN senseNote TEXT")
             }
         }
 

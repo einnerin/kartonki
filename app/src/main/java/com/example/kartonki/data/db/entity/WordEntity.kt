@@ -55,4 +55,9 @@ data class WordEntity(
     val isDefaultPvpCard: Boolean = false,   // part of the fixed starter PvP collection
     val isFillInBlankSafe: Boolean = true,   // false → skip this word in FILL_IN_BLANK quiz
     val fillInBlankExclusions: List<Long> = emptyList(), // IDs of words that also fit this example's blank
+    // Which sense of an ambiguous headword is meant, e.g. "key" → "в музыке" (translation
+    // «тональность»). Shown next to the FOREIGN word only where it is the prompt (quiz
+    // question, card, answer panel) — never in answer options, where it would give the
+    // answer away. Not part of `original`: FILL_IN_BLANK matches `original` verbatim.
+    val senseNote: String? = null,
 )

@@ -60,7 +60,7 @@ object WordDataEnglishMusicL2 {
         // ── music_l2_theory (5) ───────────────────────────────────────────
 
         WordEntity(id = 40101, setId = 401, languagePair = "en-ru", rarity = "UNCOMMON",
-            original = "scale", transliteration = "[skeɪl]", translation = "гамма (звукоряд)",
+            original = "scale", transliteration = "[skeɪl]", translation = "гамма (звукоряд)", senseNote = "в музыке",
             definition = "A row of notes that go up or down step by step inside one key.",
             definitionNative = "Ряд нот, идущих вверх или вниз по шагам внутри одной тональности.",
             example = "Every morning she practises a slow scale on the piano before breakfast.",
@@ -68,7 +68,7 @@ object WordDataEnglishMusicL2 {
             pos = "noun", semanticGroup = "music_l2_theory", fillInBlankExclusions = listOf(40102L, 40103L, 40104L, 40105L)),
 
         WordEntity(id = 40102, setId = 401, languagePair = "en-ru", rarity = "UNCOMMON",
-            original = "key", transliteration = "[ki]", translation = "тональность",
+            original = "key", transliteration = "[ki]", translation = "тональность", senseNote = "в музыке",
             definition = "The main note that a piece of music is built around from start to end.",
             definitionNative = "Главная нота, вокруг которой построено музыкальное произведение от начала до конца.",
             example = "The whole song is in the key of D minor, which makes it sound sad.",
@@ -126,7 +126,7 @@ object WordDataEnglishMusicL2 {
             pos = "verb", semanticGroup = "music_l2_techniques", fillInBlankExclusions = listOf(40106L, 40107L, 40109L, 40110L)),
 
         WordEntity(id = 40109, setId = 401, languagePair = "en-ru", rarity = "UNCOMMON",
-            original = "arrange", transliteration = "[əˈreɪnʤ]", translation = "аранжировать",
+            original = "arrange", transliteration = "[əˈreɪnʤ]", translation = "аранжировать", senseNote = "в музыке",
             definition = "To rework an existing song so different instruments and voices can play it.",
             definitionNative = "Переделать готовую песню, чтобы её могли исполнить другие инструменты и голоса.",
             example = "She had to arrange the old folk tune for a small string quartet.",
@@ -134,7 +134,7 @@ object WordDataEnglishMusicL2 {
             pos = "verb", semanticGroup = "music_l2_techniques", fillInBlankExclusions = listOf(40106L, 40107L, 40108L, 40110L)),
 
         WordEntity(id = 40110, setId = 401, languagePair = "en-ru", rarity = "UNCOMMON",
-            original = "conduct", transliteration = "[kənˈdʌkt]", translation = "дирижировать",
+            original = "conduct", transliteration = "[kənˈdʌkt]", translation = "дирижировать", senseNote = "в музыке",
             definition = "To stand in front of musicians and guide them with hand movements.",
             definitionNative = "Стоять перед музыкантами и руководить ими движениями рук.",
             example = "She will conduct the youth orchestra at the spring festival.",

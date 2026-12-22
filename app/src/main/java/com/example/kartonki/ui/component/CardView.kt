@@ -59,7 +59,7 @@ fun WordCard(
 
             // ── Word ─────────────────────────────────────────────────────────
             Text(
-                text = word.original,
+                text = word.originalWithSense(),
                 style = MaterialTheme.typography.displaySmall.copy(
                     textDirection = if (isRtl) TextDirection.Rtl else TextDirection.Ltr,
                 ),

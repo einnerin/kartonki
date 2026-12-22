@@ -143,4 +143,22 @@ class MigrationTest {
             }
         }
     }
+
+    @Test
+    fun migrate45to46_addsNullableSenseNoteAndKeepsWords() {
+        helper.createDatabase(TEST_DB, 45).use { db ->
+            db.execSQL(
+                "INSERT INTO words(id, original, translation, rarity, languagePair, setId, " +
+                "isDefaultPvpCard, isFillInBlankSafe, fillInBlankExclusions) " +
+                "VALUES(40102, 'key', 'тональность', 'UNCOMMON', 'en-ru', 401, 0, 1, '')"
+            )
+        }
+        helper.runMigrationsAndValidate(TEST_DB, 46, true, AppDatabase.MIGRATION_45_46).use { db ->
+            db.query("SELECT original, senseNote FROM words WHERE id=40102").use { c ->
+                assertTrue(c.moveToNext())
+                assertEquals("key", c.getString(0))
+                assertTrue("senseNote must be NULL for existing rows", c.isNull(1))
+            }
+        }
+    }
 }

@@ -161,23 +161,7 @@ class CollectionRepository @Inject constructor(
             filter != null -> collectionDao.getOwnedWordsByRarity(filter.name)
             else -> collectionDao.getOwnedWords()
         }
-        return entities.map { e ->
-            Word(
-                id = e.id,
-                original = e.original,
-                translation = e.translation,
-                definition = e.definition,
-                definitionNative = e.definitionNative,
-                example = e.example,
-                exampleNative = e.exampleNative,
-                rarity = Rarity.valueOf(e.rarity),
-                languagePair = e.languagePair,
-                pos = e.pos,
-                semanticGroup = e.semanticGroup,
-                transliteration = e.transliteration,
-                isFillInBlankSafe = e.isFillInBlankSafe,
-            )
-        }
+        return entities.map { it.toDomain() }
     }
 
     suspend fun getTotalCount(): Int = collectionDao.count()

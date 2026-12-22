@@ -15,4 +15,9 @@ data class Word(
     val transliteration: String? = null,
     val isFillInBlankSafe: Boolean = true,   // false → skip this word in FILL_IN_BLANK quiz
     val fillInBlankExclusions: List<Long> = emptyList(), // words that also fit this example's blank — filtered from FILL_IN_BLANK distractors
+    // Which sense of an ambiguous headword is meant, e.g. "key" → "в музыке" (translation
+    // «тональность»). Shown next to the FOREIGN word only where it is the prompt (quiz
+    // question, card, answer panel) — never in answer options, where it would give the
+    // answer away. Not part of `original`: FILL_IN_BLANK matches `original` verbatim.
+    val senseNote: String? = null,
 )

@@ -1,5 +1,7 @@
 package com.example.kartonki.ui.screen.study
 
+import androidx.compose.ui.text.AnnotatedString
+import com.example.kartonki.ui.component.withSense
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -208,8 +210,16 @@ internal fun QuizContent(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier.padding(horizontal = 20.dp, vertical = 24.dp),
                     ) {
+                        // Sense hint («key (в музыке)») only when the prompt IS the foreign
+                        // word — not for reverse translation / definitions / sentences.
+                        val questionIsForeignWord = step.type in setOf(
+                            StudyQuizType.MULTIPLE_CHOICE_TRANSLATION,
+                            StudyQuizType.MULTIPLE_CHOICE_DEFINITION,
+                            StudyQuizType.MULTIPLE_CHOICE_DEFINITION_NATIVE,
+                        )
                         Text(
-                            text = step.question,
+                            text = if (questionIsForeignWord) withSense(step.question, step.word.senseNote)
+                                   else AnnotatedString(step.question),
                             style = MaterialTheme.typography.headlineMedium.copy(
                                 textDirection = if (isHebrewQuestionRtl) TextDirection.Rtl else TextDirection.Ltr,
                             ),
@@ -228,6 +238,7 @@ internal fun QuizContent(
             if (answered != null) {
                 TranslationPanel(
                     original = step.word.original,
+                    senseNote = step.word.senseNote,
                     translation = step.word.translation,
                     transliteration = if (isHebrew) null else step.word.transliteration,
                     languagePair = step.word.languagePair,
@@ -315,6 +326,7 @@ private fun MultipleChoiceSection(
 @Composable
 private fun TranslationPanel(
     original: String,
+    senseNote: String? = null,
     translation: String,
     transliteration: String? = null,
     languagePair: String,
@@ -348,7 +360,7 @@ private fun TranslationPanel(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = original,
+                    text = withSense(original, senseNote),
                     style = MaterialTheme.typography.titleLarge.copy(
                         textDirection = if (isRtl) TextDirection.Rtl else TextDirection.Ltr,
                     ),

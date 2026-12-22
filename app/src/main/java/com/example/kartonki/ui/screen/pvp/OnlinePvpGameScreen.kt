@@ -1,5 +1,7 @@
 package com.example.kartonki.ui.screen.pvp
 
+import androidx.compose.ui.text.AnnotatedString
+import com.example.kartonki.ui.component.withSense
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
@@ -415,7 +417,8 @@ private fun OnlineQuizScreen(
                     )
 
                     Text(
-                        text = phase.question,
+                        text = if (phase.question == phase.playedCardWord) withSense(phase.question, phase.playedCardSenseNote)
+                               else AnnotatedString(phase.question),
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground,
@@ -446,6 +449,7 @@ private fun OnlineQuizScreen(
                         PvpResultPanel(
                             wordOriginal = phase.playedCardWord,
                             wordTranslation = phase.playedCardTranslation,
+                            senseNote = phase.playedCardSenseNote,
                             isCorrect = isCorrect,
                         )
                         Spacer(Modifier.height(8.dp))

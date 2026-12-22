@@ -15,6 +15,9 @@ interface WordDao {
     @Query("SELECT * FROM words WHERE id IN (:ids)")
     suspend fun getWordsByIds(ids: List<Long>): List<WordEntity>
 
+    @Query("SELECT id, senseNote FROM words WHERE senseNote IS NOT NULL AND senseNote != ''")
+    suspend fun getSenseNotes(): List<WordSenseNote>
+
     @Query("SELECT COUNT(*) FROM words")
     suspend fun getWordCount(): Int
 
@@ -86,3 +89,5 @@ interface WordDao {
     @Query("SELECT * FROM words WHERE semanticGroup = :group AND languagePair = :langPair AND id NOT IN (:excludeIds) ORDER BY RANDOM() LIMIT :limit")
     suspend fun getWordsBySemanticGroup(group: String, langPair: String, excludeIds: List<Long>, limit: Int): List<WordEntity>
 }
+
+data class WordSenseNote(val id: Long, val senseNote: String)

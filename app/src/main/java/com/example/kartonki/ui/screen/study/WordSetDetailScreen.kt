@@ -1,5 +1,6 @@
 package com.example.kartonki.ui.screen.study
 
+import com.example.kartonki.ui.component.originalWithSense
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -183,7 +184,7 @@ private fun WordListItem(word: Word, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = word.original,
+            text = word.originalWithSense(),
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = FontWeight.Medium,
             maxLines = 1,

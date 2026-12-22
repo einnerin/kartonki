@@ -1,5 +1,6 @@
 package com.example.kartonki.ui.screen.deckbuilder
 
+import com.example.kartonki.ui.component.originalWithSense
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -287,7 +288,7 @@ private fun DeckCardItem(
         val textAlign = if (isRtl) TextAlign.Right else TextAlign.Left
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = word.original,
+                text = word.originalWithSense(),
                 style = MaterialTheme.typography.bodyLarge.copy(
                     textDirection = if (isRtl) TextDirection.Rtl else TextDirection.Ltr,
                 ),

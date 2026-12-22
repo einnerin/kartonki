@@ -181,25 +181,7 @@ class StatsRepository @Inject constructor(
     ): List<Word> {
         return problemPairs(source, languagePair, minErrors, minErrorRate, dismissedIds)
             .take(limit)
-            .map { (_, entity) ->
-                val rarity = runCatching { Rarity.valueOf(entity.rarity) }.getOrElse { Rarity.COMMON }
-                Word(
-                    id              = entity.id,
-                    original        = entity.original,
-                    translation     = entity.translation,
-                    definition      = entity.definition,
-                    example         = entity.example,
-                    rarity          = rarity,
-                    languagePair    = entity.languagePair,
-                    pos             = entity.pos,
-                    semanticGroup   = entity.semanticGroup,
-                    transliteration = entity.transliteration,
-                    definitionNative = entity.definitionNative,
-                    exampleNative   = entity.exampleNative,
-                    isFillInBlankSafe = entity.isFillInBlankSafe,
-                    fillInBlankExclusions = entity.fillInBlankExclusions,
-                )
-            }
+            .map { (_, entity) -> entity.toDomain() }
     }
 
     /**

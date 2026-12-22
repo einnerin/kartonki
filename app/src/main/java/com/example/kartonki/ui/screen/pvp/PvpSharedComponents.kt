@@ -1,5 +1,7 @@
 package com.example.kartonki.ui.screen.pvp
 
+import androidx.compose.ui.unit.em
+import com.example.kartonki.ui.component.originalWithSense
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -122,6 +124,7 @@ fun PvpAnswerButton(
 fun PvpResultPanel(
     wordOriginal: String,
     wordTranslation: String,
+    senseNote: String? = null,
     isCorrect: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -151,6 +154,11 @@ fun PvpResultPanel(
             text = buildAnnotatedString {
                 withStyle(SpanStyle(color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold)) {
                     append(wordOriginal)
+                }
+                if (!senseNote.isNullOrBlank()) {
+                    withStyle(SpanStyle(color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 0.75.em)) {
+                        append(" ($senseNote)")
+                    }
                 }
                 withStyle(SpanStyle(color = accentColor, baselineShift = BaselineShift(0.12f))) {
                     append("  →  ")
@@ -200,7 +208,7 @@ fun PvpHandCard(
             .padding(horizontal = 10.dp, vertical = 10.dp),
     ) {
         Text(
-            text = word.original,
+            text = word.originalWithSense(),
             style = MaterialTheme.typography.bodyMedium.copy(
                 textDirection = if (isRtl) TextDirection.Rtl else TextDirection.Ltr,
             ),

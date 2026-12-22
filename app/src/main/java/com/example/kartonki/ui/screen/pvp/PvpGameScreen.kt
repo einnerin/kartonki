@@ -1,5 +1,7 @@
 package com.example.kartonki.ui.screen.pvp
 
+import androidx.compose.ui.text.AnnotatedString
+import com.example.kartonki.ui.component.withSense
 import com.example.kartonki.ui.theme.ruPlural
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -354,8 +356,11 @@ private fun QuizScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
 
+                    // Sense hint only when the prompt is the card's foreign word itself.
+                    val card = phase.quiz.playedCard
                     Text(
-                        text = phase.quiz.question,
+                        text = if (phase.quiz.question == card.original) withSense(card.original, card.senseNote)
+                               else AnnotatedString(phase.quiz.question),
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground,
@@ -386,6 +391,7 @@ private fun QuizScreen(
                         PvpResultPanel(
                             wordOriginal = phase.quiz.playedCard.original,
                             wordTranslation = phase.quiz.playedCard.translation,
+                            senseNote = phase.quiz.playedCard.senseNote,
                             isCorrect = isCorrect,
                         )
                         Spacer(Modifier.height(8.dp))

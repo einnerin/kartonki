@@ -41,6 +41,8 @@ sealed class OnlinePvpPhase {
         val playedCardId: Long,
         val playedCardWord: String,
         val playedCardTranslation: String,
+        // Resolved locally by playedCardId — the round on the server carries no senseNote.
+        val playedCardSenseNote: String? = null,
         val selectedAnswer: String? = null,
     ) : OnlinePvpPhase()
     /** I picked, opponent is answering — I wait. Screen shows a static message, no
@@ -123,6 +125,7 @@ class OnlinePvpGameViewModel @Inject constructor(
             // Deck words are resolved per-round from myCardIds directly,
             // so all deck cards are available regardless of collection status.
             allWords = collectionRepository.getOwnedWords()
+            senseNotes = wordSetRepository.getSenseNotes()
             // Read the client↔server clock offset once so the round timer and disconnect
             // checks below interpret server-written timestamps correctly regardless of
             // this device's clock skew.
@@ -271,6 +274,7 @@ class OnlinePvpGameViewModel @Inject constructor(
                         playedCardId = round.playedCardId,
                         playedCardWord = round.playedCardOriginal,
                         playedCardTranslation = round.playedCardTranslation,
+                        playedCardSenseNote = senseNoteFor(round.playedCardId),
                         selectedAnswer = round.selectedAnswer.takeIf { it.isNotEmpty() },
                     )
                 } else {
@@ -610,6 +614,10 @@ class OnlinePvpGameViewModel @Inject constructor(
 
     private fun buildHand(cards: List<Word>) = PvpGameLogic.buildHand(cards)
     private fun buildQuiz(word: Word): PvpQuiz = PvpGameLogic.buildQuiz(word, allWords)
+
+    /** id → senseNote for the few ambiguous words; loaded once (tiny map). */
+    private var senseNotes: Map<Long, String> = emptyMap()
+    private fun senseNoteFor(wordId: Long): String? = senseNotes[wordId]
     private fun streakToMultiplier(streak: Int) = PvpGameLogic.streakToMultiplier(streak)
 
     override fun onCleared() {

@@ -1,5 +1,6 @@
 package com.example.kartonki.ui.screen.shop
 
+import com.example.kartonki.ui.component.originalWithSense
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -497,7 +498,7 @@ private fun StackedCard(
                 ) {
                     RarityBadge(rarity = word.rarity)
                     Text(
-                        text = word.original,
+                        text = word.originalWithSense(),
                         style = MaterialTheme.typography.displaySmall,
                         fontWeight = FontWeight.ExtraBold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -549,7 +550,7 @@ private fun SummaryCard(
         ) {
             RarityBadge(rarity = word.rarity)
             Text(
-                text = word.original,
+                text = word.originalWithSense(),
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
