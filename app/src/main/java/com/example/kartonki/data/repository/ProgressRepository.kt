@@ -15,8 +15,6 @@ class ProgressRepository @Inject constructor(private val progressDao: ProgressDa
     fun getDueWords(now: Long = System.currentTimeMillis()): Flow<List<ProgressEntity>> =
         progressDao.getDueWords(now)
 
-    fun getUnlockedCount(): Flow<Int> = progressDao.getUnlockedCount()
-
     suspend fun getProgressForSet(setId: Long): List<ProgressEntity> =
         progressDao.getProgressForSet(setId)
 

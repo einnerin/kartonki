@@ -75,7 +75,7 @@ enum class AchievementId(
     ),
     EXPERT(
         title = "Знаток",
-        description = "Изучить 50 слов (уровень 3+)",
+        description = "Изучить 100 слов",
         icon = "📚",
         rewardWords = mapOf(
             "en-ru" to "accomplish",
@@ -85,7 +85,7 @@ enum class AchievementId(
     ),
     POLYGLOT(
         title = "Полиглот",
-        description = "Изучить 200 слов",
+        description = "Изучить 500 слов",
         icon = "🌍",
         rewardWords = mapOf(
             "en-ru" to "fluent",

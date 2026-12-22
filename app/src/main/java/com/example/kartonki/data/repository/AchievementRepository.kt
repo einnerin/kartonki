@@ -1,5 +1,7 @@
 package com.example.kartonki.data.repository
 
+import kotlinx.coroutines.flow.first
+import com.example.kartonki.ui.screen.study.StudyConstants
 import com.example.kartonki.data.db.dao.AchievementDao
 import com.example.kartonki.data.db.dao.CollectionDao
 import com.example.kartonki.data.db.dao.DeckDao
@@ -204,14 +206,24 @@ class AchievementRepository @Inject constructor(
         if (calculateCurrentStreak(lang) >= 5) unlock(AchievementId.STREAK_5, lang)
     }
 
+    /**
+     * «Изучено» here is the SAME rule as on every study/stats screen
+     * ([StudyConstants.isLearned]: level ≥ the user's «верных ответов» setting), so the
+     * achievement counter never disagrees with what the player sees in a set.
+     */
+    private suspend fun learnedCount(lang: String): Int {
+        val threshold = prefs.studyCorrectToCount.first().coerceIn(1, StudyConstants.MAX_LEVEL)
+        return progressDao.getWordCountAtMinLevelForLang(threshold, lang)
+    }
+
     private suspend fun checkExpert(lang: String) {
         if (isUnlocked(AchievementId.EXPERT, lang)) return
-        if (progressDao.getLearnedCountForLang(lang) >= EXPERT_THRESHOLD) unlock(AchievementId.EXPERT, lang)
+        if (learnedCount(lang) >= EXPERT_THRESHOLD) unlock(AchievementId.EXPERT, lang)
     }
 
     private suspend fun checkPolyglot(lang: String) {
         if (isUnlocked(AchievementId.POLYGLOT, lang)) return
-        if (progressDao.getLearnedCountForLang(lang) >= POLYGLOT_THRESHOLD) unlock(AchievementId.POLYGLOT, lang)
+        if (learnedCount(lang) >= POLYGLOT_THRESHOLD) unlock(AchievementId.POLYGLOT, lang)
     }
 
     private suspend fun checkStreak7(lang: String) {
@@ -329,8 +341,10 @@ class AchievementRepository @Inject constructor(
     // ── Internals ─────────────────────────────────────────────────────────────
 
     private companion object {
-        const val EXPERT_THRESHOLD       = 50
-        const val POLYGLOT_THRESHOLD     = 200
+        // «Изучено» became much cheaper (level ≥ 1 by default instead of ≥ 3), so the
+        // targets went up: 100 ≈ 4 sets, 500 ≈ 20 sets.
+        const val EXPERT_THRESHOLD       = 100
+        const val POLYGLOT_THRESHOLD     = 500
         const val COLLECTOR_MIN_CARDS    = 20
         const val DEEP_LEARNER_MIN_WORDS = 20
         const val GOLDEN_SHOT_MIN_SCORE  = 50

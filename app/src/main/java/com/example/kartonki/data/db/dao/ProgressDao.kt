@@ -16,9 +16,6 @@ interface ProgressDao {
     @Query("SELECT * FROM progress WHERE nextReviewAt <= :now ORDER BY nextReviewAt ASC")
     fun getDueWords(now: Long): Flow<List<ProgressEntity>>
 
-    @Query("SELECT COUNT(*) FROM progress WHERE level >= 3")
-    fun getUnlockedCount(): Flow<Int>
-
     @Query("""
         SELECT progress.* FROM progress
         INNER JOIN words ON progress.wordId = words.id
@@ -43,16 +40,6 @@ interface ProgressDao {
         WHERE w.setId IN (:setIds)
     """)
     suspend fun getProgressLevelsForSets(setIds: List<Long>): List<SetProgressRow>
-
-    @Query("SELECT COUNT(*) FROM progress WHERE level >= 3")
-    suspend fun getLearnedCount(): Int
-
-    @Query("""
-        SELECT COUNT(*) FROM progress p
-        INNER JOIN words w ON p.wordId = w.id
-        WHERE p.level >= 3 AND w.languagePair = :languagePair
-    """)
-    suspend fun getLearnedCountForLang(languagePair: String): Int
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(progress: ProgressEntity)
@@ -124,9 +111,6 @@ interface ProgressDao {
         WHERE w.languagePair = :languagePair
     """)
     suspend fun getTotalCorrectCountForLang(languagePair: String): Long
-
-    @Query("SELECT COUNT(*) FROM progress WHERE level >= :minLevel")
-    suspend fun getWordCountAtMinLevel(minLevel: Int): Int
 
     @Query("""
         SELECT COUNT(*) FROM progress p
