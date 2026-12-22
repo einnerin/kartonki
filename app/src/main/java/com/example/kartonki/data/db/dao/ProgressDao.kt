@@ -62,11 +62,17 @@ interface ProgressDao {
      * [applyStudyResult]/[applyPvpResult] updates so callers never have to do a
      * read-modify-write of the whole row (which clobbered concurrent writes — a
      * PvE and a PvP answer on the same word could lose one of the increments).
+     *
+     * EVERY NOT NULL column must be listed: on a fresh install Room creates the table
+     * without DEFAULTs, and `OR IGNORE` silently swallows a NOT NULL violation — the
+     * row is never created and the follow-up UPDATE hits 0 rows. That is exactly how
+     * isMastered (DB v45) broke all progress saving on fresh installs.
+     * Guarded by RawInsertColumnsTest (JVM) and ProgressDaoTest (device).
      */
     @Query("""
         INSERT OR IGNORE INTO progress
-            (wordId, correctCount, incorrectCount, level, nextReviewAt, pvpCorrectCount, pvpIncorrectCount)
-        VALUES (:wordId, 0, 0, 0, 0, 0, 0)
+            (wordId, correctCount, incorrectCount, level, nextReviewAt, pvpCorrectCount, pvpIncorrectCount, isMastered)
+        VALUES (:wordId, 0, 0, 0, 0, 0, 0, 0)
     """)
     suspend fun insertIfAbsent(wordId: Long)
 
