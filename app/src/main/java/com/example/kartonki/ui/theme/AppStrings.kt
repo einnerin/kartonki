@@ -465,7 +465,7 @@ val RuStrings = AppStrings(
     shopOpenButton  = "Открыть",
     shopOpenMultiple= { n -> "Открыть  ($n ${ruPlural(n, "пак", "пака", "паков")})" },
     shopNoPacks     = "Нет паков",
-    shopEarnPacks   = "Играй PvE или PvP чтобы получить бесплатный пак",
+    shopEarnPacks   = "Изучай слова или играй матчи, чтобы получить бесплатный пак",
     shopCountLabel  = "Количество",
     shopHavePacks   = { n -> "Доступно: $n" },
 
@@ -526,7 +526,7 @@ val RuStrings = AppStrings(
     settingsTasksSection           = "Задания",
     settingsStudyLanguage          = "Язык изучения",
     settingsDefinitionMode         = "Задания с определением",
-    settingsQuizTypesLabel         = "Типы заданий (PvE)",
+    settingsQuizTypesLabel         = "Типы заданий (изучение слов)",
     settingsQuizTypesCount         = { n, total -> "$n из $total" },
     settingsDone                   = "Готово",
     settingsProblemWordsSource     = "Проблемные слова учитывать из",
@@ -558,8 +558,8 @@ val RuStrings = AppStrings(
         "fill_blank"  to "Вставка слова",
     ),
     problemWordsSourceLabels = linkedMapOf(
-        "both"     to "PvE + PvP вместе",
-        "pve_only" to "Только PvE",
+        "both"     to "Изучение слов + PvP",
+        "pve_only" to "Только изучение слов",
         "pvp_only" to "Только PvP",
     ),
 )

@@ -46,26 +46,6 @@ private val ALL_STUDY_LANGUAGES: LinkedHashMap<String, String> = linkedMapOf(
 val STUDY_LANGUAGES: Map<String, String> =
     ALL_STUDY_LANGUAGES.filterKeys { LanguageAvailability.isEnabled(it) }
 
-val CONTEXT_QUIZ_MODES: LinkedHashMap<String, String> = linkedMapOf(
-    "foreign" to "На изучаемом языке",
-    "native"  to "На родном языке",
-    "both"    to "Оба варианта",
-)
-
-val DEFINITION_MODE_LABELS: LinkedHashMap<String, String> = CONTEXT_QUIZ_MODES
-
-val QUIZ_TYPE_LABELS: LinkedHashMap<String, String> = linkedMapOf(
-    "translation" to "Перевод (4 варианта)",
-    "definition"  to "Определение",
-    "fill_blank"  to "Вставка слова",
-)
-
-val PROBLEM_WORDS_SOURCE_LABELS: LinkedHashMap<String, String> = linkedMapOf(
-    "both"     to "PvE + PvP вместе",
-    "pve_only" to "Только PvE",
-    "pvp_only" to "Только PvP",
-)
-
 val SEARCH_BACK_BEHAVIOR_LABELS: LinkedHashMap<String, String> = linkedMapOf(
     "clear"   to "Сбрасывать поиск",
     "restore" to "Восстанавливать поиск",
