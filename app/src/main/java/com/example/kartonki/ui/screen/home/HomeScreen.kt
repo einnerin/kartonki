@@ -1,5 +1,11 @@
 package com.example.kartonki.ui.screen.home
 
+import com.example.kartonki.data.preferences.UserPreferencesRepository
+import androidx.compose.foundation.layout.offset
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -68,6 +74,8 @@ fun HomeScreen(
     var visible by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { visible = true }
     val packState by packViewModel.uiState.collectAsStateWithLifecycle()
+    // Whole packs the current balance pays for (not the shop's multi-pack selection).
+    val packsReady = packState.tokensBalance / UserPreferencesRepository.TOKENS_PER_PACK
     val s = LocalAppStrings.current
     var showBetaDialog by remember { mutableStateOf(false) }
 
@@ -162,15 +170,27 @@ fun HomeScreen(
                         onClick = onNavigateToCollection,
                         modifier = Modifier.fillMaxWidth(),
                     )
-                    GradientButton(
-                        text = s.homeShopButton,
-                        gradient = Brush.horizontalGradient(
-                            listOf(Color(0xFF7B3F00), AccentGold)
-                        ),
-                        glowColor = AccentGold,
-                        onClick = onNavigateToShop,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
+                    // Shop button + a pulsing «🎁 N» badge while the balance covers N packs,
+                    // so a player who earned a pack can't miss it.
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        GradientButton(
+                            text = s.homeShopButton,
+                            gradient = Brush.horizontalGradient(
+                                listOf(Color(0xFF7B3F00), AccentGold)
+                            ),
+                            glowColor = AccentGold,
+                            onClick = onNavigateToShop,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        if (packsReady > 0) {
+                            PackReadyBadge(
+                                count = packsReady,
+                                modifier = Modifier
+                                    .align(Alignment.TopEnd)
+                                    .offset(x = 6.dp, y = (-8).dp),
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -181,6 +201,7 @@ fun HomeScreen(
         TokensIndicator(
             activityCount = packState.activityCount,
             dailyActivityCount = packState.dailyActivityCount,
+            packsReady = packsReady,
             onClick = onNavigateToShop,
             modifier = Modifier
                 .align(Alignment.TopStart)
@@ -215,10 +236,15 @@ fun HomeScreen(
 private fun TokensIndicator(
     activityCount: Int,
     dailyActivityCount: Int,
+    packsReady: Int,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val s = LocalAppStrings.current
+    if (packsReady > 0) {
+        PackReadyChip(text = s.homePackReady, onClick = onClick, modifier = modifier)
+        return
+    }
     // 9 = DAILY_ACTIVITY_LIMIT (3 grants of 100 tokens per day).
     val capReached = dailyActivityCount >= 9
     // Glow only while actively progressing — motivates the player. Off when
@@ -268,6 +294,66 @@ private fun TokensIndicator(
                 color = labelColor,
             )
         }
+    }
+}
+
+/** Pulsing gold alpha shared by the «pack ready» chip and badge. */
+@Composable
+private fun rememberPackPulse(): Float {
+    val transition = rememberInfiniteTransition(label = "packPulse")
+    val pulse by transition.animateFloat(
+        initialValue = 0.35f,
+        targetValue = 0.9f,
+        animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
+        label = "packPulseAlpha",
+    )
+    return pulse
+}
+
+/** Top-left indicator while at least one pack can be bought: bright, pulsing, «🎁 Пак готов!». */
+@Composable
+private fun PackReadyChip(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val pulse = rememberPackPulse()
+    Box(
+        modifier = modifier
+            .glowEffect(AccentGold, 12.dp, 20.dp, pulse)
+            .clip(RoundedCornerShape(20.dp))
+            .background(AccentGold)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onClick,
+            )
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = "🎁 $text",
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.ExtraBold,
+            color = Color(0xFF2A1E00),
+        )
+    }
+}
+
+/** «🎁 N» badge on the shop button's corner. */
+@Composable
+private fun PackReadyBadge(count: Int, modifier: Modifier = Modifier) {
+    val pulse = rememberPackPulse()
+    Box(
+        modifier = modifier
+            .glowEffect(AccentGold, 10.dp, 14.dp, pulse)
+            .clip(RoundedCornerShape(14.dp))
+            .background(Color(0xFFFFE082))
+            .border(1.5.dp, Color(0xFF7B3F00), RoundedCornerShape(14.dp))
+            .padding(horizontal = 8.dp, vertical = 3.dp),
+    ) {
+        Text(
+            text = "🎁 $count",
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.ExtraBold,
+            color = Color(0xFF2A1E00),
+        )
     }
 }
 
