@@ -12,10 +12,11 @@ internal suspend fun buildQuizStepsFromPrefs(
     words: List<Word>,
     distractorExtras: List<Word> = emptyList(),
     excludedTypesByWord: Map<Long, Set<StudyQuizType>> = emptyMap(),
+    levelsByWord: Map<Long, Int>? = null,
 ): List<StudyStep.Quiz> {
     val definitionMode = prefs.definitionQuizMode.first()
     val enabledTypes   = prefs.quizTypesEnabled.first()
     return QuizBuilder.buildSteps(
-        words, distractorExtras, definitionMode, enabledTypes, excludedTypesByWord,
+        words, distractorExtras, definitionMode, enabledTypes, excludedTypesByWord, levelsByWord,
     )
 }

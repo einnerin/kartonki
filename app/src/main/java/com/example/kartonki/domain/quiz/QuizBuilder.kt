@@ -21,19 +21,47 @@ object QuizBuilder {
         definitionMode: String = "both",
         enabledTypes: Set<String> = setOf("translation", "definition", "fill_blank"),
         excludedTypesByWord: Map<Long, Set<StudyQuizType>> = emptyMap(),
+        levelsByWord: Map<Long, Int>? = null,
     ): List<StudyStep.Quiz> {
         // Merge session words with extra distractor words (deduplicated). The extras are never
         // shown as quiz questions — they only appear as wrong-answer options.
         val fullPool = (words + distractorPool).distinctBy { it.id }
         return words.shuffled().map { word ->
             val excluded = excludedTypesByWord[word.id] ?: emptySet()
+            // levelsByWord == null → no difficulty tiering (ProblemWords). A word missing
+            // from a non-null map has never been answered → level 0.
+            val level = levelsByWord?.let { it[word.id] ?: 0 }
             buildQuizStep(
                 word,
-                pickQuizType(word, words, definitionMode, enabledTypes, excluded),
+                pickQuizType(word, words, definitionMode, enabledTypes, excluded, level),
                 words,
                 fullPool,
             )
         }
+    }
+
+    /**
+     * Quiz types allowed for a word at progress [level] (0..5) — difficulty tiers so that
+     * a brand-new word isn't first met through an English definition or sentence:
+     *  - level 0 (new / not yet answered right): translation in both directions only;
+     *  - level 1: + native-language definitions;
+     *  - level 2+: everything, incl. foreign definitions and FILL_IN_BLANK (weighted ×2).
+     *
+     * Not applied in ProblemWords sessions: their mastery needs 3 DISTINCT types, which
+     * a tier cap could make unreachable.
+     */
+    internal fun typesForLevel(level: Int): Set<StudyQuizType> = when {
+        level <= 0 -> setOf(
+            StudyQuizType.MULTIPLE_CHOICE_TRANSLATION,
+            StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION,
+        )
+        level == 1 -> setOf(
+            StudyQuizType.MULTIPLE_CHOICE_TRANSLATION,
+            StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION,
+            StudyQuizType.MULTIPLE_CHOICE_DEFINITION_NATIVE,
+            StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF_NATIVE,
+        )
+        else -> StudyQuizType.entries.toSet()
     }
 
     /**
@@ -50,8 +78,10 @@ object QuizBuilder {
     ): Set<StudyQuizType> {
         val available = mutableSetOf<StudyQuizType>()
 
-        if ("translation" in enabledTypes && allWords.size >= 4)
+        if ("translation" in enabledTypes && allWords.size >= 4) {
             available.add(StudyQuizType.MULTIPLE_CHOICE_TRANSLATION)
+            available.add(StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION)
+        }
 
         if ("definition" in enabledTypes) {
             val defForeign = definitionMode == "foreign" || definitionMode == "both"
@@ -121,12 +151,18 @@ object QuizBuilder {
         definitionMode: String = "both",
         enabledTypes: Set<String> = setOf("translation", "definition", "fill_blank"),
         excludedTypes: Set<StudyQuizType> = emptySet(),
+        wordLevel: Int? = null,
     ): StudyQuizType {
         val available = availableQuizTypesFor(word, allWords, definitionMode, enabledTypes)
         // Filter out types the caller doesn't want (e.g. already-mastered types in
         // problem-word sessions). If that leaves nothing, fall back to the full
         // available set — caller's exclusion was aspirational, but a quiz must exist.
-        val pool = (available - excludedTypes).ifEmpty { available }
+        val unexcluded = (available - excludedTypes).ifEmpty { available }
+        // Difficulty tier by the word's progress level (see typesForLevel). If the user's
+        // settings leave nothing in the tier (e.g. translation disabled), use whatever is
+        // enabled rather than ignore the settings.
+        val pool = if (wordLevel == null) unexcluded
+                   else (unexcluded intersect typesForLevel(wordLevel)).ifEmpty { unexcluded }
         if (pool.isEmpty()) return StudyQuizType.MULTIPLE_CHOICE_TRANSLATION
 
         // Weight FILL_IN_BLANK twice (when present and not excluded) so it gets
@@ -157,6 +193,19 @@ object QuizBuilder {
                 StudyStep.Quiz(word = word, type = type, question = word.original,
                     options = (wrongs + word.translation).shuffled(),
                     correctAnswer = word.translation)
+            }
+            StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION -> {
+                // Native translation → pick the foreign word. Distractors with the SAME
+                // translation are skipped: for "большой" both "big" and "large" would be
+                // correct, and the user couldn't know which one the app expects.
+                val wrongs = uniqueDistractorTexts(
+                    others.filter { !it.translation.trim().equals(word.translation.trim(), ignoreCase = true) },
+                    correct = word.original, count = 3,
+                ) { it.original }
+                if (wrongs.size < 3) return fallbackTranslation(word, distractorPool)
+                StudyStep.Quiz(word = word, type = type, question = word.translation,
+                    options = (wrongs + word.original).shuffled(),
+                    correctAnswer = word.original)
             }
             StudyQuizType.MULTIPLE_CHOICE_DEFINITION -> {
                 val wrongs = uniqueDistractorTexts(others, correct = word.definition!!, count = 3) {

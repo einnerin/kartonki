@@ -157,6 +157,7 @@ internal fun QuizContent(
         ) {
             val label = when (step.type) {
                 StudyQuizType.MULTIPLE_CHOICE_TRANSLATION          -> s.studyQTranslation
+                StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION  -> s.studyQReverseTranslation
                 StudyQuizType.MULTIPLE_CHOICE_DEFINITION           -> s.studyQDefinition
                 StudyQuizType.MULTIPLE_CHOICE_DEFINITION_NATIVE    -> s.studyQDefinitionNative
                 StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF        -> s.studyQWordFromDef
@@ -183,6 +184,7 @@ internal fun QuizContent(
             )
             // Options are RTL when they contain Hebrew words or Hebrew definitions.
             val isHebrewOptionsRtl = isHebrew && step.type in setOf(
+                StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION,
                 StudyQuizType.MULTIPLE_CHOICE_DEFINITION,
                 StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF,
                 StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF_NATIVE,

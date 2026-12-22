@@ -90,7 +90,13 @@ class StudySessionViewModel @Inject constructor(
             // This ensures that e.g. "knee" gets body-part distractors even if the session
             // only has one body-part word alongside 24 animal words.
             val distractorExtras = wordSetRepository.getDistractorExtras(words)
-            val steps = buildQuizStepsFromPrefs(prefs, words, distractorExtras)
+            // Word progress levels pick the difficulty tier of each quiz (QuizBuilder.typesForLevel):
+            // a brand-new word gets translation quizzes, not an English definition.
+            val levelsByWord = progressRepository.getProgressForWords(words.map { it.id })
+                .mapValues { it.value.level }
+            val steps = buildQuizStepsFromPrefs(
+                prefs, words, distractorExtras, levelsByWord = levelsByWord,
+            )
             _uiState.update {
                 it.copy(isLoading = false, isEmpty = false, steps = steps, currentStepIndex = 0)
             }

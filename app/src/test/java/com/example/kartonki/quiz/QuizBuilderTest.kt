@@ -253,22 +253,26 @@ class QuizBuilderTest {
 
     // ── Quiz type selection ────────────────────────────────────────────────────
 
-    @Test fun `all 7 quiz types can be selected for a word with all fields`() {
+    @Test fun `every quiz type can be selected for a word with all fields`() {
         val word = fullWords.first()
         val selectedTypes = (1..2000).map {
             QuizBuilder.pickQuizType(word, fullWords)
         }.toSet()
         val allTypes = StudyQuizType.values().toSet()
-        assertEquals("All 7 quiz types should be selectable for a fully-populated word",
+        assertEquals("Every quiz type should be selectable for a fully-populated word",
             allTypes, selectedTypes)
     }
 
-    @Test fun `only translation type selected when all context types are disabled`() {
+    @Test fun `only translation types selected when all context types are disabled`() {
         val word = fullWords.first()
-        repeat(100) {
-            val type = QuizBuilder.pickQuizType(word, fullWords, enabledTypes = setOf("translation"))
-            assertEquals(StudyQuizType.MULTIPLE_CHOICE_TRANSLATION, type)
-        }
+        val translationTypes = setOf(
+            StudyQuizType.MULTIPLE_CHOICE_TRANSLATION,
+            StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION,
+        )
+        val types = (1..300).map {
+            QuizBuilder.pickQuizType(word, fullWords, enabledTypes = setOf("translation"))
+        }.toSet()
+        assertEquals(translationTypes, types)
     }
 
     @Test fun `definition mode foreign excludes native definition types`() {
@@ -470,5 +474,85 @@ class QuizBuilderTest {
         val step = QuizBuilder.buildQuizStep(word, StudyQuizType.FILL_IN_BLANK, pool + word)
         assertEquals(StudyQuizType.FILL_IN_BLANK, step.type)
         assertTrue(step.question.contains("_____"))
+    }
+
+    // ── Difficulty tiers by word level ────────────────────────────────────────
+
+    private fun typesAtLevel(level: Int, enabled: Set<String> = setOf("translation", "definition", "fill_blank")) =
+        (1..2000).map {
+            QuizBuilder.pickQuizType(fullWords.first(), fullWords, enabledTypes = enabled, wordLevel = level)
+        }.toSet()
+
+    @Test fun `level 0 word gets only translation in both directions`() {
+        assertEquals(
+            setOf(StudyQuizType.MULTIPLE_CHOICE_TRANSLATION, StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION),
+            typesAtLevel(0),
+        )
+    }
+
+    @Test fun `level 1 word adds native definitions but no foreign text`() {
+        assertEquals(
+            setOf(
+                StudyQuizType.MULTIPLE_CHOICE_TRANSLATION,
+                StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION,
+                StudyQuizType.MULTIPLE_CHOICE_DEFINITION_NATIVE,
+                StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF_NATIVE,
+            ),
+            typesAtLevel(1),
+        )
+    }
+
+    @Test fun `level 2 and max level words get every quiz type`() {
+        assertEquals(StudyQuizType.entries.toSet(), typesAtLevel(2))
+        assertEquals(StudyQuizType.entries.toSet(), typesAtLevel(5))
+    }
+
+    @Test fun `tier falls back to enabled types when settings leave the tier empty`() {
+        // Translation disabled → level-0 tier is empty; must still respect the settings
+        // (never resurrect a disabled type) and pick from what IS enabled.
+        val types = typesAtLevel(0, enabled = setOf("fill_blank"))
+        assertEquals(setOf(StudyQuizType.FILL_IN_BLANK), types)
+    }
+
+    @Test fun `buildSteps treats words without progress as level 0`() {
+        val levels = mapOf(fullWords[0].id to 3) // only word 1 has progress
+        repeat(50) {
+            val steps = QuizBuilder.buildSteps(fullWords, levelsByWord = levels)
+            val tier0 = QuizBuilder.typesForLevel(0)
+            steps.filter { it.word.id != fullWords[0].id }.forEach {
+                assertTrue("New word ${it.word.id} got ${it.type}", it.type in tier0)
+            }
+        }
+    }
+
+    @Test fun `buildSteps without levels keeps the untiered mix`() {
+        val types = (1..30).flatMap { QuizBuilder.buildSteps(fullWords).map { it.type } }.toSet()
+        assertTrue(StudyQuizType.FILL_IN_BLANK in types)
+        assertTrue(StudyQuizType.MULTIPLE_CHOICE_DEFINITION in types)
+    }
+
+    // ── Reverse translation (native → foreign) ────────────────────────────────
+
+    @Test fun `REVERSE_TRANSLATION asks the translation and expects the foreign word`() {
+        repeat(50) {
+            val word = fullWords.random()
+            val step = QuizBuilder.buildQuizStep(word, StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION, fullWords)
+            assertEquals(StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION, step.type)
+            assertEquals(word.translation, step.question)
+            assertEquals(word.original, step.correctAnswer)
+            assertEquals(4, step.options.size)
+            assertEquals(4, step.options.toSet().size)
+            assertTrue(step.options.contains(word.original))
+        }
+    }
+
+    @Test fun `REVERSE_TRANSLATION never offers a synonym with the same translation`() {
+        val target = makeWord(1, original = "big", translation = "большой")
+        val synonym = makeWord(2, original = "large", translation = "Большой ")
+        val pool = listOf(target, synonym) + (3L..20L).map { makeWord(it) }
+        repeat(200) {
+            val step = QuizBuilder.buildQuizStep(target, StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION, pool)
+            assertFalse("Synonym 'large' is also correct for 'большой'", "large" in step.options)
+        }
     }
 }

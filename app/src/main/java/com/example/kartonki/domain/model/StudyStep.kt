@@ -2,6 +2,7 @@ package com.example.kartonki.domain.model
 
 enum class StudyQuizType {
     MULTIPLE_CHOICE_TRANSLATION,              // show word → pick correct translation from 4
+    MULTIPLE_CHOICE_REVERSE_TRANSLATION,      // show native translation → pick the foreign word from 4
     MULTIPLE_CHOICE_DEFINITION,               // show word → pick correct definition (foreign lang)
     MULTIPLE_CHOICE_DEFINITION_NATIVE,        // show word → pick correct definition (native lang)
     MULTIPLE_CHOICE_WORD_FROM_DEF,            // show foreign definition → pick correct word
