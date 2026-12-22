@@ -273,10 +273,12 @@ private fun ProblemWordsCompleteContent(
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
                     Text(
-                        text = "В настройках можно изменить параметры работы над ошибками: " +
-                               "минимум попыток для попадания в список, " +
-                               "сколько раз нужно правильно ответить чтобы слово считалось усвоенным, " +
-                               "и полностью отключить этот режим.",
+                        // Mastery = correct answers in MASTERY_DISTINCT_TYPES different quiz types
+                        // (StudyConstants); the old «сколько раз ответить» setting no longer exists.
+                        text = "Слово уходит из списка, когда ты правильно ответишь на него " +
+                               "в ${StudyConstants.MASTERY_DISTINCT_TYPES} разных типах заданий. В настройках можно выбрать, " +
+                               "сколько попыток нужно для попадания в список, откуда учитывать " +
+                               "ошибки (уроки или PvP), и полностью отключить этот режим.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
