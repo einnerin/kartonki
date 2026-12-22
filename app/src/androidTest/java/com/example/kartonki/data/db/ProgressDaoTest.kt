@@ -3,6 +3,8 @@ package com.example.kartonki.data.db
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.example.kartonki.data.db.entity.WordEntity
+import com.example.kartonki.data.db.entity.WordSetEntity
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -56,5 +58,50 @@ class ProgressDaoTest {
         assertNotNull(row)
         assertEquals(1, row!!.incorrectCount)
         assertEquals(1, row.pvpIncorrectCount)
+    }
+
+    /** «Исследователь»: one set = one topic, however many semantic groups it spans. */
+    @Test
+    fun learnedTopicCount_countsTopicsWithCorrectAnswersOnly() = runBlocking {
+        val dao = db.progressDao()
+        // Set 1 «Животные» with 5 different semantic groups; sets 2..5 in other topics.
+        db.wordSetDao().insertSets(
+            listOf(
+                WordSetEntity(id = 1, name = "Животные", topic = "Животные"),
+                WordSetEntity(id = 2, name = "Город", topic = "Город"),
+                WordSetEntity(id = 3, name = "Еда", topic = "Еда"),
+                WordSetEntity(id = 4, name = "Спорт", topic = "Спорт"),
+                WordSetEntity(id = 5, name = "Работа", topic = "Работа"),
+            )
+        )
+        val animals = (1L..5L).map {
+            WordEntity(id = it, original = "a$it", translation = "ж$it", rarity = "COMMON",
+                setId = 1, semanticGroup = "group$it")
+        }
+        val others = (2L..5L).map {
+            WordEntity(id = it * 100, original = "w$it", translation = "с$it", rarity = "COMMON", setId = it)
+        }
+        db.wordDao().insertAll(animals + others)
+
+        // First lesson: every animal answered correctly → still only ONE topic.
+        animals.forEach {
+            dao.insertIfAbsent(it.id)
+            dao.applyStudyResult(it.id, correctDelta = 1, incorrectDelta = 0, level = 1, nextReviewAt = 0L)
+        }
+        assertEquals(1, dao.getLearnedTopicCountForLang("en-ru"))
+
+        // Words merely SEEN (answered wrong) in other topics don't count.
+        others.forEach {
+            dao.insertIfAbsent(it.id)
+            dao.applyStudyResult(it.id, correctDelta = 0, incorrectDelta = 1, level = 0, nextReviewAt = 0L)
+        }
+        assertEquals(1, dao.getLearnedTopicCountForLang("en-ru"))
+
+        // A correct answer in each of the other 4 topics → 5.
+        others.forEach {
+            dao.applyStudyResult(it.id, correctDelta = 1, incorrectDelta = 0, level = 1, nextReviewAt = 0L)
+        }
+        assertEquals(5, dao.getLearnedTopicCountForLang("en-ru"))
+        assertEquals(0, dao.getLearnedTopicCountForLang("he-ru"))
     }
 }

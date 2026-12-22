@@ -135,19 +135,19 @@ interface ProgressDao {
     """)
     suspend fun getWordCountAtMinLevelForLang(minLevel: Int, languagePair: String): Int
 
+    /**
+     * Number of distinct set TOPICS («Животные», «Город»…) with at least one correctly
+     * answered word — the «Исследователь» achievement. Deliberately not semanticGroup:
+     * a single set spans 4-5 semantic groups, so that unlocked after the very first
+     * lesson; and only correct answers count, not every word merely seen.
+     */
     @Query("""
-        SELECT COUNT(DISTINCT w.semanticGroup) FROM progress p
+        SELECT COUNT(DISTINCT s.topic) FROM progress p
         INNER JOIN words w ON p.wordId = w.id
-        WHERE w.semanticGroup IS NOT NULL
+        INNER JOIN word_sets s ON w.setId = s.id
+        WHERE p.correctCount > 0 AND s.topic != '' AND w.languagePair = :languagePair
     """)
-    suspend fun getDistinctSemanticGroupCount(): Int
-
-    @Query("""
-        SELECT COUNT(DISTINCT w.semanticGroup) FROM progress p
-        INNER JOIN words w ON p.wordId = w.id
-        WHERE w.semanticGroup IS NOT NULL AND w.languagePair = :languagePair
-    """)
-    suspend fun getDistinctSemanticGroupCountForLang(languagePair: String): Int
+    suspend fun getLearnedTopicCountForLang(languagePair: String): Int
 
     @Query("""
         SELECT COUNT(*) FROM progress p

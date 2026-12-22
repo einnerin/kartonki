@@ -251,7 +251,7 @@ enum class AchievementId(
     ),
     EXPLORER(
         title = "Исследователь",
-        description = "Изучить слова из 5 разных тематических групп",
+        description = "Правильно ответить на слова из 5 разных тем",
         icon = "🗺️",
         rewardWords = mapOf(
             "en-ru" to "desideratum",

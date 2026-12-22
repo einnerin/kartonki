@@ -304,7 +304,7 @@ class AchievementRepository @Inject constructor(
 
     private suspend fun checkExplorer(lang: String) {
         if (isUnlocked(AchievementId.EXPLORER, lang)) return
-        if (progressDao.getDistinctSemanticGroupCountForLang(lang) >= 5) unlock(AchievementId.EXPLORER, lang)
+        if (progressDao.getLearnedTopicCountForLang(lang) >= 5) unlock(AchievementId.EXPLORER, lang)
     }
 
     private suspend fun checkMarathon(lang: String) {
