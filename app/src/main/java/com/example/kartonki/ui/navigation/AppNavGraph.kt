@@ -206,7 +206,14 @@ fun AppNavGraph(navController: NavHostController, authManager: FirebaseAuthManag
                 navArgument(Route.StudySession.ARG_SET_ID) { type = NavType.LongType },
             ),
         ) {
-            StudySessionScreen(onNavigateBack = { navController.popBackStack() })
+            StudySessionScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onNavigateHome = {
+                    navController.navigate(Route.Home.path) {
+                        popUpTo(Route.Home.path) { inclusive = true }
+                    }
+                },
+            )
         }
 
         composable(Route.MyDecks.path) {

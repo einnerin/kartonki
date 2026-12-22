@@ -62,6 +62,7 @@ private val ColorIncorrectBorder = Color(0xFFC62828)
 @Composable
 fun StudySessionScreen(
     onNavigateBack: () -> Unit,
+    onNavigateHome: () -> Unit,
     viewModel: StudySessionViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -86,7 +87,7 @@ fun StudySessionScreen(
                     correctCount = uiState.correctCount,
                     incorrectCount = uiState.incorrectCount,
                     onNewSession = { viewModel.loadSession() },
-                    onNavigateBack = onNavigateBack,
+                    onNavigateHome = onNavigateHome,
                     modifier = Modifier.fillMaxSize().padding(24.dp),
                 )
                 else -> Column(Modifier.fillMaxSize()) {
@@ -393,7 +394,7 @@ private fun SessionCompleteContent(
     correctCount: Int,
     incorrectCount: Int,
     onNewSession: () -> Unit,
-    onNavigateBack: () -> Unit,
+    onNavigateHome: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val s = LocalAppStrings.current
@@ -431,7 +432,8 @@ private fun SessionCompleteContent(
             Text(s.studyNewSession)
         }
         Spacer(Modifier.height(12.dp))
-        OutlinedButton(onClick = onNavigateBack, modifier = Modifier.fillMaxWidth()) {
+        // "На главную" must really go Home — popBackStack only returned to the set screen.
+        OutlinedButton(onClick = onNavigateHome, modifier = Modifier.fillMaxWidth()) {
             Text(s.studyBackHome)
         }
     }
