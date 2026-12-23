@@ -584,4 +584,27 @@ class QuizBuilderTest {
                 pvp.options.none { it == "ключ" || it == "A metal thing that opens a lock." || it == "Key" })
         }
     }
+
+    /**
+     * FILL_IN_BLANK distractors come only from the word's own set: fillInBlankExclusions
+     * were checked against set-mates alone, a word from another set might fit the blank
+     * («She put on her ___ because it was cold»: cardigan vs boots). Lesson and PvP.
+     */
+    @Test fun `fill in blank distractors come only from the same set`() {
+        val target = makeWord(1, original = "cardigan", example = "She put on her cardigan because it was cold.")
+            .copy(setId = 7)
+        val setMates = (2L..8L).map { makeWord(it).copy(setId = 7) }
+        val foreign = (100L..140L).map { makeWord(it, original = "boots$it").copy(setId = 9) }
+        val pool = listOf(target) + setMates + foreign
+        val mateOriginals = setMates.map { it.original }.toSet() + "cardigan"
+        repeat(100) {
+            val step = QuizBuilder.buildQuizStep(target, StudyQuizType.FILL_IN_BLANK, pool)
+            assertEquals(StudyQuizType.FILL_IN_BLANK, step.type)
+            assertTrue("lesson used another set: ${step.options}", step.options.all { it in mateOriginals })
+            val pvp = com.example.kartonki.ui.screen.pvp.PvpGameLogic.buildQuiz(target, pool)
+            if (pvp.question.contains("_")) {
+                assertTrue("PvP used another set: ${pvp.options}", pvp.options.all { it in mateOriginals })
+            }
+        }
+    }
 }

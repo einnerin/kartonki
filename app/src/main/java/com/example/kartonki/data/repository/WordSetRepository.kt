@@ -32,6 +32,14 @@ class WordSetRepository @Inject constructor(
 
     suspend fun getWordCountInSet(setId: Long): Int = wordSetDao.getWordCountInSet(setId)
 
+    /**
+     * All words of the given sets — the FILL_IN_BLANK distractor pool (set-mates of the
+     * question words, see Word.setId), regardless of collection status.
+     */
+    suspend fun getWordsInSets(setIds: Collection<Long>): List<Word> =
+        if (setIds.isEmpty()) emptyList()
+        else setIds.distinct().chunked(500).flatMap { wordDao.getWordsBySetIds(it) }.map { it.toDomain() }
+
     /** Returns all words for the given IDs directly from the words table, ignoring collection status. */
     suspend fun getWordsByIds(ids: List<Long>): List<Word> =
         wordDao.getWordsByIds(ids).map { it.toDomain() }

@@ -120,9 +120,12 @@ class PvpGameViewModel @Inject constructor(
             // allWords is used only as distractor pool for quiz generation.
             // Deck words are loaded directly so all deck cards are available
             // regardless of the player's collection status.
-            allWords = collectionRepository.getOwnedWords()
+            val owned = collectionRepository.getOwnedWords()
             val deck1Words = wordsForDeck(deck1Id)
             val deck2Words = wordsForDeck(deck2Id)
+            // + set-mates of every deck card: the FILL_IN_BLANK pool (see PvpGameLogic.buildQuiz).
+            val setMates = wordSetRepository.getWordsInSets((deck1Words + deck2Words).map { it.setId })
+            allWords = (owned + setMates).distinctBy { it.id }
 
             val players = listOf(
                 PvpPlayerState(p1Name, deck1Words.shuffled()),

@@ -69,6 +69,9 @@ interface WordDao {
     @Query("SELECT * FROM words WHERE languagePair = :languagePair AND original IN (:originals)")
     suspend fun getWordsByOriginalsAndLanguage(originals: List<String>, languagePair: String): List<WordEntity>
 
+    @Query("SELECT * FROM words WHERE setId IN (:setIds)")
+    suspend fun getWordsBySetIds(setIds: List<Long>): List<WordEntity>
+
     @Query("SELECT * FROM words WHERE languagePair = :languagePair ORDER BY rarity DESC, original ASC")
     suspend fun getAllWordsByLanguage(languagePair: String): List<WordEntity>
 

@@ -72,6 +72,10 @@ object PvpGameLogic {
      *  - every option set is de-duplicated so synonyms never surface as two
      *    visually identical (and both-correct) choices.
      */
+    /**
+     * @param allWords distractor pool: the collection PLUS every word of the played cards'
+     *   sets (FILL_IN_BLANK draws only from the card's own set — see Word.setId).
+     */
     fun buildQuiz(word: Word, allWords: List<Word>): PvpQuiz {
         val others = pickDistractors(word, allWords)
         // A tiny distractor pool can't fill a multiple-choice/definition/fill-blank
@@ -106,8 +110,11 @@ object PvpGameLogic {
                 )
             }
             "fill_blank" -> {
-                val excluded = word.fillInBlankExclusions.toSet()
-                val pool = others.filter { it.id !in excluded }
+                // Same pool rules as the lesson: set-mates only (the exclusions were checked
+                // against them alone), minus the exclusions, far-meaning words first. The
+                // collection-wide pool used before put e.g. «boots» into «She put on her ___
+                // because it was cold» (cardigan) — a second correct answer.
+                val pool = QuizBuilder.pickDistractors(word, allWords, forFillInBlank = true)
                 val wrongs = uniqueDistractorTexts(pool, correct = word.original) { it.original }
                 if (wrongs.size < 3) return translationQuiz(word, others)
                 PvpQuiz(

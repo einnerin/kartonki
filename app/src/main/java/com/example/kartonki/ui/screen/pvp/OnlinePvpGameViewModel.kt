@@ -105,6 +105,7 @@ class OnlinePvpGameViewModel @Inject constructor(
     val uiState: StateFlow<OnlinePvpGameUiState> = _uiState.asStateFlow()
 
     private var allWords: List<Word> = emptyList()
+    private var poolSetIds: Set<Long> = emptySet()
     /** Estimated serverTime − clientTime (ms). Round/disconnect timestamps are server
      *  clock, so [serverNow] adds this to the local clock before comparing. */
     private var serverTimeOffset: Long = 0L
@@ -222,6 +223,12 @@ class OnlinePvpGameViewModel @Inject constructor(
                 val isMyTurn = match.currentTurn == myIndex
                 val newPhase = if (isMyTurn) {
                     val myWords = wordSetRepository.getWordsByIds(myCards)
+                    // + set-mates of my cards: the FILL_IN_BLANK pool (see PvpGameLogic.buildQuiz).
+                    val newSets = myWords.map { it.setId }.toSet() - poolSetIds
+                    if (newSets.isNotEmpty()) {
+                        allWords = (allWords + wordSetRepository.getWordsInSets(newSets)).distinctBy { it.id }
+                        poolSetIds = poolSetIds + newSets
+                    }
                     val hand = buildHand(myWords)
                     val handIds = hand.map { it.id }.toSet()
                     val remainingDeck = myWords.filter { it.id !in handIds }

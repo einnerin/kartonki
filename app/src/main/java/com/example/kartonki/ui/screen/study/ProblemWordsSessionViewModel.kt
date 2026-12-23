@@ -55,6 +55,7 @@ class ProblemWordsSessionViewModel @Inject constructor(
     private val packRepository: PackRepository,
     private val prefs: UserPreferencesRepository,
     private val analytics: com.example.kartonki.analytics.AnalyticsManager,
+    private val wordSetRepository: com.example.kartonki.data.repository.WordSetRepository,
 ) : ViewModel() {
 
     private val sessionStartedAtMs: Long = System.currentTimeMillis()
@@ -151,13 +152,22 @@ class ProblemWordsSessionViewModel @Inject constructor(
             // capped at this size (so a 1-type word is mastered with 1 answer).
             val definitionMode = prefs.definitionQuizMode.first()
             val enabledTypes   = prefs.quizTypesEnabled.first()
+            // Distractors: like a set lesson — words of the same subtopics plus the problem
+            // words' own sets (the FILL_IN_BLANK pool). With only the problem words as the
+            // pool, 2-3 words left options padded with «—1», «—2».
+            val extras = (wordSetRepository.getDistractorExtras(words) +
+                wordSetRepository.getWordsInSets(words.map { it.setId }))
+                .distinctBy { it.id }
+                .filter { e -> words.none { it.id == e.id } }
+            val pool = words + extras
             availableTypesByWord = words.associate { w ->
-                w.id to QuizBuilder.availableQuizTypesFor(w, words, definitionMode, enabledTypes)
+                w.id to QuizBuilder.availableQuizTypesFor(w, pool, definitionMode, enabledTypes)
             }
 
             val steps = buildQuizStepsFromPrefs(
                 prefs = prefs,
                 words = words,
+                distractorExtras = extras,
                 excludedTypesByWord = beforeMasteredTypes,
             )
             _uiState.update {

@@ -309,7 +309,9 @@ object QuizBuilder {
             it.id != word.id &&
                 it.languagePair == word.languagePair &&
                 it.id !in excludedIds &&
-                !sameHeadword(it, word)
+                !sameHeadword(it, word) &&
+                // FILL_IN_BLANK: set-mates only — the exclusions were verified against them alone.
+                (!forFillInBlank || word.setId == 0L || it.setId == word.setId)
         }
         if (word.pos == null && word.semanticGroup == null) return candidates.shuffled()
         val sameSem = candidates.filter { it.pos == word.pos && it.semanticGroup == word.semanticGroup }.shuffled()
