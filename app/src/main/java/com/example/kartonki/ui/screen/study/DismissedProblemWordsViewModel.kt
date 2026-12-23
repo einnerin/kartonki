@@ -3,8 +3,8 @@ package com.example.kartonki.ui.screen.study
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.kartonki.data.db.dao.WordDao
+import com.example.kartonki.data.repository.toDomain
 import com.example.kartonki.data.preferences.UserPreferencesRepository
-import com.example.kartonki.domain.model.Rarity
 import com.example.kartonki.domain.model.Word
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -64,21 +64,4 @@ class DismissedProblemWordsViewModel @Inject constructor(
         prefs.clearDismissedProblemWordIds()
         reload()
     }
-
-    private fun com.example.kartonki.data.db.entity.WordEntity.toDomain(): Word = Word(
-        id = id,
-        original = original,
-        translation = translation,
-        definition = definition,
-        definitionNative = definitionNative,
-        example = example,
-        exampleNative = exampleNative,
-        rarity = runCatching { Rarity.valueOf(rarity) }.getOrElse { Rarity.COMMON },
-        languagePair = languagePair,
-        pos = pos,
-        semanticGroup = semanticGroup,
-        transliteration = transliteration,
-        isFillInBlankSafe = isFillInBlankSafe,
-        fillInBlankExclusions = fillInBlankExclusions,
-    )
 }

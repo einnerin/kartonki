@@ -20,10 +20,8 @@ data class Word(
     // question, card, answer panel) — never in answer options, where it would give the
     // answer away. Not part of `original`: FILL_IN_BLANK matches `original` verbatim.
     val senseNote: String? = null,
-    /**
-     * The word's own set. FILL_IN_BLANK distractors come ONLY from this set: the
-     * fillInBlankExclusions pipeline checks a word's example against its set-mates only,
-     * so a word from another set might also fit the blank. 0 = unknown (tests) → no filter.
-     */
+    /** The word's own set (e.g. to pull a problem word's set-mates in as distractors). */
     val setId: Long = 0L,
+    /** FILL_IN_BLANK whitelist — see WordEntity.fillInBlankDistractors. */
+    val fillInBlankDistractors: List<String> = emptyList(),
 )

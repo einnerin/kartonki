@@ -37,7 +37,7 @@ import com.example.kartonki.data.db.entity.WordSetEntity
         PvpMatchEntity::class,
         RetainedFavoriteEntity::class,
     ],
-    version = 48,
+    version = 49,
     exportSchema = true,
 )
 @TypeConverters(WordConverters::class)
@@ -482,6 +482,13 @@ abstract class AppDatabase : RoomDatabase() {
         val MIGRATION_47_48 = object : Migration(47, 48) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE progress ADD COLUMN levelBeforeKnown INTEGER")
+            }
+        }
+
+        /** Adds words.fillInBlankDistractors — FILL_IN_BLANK whitelist ("|"-separated). */
+        val MIGRATION_48_49 = object : Migration(48, 49) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE words ADD COLUMN fillInBlankDistractors TEXT NOT NULL DEFAULT ''")
             }
         }
 

@@ -54,7 +54,16 @@ data class WordEntity(
     val transliteration: String? = null,
     val isDefaultPvpCard: Boolean = false,   // part of the fixed starter PvP collection
     val isFillInBlankSafe: Boolean = true,   // false → skip this word in FILL_IN_BLANK quiz
-    val fillInBlankExclusions: List<Long> = emptyList(), // IDs of words that also fit this example's blank
+    val fillInBlankExclusions: List<Long> = emptyList(), // LEGACY (blacklist) — no longer used by quizzes, see fillInBlankDistractors
+    /**
+     * WHITELIST of wrong options for FILL_IN_BLANK (DB v49): 15–20 English words that slot
+     * into this word's example grammatically but were verified NOT to fit it by meaning.
+     * A quiz shows 3 random ones. Fewer than 3 → no FILL_IN_BLANK for this word. Fails
+     * safe: a word nobody checked never becomes an option (the old exclusions blacklist
+     * failed open — every unlisted set-mate was presumed wrong, often wrongly).
+     * See docs/claude/fill-in-blank-pipeline.md.
+     */
+    val fillInBlankDistractors: List<String> = emptyList(),
     // Which sense of an ambiguous headword is meant, e.g. "key" → "в музыке" (translation
     // «тональность»). Shown next to the FOREIGN word only where it is the prompt (quiz
     // question, card, answer panel) — never in answer options, where it would give the

@@ -33,7 +33,9 @@ object QuizBuilder {
             val level = levelsByWord?.let { it[word.id] ?: 0 }
             buildQuizStep(
                 word,
-                pickQuizType(word, words, definitionMode, enabledTypes, excluded, level),
+                // fullPool, not words: with 1–3 session words (problem words, a set mostly
+                // marked «знаю») every type looked unavailable → always TRANSLATION.
+                pickQuizType(word, fullPool, definitionMode, enabledTypes, excluded, level),
                 words,
                 fullPool,
             )
@@ -78,7 +80,9 @@ object QuizBuilder {
     ): Set<StudyQuizType> {
         val available = mutableSetOf<StudyQuizType>()
 
-        if ("translation" in enabledTypes && allWords.size >= 4) {
+        // A translation that contains the headword («de facto (фактически)», «USB») gives
+        // the answer away in both translation directions.
+        if ("translation" in enabledTypes && allWords.size >= 4 && !translationRevealsHeadword(word)) {
             available.add(StudyQuizType.MULTIPLE_CHOICE_TRANSLATION)
             available.add(StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION)
         }
@@ -100,8 +104,8 @@ object QuizBuilder {
 
         if ("fill_blank" in enabledTypes) {
             // isFillInBlankSafe=false marks hopeless cases (form_mismatch or truly
-            // generic examples); same-semanticGroup ambiguity is handled by
-            // fillInBlankExclusions at distractor-pick time.
+            // generic examples). Wrong options come only from the verified whitelist
+            // (fillBlankWrongOptions) — fewer than 3 there → no FILL_IN_BLANK.
             // See docs/claude/fill-in-blank-pipeline.md.
             //
             // blankSentenceFor != null is the key guard: only promise FILL_IN_BLANK
@@ -110,7 +114,8 @@ object QuizBuilder {
             // and ProblemWords mastery (which caps its distinct-type threshold at
             // this set's size) could wedge — the word would never reach a threshold
             // it can't physically answer.
-            if (word.isFillInBlankSafe && allWords.size >= 4 && blankSentenceFor(word) != null) {
+            if (word.isFillInBlankSafe && blankSentenceFor(word) != null &&
+                fillBlankWrongOptions(word).size >= 3) {
                 available.add(StudyQuizType.FILL_IN_BLANK)
             }
         }
@@ -136,10 +141,16 @@ object QuizBuilder {
             HebrewBlankMatcher.replaceOriginalWithBlank(raw, word.original)
         } else {
             // (?<!\p{L}) / (?!\p{L}) — not preceded/followed by a letter, i.e. a
-            // standalone word. find()/first match → exactly ONE blank even if the
-            // headword appears multiple times in the example.
+            // standalone word.
             val pat = Regex("(?<!\\p{L})" + Regex.escape(word.original) + "(?!\\p{L})", RegexOption.IGNORE_CASE)
-            val match = pat.find(raw) ?: return null
+            val matches = pat.findAll(raw).toList()
+            // Exactly one occurrence, or the answer stays visible next to the blank
+            // («Stable _____ turned text-to-image diffusion…»). For headwords of 4+ letters
+            // also not inside another word: «a gold necklace around her _____» → neck.
+            if (matches.size != 1) return null
+            if (word.original.trim().length >= 4 &&
+                Regex(Regex.escape(word.original.trim()), RegexOption.IGNORE_CASE).findAll(raw).count() > 1) return null
+            val match = matches.single()
             raw.substring(0, match.range.first) + "_____" + raw.substring(match.range.last + 1)
         }
     }
@@ -246,10 +257,7 @@ object QuizBuilder {
             StudyQuizType.FILL_IN_BLANK -> {
                 val sentence = blankSentenceFor(word)
                     ?: return fallbackTranslation(word, distractorPool)
-                val fillBlankDistractors = pickDistractors(word, distractorPool, forFillInBlank = true)
-                val wrongs = uniqueDistractorTexts(
-                    fillBlankDistractors, correct = word.original, count = 3,
-                ) { it.original }
+                val wrongs = fillBlankWrongOptions(word).shuffled().take(3)
                 if (wrongs.size < 3) return fallbackTranslation(word, distractorPool)
                 StudyStep.Quiz(word = word, type = type, question = sentence,
                     options = (wrongs + word.original).shuffled(),
@@ -288,36 +296,90 @@ object QuizBuilder {
     /**
      * Returns distractor words ranked by semantic proximity.
      *
-     * Default order (TRANSLATION, DEFINITION): closest first — makes the quiz harder.
+     * Closest first — makes the quiz harder:
      *  Tier 1 — same pos AND semanticGroup (closest, trickiest distractors)
      *  Tier 2 — same pos only
      *  Tier 3 — everything else
-     *
-     * When [forFillInBlank] is true, tiers 1 and 2 swap: far distractors come first.
-     * This avoids picking distractors that would also grammatically and semantically
-     * fit the blank in the example sentence. Additionally, any word whose id is in
-     * `word.fillInBlankExclusions` is removed upfront — these are words the LLM
-     * labeling pass identified as able to fit this word's example.
+     * Not used by FILL_IN_BLANK: that type draws only from the word's own verified
+     * whitelist ([fillBlankWrongOptions]).
      */
+    /**
+     * Variety: shuffle the closest [VARIETY_WINDOW] candidates instead of always taking the
+     * first 3. 14% of words have exactly 3 same-group set-mates, so the options were the
+     * same 3 words every time — players learned the option set, not the word. The window is
+     * still the closest tier(s), so difficulty stays.
+     */
+    internal fun varietyWindow(ordered: List<Word>): List<Word> =
+        ordered.take(VARIETY_WINDOW).shuffled() + ordered.drop(VARIETY_WINDOW)
+
+    private const val VARIETY_WINDOW = 7
+
+    /**
+     * May [candidate] be a wrong option for [word]? Not the same word, not another sense of
+     * it, not a synonym (overlapping translation — its translation, definition and headword
+     * would all be correct answers too: leg «нога» vs foot «нога (ступня)»).
+     */
+    internal fun canDistract(word: Word, candidate: Word): Boolean =
+        candidate.id != word.id &&
+            candidate.languagePair == word.languagePair &&
+            !sameHeadword(candidate, word) &&
+            !translationsOverlap(candidate.translation, word.translation)
+
+    /**
+     * Do two Russian translations share a meaning? Compared by alternatives — the parts
+     * between «/ , ;», without «(…)» notes, ё→е, case-insensitive. Overlap = some
+     * alternative of one equals an alternative of the other, or all its words occur in one
+     * («боль» vs «ноющая боль»). Errs on the side of «overlap»: a false positive only
+     * removes one candidate, a false negative shows two correct answers.
+     */
+    internal fun translationsOverlap(a: String, b: String): Boolean {
+        val altA = translationAlternatives(a)
+        val altB = translationAlternatives(b)
+        if (altA.isEmpty() || altB.isEmpty()) return false
+        return altA.any { x ->
+            altB.any { y ->
+                x == y || x.split(' ').toSet().let { xs -> y.split(' ').containsAll(xs) } ||
+                    y.split(' ').toSet().let { ys -> x.split(' ').containsAll(ys) }
+            }
+        }
+    }
+
+    private val parenRegex = Regex("\\([^)]*\\)")
+    private val altSplitRegex = Regex("[/,;]")
+    private val wsRegex = Regex("\\s+")
+
+    internal fun translationAlternatives(t: String): List<String> =
+        t.lowercase().replace('ё', 'е').replace(parenRegex, " ")
+            .split(altSplitRegex)
+            .map { it.replace(Regex("[^\\p{L}\\p{N} -]"), " ").replace(wsRegex, " ").trim() }
+            .filter { it.isNotEmpty() }
+
+    /** «de facto (фактически)», «USB», «силуэт города / skyline» — answer inside the translation. */
+    internal fun translationRevealsHeadword(word: Word): Boolean =
+        Regex("(?<!\\p{L})" + Regex.escape(word.original.trim()) + "(?!\\p{L})", RegexOption.IGNORE_CASE)
+            .containsMatchIn(word.translation)
+
     internal fun pickDistractors(
         word: Word,
         allWords: List<Word>,
-        forFillInBlank: Boolean = false,
     ): List<Word> {
-        val excludedIds = if (forFillInBlank) word.fillInBlankExclusions.toSet() else emptySet()
-        val candidates = allWords.filter {
-            it.id != word.id &&
-                it.languagePair == word.languagePair &&
-                it.id !in excludedIds &&
-                !sameHeadword(it, word) &&
-                // FILL_IN_BLANK: set-mates only — the exclusions were verified against them alone.
-                (!forFillInBlank || word.setId == 0L || it.setId == word.setId)
-        }
+        val candidates = allWords.filter { canDistract(word, it) }
         if (word.pos == null && word.semanticGroup == null) return candidates.shuffled()
         val sameSem = candidates.filter { it.pos == word.pos && it.semanticGroup == word.semanticGroup }.shuffled()
         val diffSem = candidates.filter { it.pos == word.pos && it.semanticGroup != word.semanticGroup }.shuffled()
         val diffPos = candidates.filter { it.pos != word.pos }.shuffled()
-        return if (forFillInBlank) diffSem + sameSem + diffPos else sameSem + diffSem + diffPos
+        return varietyWindow(sameSem + diffSem + diffPos)
+    }
+
+    /**
+     * FILL_IN_BLANK wrong options come ONLY from the word's verified whitelist
+     * ([Word.fillInBlankDistractors]) — never from other words, whose fit in this
+     * sentence nobody checked. Deduped case-insensitively, the headword itself removed.
+     * Shared by the lesson and PvP.
+     */
+    fun fillBlankWrongOptions(word: Word): List<String> {
+        val seen = hashSetOf(optionKey(word.original))
+        return word.fillInBlankDistractors.filter { it.isNotBlank() && seen.add(optionKey(it)) }
     }
 
     /**
@@ -336,9 +398,9 @@ object QuizBuilder {
     internal fun optionKey(text: String): String = text.trim().lowercase()
 
     internal fun fallbackTranslation(word: Word, allWords: List<Word>): StudyStep.Quiz {
-        val candidates = allWords.filter {
-            it.id != word.id && it.languagePair == word.languagePair && !sameHeadword(it, word)
-        }.shuffled()
+        // Same proximity order and synonym guard as the normal path — the random pool used
+        // before made fallback questions trivially easy.
+        val candidates = pickDistractors(word, allWords)
         // Dedup against the correct answer (and each other) — a synonym distractor with
         // the same translation would otherwise surface as a second visually-identical
         // correct option. Mirrors the main MULTIPLE_CHOICE_TRANSLATION path.

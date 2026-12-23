@@ -23,11 +23,12 @@ class QuizBuilderTest {
         exampleNative: String? = "Я вижу word$id здесь.",
         isFillInBlankSafe: Boolean = true,
         fillInBlankExclusions: List<Long> = emptyList(),
+        fillInBlankDistractors: List<String> = listOf("alpha$id", "beta$id", "gamma$id", "delta$id"),
     ) = Word(
         id = id, original = original, translation = translation, rarity = Rarity.COMMON,
         pos = pos, semanticGroup = semanticGroup, definition = definition,
         definitionNative = definitionNative, example = example, exampleNative = exampleNative,
-        isFillInBlankSafe = isFillInBlankSafe, fillInBlankExclusions = fillInBlankExclusions,
+        isFillInBlankSafe = isFillInBlankSafe, fillInBlankExclusions = fillInBlankExclusions, fillInBlankDistractors = fillInBlankDistractors,
     )
 
     /** 20 fully-populated words — enough for all quiz types. */
@@ -171,11 +172,55 @@ class QuizBuilderTest {
         val tier3  = (9L..11L).map { makeWord(it, pos = "verb", semanticGroup = "actions") }
         val all    = listOf(target) + tier1 + tier2 + tier3
 
-        val distractors = QuizBuilder.pickDistractors(target, all)
-        val firstFour   = distractors.take(4).map { it.id }.toSet()
-        val tier1Ids    = tier1.map { it.id }.toSet()
-        assertEquals("First 4 distractors should all be tier-1 (same pos+group)",
-            tier1Ids, firstFour)
+        // The closest 7 (tier 1 + tier 2 here) are shuffled together for variety; the
+        // farthest tier never gets into that window.
+        val window = (tier1 + tier2).map { it.id }.toSet()
+        val firstThrees = (1..200).map {
+            val d = QuizBuilder.pickDistractors(target, all)
+            assertEquals("closest window must be tiers 1+2", window, d.take(7).map { it.id }.toSet())
+            d.take(3).map { it.id }.toSet()
+        }.toSet()
+        assertTrue("first 3 options should vary between plays", firstThrees.size > 10)
+    }
+
+    @Test fun `synonyms never become distractors`() {
+        val leg  = makeWord(1, original = "leg",  translation = "нога")
+        val foot = makeWord(2, original = "foot", translation = "нога (ступня)")
+        val ache = makeWord(3, original = "ache", translation = "ноющая боль")
+        val pain = makeWord(4, original = "pain", translation = "боль")
+        val work = makeWord(5, original = "work", translation = "работа (место)")
+        val job  = makeWord(6, original = "job",  translation = "работа, должность")
+        val others = (10L..30L).map { makeWord(it) }
+        val pool = listOf(leg, foot, ache, pain, work, job) + others
+        listOf(leg to foot, ache to pain, work to job).forEach { (a, b) ->
+            assertTrue(QuizBuilder.translationsOverlap(a.translation, b.translation))
+            repeat(50) {
+                StudyQuizType.entries.forEach { type ->
+                    val step = QuizBuilder.buildQuizStep(a, type, pool)
+                    val forbidden = setOf(b.original, b.translation, b.definition, b.definitionNative)
+                    assertTrue("$type for ${a.original} offered synonym ${b.original}: ${step.options}",
+                        step.options.none { it in forbidden })
+                }
+            }
+        }
+        assertFalse(QuizBuilder.translationsOverlap("стол", "столица"))
+        assertFalse(QuizBuilder.translationsOverlap("перевод1", "перевод2"))
+    }
+
+    @Test fun `translation containing the headword gets no translation quizzes`() {
+        val w = makeWord(1, original = "de facto", translation = "de facto (фактически)")
+        val types = QuizBuilder.availableQuizTypesFor(w, (1L..20L).map { makeWord(it) } + w)
+        assertFalse(StudyQuizType.MULTIPLE_CHOICE_TRANSLATION in types)
+        assertFalse(StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION in types)
+    }
+
+    @Test fun `FILL_IN_BLANK needs exactly one occurrence of the headword`() {
+        val twice = makeWord(1, original = "diffusion", example = "Stable Diffusion turned text-to-image diffusion into a toy.")
+        val inside = makeWord(2, original = "neck", example = "She wore a gold necklace around her neck.")
+        val ok = makeWord(3, original = "neck", example = "The giraffe has a very long neck.")
+        assertNull(QuizBuilder.blankSentenceFor(twice))
+        assertNull(QuizBuilder.blankSentenceFor(inside))
+        assertEquals("The giraffe has a very long _____.", QuizBuilder.blankSentenceFor(ok))
     }
 
     @Test fun `distractors for word without pos or semanticGroup are just shuffled`() {
@@ -187,68 +232,43 @@ class QuizBuilderTest {
         assertTrue("Should not include the word itself", distractors.none { it.id == noPosWord.id })
     }
 
-    // ── FILL_IN_BLANK-specific distractor behaviour ────────────────────────────
+    // ── FILL_IN_BLANK: wrong options only from the verified whitelist ──────────
 
-    @Test fun `FILL_IN_BLANK prefers different-semanticGroup distractors first (inverted tier order)`() {
-        val target = makeWord(1, pos = "noun", semanticGroup = "housing")
-        val sameGroup  = (2L..5L).map { makeWord(it, pos = "noun", semanticGroup = "housing") }
-        val otherGroup = (6L..9L).map { makeWord(it, pos = "noun", semanticGroup = "food") }
-        val all        = listOf(target) + sameGroup + otherGroup
-
-        val distractors = QuizBuilder.pickDistractors(target, all, forFillInBlank = true)
-        val firstFour   = distractors.take(4).map { it.id }.toSet()
-        val otherGroupIds = otherGroup.map { it.id }.toSet()
-        assertEquals("For FILL_IN_BLANK, first 4 distractors must come from a different semanticGroup",
-            otherGroupIds, firstFour)
+    @Test fun `FILL_IN_BLANK wrong options come only from the whitelist`() {
+        val target = makeWord(1, original = "knee", example = "He bent his knee and knelt down.",
+            fillInBlankDistractors = listOf("elbow", "wrist", "nose", "chin", "ear"))
+        val pool = listOf(target) + (2L..30L).map { makeWord(it) }
+        repeat(200) {
+            val step = QuizBuilder.buildQuizStep(target, StudyQuizType.FILL_IN_BLANK, pool)
+            assertEquals(StudyQuizType.FILL_IN_BLANK, step.type)
+            val wrongs = step.options - "knee"
+            assertEquals(3, wrongs.size)
+            assertTrue("non-whitelisted option: $wrongs", wrongs.all { it in target.fillInBlankDistractors })
+            val pvp = com.example.kartonki.ui.screen.pvp.PvpGameLogic.buildQuiz(target, pool)
+            if (pvp.question.contains("_____")) assertTrue("PvP non-whitelisted option: ${pvp.options}",
+                (pvp.options - "knee").all { it in target.fillInBlankDistractors })
+        }
     }
 
-    @Test fun `fillInBlankExclusions are removed from distractor pool`() {
-        val excludedId = 2L
-        val target = makeWord(1, pos = "noun", semanticGroup = "housing",
-            fillInBlankExclusions = listOf(excludedId))
-        val excluded = makeWord(excludedId, pos = "noun", semanticGroup = "housing")
-        val others   = (3L..8L).map { makeWord(it, pos = "noun", semanticGroup = "food") }
-        val all      = listOf(target, excluded) + others
-
-        val distractors = QuizBuilder.pickDistractors(target, all, forFillInBlank = true)
-        assertTrue("Excluded word must not appear as a FILL_IN_BLANK distractor",
-            distractors.none { it.id == excludedId })
+    @Test fun `FILL_IN_BLANK options vary between plays`() {
+        val target = makeWord(1, original = "knee", example = "He bent his knee and knelt down.",
+            fillInBlankDistractors = (1..15).map { "opt$it" })
+        val seen = (1..100).flatMap {
+            QuizBuilder.buildQuizStep(target, StudyQuizType.FILL_IN_BLANK, listOf(target)).options
+        }.toSet()
+        assertTrue("only ${seen.size - 1} distinct wrong options over 100 plays", seen.size - 1 >= 12)
     }
 
-    @Test fun `fillInBlankExclusions are NOT applied for non-fill-in-blank quizzes`() {
-        val excludedId = 2L
-        val target = makeWord(1, pos = "noun", semanticGroup = "housing",
-            fillInBlankExclusions = listOf(excludedId))
-        val excluded = makeWord(excludedId, pos = "noun", semanticGroup = "housing")
-        val all = listOf(target, excluded) + (3L..8L).map { makeWord(it) }
-
-        val distractors = QuizBuilder.pickDistractors(target, all, forFillInBlank = false)
-        assertTrue("Excluded word must appear as a distractor for TRANSLATION/DEFINITION quizzes",
-            distractors.any { it.id == excludedId })
-    }
-
-    @Test fun `TRANSLATION still prefers same-semanticGroup distractors first`() {
-        val target = makeWord(1, pos = "noun", semanticGroup = "housing")
-        val sameGroup  = (2L..5L).map { makeWord(it, pos = "noun", semanticGroup = "housing") }
-        val otherGroup = (6L..9L).map { makeWord(it, pos = "noun", semanticGroup = "food") }
-        val all        = listOf(target) + sameGroup + otherGroup
-
-        // Default pickDistractors (forFillInBlank = false) must keep tier1 = same semanticGroup first.
-        val distractors = QuizBuilder.pickDistractors(target, all)
-        val firstFour   = distractors.take(4).map { it.id }.toSet()
-        val sameGroupIds = sameGroup.map { it.id }.toSet()
-        assertEquals("For non-FILL_IN_BLANK quizzes, first 4 distractors must be same semanticGroup",
-            sameGroupIds, firstFour)
-    }
-
-    @Test fun `FILL_IN_BLANK falls back to same-semanticGroup if no different-group candidates`() {
-        val target = makeWord(1, pos = "noun", semanticGroup = "housing")
-        val sameGroup = (2L..6L).map { makeWord(it, pos = "noun", semanticGroup = "housing") }
-        val all = listOf(target) + sameGroup
-
-        val distractors = QuizBuilder.pickDistractors(target, all, forFillInBlank = true)
-        assertEquals("Fallback: when no other semanticGroup exists, fill-in-blank still finds distractors",
-            sameGroup.size, distractors.size)
+    @Test fun `word with fewer than 3 usable whitelist options gets no FILL_IN_BLANK`() {
+        // "Knee" duplicates the headword ignoring case, blanks don't count.
+        val target = makeWord(1, original = "knee", example = "He bent his knee and knelt down.",
+            fillInBlankDistractors = listOf("elbow", "Knee", " ", "wrist"))
+        val pool = listOf(target) + (2L..30L).map { makeWord(it) }
+        assertFalse(StudyQuizType.FILL_IN_BLANK in QuizBuilder.availableQuizTypesFor(target, pool))
+        assertEquals(listOf("elbow", "wrist"), QuizBuilder.fillBlankWrongOptions(target))
+        repeat(50) {
+            assertFalse(com.example.kartonki.ui.screen.pvp.PvpGameLogic.buildQuiz(target, pool).question.contains("_____"))
+        }
     }
 
     // ── Quiz type selection ────────────────────────────────────────────────────
@@ -383,6 +403,7 @@ class QuizBuilderTest {
         definition = "תֵּאוּר $id.", definitionNative = "Это слово $id.",
         example = example, exampleNative = "Русский пример $id.",
         transliteration = "translit$id",
+        fillInBlankDistractors = listOf("אלף$id", "בית$id", "גימל$id"),
     )
 
     @Test fun `FILL_IN_BLANK hebrew with prefix lamed produces correct blank`() {
@@ -582,29 +603,6 @@ class QuizBuilderTest {
             val pvp = com.example.kartonki.ui.screen.pvp.PvpGameLogic.buildQuiz(music, pool)
             assertTrue("PvP offered another sense: ${pvp.options}",
                 pvp.options.none { it == "ключ" || it == "A metal thing that opens a lock." || it == "Key" })
-        }
-    }
-
-    /**
-     * FILL_IN_BLANK distractors come only from the word's own set: fillInBlankExclusions
-     * were checked against set-mates alone, a word from another set might fit the blank
-     * («She put on her ___ because it was cold»: cardigan vs boots). Lesson and PvP.
-     */
-    @Test fun `fill in blank distractors come only from the same set`() {
-        val target = makeWord(1, original = "cardigan", example = "She put on her cardigan because it was cold.")
-            .copy(setId = 7)
-        val setMates = (2L..8L).map { makeWord(it).copy(setId = 7) }
-        val foreign = (100L..140L).map { makeWord(it, original = "boots$it").copy(setId = 9) }
-        val pool = listOf(target) + setMates + foreign
-        val mateOriginals = setMates.map { it.original }.toSet() + "cardigan"
-        repeat(100) {
-            val step = QuizBuilder.buildQuizStep(target, StudyQuizType.FILL_IN_BLANK, pool)
-            assertEquals(StudyQuizType.FILL_IN_BLANK, step.type)
-            assertTrue("lesson used another set: ${step.options}", step.options.all { it in mateOriginals })
-            val pvp = com.example.kartonki.ui.screen.pvp.PvpGameLogic.buildQuiz(target, pool)
-            if (pvp.question.contains("_")) {
-                assertTrue("PvP used another set: ${pvp.options}", pvp.options.all { it in mateOriginals })
-            }
         }
     }
 }

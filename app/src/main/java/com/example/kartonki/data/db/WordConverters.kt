@@ -17,4 +17,13 @@ class WordConverters {
         // toLongOrNull — tolerate a malformed/corrupt stored value rather than
         // crashing word loading on a bad DB read.
         else value.split(",").mapNotNull { it.trim().toLongOrNull() }
+
+    /** List<String> (fillInBlankDistractors) — "|"-separated; options never contain "|". */
+    @TypeConverter
+    fun stringListToString(list: List<String>): String =
+        if (list.isEmpty()) "" else list.joinToString("|")
+
+    @TypeConverter
+    fun stringToStringList(value: String): List<String> =
+        if (value.isEmpty()) emptyList() else value.split("|").map { it.trim() }.filter { it.isNotEmpty() }
 }

@@ -77,6 +77,10 @@ def validate(set_id):
     print(f"      python scripts/validate/generate_fill_in_blank_exclusions.py \\")
     print(f"          --set-id {set_id} --llm-output /tmp/out.json --apply")
     print()
+    print(f"    С 2026-12-23 основной путь — БЕЛЫЙ СПИСОК (fillInBlankDistractors):")
+    print(f"      перепроверить варианты под новый example (генератор + слепой судья),")
+    print(f"      затем: python scripts/validate/record_fib_whitelist.py {set_id}")
+    print()
     print(f"    Hash storage: {HASH_FILE}")
     return 1
 

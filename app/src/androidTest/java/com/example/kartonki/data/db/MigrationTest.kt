@@ -196,4 +196,10 @@ class MigrationTest {
             }
         }
     }
+
+    @Test
+    fun migrate48to49_addsEmptyFillInBlankDistractors() {
+        helper.createDatabase(TEST_DB, 48).close()
+        helper.runMigrationsAndValidate(TEST_DB, 49, true, AppDatabase.MIGRATION_48_49).close()
+    }
 }

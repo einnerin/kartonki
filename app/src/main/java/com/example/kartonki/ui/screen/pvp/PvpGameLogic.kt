@@ -44,16 +44,14 @@ object PvpGameLogic {
      *  tier3 = different pos (fallback)
      */
     fun pickDistractors(word: Word, allWords: List<Word>): List<Word> {
-        // Other senses of the same word are never distractors (two correct answers) —
-        // see QuizBuilder.sameHeadword.
-        val candidates = allWords.filter {
-            it.id != word.id && it.languagePair == word.languagePair && !QuizBuilder.sameHeadword(it, word)
-        }
+        // Other senses of the same word and synonyms are never distractors (two correct
+        // answers) — see QuizBuilder.canDistract.
+        val candidates = allWords.filter { QuizBuilder.canDistract(word, it) }
         if (word.pos == null && word.semanticGroup == null) return candidates.shuffled()
         val tier1 = candidates.filter { it.pos == word.pos && it.semanticGroup == word.semanticGroup }.shuffled()
         val tier2 = candidates.filter { it.pos == word.pos && it.semanticGroup != word.semanticGroup }.shuffled()
         val tier3 = candidates.filter { it.pos != word.pos }.shuffled()
-        return tier1 + tier2 + tier3
+        return QuizBuilder.varietyWindow(tier1 + tier2 + tier3)
     }
 
     /**
@@ -67,14 +65,10 @@ object PvpGameLogic {
      *    naive String.replace used before silently left the answer visible in the
      *    sentence when the example didn't contain the headword verbatim (Hebrew
      *    inflection, conjugated phrasal verbs).
-     *  - fill_blank distractors that could themselves fit the blank are excluded
-     *    via [Word.fillInBlankExclusions].
+     *  - fill_blank wrong options come only from the word's verified whitelist
+     *    ([QuizBuilder.fillBlankWrongOptions]).
      *  - every option set is de-duplicated so synonyms never surface as two
      *    visually identical (and both-correct) choices.
-     */
-    /**
-     * @param allWords distractor pool: the collection PLUS every word of the played cards'
-     *   sets (FILL_IN_BLANK draws only from the card's own set — see Word.setId).
      */
     fun buildQuiz(word: Word, allWords: List<Word>): PvpQuiz {
         val others = pickDistractors(word, allWords)
@@ -91,12 +85,14 @@ object PvpGameLogic {
             QuizBuilder.blankSentenceFor(word) else null
 
         val candidates = buildList {
-            add("translation")
+            if (!QuizBuilder.translationRevealsHeadword(word)) add("translation")
             if (word.definition != null && others.count { it.definition != null } >= 3) add("definition")
-            if (blankSentence != null) add("fill_blank")
+            if (blankSentence != null && QuizBuilder.fillBlankWrongOptions(word).size >= 3) add("fill_blank")
         }
 
-        val chosenType = candidates.random()
+        // Empty only if the translation reveals the headword and no other type fits —
+        // translation is then still the least bad option.
+        val chosenType = candidates.randomOrNull() ?: "translation"
         return when (chosenType) {
             "definition" -> {
                 val wrongs = uniqueDistractorTexts(others, correct = word.definition!!) { it.definition }
@@ -110,12 +106,10 @@ object PvpGameLogic {
                 )
             }
             "fill_blank" -> {
-                // Same pool rules as the lesson: set-mates only (the exclusions were checked
-                // against them alone), minus the exclusions, far-meaning words first. The
-                // collection-wide pool used before put e.g. «boots» into «She put on her ___
-                // because it was cold» (cardigan) — a second correct answer.
-                val pool = QuizBuilder.pickDistractors(word, allWords, forFillInBlank = true)
-                val wrongs = uniqueDistractorTexts(pool, correct = word.original) { it.original }
+                // Only the word's verified whitelist — same as the lesson. Any other word may
+                // also fit the blank (cardigan: «She put on her ___ because it was cold» →
+                // boots, jeans …), and nobody checked it for this sentence.
+                val wrongs = QuizBuilder.fillBlankWrongOptions(word).shuffled().take(3)
                 if (wrongs.size < 3) return translationQuiz(word, others)
                 PvpQuiz(
                     playedCard = word,

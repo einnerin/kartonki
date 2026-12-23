@@ -54,6 +54,43 @@ class SeedDataAuditTest {
         )
     }
 
+    /**
+     * FILL_IN_BLANK whitelist (WordEntity.fillInBlankDistractors) — the only source of wrong
+     * options for «вставь слово». Mechanical guards; the semantic «doesn't fit» check is
+     * done by two independent judges in the pipeline (docs/claude/fill-in-blank-pipeline.md).
+     */
+    @Test fun `EN — FILL_IN_BLANK whitelist is well-formed`() {
+        val vowelStart = Regex("^[aeiou]", RegexOption.IGNORE_CASE)
+        val consonantSoundExceptions = Regex("^(u[nr]i|use|usu|eu|one|once)", RegexOption.IGNORE_CASE)
+        val problems = WordRegistry.allWords.filter { it.languagePair == "en-ru" && it.fillInBlankDistractors.isNotEmpty() }
+            .flatMap { w ->
+                val tag = "Set ${w.setId} '${w.original}'"
+                val opts = w.fillInBlankDistractors
+                val keys = opts.map { it.trim().lowercase() }
+                val ex = w.example ?: ""
+                buildList {
+                    if (opts.size < 5) add("$tag: only ${opts.size} options (min 5, target 15–20)")
+                    if (keys.toSet().size != keys.size) add("$tag: duplicate options")
+                    if (w.original.trim().lowercase() in keys) add("$tag: headword among wrong options")
+                    opts.filter { it.isBlank() || it != it.trim() || '|' in it }.forEach { add("$tag: malformed option '$it'") }
+                    // The sentence must not hint the answer by containing it inside another word
+                    // («a gold necklace around her ___» → neck).
+                    val inside = Regex(Regex.escape(w.original), RegexOption.IGNORE_CASE).findAll(ex).count()
+                    if (inside > 1) add("$tag: headword appears $inside× in example (also inside another word): '$ex'")
+                    // Article before the blank must not give the answer away.
+                    val m = Regex("(?i)\\b(a|an)\\s+" + Regex.escape(w.original) + "\\b").find(ex)
+                    if (m != null) {
+                        val needsAn = m.groupValues[1].equals("an", true)
+                        opts.filter { o ->
+                            val vowel = vowelStart.containsMatchIn(o) && !consonantSoundExceptions.containsMatchIn(o)
+                            if (needsAn) !vowel && !o.startsWith("h", true) else vowel
+                        }.forEach { add("$tag: '$it' clashes with the article «${m.groupValues[1]}» before the blank") }
+                    }
+                }
+            }
+        fail("English FILL_IN_BLANK whitelist problems", problems)
+    }
+
     @Test fun `EN — each set has at least 4 words`() {
         val allEnWords = WordDataEnglish.words + WordDataEnglishExpanded.words
         val allEnSets  = WordDataEnglish.sets  + WordDataEnglishExpanded.sets
@@ -293,6 +330,9 @@ class SeedDataAuditTest {
                     languagePair = e.languagePair, pos = e.pos, semanticGroup = e.semanticGroup,
                     definition = e.definition, definitionNative = e.definitionNative,
                     example = e.example, exampleNative = e.exampleNative,
+                    // Stub whitelist: this test is about type selection; the real FILL_IN_BLANK
+                    // whitelist data is checked by its own audit.
+                    fillInBlankDistractors = listOf("stub1", "stub2", "stub3"),
                 )
             }
             val target = domainWords.first()

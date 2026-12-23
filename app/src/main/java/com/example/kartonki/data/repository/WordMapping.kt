@@ -27,4 +27,5 @@ internal fun WordEntity.toDomain(): Word = Word(
     fillInBlankExclusions = fillInBlankExclusions,
     senseNote = senseNote,
     setId = setId,
+    fillInBlankDistractors = fillInBlankDistractors,
 )
