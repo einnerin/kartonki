@@ -1,6 +1,7 @@
 package com.example.kartonki.data
 
 import com.example.kartonki.data.db.entity.WordEntity
+import com.example.kartonki.data.repository.toDomain
 import com.example.kartonki.domain.model.DeckLevel
 import com.example.kartonki.domain.model.Rarity
 import org.junit.Assert.*
@@ -54,7 +55,42 @@ class SeedDataAuditTest {
         )
     }
 
-    /**
+        /**
+     * Sets that went through the quiz review (have a whitelist or conflicts): conflicts point
+     * at real set-mates, and on the REAL data every word still gets enough varied tasks —
+     * the closed pool (own set minus conflicts) must not starve a word.
+     */
+    @Test fun `EN — reviewed sets give every word varied unambiguous tasks`() {
+        val en = WordRegistry.allWords.filter { it.languagePair == "en-ru" }
+        val bySet = en.groupBy { it.setId }
+        val reviewed = bySet.filterValues { ws -> ws.any { it.fillInBlankDistractors.isNotEmpty() || it.quizConflicts.isNotEmpty() } }
+        val problems = reviewed.flatMap { (setId, ws) ->
+            val ids = ws.map { it.id }.toSet()
+            val pool = ws.map { it.toDomain() }
+            ws.flatMap { e ->
+                val tag = "Set $setId '${e.original}'"
+                val w = pool.first { it.id == e.id }
+                buildList {
+                    e.quizConflicts.filter { it !in ids || it == e.id }.forEach { add("$tag: conflict $it is not a set-mate") }
+                    val types = com.example.kartonki.domain.quiz.QuizBuilder.availableQuizTypesFor(w, pool)
+                    if (types.size < 4) add("$tag: only ${types.size} task types available: $types")
+                    val tr = (1..40).flatMap {
+                        com.example.kartonki.domain.quiz.QuizBuilder.buildQuizStep(w, com.example.kartonki.domain.model.StudyQuizType.MULTIPLE_CHOICE_TRANSLATION, pool).options
+                    }.toSet() - w.translation
+                    if (tr.size < 5) add("$tag: translation task shows only ${tr.size} different wrong options in 40 builds")
+                    if (com.example.kartonki.domain.model.StudyQuizType.FILL_IN_BLANK in types) {
+                        val fib = (1..40).flatMap {
+                            com.example.kartonki.domain.quiz.QuizBuilder.buildQuizStep(w, com.example.kartonki.domain.model.StudyQuizType.FILL_IN_BLANK, pool).options
+                        }.toSet() - w.original
+                        if (fib.size < 5) add("$tag: fill-in-blank shows only ${fib.size} different wrong options")
+                    }
+                }
+            }
+        }
+        fail("Reviewed sets: task variety", problems)
+    }
+
+/**
      * FILL_IN_BLANK whitelist (WordEntity.fillInBlankDistractors) — the only source of wrong
      * options for «вставь слово». Mechanical guards; the semantic «doesn't fit» check is
      * done by two independent judges in the pipeline (docs/claude/fill-in-blank-pipeline.md).

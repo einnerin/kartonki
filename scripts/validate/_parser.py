@@ -153,6 +153,12 @@ def parse_words_from_text(content, file_basename):
                 tok = tok.strip().rstrip("L").strip()
                 if tok.isdigit():
                     fib_exclusions.append(int(tok))
+        fib_d_m = re.search(r'\bfillInBlankDistractors\s*=\s*listOf\(((?:[^()"]|"(?:[^"\\]|\\.)*")*)\)', block)
+        fib_distractors = [x.replace('\\"', '"').replace('\\\\', '\\')
+                           for x in re.findall(r'"((?:[^"\\]|\\.)*)"', fib_d_m.group(1))] if fib_d_m else []
+        conf_m = re.search(r'\bquizConflicts\s*=\s*listOf\(([^)]*)\)', block)
+        quiz_conflicts = [int(t.strip().rstrip("L")) for t in conf_m.group(1).split(",")
+                          if t.strip().rstrip("L").strip().isdigit()] if conf_m else []
         if wid and sid and original and lang:
             words.append({
                 "id": wid, "setId": sid, "original": original,
@@ -166,6 +172,8 @@ def parse_words_from_text(content, file_basename):
                 "semanticGroup": extract_field(block, 'semanticGroup'),
                 "isFillInBlankSafe": is_safe,
                 "fillInBlankExclusions": fib_exclusions,
+                "fillInBlankDistractors": fib_distractors,
+                "quizConflicts": quiz_conflicts,
             })
     return words
 
@@ -220,6 +228,12 @@ def parse_words(kt_file):
                 tok = tok.strip().rstrip("L").strip()
                 if tok.isdigit():
                     fib_exclusions.append(int(tok))
+        fib_d_m = re.search(r'\bfillInBlankDistractors\s*=\s*listOf\(((?:[^()"]|"(?:[^"\\]|\\.)*")*)\)', block)
+        fib_distractors = [x.replace('\\"', '"').replace('\\\\', '\\')
+                           for x in re.findall(r'"((?:[^"\\]|\\.)*)"', fib_d_m.group(1))] if fib_d_m else []
+        conf_m = re.search(r'\bquizConflicts\s*=\s*listOf\(([^)]*)\)', block)
+        quiz_conflicts = [int(t.strip().rstrip("L")) for t in conf_m.group(1).split(",")
+                          if t.strip().rstrip("L").strip().isdigit()] if conf_m else []
         if wid and sid and original and lang:
             words.append({
                 "id": wid, "setId": sid, "original": original,
@@ -233,6 +247,8 @@ def parse_words(kt_file):
                 "semanticGroup": extract_field(block, 'semanticGroup'),
                 "isFillInBlankSafe": is_safe,
                 "fillInBlankExclusions": fib_exclusions,
+                "fillInBlankDistractors": fib_distractors,
+                "quizConflicts": quiz_conflicts,
             })
     if _key is not None:
         _PARSE_CACHE[_key] = words

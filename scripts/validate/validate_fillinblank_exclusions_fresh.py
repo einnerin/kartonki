@@ -50,6 +50,20 @@ def validate(set_id):
     hashes = load_pipeline_hashes()
     recorded = hashes.get(str(set_id))
 
+    # Quiz review (whitelist + conflicts): if the set was reviewed, anything a quiz shows
+    # must still match — see docs/claude/quiz-review-pipeline.md.
+    rev = hashes.get(f"review:{set_id}")
+    if rev is not None:
+        sys.path.insert(0, str(Path(__file__).parent / "quiz_review"))
+        from common import review_hash, load_set  # noqa: E402
+        cur = review_hash(load_set(set_id))
+        if cur != rev:
+            print(f"❌ setId={set_id}: набор изменён после проверки заданий (review hash {rev[:12]}… → {cur[:12]}…)")
+            print(f"    Перевод/определение/пример/белый список/конфликты поменялись — задания не перепроверены.")
+            print(f"    Перепроверить набор по docs/claude/quiz-review-pipeline.md, затем:")
+            print(f"      python scripts/validate/quiz_review/record.py {set_id}")
+            return 1
+
     if recorded is None:
         # Grandfathered: set has never been through pipeline (or pre-dates
         # this validator). Pass silently — first --apply will record hash.
