@@ -28,4 +28,5 @@ internal fun WordEntity.toDomain(): Word = Word(
     senseNote = senseNote,
     setId = setId,
     fillInBlankDistractors = fillInBlankDistractors,
+    quizConflicts = quizConflicts,
 )

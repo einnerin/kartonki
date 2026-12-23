@@ -24,4 +24,11 @@ data class Word(
     val setId: Long = 0L,
     /** FILL_IN_BLANK whitelist — see WordEntity.fillInBlankDistractors. */
     val fillInBlankDistractors: List<String> = emptyList(),
+    /** Set-mates that must never be an option for this word — see WordEntity.quizConflicts. */
+    val quizConflicts: List<Long> = emptyList(),
+    /**
+     * Runtime only (not stored with the word): options the player marked «Мой ответ тоже
+     * правильный» for this word — never offered again. From UserPreferencesRepository.
+     */
+    val disputedOptions: Set<String> = emptySet(),
 )

@@ -26,6 +26,8 @@ sealed class AnswerState {
         val isCorrect: Boolean,
         val correctAnswer: String,
         val selectedAnswer: String,
+        /** «Мой ответ тоже правильный» pressed — re-counted as correct. */
+        val disputed: Boolean = false,
     ) : AnswerState()
 }
 
@@ -91,7 +93,9 @@ class StudySessionViewModel @Inject constructor(
                     answerState = AnswerState.Unanswered,
                 )
             }
+            val disputes = prefs.getDisputedOptions()
             val setWords = wordSetRepository.getWordsInSet(setId)
+                .map { w -> disputes[w.id]?.let { w.copy(disputedOptions = it) } ?: w }
             if (setWords.isEmpty()) {
                 _uiState.update { it.copy(isLoading = false, isEmpty = true) }
                 return@launch
@@ -102,10 +106,10 @@ class StudySessionViewModel @Inject constructor(
                 _uiState.update { it.copy(isLoading = false, allWordsKnown = true) }
                 return@launch
             }
-            // Fetch semantically-related words from other sets for use as distractors.
-            // This ensures that e.g. "knee" gets body-part distractors even if the session
-            // only has one body-part word alongside 24 animal words.
-            val distractorExtras = wordSetRepository.getDistractorExtras(words)
+            // Options come only from the word's own set (QuizBuilder.canDistract) — so the
+            // pool is the whole set, incl. words marked «знаю» (they aren't asked, but stay
+            // good wrong options).
+            val distractorExtras = setWords.filter { it.id in known }
             // Word progress levels pick the difficulty tier of each quiz (QuizBuilder.typesForLevel):
             // a brand-new word gets translation quizzes, not an English definition.
             val levelsByWord = progressRepository.getProgressForWords(words.map { it.id })
@@ -155,6 +159,39 @@ class StudySessionViewModel @Inject constructor(
         }
         _uiState.update { it.copy(steps = steps, knownCount = it.knownCount + 1) }
         advanceStep()
+    }
+
+    /**
+     * «Мой ответ тоже правильный»: the chosen wrong option also fits. The answer is re-counted
+     * as correct (progress restored from before the answer, then saved as right), the option
+     * is never offered for this word again, and the dispute is logged so the data gets fixed.
+     */
+    fun onDisputeAnswer() {
+        val state = _uiState.value
+        val step = state.currentStep as? StudyStep.Quiz ?: return
+        val answered = state.answerState as? AnswerState.Answered ?: return
+        if (answered.isCorrect || answered.disputed) return
+        prefs.addDisputedOption(step.word.id, answered.selectedAnswer)
+        analytics.log(
+            com.example.kartonki.analytics.AnalyticsEvent.AnswerDisputed(
+                wordId = step.word.id, quizType = step.type.name, option = answered.selectedAnswer,
+            )
+        )
+        _uiState.update {
+            it.copy(
+                answerState = answered.copy(disputed = true),
+                correctCount = it.correctCount + 1,
+                incorrectCount = (it.incorrectCount - 1).coerceAtLeast(0),
+            )
+        }
+        val wordId = step.word.id
+        viewModelScope.launch {
+            lastSaveJob?.join()
+            val before = lastAnswerSnapshot?.takeIf { it.first == wordId }
+            // Undo the wrong answer exactly, then record it as right.
+            progressRepository.upsert(before?.second ?: com.example.kartonki.data.db.entity.ProgressEntity(wordId = wordId))
+            saveProgress(step.word, isCorrect = true)
+        }
     }
 
     fun onAnsweredContinue() {
@@ -253,9 +290,15 @@ class StudySessionViewModel @Inject constructor(
         }
     }
 
+    /** Progress row of the last answered word as it was BEFORE that answer (for a dispute). */
+    private var lastAnswerSnapshot: Pair<Long, com.example.kartonki.data.db.entity.ProgressEntity?>? = null
+    private var lastSaveJob: kotlinx.coroutines.Job? = null
+
     private fun saveProgress(word: Word, isCorrect: Boolean) {
-        viewModelScope.launch {
-            val currentLevel = progressRepository.getProgress(word.id)?.level ?: 0
+        lastSaveJob = viewModelScope.launch {
+            val current = progressRepository.getProgress(word.id)
+            lastAnswerSnapshot = word.id to current
+            val currentLevel = current?.level ?: 0
             val newLevel = if (isCorrect) minOf(currentLevel + 1, StudyConstants.MAX_LEVEL)
                            else maxOf(currentLevel - 1, 0)
             val intervalMs = StudyConstants.LEVEL_INTERVALS_DAYS[newLevel] * StudyConstants.MILLIS_PER_DAY

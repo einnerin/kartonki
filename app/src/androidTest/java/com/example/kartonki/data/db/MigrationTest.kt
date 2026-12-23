@@ -202,4 +202,10 @@ class MigrationTest {
         helper.createDatabase(TEST_DB, 48).close()
         helper.runMigrationsAndValidate(TEST_DB, 49, true, AppDatabase.MIGRATION_48_49).close()
     }
+
+    @Test
+    fun migrate49to50_addsEmptyQuizConflicts() {
+        helper.createDatabase(TEST_DB, 49).close()
+        helper.runMigrationsAndValidate(TEST_DB, 50, true, AppDatabase.MIGRATION_49_50).close()
+    }
 }

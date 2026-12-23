@@ -7,7 +7,6 @@ import com.example.kartonki.data.db.dao.DeckDao
 import com.example.kartonki.data.db.entity.ProgressEntity
 import com.example.kartonki.data.preferences.UserPreferencesRepository
 import com.example.kartonki.data.repository.AchievementRepository
-import com.example.kartonki.data.repository.CollectionRepository
 import com.example.kartonki.data.repository.PackRepository
 import com.example.kartonki.data.repository.ProgressRepository
 import com.example.kartonki.data.repository.WordSetRepository
@@ -68,7 +67,6 @@ class PvpGameViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val deckDao: DeckDao,
     private val wordSetRepository: WordSetRepository,
-    private val collectionRepository: CollectionRepository,
     private val achievementRepository: AchievementRepository,
     private val progressRepository: ProgressRepository,
     private val packRepository: PackRepository,
@@ -120,9 +118,11 @@ class PvpGameViewModel @Inject constructor(
             // allWords is used only as distractor pool for quiz generation.
             // Deck words are loaded directly so all deck cards are available
             // regardless of the player's collection status.
-            allWords = collectionRepository.getOwnedWords()
             val deck1Words = wordsForDeck(deck1Id)
             val deck2Words = wordsForDeck(deck2Id)
+            // Distractor pool = the cards' own sets: options come only from a word's set
+            // (QuizBuilder.canDistract), whether or not the player owns those words.
+            allWords = wordSetRepository.getWordsInSets((deck1Words + deck2Words).map { it.setId })
 
             val players = listOf(
                 PvpPlayerState(p1Name, deck1Words.shuffled()),
@@ -385,6 +385,9 @@ class PvpGameViewModel @Inject constructor(
     }
 
     private fun buildHand(cards: List<Word>) = PvpGameLogic.buildHand(cards)
-    private fun buildQuiz(word: Word): PvpQuiz = PvpGameLogic.buildQuiz(word, allWords)
+    // Options the player disputed («Мой ответ тоже правильный» in lessons) are never offered.
+    private fun buildQuiz(word: Word): PvpQuiz = PvpGameLogic.buildQuiz(
+        prefs.getDisputedOptions()[word.id]?.let { word.copy(disputedOptions = it) } ?: word, allWords,
+    )
     private fun streakToMultiplier(streak: Int) = PvpGameLogic.streakToMultiplier(streak)
 }

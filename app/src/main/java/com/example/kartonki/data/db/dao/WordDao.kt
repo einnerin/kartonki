@@ -89,8 +89,6 @@ interface WordDao {
      * Fetches random words from the same semantic group, excluding already-known IDs.
      * Used to expand the distractor pool for quiz questions.
      */
-    @Query("SELECT * FROM words WHERE semanticGroup = :group AND languagePair = :langPair AND id NOT IN (:excludeIds) ORDER BY RANDOM() LIMIT :limit")
-    suspend fun getWordsBySemanticGroup(group: String, langPair: String, excludeIds: List<Long>, limit: Int): List<WordEntity>
 }
 
 data class WordSenseNote(val id: Long, val senseNote: String)

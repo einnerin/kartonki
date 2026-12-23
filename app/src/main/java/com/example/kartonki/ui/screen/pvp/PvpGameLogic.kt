@@ -95,7 +95,7 @@ object PvpGameLogic {
         val chosenType = candidates.randomOrNull() ?: "translation"
         return when (chosenType) {
             "definition" -> {
-                val wrongs = uniqueDistractorTexts(others, correct = word.definition!!) { it.definition }
+                val wrongs = uniqueDistractorTexts(others, correct = word.definition!!, blocked = word.disputedOptions) { it.definition }
                 if (wrongs.size < 3) return translationQuiz(word, others)
                 PvpQuiz(
                     playedCard = word,
@@ -124,7 +124,7 @@ object PvpGameLogic {
     }
 
     fun translationQuiz(word: Word, others: List<Word>): PvpQuiz {
-        val wrongs = uniqueDistractorTexts(others, correct = word.translation) { it.translation }
+        val wrongs = uniqueDistractorTexts(others, correct = word.translation, blocked = word.disputedOptions) { it.translation }
         // Pad with placeholders if the pool is too small, so we always render 4 options.
         val padded = wrongs + List(maxOf(0, 3 - wrongs.size)) { i -> "—${i + 1}" }
         return PvpQuiz(
@@ -145,9 +145,10 @@ object PvpGameLogic {
     private inline fun uniqueDistractorTexts(
         candidates: List<Word>,
         correct: String,
+        blocked: Set<String> = emptySet(),
         textOf: (Word) -> String?,
     ): List<String> {
-        val seen = HashSet<String>().apply { add(QuizBuilder.optionKey(correct)) }
+        val seen = HashSet<String>().apply { add(QuizBuilder.optionKey(correct)); blocked.forEach { add(QuizBuilder.optionKey(it)) } }
         val result = ArrayList<String>(3)
         for (c in candidates) {
             val t = textOf(c) ?: continue

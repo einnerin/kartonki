@@ -11,7 +11,6 @@ import com.example.kartonki.data.remote.OnlineGameRepository
 import com.example.kartonki.data.remote.model.OnlineMatchData
 import com.example.kartonki.data.remote.model.OnlineRoundData
 import com.example.kartonki.data.repository.AchievementRepository
-import com.example.kartonki.data.repository.CollectionRepository
 import com.example.kartonki.data.repository.WordSetRepository
 import com.example.kartonki.domain.model.Word
 import com.example.kartonki.ui.navigation.Route
@@ -91,7 +90,6 @@ private const val ABANDONED_TIMEOUT_MS = 5 * 60 * 1000L // 5 minutes
 class OnlinePvpGameViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val wordSetRepository: WordSetRepository,
-    private val collectionRepository: CollectionRepository,
     private val onlineGameRepository: OnlineGameRepository,
     private val authManager: FirebaseAuthManager,
     private val firestoreUserRepository: FirestoreUserRepository,
@@ -105,6 +103,7 @@ class OnlinePvpGameViewModel @Inject constructor(
     val uiState: StateFlow<OnlinePvpGameUiState> = _uiState.asStateFlow()
 
     private var allWords: List<Word> = emptyList()
+    private var poolSetIds: Set<Long> = emptySet()
     /** Estimated serverTime − clientTime (ms). Round/disconnect timestamps are server
      *  clock, so [serverNow] adds this to the local clock before comparing. */
     private var serverTimeOffset: Long = 0L
@@ -121,10 +120,8 @@ class OnlinePvpGameViewModel @Inject constructor(
 
     private fun loadWordsAndListen() {
         viewModelScope.launch {
-            // allWords is used as distractor pool for quiz generation.
-            // Deck words are resolved per-round from myCardIds directly,
-            // so all deck cards are available regardless of collection status.
-            allWords = collectionRepository.getOwnedWords()
+            // allWords (distractor pool) is filled per round with my cards' sets — see
+            // PHASE_HAND_SELECTION. Deck words are resolved from myCardIds directly.
             senseNotes = wordSetRepository.getSenseNotes()
             // Read the client↔server clock offset once so the round timer and disconnect
             // checks below interpret server-written timestamps correctly regardless of
@@ -222,6 +219,13 @@ class OnlinePvpGameViewModel @Inject constructor(
                 val isMyTurn = match.currentTurn == myIndex
                 val newPhase = if (isMyTurn) {
                     val myWords = wordSetRepository.getWordsByIds(myCards)
+                    // Distractor pool = my cards' own sets (options come only from a word's
+                    // set — QuizBuilder.canDistract), loaded once per new set.
+                    val newSets = myWords.map { it.setId }.toSet() - poolSetIds
+                    if (newSets.isNotEmpty()) {
+                        allWords = (allWords + wordSetRepository.getWordsInSets(newSets)).distinctBy { it.id }
+                        poolSetIds = poolSetIds + newSets
+                    }
                     val hand = buildHand(myWords)
                     val handIds = hand.map { it.id }.toSet()
                     val remainingDeck = myWords.filter { it.id !in handIds }

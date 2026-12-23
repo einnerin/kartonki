@@ -104,6 +104,17 @@ sealed class AnalyticsEvent(val name: String, val params: Map<String, Any?>) {
         "attempt_number" to attemptNumber,
     ))
 
+    /** «Мой ответ тоже правильный» — a quiz had a second acceptable answer (data to fix). */
+    data class AnswerDisputed(
+        val wordId: Long,
+        val quizType: String,
+        val option: String,
+    ) : AnalyticsEvent("answer_disputed", mapOf(
+        "word_id" to wordId,
+        "quiz_type" to quizType,
+        "option" to option.take(90),
+    ))
+
     data class ProblemWordReviewed(
         val wordId: Long,
         val failCountBefore: Int,

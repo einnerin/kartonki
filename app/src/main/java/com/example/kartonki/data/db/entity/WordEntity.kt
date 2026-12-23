@@ -64,6 +64,14 @@ data class WordEntity(
      * See docs/claude/fill-in-blank-pipeline.md.
      */
     val fillInBlankDistractors: List<String> = emptyList(),
+    /**
+     * IDs of SET-MATES that must never be a wrong option for this word in any quiz type
+     * (DB v50): synonyms or near-synonyms («sunshine» / «sunlight»), words whose
+     * translation or definition would also be a correct answer. Filled by the per-set
+     * review (applied symmetrically by QuizBuilder.canDistract). Options come only from
+     * the word's own set, so once a set is reviewed every possible pair has been judged.
+     */
+    val quizConflicts: List<Long> = emptyList(),
     // Which sense of an ambiguous headword is meant, e.g. "key" → "в музыке" (translation
     // «тональность»). Shown next to the FOREIGN word only where it is the prompt (quiz
     // question, card, answer panel) — never in answer options, where it would give the

@@ -79,10 +79,14 @@ object QuizBuilder {
         enabledTypes: Set<String> = setOf("translation", "definition", "fill_blank"),
     ): Set<StudyQuizType> {
         val available = mutableSetOf<StudyQuizType>()
+        // Count only words that may really be options for THIS word (own set, no synonyms) —
+        // the same filter buildQuizStep uses, so «available» never promises a type that
+        // would silently fall back.
+        val cands = allWords.filter { canDistract(word, it) }
 
         // A translation that contains the headword («de facto (фактически)», «USB») gives
         // the answer away in both translation directions.
-        if ("translation" in enabledTypes && allWords.size >= 4 && !translationRevealsHeadword(word)) {
+        if ("translation" in enabledTypes && cands.size >= 3 && !translationRevealsHeadword(word)) {
             available.add(StudyQuizType.MULTIPLE_CHOICE_TRANSLATION)
             available.add(StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION)
         }
@@ -90,13 +94,13 @@ object QuizBuilder {
         if ("definition" in enabledTypes) {
             val defForeign = definitionMode == "foreign" || definitionMode == "both"
             val defNative  = definitionMode == "native"  || definitionMode == "both"
-            val foreignDefCount = allWords.count { it.definition != null }
-            val nativeDefCount  = allWords.count { it.definitionNative != null }
-            if (defForeign && word.definition != null && foreignDefCount >= 4) {
+            val foreignDefCount = cands.count { it.definition != null }
+            val nativeDefCount  = cands.count { it.definitionNative != null }
+            if (defForeign && word.definition != null && foreignDefCount >= 3) {
                 available.add(StudyQuizType.MULTIPLE_CHOICE_DEFINITION)
                 available.add(StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF)
             }
-            if (defNative && word.definitionNative != null && nativeDefCount >= 4) {
+            if (defNative && word.definitionNative != null && nativeDefCount >= 3) {
                 available.add(StudyQuizType.MULTIPLE_CHOICE_DEFINITION_NATIVE)
                 available.add(StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF_NATIVE)
             }
@@ -197,7 +201,7 @@ object QuizBuilder {
         val others = pickDistractors(word, distractorPool)
         return when (type) {
             StudyQuizType.MULTIPLE_CHOICE_TRANSLATION -> {
-                val wrongs = uniqueDistractorTexts(others, correct = word.translation, count = 3) {
+                val wrongs = uniqueDistractorTexts(others, correct = word.translation, count = 3, blocked = word.disputedOptions) {
                     it.translation
                 }
                 if (wrongs.size < 3) return fallbackTranslation(word, distractorPool)
@@ -211,7 +215,7 @@ object QuizBuilder {
                 // correct, and the user couldn't know which one the app expects.
                 val wrongs = uniqueDistractorTexts(
                     others.filter { !it.translation.trim().equals(word.translation.trim(), ignoreCase = true) },
-                    correct = word.original, count = 3,
+                    correct = word.original, count = 3, blocked = word.disputedOptions,
                 ) { it.original }
                 if (wrongs.size < 3) return fallbackTranslation(word, distractorPool)
                 StudyStep.Quiz(word = word, type = type, question = word.translation,
@@ -219,7 +223,7 @@ object QuizBuilder {
                     correctAnswer = word.original)
             }
             StudyQuizType.MULTIPLE_CHOICE_DEFINITION -> {
-                val wrongs = uniqueDistractorTexts(others, correct = word.definition!!, count = 3) {
+                val wrongs = uniqueDistractorTexts(others, correct = word.definition!!, count = 3, blocked = word.disputedOptions) {
                     it.definition
                 }
                 if (wrongs.size < 3) return fallbackTranslation(word, distractorPool)
@@ -228,7 +232,7 @@ object QuizBuilder {
                     correctAnswer = word.definition!!)
             }
             StudyQuizType.MULTIPLE_CHOICE_DEFINITION_NATIVE -> {
-                val wrongs = uniqueDistractorTexts(others, correct = word.definitionNative!!, count = 3) {
+                val wrongs = uniqueDistractorTexts(others, correct = word.definitionNative!!, count = 3, blocked = word.disputedOptions) {
                     it.definitionNative
                 }
                 if (wrongs.size < 3) return fallbackTranslation(word, distractorPool)
@@ -238,7 +242,7 @@ object QuizBuilder {
             }
             StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF -> {
                 val wrongs = uniqueDistractorTexts(
-                    others.filter { it.definition != null }, correct = word.original, count = 3,
+                    others.filter { it.definition != null }, correct = word.original, count = 3, blocked = word.disputedOptions,
                 ) { it.original }
                 if (wrongs.size < 3) return fallbackTranslation(word, distractorPool)
                 StudyStep.Quiz(word = word, type = type, question = word.definition!!,
@@ -247,7 +251,7 @@ object QuizBuilder {
             }
             StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF_NATIVE -> {
                 val wrongs = uniqueDistractorTexts(
-                    others.filter { it.definitionNative != null }, correct = word.original, count = 3,
+                    others.filter { it.definitionNative != null }, correct = word.original, count = 3, blocked = word.disputedOptions,
                 ) { it.original }
                 if (wrongs.size < 3) return fallbackTranslation(word, distractorPool)
                 StudyStep.Quiz(word = word, type = type, question = word.definitionNative!!,
@@ -278,9 +282,10 @@ object QuizBuilder {
         candidates: List<Word>,
         correct: String,
         count: Int,
+        blocked: Set<String> = emptySet(),
         textOf: (Word) -> String?,
     ): List<String> {
-        val seen = HashSet<String>().apply { add(optionKey(correct)) }
+        val seen = HashSet<String>().apply { add(optionKey(correct)); blocked.forEach { add(optionKey(it)) } }
         val result = ArrayList<String>(count)
         for (c in candidates) {
             val t = textOf(c) ?: continue
@@ -315,13 +320,18 @@ object QuizBuilder {
     private const val VARIETY_WINDOW = 7
 
     /**
-     * May [candidate] be a wrong option for [word]? Not the same word, not another sense of
-     * it, not a synonym (overlapping translation — its translation, definition and headword
-     * would all be correct answers too: leg «нога» vs foot «нога (ступня)»).
+     * May [candidate] be a wrong option for [word]? From the same set; not the same word,
+     * not another sense of it, not a synonym — neither one the set review marked
+     * ([Word.quizConflicts]) nor one with an overlapping translation (leg «нога» vs foot
+     * «нога (ступня)»): its translation, definition and headword would be correct too.
      */
     internal fun canDistract(word: Word, candidate: Word): Boolean =
         candidate.id != word.id &&
             candidate.languagePair == word.languagePair &&
+            // Closed world: options only from the word's own set — the set's pairs are the
+            // ones reviewed for synonyms (quizConflicts). 0 = unknown set (tests).
+            (word.setId == 0L || candidate.setId == word.setId) &&
+            candidate.id !in word.quizConflicts && word.id !in candidate.quizConflicts &&
             !sameHeadword(candidate, word) &&
             !translationsOverlap(candidate.translation, word.translation)
 
@@ -378,7 +388,7 @@ object QuizBuilder {
      * Shared by the lesson and PvP.
      */
     fun fillBlankWrongOptions(word: Word): List<String> {
-        val seen = hashSetOf(optionKey(word.original))
+        val seen = hashSetOf(optionKey(word.original)).apply { word.disputedOptions.forEach { add(optionKey(it)) } }
         return word.fillInBlankDistractors.filter { it.isNotBlank() && seen.add(optionKey(it)) }
     }
 
@@ -404,7 +414,7 @@ object QuizBuilder {
         // Dedup against the correct answer (and each other) — a synonym distractor with
         // the same translation would otherwise surface as a second visually-identical
         // correct option. Mirrors the main MULTIPLE_CHOICE_TRANSLATION path.
-        val wrongs = uniqueDistractorTexts(candidates, correct = word.translation, count = 3) { it.translation }
+        val wrongs = uniqueDistractorTexts(candidates, correct = word.translation, count = 3, blocked = word.disputedOptions) { it.translation }
         // Pad with numbered placeholders if the pool is too small (< 3 distractors).
         val paddedWrongs = wrongs + List(maxOf(0, 3 - wrongs.size)) { i -> "—${i + 1}" }
         return StudyStep.Quiz(

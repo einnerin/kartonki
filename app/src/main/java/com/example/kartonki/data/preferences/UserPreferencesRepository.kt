@@ -54,6 +54,7 @@ class UserPreferencesRepository @Inject constructor(
         const val PROBLEM_SESSION_COUNTS        = "problem_session_counts" // DEPRECATED: "id:count,id:count,..." — replaced by PROBLEM_SESSION_MASTERED_TYPES
         const val PROBLEM_SESSION_MASTERED_TYPES = "problem_session_mastered_types" // "id:type1|type2;id:type1,..." — distinct quiz types answered correctly per word
         const val PROBLEM_WORDS_DISMISSED_IDS   = "problem_words_dismissed" // "id,id,..." — words the user removed from problem list permanently
+        const val DISPUTED_OPTIONS              = "disputed_options"        // string set "wordId|option" — «Мой ответ тоже правильный»
         const val SESSION_EXCLUDED_WORD_IDS     = "session_excluded_ids"  // "id,id,..." temp
         const val PROBLEM_CHIP_HINT_SHOWN       = "problem_chip_hint"     // Boolean
         const val WORD_DATA_VERSION             = "word_data_version"          // Int
@@ -220,6 +221,21 @@ class UserPreferencesRepository @Inject constructor(
             // Old counter-based format is obsolete once we migrate to types.
             .remove(Keys.PROBLEM_SESSION_COUNTS)
             .apply()
+    }
+
+    /**
+     * Options the player said are ALSO correct for a word («Мой ответ тоже правильный»):
+     * wordId → option texts. QuizBuilder never shows them for that word again.
+     */
+    fun getDisputedOptions(): Map<Long, Set<String>> =
+        (prefs.getStringSet(Keys.DISPUTED_OPTIONS, null) ?: emptySet())
+            .mapNotNull { e -> e.indexOf('|').takeIf { it > 0 }?.let { i -> e.substring(0, i).toLongOrNull()?.to(e.substring(i + 1)) } }
+            .groupBy({ it.first }, { it.second })
+            .mapValues { it.value.toSet() }
+
+    fun addDisputedOption(wordId: Long, option: String) {
+        val updated = (prefs.getStringSet(Keys.DISPUTED_OPTIONS, null) ?: emptySet()) + "$wordId|$option"
+        prefs.edit().putStringSet(Keys.DISPUTED_OPTIONS, updated).apply()
     }
 
     /** Words the user has permanently removed from the problem-words list (via trash button). */

@@ -60,6 +60,7 @@ object DatabaseModule {
                 AppDatabase.MIGRATION_46_47,
                 AppDatabase.MIGRATION_47_48,
                 AppDatabase.MIGRATION_48_49,
+                AppDatabase.MIGRATION_49_50,
             )
             // Forward migrations must be explicit Room Migrations from here on —
             // a forgotten bump now crashes loudly at startup instead of silently

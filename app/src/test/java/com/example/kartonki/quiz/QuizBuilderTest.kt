@@ -605,4 +605,40 @@ class QuizBuilderTest {
                 pvp.options.none { it == "ключ" || it == "A metal thing that opens a lock." || it == "Key" })
         }
     }
+
+    /** Closed world: options only from the word's own set, never a reviewed conflict. */
+    @Test fun `options come only from the own set and never from quizConflicts`() {
+        val target = makeWord(1).copy(setId = 5, quizConflicts = listOf(2L))
+        val conflict = makeWord(2).copy(setId = 5)                       // e.g. sunshine/sunlight
+        val reverseConflict = makeWord(3).copy(setId = 5, quizConflicts = listOf(1L)) // symmetric
+        val mates = (4L..12L).map { makeWord(it).copy(setId = 5) }
+        val foreign = (100L..130L).map { makeWord(it).copy(setId = 9) }
+        val pool = listOf(target, conflict, reverseConflict) + mates + foreign
+        val allowed = mates.flatMap { listOfNotNull(it.original, it.translation, it.definition, it.definitionNative) }.toSet() +
+            listOfNotNull(target.original, target.translation, target.definition, target.definitionNative) +
+            target.fillInBlankDistractors
+        repeat(100) {
+            StudyQuizType.entries.forEach { type ->
+                val step = QuizBuilder.buildQuizStep(target, type, pool)
+                assertTrue("$type used a foreign/conflicting word: ${step.options}", step.options.all { it in allowed })
+            }
+            val pvp = com.example.kartonki.ui.screen.pvp.PvpGameLogic.buildQuiz(target, pool)
+            assertTrue("PvP used a foreign/conflicting word: ${pvp.options}", pvp.options.all { it in allowed })
+        }
+    }
+
+    /** «Мой ответ тоже правильный»: a disputed option is never offered for that word again. */
+    @Test fun `disputed options are never offered again`() {
+        val pool = (1L..12L).map { makeWord(it) }
+        val disputedTr = pool[1].translation
+        val target = pool[0].copy(disputedOptions = setOf(disputedTr, "alpha1"))
+        val p2 = listOf(target) + pool.drop(1)
+        repeat(200) {
+            val tr = QuizBuilder.buildQuizStep(target, StudyQuizType.MULTIPLE_CHOICE_TRANSLATION, p2)
+            assertFalse(disputedTr in tr.options)
+            val fib = QuizBuilder.buildQuizStep(target, StudyQuizType.FILL_IN_BLANK, p2)
+            assertFalse("alpha1" in fib.options)
+            assertFalse(disputedTr in com.example.kartonki.ui.screen.pvp.PvpGameLogic.buildQuiz(target, p2).options)
+        }
+    }
 }

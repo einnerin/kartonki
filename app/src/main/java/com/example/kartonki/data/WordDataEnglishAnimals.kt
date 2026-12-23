@@ -33,10 +33,9 @@ import com.example.kartonki.data.db.entity.WordSetEntity
  *   439 — L5 (LEGENDARY): научная таксономия — типы, отряды и классы
  *         животного мира.
  *
- * Семейство префиксов `animal_*` совпадает с set 272 — runtime
- * distractor pool (`WordSetRepository.getDistractorExtras()`) сможет
- * подтягивать кросс-сетовые соседи. `fillInBlankExclusions` остаются
- * внутрисетовыми (заполнятся через FILL_IN_BLANK pipeline).
+ * Семейство префиксов `animal_*` совпадает с set 272. Варианты ответа в заданиях
+ * берутся только из своего набора (QuizBuilder.canDistract), вставка слова —
+ * из белого списка `fillInBlankDistractors`.
  */
 object WordDataEnglishAnimals {
 

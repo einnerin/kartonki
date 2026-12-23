@@ -132,6 +132,7 @@ fun StudySessionScreen(
                             onOptionSelected = { viewModel.onMultipleChoiceAnswer(it) },
                             onContinue = { viewModel.onAnsweredContinue() },
                             onKnowWord = { viewModel.onKnowWord() },
+                            onDispute = { viewModel.onDisputeAnswer() },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .weight(1f)
@@ -154,6 +155,8 @@ internal fun QuizContent(
     modifier: Modifier = Modifier,
     /** «Я знаю это слово» — set lessons only (null hides it, e.g. in problem words). */
     onKnowWord: (() -> Unit)? = null,
+    /** «Мой ответ тоже правильный» after a wrong answer — set lessons only (null hides it). */
+    onDispute: (() -> Unit)? = null,
 ) {
     val answered = answerState as? AnswerState.Answered
     val s = LocalAppStrings.current
@@ -253,9 +256,30 @@ internal fun QuizContent(
                     translation = step.word.translation,
                     transliteration = if (isHebrew) null else step.word.transliteration,
                     languagePair = step.word.languagePair,
-                    isCorrect = answered.isCorrect,
+                    isCorrect = answered.isCorrect || answered.disputed,
                     isRtl = isHebrew,
                 )
+                if (!answered.isCorrect && onDispute != null) {
+                    if (answered.disputed) {
+                        Text(
+                            "Засчитано как правильный ответ. Спасибо — этот вариант больше не появится, а мы поправим задание.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    } else {
+                        TextButton(
+                            onClick = onDispute,
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                        ) {
+                            Text(
+                                "Мой ответ тоже правильный",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
             }
         }
         if (answered != null) {

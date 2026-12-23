@@ -127,8 +127,10 @@ class ProblemWordsSessionViewModel @Inject constructor(
                 source = source, languagePair = pair, minErrors = minEncounters,
                 limit = 200, dismissedIds = dismissedIds,
             )
-            val words = if (excludedIds.isEmpty()) allWords
-                        else allWords.filter { it.id !in excludedIds }
+            val disputes = prefs.getDisputedOptions()
+            val words = (if (excludedIds.isEmpty()) allWords
+                        else allWords.filter { it.id !in excludedIds })
+                .map { w -> disputes[w.id]?.let { w.copy(disputedOptions = it) } ?: w }
             if (words.isEmpty()) {
                 _uiState.update { it.copy(isLoading = false, isEmpty = true, isDisabled = false) }
                 return@launch
@@ -152,11 +154,9 @@ class ProblemWordsSessionViewModel @Inject constructor(
             // capped at this size (so a 1-type word is mastered with 1 answer).
             val definitionMode = prefs.definitionQuizMode.first()
             val enabledTypes   = prefs.quizTypesEnabled.first()
-            // Distractors: like a set lesson — words of the same subtopics plus the problem
-            // words' own sets (the FILL_IN_BLANK pool). With only the problem words as the
-            // pool, 2-3 words left options padded with «—1», «—2».
-            val extras = (wordSetRepository.getDistractorExtras(words) +
-                wordSetRepository.getWordsInSets(words.map { it.setId }))
+            // Options come only from each word's own set (QuizBuilder.canDistract) → the pool
+            // is the problem words' sets. Problem words alone (2–3) padded options with «—1».
+            val extras = wordSetRepository.getWordsInSets(words.map { it.setId })
                 .distinctBy { it.id }
                 .filter { e -> words.none { it.id == e.id } }
             val pool = words + extras

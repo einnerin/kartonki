@@ -37,7 +37,7 @@ import com.example.kartonki.data.db.entity.WordSetEntity
         PvpMatchEntity::class,
         RetainedFavoriteEntity::class,
     ],
-    version = 49,
+    version = 50,
     exportSchema = true,
 )
 @TypeConverters(WordConverters::class)
@@ -489,6 +489,13 @@ abstract class AppDatabase : RoomDatabase() {
         val MIGRATION_48_49 = object : Migration(48, 49) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE words ADD COLUMN fillInBlankDistractors TEXT NOT NULL DEFAULT ''")
+            }
+        }
+
+        /** Adds words.quizConflicts — set-mates never shown as options (CSV of ids). */
+        val MIGRATION_49_50 = object : Migration(49, 50) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE words ADD COLUMN quizConflicts TEXT NOT NULL DEFAULT ''")
             }
         }
 
