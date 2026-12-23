@@ -42,7 +42,7 @@ for sid in (int(a) for a in sys.argv[1:] if a.isdigit()):
         if _m:
             _v = re.compile(r"^([aeiou]|x-|hour|honest|heir)")
             for _d in (w.get("fillInBlankDistractors") or []):
-                if (_m.group(1) == "a") == bool(_v.match(_d.lower()) and not re.match(r"^(u[nr]i|use|usu|eu|one|once)", _d.lower())):
+                if (_m.group(1) == "a") == bool(_v.match(_d.lower()) and not re.match(r"^(u[nr]i|use|usu|ubiq|utop|unanim|ukul|eu|one|once)", _d.lower())):
                     n += 1; print(f"set {sid} {w['id']} {w['original']}: option '{_d}' clashes with article «{_m.group(1)}» (SeedDataAuditTest fails)")
         if w["example"].lower().count(w["original"].lower()) > 1:
             n += 1; print(f"set {sid} {w['id']} {w['original']}: headword occurs >1x in example (SeedDataAuditTest fails): {w['example']}")

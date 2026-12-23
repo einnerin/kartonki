@@ -97,7 +97,7 @@ class SeedDataAuditTest {
      */
     @Test fun `EN — FILL_IN_BLANK whitelist is well-formed`() {
         val vowelStart = Regex("^([aeiou]|x-|hour|honest|heir)", RegexOption.IGNORE_CASE) // vowel SOUND: an x-ray, an hour
-        val consonantSoundExceptions = Regex("^(u[nr]i|use|usu|eu|one|once)", RegexOption.IGNORE_CASE)
+        val consonantSoundExceptions = Regex("^(u[nr]i|use|usu|ubiq|utop|unanim|ukul|eu|one|once)", RegexOption.IGNORE_CASE)
         val problems = WordRegistry.allWords.filter { it.languagePair == "en-ru" && it.fillInBlankDistractors.isNotEmpty() }
             .flatMap { w ->
                 val tag = "Set ${w.setId} '${w.original}'"
