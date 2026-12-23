@@ -6,7 +6,7 @@
     device-transfer: Direct phone-to-phone transfer (Android setup wizard)
 
     What we back up:
-      - kartonki.db  : Room database — collection, progress, achievements,
+      - kartonki.db (+ -wal) : Room database — collection, progress, achievements,
                        decks, favourite sets, streaks, PvP history
       - user_prefs   : SharedPreferences — username, avatar, language pair,
                        quiz settings, problem-words settings
@@ -15,11 +15,17 @@
 
     <cloud-backup>
         <include domain="database"   path="kartonki.db"/>
+        <!-- WAL: Room keeps the latest writes here until a checkpoint — without it the
+             backup missed recent progress. -shm is NOT copied: SQLite rebuilds it. -->
+        <include domain="database"   path="kartonki.db-wal"/>
         <include domain="sharedpref" path="user_prefs.xml"/>
     </cloud-backup>
 
     <device-transfer>
         <include domain="database"   path="kartonki.db"/>
+        <!-- WAL: Room keeps the latest writes here until a checkpoint — without it the
+             backup missed recent progress. -shm is NOT copied: SQLite rebuilds it. -->
+        <include domain="database"   path="kartonki.db-wal"/>
         <include domain="sharedpref" path="user_prefs.xml"/>
     </device-transfer>
 
