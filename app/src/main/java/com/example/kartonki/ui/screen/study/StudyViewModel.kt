@@ -42,11 +42,6 @@ data class StudyListUiState(
     val activeFilters: Set<Rarity> = emptySet(),
     val problemWordCount: Int = 0,
     val showProblemChipHint: Boolean = false,
-    /**
-     * Increments each time the user actively toggles a filter chip or switches tabs.
-     * Used as a LaunchedEffect key so the list scrolls to top only on an explicit change.
-     */
-    val filterVersion: Int = 0,
     /** 0 = all sets, 1 = favourites only. */
     val selectedTab: Int = 0,
     val expandedTopics: Set<String> = emptySet(),
@@ -129,13 +124,16 @@ class StudyViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(StudyListUiState())
     val uiState: StateFlow<StudyListUiState> = _uiState.asStateFlow()
 
-    /** Scroll position persisted in SavedStateHandle so it survives navigation back. */
-    val savedScrollIndex: Int get() = savedStateHandle["scrollIndex"] ?: 0
-    val savedScrollOffset: Int get() = savedStateHandle["scrollOffset"] ?: 0
+    /**
+     * Scroll position PER TAB («Все наборы» / «Избранное»), persisted in SavedStateHandle so
+     * it survives navigation back and a peek at the other tab doesn't lose your place.
+     */
+    fun savedScroll(tab: Int): Pair<Int, Int> =
+        (savedStateHandle["scrollIndex_$tab"] ?: 0) to (savedStateHandle["scrollOffset_$tab"] ?: 0)
 
-    fun saveScrollPosition(index: Int, offset: Int) {
-        savedStateHandle["scrollIndex"] = index
-        savedStateHandle["scrollOffset"] = offset
+    fun saveScrollPosition(tab: Int, index: Int, offset: Int) {
+        savedStateHandle["scrollIndex_$tab"] = index
+        savedStateHandle["scrollOffset_$tab"] = offset
     }
 
     /** Last active search query — persisted so it can be restored after back-navigation. */
@@ -159,7 +157,7 @@ class StudyViewModel @Inject constructor(
     }
 
     fun selectTab(index: Int) {
-        _uiState.update { it.copy(selectedTab = index, filterVersion = it.filterVersion + 1) }
+        _uiState.update { it.copy(selectedTab = index) }
     }
 
     fun toggleFavorite(setId: Long) {
@@ -180,7 +178,7 @@ class StudyViewModel @Inject constructor(
     fun toggleFilter(rarity: Rarity) {
         _uiState.update { state ->
             val updated = if (rarity in state.activeFilters) emptySet() else setOf(rarity)
-            state.copy(activeFilters = updated, filterVersion = state.filterVersion + 1)
+            state.copy(activeFilters = updated)
         }
     }
 

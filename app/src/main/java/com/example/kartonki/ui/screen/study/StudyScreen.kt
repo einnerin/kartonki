@@ -1,5 +1,8 @@
 package com.example.kartonki.ui.screen.study
 
+import androidx.compose.foundation.gestures.scrollBy
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -93,6 +96,27 @@ fun StudyScreen(
     }
     var searchActive by remember { mutableStateOf(initActive) }
     var searchQuery by remember { mutableStateOf(initQuery) }
+
+    // ── Scroll behaviour ────────────────────────────────────────────────────────
+    // The list never jumps by itself: a filter keeps you in the topic you were looking at,
+    // each tab keeps its own position, and closing a search returns to where you were.
+    // Only a NEW search query starts from the top (its results are a different list).
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+    /**
+     * (topic, its header's pixel offset) on screen when a rarity chip was tapped — put back
+     * at the same spot once the list updates. Prefers an OPEN topic whose header is visible
+     * (that's what the player is looking at), else the topic at the top of the screen.
+     */
+    var filterAnchor by remember { mutableStateOf<Pair<String, Int>?>(null) }
+    /** Position in the normal list when a search started — restored when it ends. */
+    var preSearchPosition by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+    fun currentPosition() = listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset
+    fun restorePreSearch() {
+        val (i, o) = preSearchPosition ?: (0 to 0)
+        preSearchPosition = null
+        scope.launch { listState.scrollToItem(i, o) }
+    }
     OnResume { viewModel.refresh() }
 
     Scaffold(
@@ -142,7 +166,15 @@ fun StudyScreen(
                 tabTitles.forEachIndexed { index, title ->
                     Tab(
                         selected = uiState.selectedTab == index,
-                        onClick = { viewModel.selectTab(index) },
+                        onClick = {
+                            if (index != uiState.selectedTab) {
+                                val (i, o) = currentPosition()
+                                viewModel.saveScrollPosition(uiState.selectedTab, i, o)
+                                val (ti, to) = viewModel.savedScroll(index)
+                                viewModel.selectTab(index)
+                                scope.launch { listState.scrollToItem(ti, to) }
+                            }
+                        },
                         text = {
                             Text(
                                 text = title,
@@ -156,9 +188,32 @@ fun StudyScreen(
                 }
             }
 
+            // Grouping/sorting ~684 sets is non-trivial — memoize on the exact inputs it
+            // depends on, NOT on the whole uiState. Hoisted above the chips: the filter
+            // anchor needs the rows currently on screen.
+            val grouped = remember(uiState.sets, uiState.activeFilters, uiState.expandedTopics) {
+                uiState.groupedSets(uiState.activeFilters)
+            }
             RarityFilterChips(
                 activeFilters = uiState.activeFilters,
-                onToggle = { viewModel.toggleFilter(it) },
+                onToggle = {
+                    val inSearch = searchActive && searchQuery.isNotEmpty()
+                    if (uiState.selectedTab == 0 && !inSearch) {
+                        // index >= firstVisibleItemIndex skips a PINNED sticky header: it is
+                        // drawn at the top but belongs to a topic scrolled mostly off-screen.
+                        val openHeader = listState.layoutInfo.visibleItemsInfo.firstOrNull { item ->
+                            if (item.index < listState.firstVisibleItemIndex) return@firstOrNull false
+                            val key = item.key as? String ?: return@firstOrNull false
+                            key.startsWith(HEADER_KEY) && key.removePrefix(HEADER_KEY) in uiState.expandedTopics
+                        }
+                        filterAnchor = if (openHeader != null) {
+                            (openHeader.key as String).removePrefix(HEADER_KEY) to openHeader.offset.coerceAtLeast(0)
+                        } else {
+                            grouped.rowTopics().getOrNull(listState.firstVisibleItemIndex)?.let { it to 0 }
+                        }
+                    }
+                    viewModel.toggleFilter(it)
+                },
             )
             // Own row, not trailingContent of the star chips: on a regular 1080px-wide
             // phone the five star chips leave it ~40dp, and «Ошибки: 22» wrapped
@@ -173,11 +228,25 @@ fun StudyScreen(
             SearchBar(
                 visible = searchActive,
                 query = searchQuery,
-                onQueryChange = { searchQuery = it },
+                onQueryChange = { q ->
+                    if (searchQuery.isEmpty() && q.isNotEmpty()) {
+                        preSearchPosition = currentPosition()
+                        searchQuery = q
+                        scope.launch { listState.scrollToItem(0) }
+                    } else if (q.isEmpty() && searchQuery.isNotEmpty()) {
+                        searchQuery = q
+                        restorePreSearch()
+                    } else {
+                        searchQuery = q
+                        scope.launch { listState.scrollToItem(0) }
+                    }
+                },
                 onClose = {
+                    val hadQuery = searchQuery.isNotEmpty()
                     searchActive = false
                     searchQuery = ""
                     viewModel.saveSearchQuery("")
+                    if (hadQuery) restorePreSearch()
                 },
             )
             // First-time hint about the problem words chip
@@ -189,11 +258,8 @@ fun StudyScreen(
             }
             if (!searchActive) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-            val listState = rememberLazyListState()
-
             LaunchedEffect(Unit) {
-                val index = viewModel.savedScrollIndex
-                val offset = viewModel.savedScrollOffset
+                val (index, offset) = viewModel.savedScroll(uiState.selectedTab)
                 if (index > 0 || offset > 0) {
                     listState.scrollToItem(index, offset)
                 }
@@ -202,12 +268,23 @@ fun StudyScreen(
             // Persist scroll position continuously so it survives navigation.
             LaunchedEffect(listState) {
                 snapshotFlow { listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset }
-                    .collect { (index, offset) -> viewModel.saveScrollPosition(index, offset) }
+                    .collect { (index, offset) -> viewModel.saveScrollPosition(uiState.selectedTab, index, offset) }
             }
 
-            // Scroll to top when the user switches tab, toggles a filter chip, or starts searching.
-            LaunchedEffect(uiState.filterVersion, searchQuery) {
-                if (uiState.filterVersion > 0 || searchQuery.isNotEmpty()) listState.scrollToItem(0)
+            // After a rarity chip: put the topic that was on screen back at the top. If that
+            // topic has no sets of the chosen rarity, land on the next topic alphabetically.
+            LaunchedEffect(grouped) {
+                val (anchor, anchorOffset) = filterAnchor ?: return@LaunchedEffect
+                filterAnchor = null
+                val rows = grouped.rowTopics()
+                val exact = rows.indexOf(anchor)
+                val target = when {
+                    exact >= 0 -> exact
+                    else -> rows.indexOfFirst { it.isNotEmpty() && it > anchor }
+                        .takeIf { it >= 0 } ?: rows.lastIndex.coerceAtLeast(0)
+                }
+                listState.scrollToItem(target)
+                if (exact >= 0 && anchorOffset > 0) listState.scrollBy(-anchorOffset.toFloat())
             }
 
             Box(modifier = Modifier.fillMaxSize()) {
@@ -242,9 +319,6 @@ fun StudyScreen(
                     // inputs each result depends on, NOT on the whole uiState. Keying on
                     // uiState re-ran all three on every unrelated state change (tab switch,
                     // filter toggle, hint dismiss, prefs arriving) — defeating the memo.
-                    val grouped = remember(uiState.sets, uiState.activeFilters, uiState.expandedTopics) {
-                        uiState.groupedSets(uiState.activeFilters)
-                    }
                     val searchGroups = remember(uiState.sets, uiState.searchCollapsedTopics, searchQuery) {
                         uiState.searchGroupedSets(searchQuery)
                     }
@@ -316,7 +390,7 @@ fun StudyScreen(
                                 } else {
                                     grouped.forEach { group ->
                                         if (group.topic.isNotEmpty()) {
-                                            stickyHeader(key = "header_${group.topic}") {
+                                            stickyHeader(key = HEADER_KEY + group.topic) {
                                                 TopicHeader(
                                                     topic = group.topic,
                                                     count = group.sets.size,
@@ -352,6 +426,20 @@ fun StudyScreen(
                 }
             }
         }
+    }
+}
+
+/**
+ * Topic of every row of the grouped LazyColumn, in order — mirrors its content exactly
+ * (a header row per named topic, then one row per set while expanded). Lets the screen map
+ * firstVisibleItemIndex to «which topic am I looking at».
+ */
+private const val HEADER_KEY = "header_"
+
+private fun List<TopicGroup>.rowTopics(): List<String> = buildList {
+    for (g in this@rowTopics) {
+        if (g.topic.isNotEmpty()) add(g.topic)
+        if (g.isExpanded) repeat(g.sets.size) { add(g.topic) }
     }
 }
 
