@@ -72,10 +72,11 @@ interface ProgressDao {
         UPDATE progress SET
             correctCount   = correctCount + :correctDelta,
             incorrectCount = incorrectCount + :incorrectDelta,
-            level          = :level,
+            level          = CASE WHEN :incorrectDelta > 0 AND isKnown = 1 THEN COALESCE(levelBeforeKnown, :level) ELSE :level END,
             nextReviewAt   = :nextReviewAt,
             isMastered     = CASE WHEN :incorrectDelta > 0 THEN 0 ELSE isMastered END,
-            isKnown        = CASE WHEN :incorrectDelta > 0 THEN 0 ELSE isKnown END
+            isKnown        = CASE WHEN :incorrectDelta > 0 THEN 0 ELSE isKnown END,
+            levelBeforeKnown = CASE WHEN :incorrectDelta > 0 THEN NULL ELSE levelBeforeKnown END
         WHERE wordId = :wordId
     """)
     suspend fun applyStudyResult(wordId: Long, correctDelta: Int, incorrectDelta: Int, level: Int, nextReviewAt: Long)
@@ -87,8 +88,10 @@ interface ProgressDao {
             incorrectCount    = incorrectCount + :incorrectDelta,
             pvpCorrectCount   = pvpCorrectCount + :pvpCorrectDelta,
             pvpIncorrectCount = pvpIncorrectCount + :pvpIncorrectDelta,
+            level             = CASE WHEN :incorrectDelta > 0 AND isKnown = 1 THEN COALESCE(levelBeforeKnown, level) ELSE level END,
             isMastered        = CASE WHEN :incorrectDelta > 0 THEN 0 ELSE isMastered END,
-            isKnown           = CASE WHEN :incorrectDelta > 0 THEN 0 ELSE isKnown END
+            isKnown           = CASE WHEN :incorrectDelta > 0 THEN 0 ELSE isKnown END,
+            levelBeforeKnown  = CASE WHEN :incorrectDelta > 0 THEN NULL ELSE levelBeforeKnown END
         WHERE wordId = :wordId
     """)
     suspend fun applyPvpResult(wordId: Long, correctDelta: Int, incorrectDelta: Int, pvpCorrectDelta: Int, pvpIncorrectDelta: Int)
@@ -102,11 +105,22 @@ interface ProgressDao {
     suspend fun markMastered(wordId: Long, level: Int, nextReviewAt: Long)
 
     /** «Я знаю это слово»: out of lessons, parked at [level] (max) so it counts as learned. */
-    @Query("UPDATE progress SET isKnown = 1, level = :level, nextReviewAt = :nextReviewAt WHERE wordId = :wordId")
+    /** Remembers the current level (once — re-marking keeps the original) in levelBeforeKnown. */
+    @Query("""
+        UPDATE progress SET
+            levelBeforeKnown = CASE WHEN isKnown = 1 THEN levelBeforeKnown ELSE level END,
+            isKnown = 1, level = :level, nextReviewAt = :nextReviewAt
+        WHERE wordId = :wordId
+    """)
     suspend fun markKnown(wordId: Long, level: Int, nextReviewAt: Long)
 
-    /** «Вернуть в изучение»: back into lessons; level is kept (see ProgressEntity.isKnown). */
-    @Query("UPDATE progress SET isKnown = 0 WHERE wordId = :wordId")
+    /** «Вернуть в изучение»: back into lessons AND back to the level it had before the mark. */
+    @Query("""
+        UPDATE progress SET
+            level = CASE WHEN isKnown = 1 THEN COALESCE(levelBeforeKnown, level) ELSE level END,
+            isKnown = 0, levelBeforeKnown = NULL
+        WHERE wordId = :wordId
+    """)
     suspend fun unmarkKnown(wordId: Long)
 
     @Query("""

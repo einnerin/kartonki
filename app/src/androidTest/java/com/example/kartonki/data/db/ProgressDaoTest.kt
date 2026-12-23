@@ -148,5 +148,27 @@ class ProgressDaoTest {
 
         dao.unmarkKnown(2L)
         assertEquals(emptySet<Long>(), dao.getKnownWordIdsInSet(1L).toSet())
+        assertEquals("wrong answer on a marked word restores its pre-mark level", 0, dao.getProgress(1L)!!.level)
+    }
+
+    /** «Вернуть в изучение» fully undoes the mark: the pre-mark level comes back. */
+    @Test
+    fun unmarkKnown_restoresLevelBeforeMark() = runBlocking {
+        val dao = db.progressDao()
+        dao.insertIfAbsent(5L)
+        dao.applyStudyResult(5L, correctDelta = 1, incorrectDelta = 0, level = 2, nextReviewAt = 0L)
+        dao.markKnown(5L, level = 5, nextReviewAt = 0L)
+        dao.markKnown(5L, level = 5, nextReviewAt = 0L)   // re-mark must not overwrite the saved level
+        assertEquals(5, dao.getProgress(5L)!!.level)
+        dao.unmarkKnown(5L)
+        val row = dao.getProgress(5L)!!
+        assertEquals(2, row.level)
+        assertFalse(row.isKnown)
+        assertEquals(null, row.levelBeforeKnown)
+
+        dao.insertIfAbsent(6L)                            // brand-new word marked from the list
+        dao.markKnown(6L, level = 5, nextReviewAt = 0L)
+        dao.unmarkKnown(6L)
+        assertEquals("a new word goes back to 0 — out of «Изучено»", 0, dao.getProgress(6L)!!.level)
     }
 }

@@ -37,7 +37,7 @@ import com.example.kartonki.data.db.entity.WordSetEntity
         PvpMatchEntity::class,
         RetainedFavoriteEntity::class,
     ],
-    version = 47,
+    version = 48,
     exportSchema = true,
 )
 @TypeConverters(WordConverters::class)
@@ -472,6 +472,16 @@ abstract class AppDatabase : RoomDatabase() {
         val MIGRATION_46_47 = object : Migration(46, 47) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE progress ADD COLUMN isKnown INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
+        /**
+         * Adds progress.levelBeforeKnown, so «Вернуть в изучение» restores the old level.
+         * Words already marked on v47 get NULL → un-marking them keeps the current level.
+         */
+        val MIGRATION_47_48 = object : Migration(47, 48) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE progress ADD COLUMN levelBeforeKnown INTEGER")
             }
         }
 

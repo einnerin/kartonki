@@ -179,4 +179,21 @@ class MigrationTest {
             }
         }
     }
+
+    @Test
+    fun migrate47to48_addsNullableLevelBeforeKnown() {
+        helper.createDatabase(TEST_DB, 47).use { db ->
+            db.execSQL(
+                "INSERT INTO progress(wordId, correctCount, incorrectCount, level, nextReviewAt, " +
+                "pvpCorrectCount, pvpIncorrectCount, isMastered, isKnown) VALUES(9, 0, 0, 5, 0, 0, 0, 0, 1)"
+            )
+        }
+        helper.runMigrationsAndValidate(TEST_DB, 48, true, AppDatabase.MIGRATION_47_48).use { db ->
+            db.query("SELECT levelBeforeKnown, isKnown FROM progress WHERE wordId=9").use { c ->
+                assertTrue(c.moveToNext())
+                assertTrue(c.isNull(0))
+                assertEquals(1, c.getInt(1))
+            }
+        }
+    }
 }

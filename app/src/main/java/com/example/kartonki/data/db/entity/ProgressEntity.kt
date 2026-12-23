@@ -25,4 +25,10 @@ data class ProgressEntity(
      * Cleared by any wrong answer (e.g. in PvP) or by «Вернуть в изучение».
      */
     val isKnown: Boolean = false,
+    /**
+     * Level the word had before «Я знаю» (DB v48). Un-marking — by the button or a wrong
+     * answer — restores it, so the mark is fully undone (a new word goes back to 0 and
+     * leaves «Изучено»). Null when the word isn't marked.
+     */
+    val levelBeforeKnown: Int? = null,
 )
