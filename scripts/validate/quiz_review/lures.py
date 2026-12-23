@@ -38,6 +38,8 @@ for sid in (int(a) for a in sys.argv[1:] if a.isdigit()):
         conf = set(w.get("quizConflicts") or [])
         if en_hit(w["original"], w["definition"]):
             n += 1; print(f"set {sid} {w['id']} {w['original']}: own word in definition: {w['definition']}")
+        if w["example"].lower().count(w["original"].lower()) > 1:
+            n += 1; print(f"set {sid} {w['id']} {w['original']}: headword occurs >1x in example (SeedDataAuditTest fails): {w['example']}")
         if ru_hit(stems(w["translation"]), w["definitionNative"]):
             n += 1; print(f"set {sid} {w['id']} {w['original']}: own translation in definitionNative: {w['definitionNative']}")
         for o in (ws if "--mates" in sys.argv else []):
