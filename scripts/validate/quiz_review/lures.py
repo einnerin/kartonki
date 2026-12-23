@@ -38,6 +38,12 @@ for sid in (int(a) for a in sys.argv[1:] if a.isdigit()):
         conf = set(w.get("quizConflicts") or [])
         if en_hit(w["original"], w["definition"]):
             n += 1; print(f"set {sid} {w['id']} {w['original']}: own word in definition: {w['definition']}")
+        _m = re.search(r"\b(a|an)\s+" + re.escape(w["original"].lower()) + r"\b", w["example"].lower())
+        if _m:
+            _v = re.compile(r"^([aeiou]|x-|hour|honest|heir)")
+            for _d in (w.get("fillInBlankDistractors") or []):
+                if (_m.group(1) == "a") == bool(_v.match(_d.lower()) and not re.match(r"^(u[nr]i|use|usu|eu|one|once)", _d.lower())):
+                    n += 1; print(f"set {sid} {w['id']} {w['original']}: option '{_d}' clashes with article «{_m.group(1)}» (SeedDataAuditTest fails)")
         if w["example"].lower().count(w["original"].lower()) > 1:
             n += 1; print(f"set {sid} {w['id']} {w['original']}: headword occurs >1x in example (SeedDataAuditTest fails): {w['example']}")
         if ru_hit(stems(w["translation"]), w["definitionNative"]):
