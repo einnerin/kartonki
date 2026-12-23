@@ -44,7 +44,11 @@ object PvpGameLogic {
      *  tier3 = different pos (fallback)
      */
     fun pickDistractors(word: Word, allWords: List<Word>): List<Word> {
-        val candidates = allWords.filter { it.id != word.id && it.languagePair == word.languagePair }
+        // Other senses of the same word are never distractors (two correct answers) —
+        // see QuizBuilder.sameHeadword.
+        val candidates = allWords.filter {
+            it.id != word.id && it.languagePair == word.languagePair && !QuizBuilder.sameHeadword(it, word)
+        }
         if (word.pos == null && word.semanticGroup == null) return candidates.shuffled()
         val tier1 = candidates.filter { it.pos == word.pos && it.semanticGroup == word.semanticGroup }.shuffled()
         val tier2 = candidates.filter { it.pos == word.pos && it.semanticGroup != word.semanticGroup }.shuffled()
@@ -77,23 +81,18 @@ object PvpGameLogic {
         // bail mid-turn with no recovery (local + online).
         if (others.size < 3) return translationQuiz(word, others)
 
-        // Exclude translation if another word in the pool shares the same original —
-        // that would produce two correct answers in a multiple-choice question.
-        val hasAmbiguousOriginal = allWords.any { it.id != word.id && it.original.equals(word.original, ignoreCase = true) }
-
         // Same guard as the single-player pipeline: only offer fill_blank when it's
         // flagged safe and the blank can actually be formed.
         val blankSentence = if (word.isFillInBlankSafe && word.example != null)
             QuizBuilder.blankSentenceFor(word) else null
 
         val candidates = buildList {
-            if (!hasAmbiguousOriginal) add("translation")
+            add("translation")
             if (word.definition != null && others.count { it.definition != null } >= 3) add("definition")
             if (blankSentence != null) add("fill_blank")
         }
 
-        // If no unambiguous type is available, fall back to translation (best we can do).
-        val chosenType = if (candidates.isEmpty()) "translation" else candidates.random()
+        val chosenType = candidates.random()
         return when (chosenType) {
             "definition" -> {
                 val wrongs = uniqueDistractorTexts(others, correct = word.definition!!) { it.definition }
@@ -147,12 +146,12 @@ object PvpGameLogic {
         correct: String,
         textOf: (Word) -> String?,
     ): List<String> {
-        val seen = HashSet<String>().apply { add(correct) }
+        val seen = HashSet<String>().apply { add(QuizBuilder.optionKey(correct)) }
         val result = ArrayList<String>(3)
         for (c in candidates) {
             val t = textOf(c) ?: continue
             if (t.isBlank()) continue
-            if (seen.add(t)) {
+            if (seen.add(QuizBuilder.optionKey(t))) {
                 result += t
                 if (result.size == 3) break
             }

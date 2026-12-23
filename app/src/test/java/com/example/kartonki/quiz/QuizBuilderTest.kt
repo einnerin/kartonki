@@ -555,4 +555,33 @@ class QuizBuilderTest {
             assertFalse("Synonym 'large' is also correct for 'большой'", "large" in step.options)
         }
     }
+
+    // ── Other senses of the same word are never distractors ─────────────────────
+
+    /**
+     * key = «тональность» must never be offered «ключ» (another key) — both would be right,
+     * only one counted. Same for March/march (case) and for PvP, whose pool is the whole
+     * collection. Every quiz type, many shuffles.
+     */
+    @Test fun `other senses of the same word never appear as options`() {
+        val music = makeWord(1, original = "key", translation = "тональность",
+            definition = "The main note of a piece.", definitionNative = "Главная нота пьесы.",
+            example = "The song is in the key of D.")
+        val door = makeWord(2, original = "Key", translation = "ключ",
+            definition = "A metal thing that opens a lock.", definitionNative = "Открывает замок.",
+            example = "I lost my key again.")
+        val pool = listOf(music, door) + (10L..20L).map { makeWord(it) }
+        repeat(200) {
+            StudyQuizType.entries.forEach { type ->
+                val step = QuizBuilder.buildQuizStep(music, type, pool)
+                val forbidden = setOf("ключ", "A metal thing that opens a lock.", "Открывает замок.")
+                assertTrue("$type offered another sense: ${step.options}", step.options.none { it in forbidden })
+                assertEquals("$type: options must be unique ignoring case: ${step.options}",
+                    step.options.size, step.options.map { it.trim().lowercase() }.toSet().size)
+            }
+            val pvp = com.example.kartonki.ui.screen.pvp.PvpGameLogic.buildQuiz(music, pool)
+            assertTrue("PvP offered another sense: ${pvp.options}",
+                pvp.options.none { it == "ключ" || it == "A metal thing that opens a lock." || it == "Key" })
+        }
+    }
 }

@@ -272,12 +272,12 @@ object QuizBuilder {
         count: Int,
         textOf: (Word) -> String?,
     ): List<String> {
-        val seen = HashSet<String>().apply { add(correct) }
+        val seen = HashSet<String>().apply { add(optionKey(correct)) }
         val result = ArrayList<String>(count)
         for (c in candidates) {
             val t = textOf(c) ?: continue
             if (t.isBlank()) continue
-            if (seen.add(t)) {
+            if (seen.add(optionKey(t))) {
                 result += t
                 if (result.size == count) break
             }
@@ -308,7 +308,8 @@ object QuizBuilder {
         val candidates = allWords.filter {
             it.id != word.id &&
                 it.languagePair == word.languagePair &&
-                it.id !in excludedIds
+                it.id !in excludedIds &&
+                !sameHeadword(it, word)
         }
         if (word.pos == null && word.semanticGroup == null) return candidates.shuffled()
         val sameSem = candidates.filter { it.pos == word.pos && it.semanticGroup == word.semanticGroup }.shuffled()
@@ -317,8 +318,25 @@ object QuizBuilder {
         return if (forFillInBlank) diffSem + sameSem + diffPos else sameSem + diffSem + diffPos
     }
 
+    /**
+     * Another sense of the SAME word (key = «ключ» vs key = «тональность», March vs march).
+     * Such a word is never a distractor: its translation / definition is also a correct
+     * meaning of the question word, so the quiz would have two right answers and only one
+     * would count. In PvP the pool is the whole collection, so this is reachable on purpose.
+     */
+    internal fun sameHeadword(a: Word, b: Word): Boolean =
+        a.original.trim().equals(b.original.trim(), ignoreCase = true)
+
+    /**
+     * Options are compared the way answers are checked — case-insensitively, trimmed —
+     * so «March» and «march» can't both be shown (both would be accepted as correct).
+     */
+    internal fun optionKey(text: String): String = text.trim().lowercase()
+
     internal fun fallbackTranslation(word: Word, allWords: List<Word>): StudyStep.Quiz {
-        val candidates = allWords.filter { it.id != word.id && it.languagePair == word.languagePair }.shuffled()
+        val candidates = allWords.filter {
+            it.id != word.id && it.languagePair == word.languagePair && !sameHeadword(it, word)
+        }.shuffled()
         // Dedup against the correct answer (and each other) — a synonym distractor with
         // the same translation would otherwise surface as a second visually-identical
         // correct option. Mirrors the main MULTIPLE_CHOICE_TRANSLATION path.
