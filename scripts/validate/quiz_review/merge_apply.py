@@ -91,8 +91,14 @@ def main(sid, dry):
         if f["rewritten"]:
             b = set_field(b, "example", f["example"]); b = set_field(b, "exampleNative", f["exampleNative"])
         for k in ("translation", "definition", "definitionNative"):
-            if f["fixes"].get(k):
-                b = set_field(b, k, f["fixes"][k])
+            v = f["fixes"].get(k)
+            if v:
+                if k != "translation":
+                    v = v[0].upper() + v[1:]   # definitions start with a capital
+                b = set_field(b, k, v)
+        dm = re.search(r'\bdefinition\s*=\s*"([a-z])', b)   # old data: some start lowercase
+        if dm:
+            b = b[:dm.start(1)] + dm.group(1).upper() + b[dm.end(1):]
         if f["fib"]:
             b = re.sub(r",?\s*isFillInBlankSafe\s*=\s*false", "", b)
         b = set_list(b, "fillInBlankDistractors", f["fib"], kstr)
