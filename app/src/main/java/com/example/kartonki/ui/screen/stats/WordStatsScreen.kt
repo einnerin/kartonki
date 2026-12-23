@@ -1,5 +1,7 @@
 package com.example.kartonki.ui.screen.stats
 
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -64,6 +66,10 @@ fun WordStatsScreen(
     viewModel: WordStatsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    // A new sort/rarity is a new list: start it from the top. (By default the lazy list
+    // keeps the first visible word, which after a re-sort lands you mid-list.)
+    val listState = rememberLazyListState()
+    LaunchedEffect(state.sortBy, state.rarityFilter) { listState.scrollToItem(0) }
     val s = LocalAppStrings.current
 
     Scaffold(
@@ -139,6 +145,7 @@ fun WordStatsScreen(
                 }
             } else {
                 LazyColumn(
+                    state = listState,
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {

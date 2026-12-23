@@ -38,10 +38,14 @@ class ProblemWordsListViewModel @Inject constructor(
         reload()
     }
 
+    private var loadedOnce = false
+
     /** Re-reads problem words from stats + prefs. Call after a dismiss action. */
     fun reload() {
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true) }
+            // Spinner only on the first load: a reload (after a dismiss, or on return to
+            // the screen) swapping the list for a spinner threw the player back to the top.
+            if (!loadedOnce) _uiState.update { it.copy(isLoading = true) }
             val source    = prefs.problemWordsSource.first()
             val minEnc    = prefs.problemWordsMinEncounters.first()
             val dismissed = prefs.getDismissedProblemWordIds()
@@ -50,7 +54,12 @@ class ProblemWordsListViewModel @Inject constructor(
                 source = source, languagePair = pair, minErrors = minEnc,
                 limit = 200, dismissedIds = dismissed,
             )
-            val selectedIds = words.map { it.id }.toSet()
+            // Keep the player's ticks across reloads; only words new to the list start ticked.
+            val previous = _uiState.value
+            val previousIds = previous.words.map { it.id }.toSet()
+            val selectedIds = if (!loadedOnce) words.map { it.id }.toSet()
+                else words.filter { it.id in previous.selectedIds || it.id !in previousIds }.map { it.id }.toSet()
+            loadedOnce = true
             _uiState.update {
                 it.copy(
                     isLoading = false,

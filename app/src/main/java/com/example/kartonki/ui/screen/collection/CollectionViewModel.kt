@@ -50,7 +50,9 @@ class CollectionViewModel @Inject constructor(
 
     private fun load() {
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true) }
+            // Spinner only on the first load: the on-resume refresh replacing the list with
+            // a spinner sent the player back to the top after every app switch.
+            if (allWords.isEmpty()) _uiState.update { it.copy(isLoading = true) }
             collectionRepository.ensureStarterPack()
             val languagePair = prefs.getLanguagePair()
             allWords = collectionRepository.getOwnedWords(languagePair = languagePair)
