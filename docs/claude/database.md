@@ -6,8 +6,16 @@
 - `data/db/dao/` — все DAO
 
 ## Текущая версия БД
-`version = 40` (в аннотации `@Database`). Последняя миграция `MIGRATION_39_40` добавила
-колонку `fillInBlankExclusions` (TEXT, CSV ids) — см. [`fill-in-blank-pipeline.md`](fill-in-blank-pipeline.md).
+`version = 47` (в аннотации `@Database`). Последние миграции:
+- `MIGRATION_44_45` — `progress.isMastered` (освоено в «Ошибках», без обнуления счётчиков);
+- `MIGRATION_45_46` — `words.senseNote` (серая подсказка значения: «key (в музыке)»);
+- `MIGRATION_46_47` — `progress.isKnown` («Я знаю это слово»: слово исключено из уроков набора и
+  из «Ошибок», стоит на уровне 5; снимается любой ошибкой или кнопкой «Вернуть в изучение»;
+  уровень при снятии сохраняется).
+
+Новая NOT NULL колонка в таблице, куда есть сырой `INSERT` (`ProgressDao.insertIfAbsent`), —
+обязательно дописать её в этот INSERT: на свежей установке Room не ставит DEFAULT, и
+`INSERT OR IGNORE` молча ничего не вставит (`RawInsertColumnsTest` это ловит).
 
 ## Таблицы
 `words`, `word_sets`, `word_set_membership`, `collection`, `decks`, `deck_cards`,
@@ -32,7 +40,7 @@ WordLoader автоматически восстановит `isFavorite = 1` и
        }
    }
    ```
-3. **Подними версию** в `@Database(version = 41, ...)` на следующее число.
+3. **Подними версию** в `@Database(version = N+1, ...)` на следующее число.
 4. **Зарегистрируй миграцию** в `DatabaseModule` (или где создаётся `Room.databaseBuilder`) — добавь `.addMigrations(MIGRATION_40_41)`.
 5. **Никогда не меняй уже выпущенную миграцию** — создавай новую поверх.
 6. **Параллельные агенты не могут одновременно добавлять миграции** (см. [`rules-index.md#13`](rules-index.md)) — номера строго последовательны, конфликт гарантирован.

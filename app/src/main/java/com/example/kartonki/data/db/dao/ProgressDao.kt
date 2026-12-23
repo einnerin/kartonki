@@ -58,8 +58,8 @@ interface ProgressDao {
      */
     @Query("""
         INSERT OR IGNORE INTO progress
-            (wordId, correctCount, incorrectCount, level, nextReviewAt, pvpCorrectCount, pvpIncorrectCount, isMastered)
-        VALUES (:wordId, 0, 0, 0, 0, 0, 0, 0)
+            (wordId, correctCount, incorrectCount, level, nextReviewAt, pvpCorrectCount, pvpIncorrectCount, isMastered, isKnown)
+        VALUES (:wordId, 0, 0, 0, 0, 0, 0, 0, 0)
     """)
     suspend fun insertIfAbsent(wordId: Long)
 
@@ -74,7 +74,8 @@ interface ProgressDao {
             incorrectCount = incorrectCount + :incorrectDelta,
             level          = :level,
             nextReviewAt   = :nextReviewAt,
-            isMastered     = CASE WHEN :incorrectDelta > 0 THEN 0 ELSE isMastered END
+            isMastered     = CASE WHEN :incorrectDelta > 0 THEN 0 ELSE isMastered END,
+            isKnown        = CASE WHEN :incorrectDelta > 0 THEN 0 ELSE isKnown END
         WHERE wordId = :wordId
     """)
     suspend fun applyStudyResult(wordId: Long, correctDelta: Int, incorrectDelta: Int, level: Int, nextReviewAt: Long)
@@ -86,7 +87,8 @@ interface ProgressDao {
             incorrectCount    = incorrectCount + :incorrectDelta,
             pvpCorrectCount   = pvpCorrectCount + :pvpCorrectDelta,
             pvpIncorrectCount = pvpIncorrectCount + :pvpIncorrectDelta,
-            isMastered        = CASE WHEN :incorrectDelta > 0 THEN 0 ELSE isMastered END
+            isMastered        = CASE WHEN :incorrectDelta > 0 THEN 0 ELSE isMastered END,
+            isKnown           = CASE WHEN :incorrectDelta > 0 THEN 0 ELSE isKnown END
         WHERE wordId = :wordId
     """)
     suspend fun applyPvpResult(wordId: Long, correctDelta: Int, incorrectDelta: Int, pvpCorrectDelta: Int, pvpIncorrectDelta: Int)
@@ -98,6 +100,21 @@ interface ProgressDao {
      */
     @Query("UPDATE progress SET isMastered = 1, level = :level, nextReviewAt = :nextReviewAt WHERE wordId = :wordId")
     suspend fun markMastered(wordId: Long, level: Int, nextReviewAt: Long)
+
+    /** «Я знаю это слово»: out of lessons, parked at [level] (max) so it counts as learned. */
+    @Query("UPDATE progress SET isKnown = 1, level = :level, nextReviewAt = :nextReviewAt WHERE wordId = :wordId")
+    suspend fun markKnown(wordId: Long, level: Int, nextReviewAt: Long)
+
+    /** «Вернуть в изучение»: back into lessons; level is kept (see ProgressEntity.isKnown). */
+    @Query("UPDATE progress SET isKnown = 0 WHERE wordId = :wordId")
+    suspend fun unmarkKnown(wordId: Long)
+
+    @Query("""
+        SELECT p.wordId FROM progress p
+        INNER JOIN words w ON p.wordId = w.id
+        WHERE w.setId = :setId AND p.isKnown = 1
+    """)
+    suspend fun getKnownWordIdsInSet(setId: Long): List<Long>
 
     @Query("SELECT wordId FROM progress WHERE correctCount >= 10")
     suspend fun getEarnedWordIds(): List<Long>

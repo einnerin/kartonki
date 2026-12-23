@@ -1,5 +1,9 @@
 package com.example.kartonki.ui.screen.study
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.draw.alpha
 import com.example.kartonki.ui.component.originalWithSense
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -156,7 +160,12 @@ fun WordSetDetailScreen(
                         contentPadding = PaddingValues(vertical = 4.dp),
                     ) {
                         items(uiState.words, key = { it.id }) { word ->
-                            WordListItem(word = word, onClick = { selectedWord = word })
+                            WordListItem(
+                                word = word,
+                                isKnown = word.id in uiState.knownIds,
+                                onClick = { selectedWord = word },
+                                onToggleKnown = { viewModel.toggleKnown(word.id) },
+                            )
                             HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
                         }
                     }
@@ -173,13 +182,20 @@ fun WordSetDetailScreen(
 }
 
 @Composable
-private fun WordListItem(word: Word, onClick: () -> Unit) {
+private fun WordListItem(
+    word: Word,
+    isKnown: Boolean,
+    onClick: () -> Unit,
+    onToggleKnown: () -> Unit,
+) {
     val rarityColor = Color(word.rarity.colorArgb)
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            // Known words stay listed but dimmed: they're out of the lessons.
+            .alpha(if (isKnown) 0.45f else 1f)
+            .padding(start = 16.dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -200,5 +216,19 @@ private fun WordListItem(word: Word, onClick: () -> Unit) {
             textAlign = TextAlign.End,
             modifier = Modifier.weight(1f),
         )
+        // ✓ = «Я знаю это слово»: tap to hide the word from lessons, tap again to bring it back.
+        IconButton(onClick = onToggleKnown) {
+            Text(
+                text = if (isKnown) "✓" else "○",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                color = if (isKnown) ColorKnown else MaterialTheme.colorScheme.outline,
+                modifier = Modifier.semantics {
+                    contentDescription = if (isKnown) "Вернуть в изучение" else "Я знаю это слово"
+                },
+            )
+        }
     }
 }
+
+private val ColorKnown = Color(0xFF66BB6A)

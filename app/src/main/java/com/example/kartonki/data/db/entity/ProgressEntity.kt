@@ -19,4 +19,10 @@ data class ProgressEntity(
      * becomes hard again can return to the problem list.
      */
     val isMastered: Boolean = false,
+    /**
+     * «Я знаю это слово» (DB v47): the player asked not to see this word. It is left out of
+     * set lessons (and the problem list) and parked at max level, so it counts as learned.
+     * Cleared by any wrong answer (e.g. in PvP) or by «Вернуть в изучение».
+     */
+    val isKnown: Boolean = false,
 )

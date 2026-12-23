@@ -37,7 +37,7 @@ import com.example.kartonki.data.db.entity.WordSetEntity
         PvpMatchEntity::class,
         RetainedFavoriteEntity::class,
     ],
-    version = 46,
+    version = 47,
     exportSchema = true,
 )
 @TypeConverters(WordConverters::class)
@@ -465,6 +465,13 @@ abstract class AppDatabase : RoomDatabase() {
         val MIGRATION_45_46 = object : Migration(45, 46) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE words ADD COLUMN senseNote TEXT")
+            }
+        }
+
+        /** Adds progress.isKnown — «Я знаю это слово». Default 0: nothing is known until marked. */
+        val MIGRATION_46_47 = object : Migration(46, 47) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE progress ADD COLUMN isKnown INTEGER NOT NULL DEFAULT 0")
             }
         }
 

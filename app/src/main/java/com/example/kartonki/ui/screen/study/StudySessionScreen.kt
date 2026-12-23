@@ -1,5 +1,7 @@
 package com.example.kartonki.ui.screen.study
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.TextButton
 import androidx.compose.ui.text.AnnotatedString
 import com.example.kartonki.ui.component.withSense
 import androidx.compose.foundation.BorderStroke
@@ -85,9 +87,15 @@ fun StudySessionScreen(
             when {
                 uiState.isLoading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                 uiState.isEmpty -> EmptyContent(Modifier.align(Alignment.Center), onNavigateBack)
+                uiState.allWordsKnown -> AllKnownContent(
+                    onStudyAll = { viewModel.loadSession(includeKnown = true) },
+                    onBack = onNavigateBack,
+                    modifier = Modifier.align(Alignment.Center).padding(24.dp),
+                )
                 uiState.isSessionComplete -> SessionCompleteContent(
                     correctCount = uiState.correctCount,
                     incorrectCount = uiState.incorrectCount,
+                    knownCount = uiState.knownCount,
                     onNewSession = { viewModel.loadSession() },
                     onNavigateHome = onNavigateHome,
                     modifier = Modifier.fillMaxSize().padding(24.dp),
@@ -123,6 +131,7 @@ fun StudySessionScreen(
                             answerState = uiState.answerState,
                             onOptionSelected = { viewModel.onMultipleChoiceAnswer(it) },
                             onContinue = { viewModel.onAnsweredContinue() },
+                            onKnowWord = { viewModel.onKnowWord() },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .weight(1f)
@@ -143,6 +152,8 @@ internal fun QuizContent(
     onOptionSelected: (String) -> Unit,
     onContinue: () -> Unit,
     modifier: Modifier = Modifier,
+    /** «Я знаю это слово» — set lessons only (null hides it, e.g. in problem words). */
+    onKnowWord: (() -> Unit)? = null,
 ) {
     val answered = answerState as? AnswerState.Answered
     val s = LocalAppStrings.current
@@ -251,6 +262,16 @@ internal fun QuizContent(
             Spacer(Modifier.height(12.dp))
             Button(onClick = onContinue, modifier = Modifier.fillMaxWidth()) {
                 Text(s.studyContinue)
+            }
+        } else if (onKnowWord != null) {
+            TextButton(
+                onClick = onKnowWord,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                Text(
+                    "✓  Я знаю это слово — не показывать",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }
@@ -407,6 +428,7 @@ private fun TranslationPanel(
 private fun SessionCompleteContent(
     correctCount: Int,
     incorrectCount: Int,
+    knownCount: Int,
     onNewSession: () -> Unit,
     onNavigateHome: () -> Unit,
     modifier: Modifier = Modifier,
@@ -441,6 +463,15 @@ private fun SessionCompleteContent(
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+        if (knownCount > 0) {
+            Spacer(Modifier.height(16.dp))
+            Text(
+                "Отмечено как знакомые: $knownCount — больше не попадутся в уроках этого набора",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+        }
         Spacer(Modifier.height(40.dp))
         Button(onClick = onNewSession, modifier = Modifier.fillMaxWidth()) {
             Text(s.studyNewSession)
@@ -450,6 +481,32 @@ private fun SessionCompleteContent(
         OutlinedButton(onClick = onNavigateHome, modifier = Modifier.fillMaxWidth()) {
             Text(s.studyBackHome)
         }
+    }
+}
+
+/** Every word of the set is marked «знаю». */
+@Composable
+private fun AllKnownContent(onStudyAll: () -> Unit, onBack: () -> Unit, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Text("✓", style = MaterialTheme.typography.displayMedium, color = ColorCorrect)
+        Text(
+            "Все слова этого набора отмечены как знакомые",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            "Вернуть отдельные слова в изучение можно в списке слов набора.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+        Button(onClick = onStudyAll, modifier = Modifier.fillMaxWidth()) { Text("Повторить все слова") }
+        OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Назад") }
     }
 }
 

@@ -126,4 +126,27 @@ class ProgressDaoTest {
         dao.applyStudyResult(2L, correctDelta = 1, incorrectDelta = 0, level = 1, nextReviewAt = 0L)
         assertEquals(1, dao.getLearnedLongWordCountForLang(13, "en-ru"))
     }
+
+    /** «Я знаю это слово»: marked words are found per set; a wrong answer (study or PvP) un-marks. */
+    @Test
+    fun knownWord_markedPerSet_andClearedByWrongAnswer() = runBlocking {
+        db.wordSetDao().insertSets(listOf(WordSetEntity(id = 1, name = "A", topic = "A")))
+        db.wordDao().insertAll(
+            (1L..3L).map { WordEntity(id = it, original = "w$it", translation = "с$it", rarity = "COMMON", setId = 1) }
+        )
+        val dao = db.progressDao()
+        // Marking a word with no progress row yet — as from the set's word list.
+        dao.insertIfAbsent(1L); dao.markKnown(1L, level = 5, nextReviewAt = 0L)
+        dao.insertIfAbsent(2L); dao.markKnown(2L, level = 5, nextReviewAt = 0L)
+        assertEquals(setOf(1L, 2L), dao.getKnownWordIdsInSet(1L).toSet())
+        assertEquals(5, dao.getProgress(1L)!!.level)
+
+        dao.applyPvpResult(1L, correctDelta = 0, incorrectDelta = 1, pvpCorrectDelta = 0, pvpIncorrectDelta = 1)
+        dao.applyStudyResult(2L, correctDelta = 1, incorrectDelta = 0, level = 5, nextReviewAt = 0L)
+        assertEquals("wrong PvP answer must return the word to lessons; a correct one must not",
+            setOf(2L), dao.getKnownWordIdsInSet(1L).toSet())
+
+        dao.unmarkKnown(2L)
+        assertEquals(emptySet<Long>(), dao.getKnownWordIdsInSet(1L).toSet())
+    }
 }

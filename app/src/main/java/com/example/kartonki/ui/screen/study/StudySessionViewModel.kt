@@ -37,6 +37,10 @@ data class SessionUiState(
     val correctCount: Int = 0,
     val incorrectCount: Int = 0,
     val isSessionComplete: Boolean = false,
+    /** Every word of the set is marked «знаю» — offer «Повторить все слова». */
+    val allWordsKnown: Boolean = false,
+    /** Words marked «Я знаю это слово» during this lesson (shown on the result screen). */
+    val knownCount: Int = 0,
     val answerState: AnswerState = AnswerState.Unanswered,
 ) {
     val currentStep: StudyStep? get() = steps.getOrNull(currentStepIndex)
@@ -70,20 +74,32 @@ class StudySessionViewModel @Inject constructor(
         loadSession()
     }
 
-    fun loadSession() {
+    /**
+     * @param includeKnown also study words marked «Я знаю это слово» («Повторить все слова»).
+     * By default they are left out, so the lesson is shorter than the set.
+     */
+    fun loadSession(includeKnown: Boolean = false) {
         viewModelScope.launch {
             _uiState.update {
                 it.copy(
                     isLoading = true,
                     isSessionComplete = false,
+                    allWordsKnown = false,
                     correctCount = 0,
                     incorrectCount = 0,
+                    knownCount = 0,
                     answerState = AnswerState.Unanswered,
                 )
             }
-            val words = wordSetRepository.getWordsInSet(setId)
-            if (words.isEmpty()) {
+            val setWords = wordSetRepository.getWordsInSet(setId)
+            if (setWords.isEmpty()) {
                 _uiState.update { it.copy(isLoading = false, isEmpty = true) }
+                return@launch
+            }
+            val known = if (includeKnown) emptySet() else progressRepository.getKnownWordIdsInSet(setId)
+            val words = setWords.filter { it.id !in known }
+            if (words.isEmpty()) {
+                _uiState.update { it.copy(isLoading = false, allWordsKnown = true) }
                 return@launch
             }
             // Fetch semantically-related words from other sets for use as distractors.
@@ -122,6 +138,25 @@ class StudySessionViewModel @Inject constructor(
         recordAnswer(step, isCorrect, selected)
     }
 
+    /**
+     * «Я знаю это слово»: no answer is recorded — the word leaves this lesson (all its
+     * remaining steps) and future lessons of the set, and counts as learned.
+     */
+    fun onKnowWord() {
+        val state = _uiState.value
+        val step = state.currentStep as? StudyStep.Quiz ?: return
+        if (state.answerState != AnswerState.Unanswered) return
+        val wordId = step.word.id
+        viewModelScope.launch { progressRepository.markKnown(wordId) }
+        // Keep steps up to the current one, drop this word's later steps; then advance as usual.
+        val idx = state.currentStepIndex
+        val steps = state.steps.filterIndexed { i, s ->
+            i <= idx || (s as? StudyStep.Quiz)?.word?.id != wordId
+        }
+        _uiState.update { it.copy(steps = steps, knownCount = it.knownCount + 1) }
+        advanceStep()
+    }
+
     fun onAnsweredContinue() {
         _uiState.update { it.copy(answerState = AnswerState.Unanswered) }
         advanceStep()
@@ -156,9 +191,13 @@ class StudySessionViewModel @Inject constructor(
             val correctCount = _uiState.value.correctCount
             val totalSteps = _uiState.value.steps.size
             _uiState.update { it.copy(isSessionComplete = true) }
-            viewModelScope.launch {
-                achievementRepository.recordStudyDay(incorrectCount)
-                packRepository.onActivityCompleted()
+            // A lesson where every word was skipped with «знаю» is not an activity: no study
+            // day, no token progress — otherwise 25 taps would farm packs.
+            if (correctCount + incorrectCount > 0) {
+                viewModelScope.launch {
+                    achievementRepository.recordStudyDay(incorrectCount)
+                    packRepository.onActivityCompleted()
+                }
             }
             if (!sessionFinishedLogged) {
                 sessionFinishedLogged = true

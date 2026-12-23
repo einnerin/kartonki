@@ -22,6 +22,8 @@ data class WordSetDetailUiState(
     val setDescription: String = "",
     val words: List<Word> = emptyList(),
     val introducedWords: Int = 0,
+    /** Words marked «Я знаю это слово» — left out of this set's lessons. */
+    val knownIds: Set<Long> = emptySet(),
 )
 
 @HiltViewModel
@@ -53,6 +55,7 @@ class WordSetDetailViewModel @Inject constructor(
             val introduced = countLearned(progress)
             _uiState.update {
                 it.copy(
+                    knownIds = progress.filter { p -> p.isKnown }.map { p -> p.wordId }.toSet(),
                     isLoading = false,
                     setName = set?.name ?: "",
                     setDescription = set?.description ?: "",
@@ -93,7 +96,23 @@ class WordSetDetailViewModel @Inject constructor(
         viewModelScope.launch {
             val progress = progressRepository.getProgressForSet(setId)
             val introduced = countLearned(progress)
-            _uiState.update { it.copy(introducedWords = introduced) }
+            _uiState.update {
+                it.copy(
+                    introducedWords = introduced,
+                    knownIds = progress.filter { p -> p.isKnown }.map { p -> p.wordId }.toSet(),
+                )
+            }
+        }
+    }
+
+    /** «Я знаю это слово» ⇄ «Вернуть в изучение» from the set's word list. */
+    fun toggleKnown(wordId: Long) {
+        val known = wordId in _uiState.value.knownIds
+        // Optimistic: flip the mark at once, then persist and re-read the counters.
+        _uiState.update { it.copy(knownIds = if (known) it.knownIds - wordId else it.knownIds + wordId) }
+        viewModelScope.launch {
+            if (known) progressRepository.unmarkKnown(wordId) else progressRepository.markKnown(wordId)
+            refreshProgress()
         }
     }
 

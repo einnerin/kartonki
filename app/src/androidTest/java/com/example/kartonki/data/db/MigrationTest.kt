@@ -161,4 +161,22 @@ class MigrationTest {
             }
         }
     }
+
+    @Test
+    fun migrate46to47_addsIsKnownDefaultFalseAndKeepsProgress() {
+        helper.createDatabase(TEST_DB, 46).use { db ->
+            db.execSQL(
+                "INSERT INTO progress(wordId, correctCount, incorrectCount, level, " +
+                "nextReviewAt, pvpCorrectCount, pvpIncorrectCount, isMastered) " +
+                "VALUES(7, 4, 1, 3, 0, 0, 0, 0)"
+            )
+        }
+        helper.runMigrationsAndValidate(TEST_DB, 47, true, AppDatabase.MIGRATION_46_47).use { db ->
+            db.query("SELECT isKnown, level FROM progress WHERE wordId=7").use { c ->
+                assertTrue(c.moveToNext())
+                assertEquals("isKnown must default to 0 for existing rows", 0, c.getInt(0))
+                assertEquals("level must be preserved", 3, c.getInt(1))
+            }
+        }
+    }
 }
