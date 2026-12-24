@@ -74,7 +74,8 @@ WordEntity(
 
 ### Необязательные runtime-поля для FILL_IN_BLANK
 
-- **`fillInBlankExclusions: List<Long>`** — id слов того же набора, которые подходят в пропуск `example` этого слова (ложные друзья по блоку FILL_IN_BLANK). При создании набора оставлять пустым — заполняется pipeline-ом после фиксации набора. См. [`docs/claude/fill-in-blank-pipeline.md`](fill-in-blank-pipeline.md).
+- **`fillInBlankDistractors`** (15 вариантов для вставки) и **`quizConflicts`** (пары набора с двумя верными ответами) — обязательны в новых наборах, см. [`quiz-review-pipeline.md`](quiz-review-pipeline.md).
+- **`fillInBlankExclusions: List<Long>`** (устарело, в новых наборах не заполнять) — id слов того же набора, которые подходят в пропуск `example` этого слова (ложные друзья по блоку FILL_IN_BLANK). При создании набора оставлять пустым — заполняется pipeline-ом после фиксации набора. См. [`docs/claude/fill-in-blank-pipeline.md`](fill-in-blank-pipeline.md).
 - **`isFillInBlankSafe: Boolean = true`** — ставить `false` только для **form mismatch** (original не совпадает с формой в example — «egg» vs «eggs») или **объективно generic example** («I saw a ___»). Обычную ambiguity (apartment/cottage для house) теперь ловят `fillInBlankExclusions`, помечать такие слова unsafe больше не надо.
 
 - **Translation**: одно значение `"врач"`; разные значения через ` / ` (максимум 2): `"справедливость / правосудие"`; синонимы через `, ` (одно понятие): `"скачивание, загрузка"`.
@@ -88,7 +89,7 @@ WordEntity(
 
 - **Внутри набора**: запрещены и `original`, и `translation`.
 - **Внутри темы** (разные наборы одной темы, одного языка): `original` не должен повторяться.
-- **Между темами** (одно слово в разных темах одного языка): разрешено.
+- **Между темами** (одно слово в разных темах одного языка): разрешено; в одном значении редкость одна и та же (единый список).
 
 ## Однокоренные слова — не в одном наборе
 

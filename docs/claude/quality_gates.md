@@ -12,7 +12,7 @@
 |---|---------|------------|-----------|-------------------|
 | 1 | **Стандарты качества** | Фиксируют правила: живой стиль, лимиты длин, опасные близнецы | `docs/claude/quality_standards_*.md` | Читаются людьми и агентами перед работой |
 | 2 | **Skills читают стандарты** | `/add-words` шаг 0: чтение 3 стандартов обязательно | `.claude/skills/add-words/SKILL.md` | При запуске skill'а |
-| 3 | **Валидационные скрипты** | 19 hard-блок + 2 advisory (group_sizes, no_cognates) = 21 в `validate_all.sh` + scan-only audit | `scripts/validate/` | По запросу (ручной/CI/hook) |
+| 3 | **Валидационные скрипты** | 24 проверки в `validate_all.sh` (2 advisory: group_sizes, no_cognates), из них 4 строгие — см. ниже + scan-only audit | `scripts/validate/` | По запросу (ручной/CI/hook) |
 | 4 | **Skill+агенты обязаны валидацию** | Блокирующее правило: `validate_all.sh` до возврата 0 | SKILL.md шаг 7, text-author/metadata-filler | Перед возвратом отчёта агентом |
 | 5 | **Pre-commit hook** | Локальная защита: `.py` в корне, worktrees, submodule, WordData-валидация, bump `WordDataVersion.CURRENT` при любом изменении данных | `.githooks/pre-commit` | Перед каждым `git commit` |
 | 6 | **CI — blocking PR workflow** | Валидация только изменённых setIds. Красный = блокирует мерж | `.github/workflows/validate-words-pr.yml` | На push/PR к main при изменении WordData |
@@ -32,7 +32,7 @@ bash scripts/install-hooks.sh
 ```bash
 bash scripts/validate/validate_all.sh 262
 ```
-Прогоняет все 20 валидаторов. Exit 0 = всё хорошо, exit 1 = есть блокирующие нарушения.
+Прогоняет все валидаторы. Exit 0 = всё хорошо, exit 1 = есть блокирующие нарушения.
 
 **Вся база:**
 ```bash
@@ -93,3 +93,16 @@ bash scripts/validate/tests/run_tests.sh
 - [Стандарт метаданных](quality_standards_metadata.md)
 - [План полировки + техдолг](polishing_plan.md)
 - [Skill /add-words](../../.claude/skills/add-words/SKILL.md)
+
+## Строгие проверки новых наборов (2026-12-25)
+
+Действуют для всех английских наборов, которых **нет** в `scripts/validate/rarity/legacy_sets.txt`, то есть для любого нового набора автоматически.
+
+| Проверка | Что не пропускает |
+|---|---|
+| `validate_rarity_registry` | редкость не из единого списка; неоценённое слово или значение; пара редкостей не для этого `level` |
+| `validate_simple_definitions` | простое слово объяснено трудными |
+| `validate_american_english` | британские формы в словах, определениях, примерах и вариантах |
+| `validate_quiz_reviewed` | набор без аудитора и слепого судьи или изменённый после них |
+
+Список старых наборов только сокращается (`check_legacy_shrinks.py` в pre-commit); убранный из него набор обязан пройти строгие проверки в том же коммите. Тесты: `python scripts/validate/tests/test_strict_gate.py`.

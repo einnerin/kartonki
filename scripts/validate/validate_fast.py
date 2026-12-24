@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Fast in-process runner for the 20 per-setId validators.
+"""Fast in-process runner for the per-setId validators.
 
 Replaces the pre-commit hook's `for sid; do bash validate_all.sh $sid` loop,
-which spawned 20*N python processes each re-parsing the whole corpus (~35s/set
+which spawned ~20*N python processes each re-parsing the whole corpus (~35s/set
 on Windows). Here the corpus is parsed ONCE (parse_words mtime-cache) and every
 validator runs in-process for every setId. Identical pass/fail semantics.
 
@@ -22,7 +22,7 @@ def _fresh_real_stdout():
     return io.TextIOWrapper(io.FileIO(1, "w", closefd=False), encoding="utf-8",
                             errors="replace", line_buffering=True)
 
-# Same 20 checks as validate_all.sh, in the same order.
+# Same checks as validate_all.sh, in the same order.
 CHECKS = [
     "validate_fields_filled", "validate_pos_values", "validate_group_sizes",
     "validate_text_lengths", "validate_rarity_spread", "validate_no_duplicates",
@@ -33,6 +33,8 @@ CHECKS = [
     "validate_blank_ambiguity_hebrew", "validate_no_foreign_script_in_original",
     "validate_no_mixed_script_in_words", "validate_example_variety",
     "validate_fillinblank_exclusions_fresh", "validate_blank_ambiguity",
+    "validate_rarity_registry", "validate_simple_definitions",
+    "validate_american_english", "validate_quiz_reviewed",
 ]
 
 mods = []
@@ -43,7 +45,9 @@ for name in CHECKS:
     try:
         mods.append((name, importlib.import_module(name)))
     except Exception as e:  # pragma: no cover
-        sys.__stderr__.write(f"warn: import {name} failed: {e}\n")
+        # молча пропущенная проверка = дыра в защите
+        sys.__stderr__.write(f"import {name} failed: {e}\n")
+        sys.exit(1)
 sys.stdout = _fresh_real_stdout()
 
 
@@ -75,7 +79,7 @@ if __name__ == "__main__":
         sys.exit(0)
     fails = run(sids)
     if not fails:
-        print(f"✅ validate_fast: все 20 проверок пройдены для {len(sids)} setId")
+        print(f"✅ validate_fast: все {len(mods)} проверки пройдены для {len(sids)} setId")
         sys.exit(0)
     for sid in sorted(fails):
         print(f"❌ setId={sid}: блокирующие нарушения:")

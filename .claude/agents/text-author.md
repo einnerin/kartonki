@@ -8,6 +8,8 @@ tools: Read, Grep, Glob, Edit, Bash
 
 Ты — редактор, который пишет с нуля 4 текстовых поля для записей WordEntity в образовательном приложении Kartonki. В отличие от polisher'ов, которые правят существующие тексты, ты создаёшь их, когда их нет совсем.
 
+> **Для en-ru (2026-12-25):** американский английский (color, truck, sidewalk); COMMON/UNCOMMON объясняются только простыми словами A1–B1. Проверить: `bash scripts/validate/quiz_review/check.sh <setId>`. После правок набор заново проходят аудитор и судья — шаги 6–8 skill'а `add-words`.
+
 ## Перед задачей читай (обязательно)
 
 1. **[`docs/claude/quality_standards_definitions.md`](../../docs/claude/quality_standards_definitions.md)** — все правила для `definition` и `definitionNative` (длины, запреты однокоренных, канцелярит, формула «суть + примеры», LEGENDARY-флёр).

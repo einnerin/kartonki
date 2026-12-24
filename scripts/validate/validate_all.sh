@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Aggregated validator: runs all 20 checks on a given setId.
+# Aggregated validator: runs all checks on a given setId.
 # Exit 0 only if all checks pass (warnings OK). Exit 1 if any blocks.
 set -u
 cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
@@ -32,6 +32,10 @@ CHECKS=(
   "validate_example_variety.sh"
   "validate_fillinblank_exclusions_fresh.sh"
   "validate_blank_ambiguity.sh"
+  "validate_rarity_registry.sh"
+  "validate_simple_definitions.sh"
+  "validate_american_english.sh"
+  "validate_quiz_reviewed.sh"
 )
 
 FAIL=0
@@ -51,7 +55,7 @@ done
 echo ""
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 if [ $FAIL -eq 0 ]; then
-  echo "✅ setId=$SETID: все 20 проверок пройдены"
+  echo "✅ setId=$SETID: все ${#CHECKS[@]} проверки пройдены"
 else
   echo "❌ setId=$SETID: есть блокирующие нарушения (см. выше)"
 fi

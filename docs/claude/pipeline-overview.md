@@ -33,7 +33,7 @@
 
 ### Skill `/add-words`
 
-Один skill для нового сета — 8 шагов end-to-end: стандарты → ID → text-author → metadata-filler → FILL_IN_BLANK pipeline → валидация → bump версии → commit. См. `.claude/skills/add-words/SKILL.md`.
+Один skill для нового сета — 8 шагов end-to-end: слова → слепая оценка редкости → тексты → аудитор → слепой судья → валидация → bump версии → commit. См. `.claude/skills/add-words/SKILL.md`.
 
 ### Валидаторы
 
@@ -46,7 +46,7 @@
 | Scan-only (не блокирует) | `validate_original_in_examplenative` — exampleNative якорится к слову | Ручной батч-аудит |
 | Full-base audit | Прогон всех valid_all.sh по всем setIds | `bash scripts/validate/audit_all_files.sh` (~15 мин) |
 
-**20 валидаторов внутри validate_all.sh** (18 hard-блок + 2 advisory: `validate_group_sizes`, `validate_no_cognates`) перечислены в самом скрипте. Регрессия валидаторов через fixture: `scripts/validate/tests/run_tests.sh` (36 проверок).
+**24 валидатора внутри validate_all.sh** (2 advisory: `validate_group_sizes`, `validate_no_cognates`; 4 строгих для новых наборов — [`quality_gates.md`](quality_gates.md)) перечислены в самом скрипте. Регрессия валидаторов через fixture: `scripts/validate/tests/run_tests.sh` (36 проверок).
 
 ### Защита — 7 уровней
 
@@ -141,7 +141,7 @@ git commit → pre-commit hook → push
 | Preset PvP колоды | [`preset-decks.md`](preset-decks.md) |
 | Новый язык (fr-ru, ar-ru) | [`new-language.md`](new-language.md) |
 | Запустить один валидатор | `bash scripts/validate/validate_<name>.sh <setId>` |
-| Запустить все 20 проверок | `bash scripts/validate/validate_all.sh <setId>` |
+| Запустить все проверки | `bash scripts/validate/validate_all.sh <setId>` |
 | Полный аудит базы | `bash scripts/validate/audit_all_files.sh` (~15 мин) |
 | Структура файла данных | `app/src/main/java/com/example/kartonki/data/WordData*.kt` |
 

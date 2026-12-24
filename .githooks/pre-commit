@@ -115,6 +115,20 @@ $([ "$STAGED_COUNT" -gt 30 ] && echo "    ... и ещё $((STAGED_COUNT - 30))")
     LARGE_COMMIT_OK=1 git commit -m \"...\"")
 fi
 
+# 1e. Список старых (не доведённых) наборов только сокращается — иначе строгие
+# проверки новых наборов можно обойти одной строкой.
+if echo "$STAGED" | grep -qE '^scripts/validate/rarity/legacy_sets\.txt$'; then
+  if ! LEGACY_OUT=$(python scripts/validate/check_legacy_shrinks.py 2>&1); then
+    ERRORS+=("$LEGACY_OUT")
+  fi
+  # набор, убранный из списка, обязан проходить строгие проверки уже в этом коммите
+  GRADUATED=$(git diff --cached --unified=0 -- scripts/validate/rarity/legacy_sets.txt | grep -oE '^-[0-9]+' | tr -d '-' || true)
+  if [ -n "$GRADUATED" ] && ! python scripts/validate/validate_fast.py $GRADUATED > /tmp/kartonki-grad.log 2>&1; then
+    ERRORS+=("Наборы убраны из legacy_sets.txt, но не проходят строгие проверки:
+$(grep -E '❌|▸' /tmp/kartonki-grad.log | head -20 | sed 's/^/    /')")
+  fi
+fi
+
 # ── 2. WordData validation ───────────────────────────────────────────────────
 
 CHANGED_WORDDATA=$(echo "$STAGED" | grep -E '^app/src/main/java/com/example/kartonki/data/WordData.*\.kt$' || true)
@@ -171,7 +185,7 @@ $(tail -40 /tmp/kartonki-global.log | sed 's/^/    /')
     if [ -n "$ALL_SETIDS" ]; then
       SETID_COUNT=$(echo "$ALL_SETIDS" | wc -l)
       echo -e "    Валидация ${SETID_COUNT} реально изменённых setIds (validate_fast, in-process)"
-      # validate_fast.py = те же 20 проверок что validate_all.sh, но в ОДНОМ
+      # validate_fast.py = те же проверки что validate_all.sh, но в ОДНОМ
       # процессе с разовым парсингом корпуса. На Windows ~40x быстрее цикла bash
       # (раньше ~35с/сет → 2ч на 200 сетов). Семантика pass/fail идентична.
       if ! python scripts/validate/validate_fast.py $ALL_SETIDS > /tmp/kartonki-fast.log 2>&1; then

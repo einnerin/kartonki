@@ -59,7 +59,8 @@
 | Переработка he-ru наборов (⏸ на паузе, см. выше) | [`docs/claude/he-ru-restructure-plan.md`](docs/claude/he-ru-restructure-plan.md) |
 | **FILL_IN_BLANK exclusions (активная задача)** | [`docs/claude/fill-in-blank-pipeline.md`](docs/claude/fill-in-blank-pipeline.md) — защита квиза от неоднозначных дистракторов, pipeline LLM + safety net |
 | **Рефакторинг существующих наборов** | [`docs/claude/rework-plan.md`](docs/claude/rework-plan.md) — там прогресс старых задач |
-| Добавить / изменить набор слов | [`docs/claude/word-sets.md`](docs/claude/word-sets.md) |
+| **Добавить / изменить набор слов** | skill [`add-words`](.claude/skills/add-words/SKILL.md) — порядок целиком; правила — [`docs/claude/word-sets.md`](docs/claude/word-sets.md) |
+| Редкость слов | [`scripts/validate/rarity/README.md`](scripts/validate/rarity/README.md) — единый список, оценка новых слов |
 | Качество `definition`/`definitionNative` | [`docs/claude/quality_standards_definitions.md`](docs/claude/quality_standards_definitions.md) |
 | Качество `example`/`exampleNative` | [`docs/claude/quality_standards_examples.md`](docs/claude/quality_standards_examples.md) |
 | Качество `pos`/`semanticGroup` | [`docs/claude/quality_standards_metadata.md`](docs/claude/quality_standards_metadata.md) |
@@ -77,7 +78,7 @@
 Живут в `scripts/validate/`. Pre-commit хук запускает их автоматически для staged setId'ов. Можно дёрнуть вручную до коммита:
 
 ```bash
-# Полный набор из 20 проверок для одного setId
+# Полный набор проверок для одного setId
 bash scripts/validate/validate_all.sh 9
 
 # Агрегированная проверка всей базы (ID-коллизии, дубли тем, разброс редкости и т.д.)
@@ -86,7 +87,11 @@ python scripts/validate/find_real_dupes.py
 # Preset PvP колоды (DeckSeed) — orphans / wrong rarity / level-limit overflow
 python scripts/validate/validate_preset_decks.py
 
-# FILL_IN_BLANK pipeline для одного сета
+# Все механические проверки набора / завершение (отметка, сборка, коммит, push)
+bash scripts/validate/quiz_review/check.sh 473
+bash scripts/validate/quiz_review/finish.sh "473" "тема коммита"
+
+# Старый FILL_IN_BLANK pipeline (только для ещё не доведённых наборов)
 python scripts/validate/fill_in_blank_prompt.py --set-id 9          # генерит промпт для LLM
 python scripts/validate/generate_fill_in_blank_exclusions.py \
     --set-id 9 --llm-output out.json --apply                        # применяет exclusions + bump версии
@@ -116,7 +121,7 @@ python scripts/validate/generate_fill_in_blank_exclusions.py \
 5. **Валидаторы прошли.** Если не уверен — `bash scripts/validate/validate_all.sh <setId>` до коммита.
 6. **Коммит-сообщение на русском** + строка:
    ```
-   Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
    ```
 7. **`git push origin main`** — публикуй сразу, не копи локальные коммиты.
 
