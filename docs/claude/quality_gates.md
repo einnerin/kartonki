@@ -12,7 +12,7 @@
 |---|---------|------------|-----------|-------------------|
 | 1 | **Стандарты качества** | Фиксируют правила: живой стиль, лимиты длин, опасные близнецы | `docs/claude/quality_standards_*.md` | Читаются людьми и агентами перед работой |
 | 2 | **Skills читают стандарты** | `/add-words` шаг 0: чтение 3 стандартов обязательно | `.claude/skills/add-words/SKILL.md` | При запуске skill'а |
-| 3 | **Валидационные скрипты** | 25 проверок в `validate_all.sh` (2 advisory: group_sizes, no_cognates), из них 5 строгих — см. ниже + scan-only audit | `scripts/validate/` | По запросу (ручной/CI/hook) |
+| 3 | **Валидационные скрипты** | 26 проверок в `validate_all.sh` (2 advisory: group_sizes, no_cognates), из них 6 строгих — см. ниже + scan-only audit | `scripts/validate/` | По запросу (ручной/CI/hook) |
 | 4 | **Skill+агенты обязаны валидацию** | Блокирующее правило: `validate_all.sh` до возврата 0 | SKILL.md шаг 7, text-author/metadata-filler | Перед возвратом отчёта агентом |
 | 5 | **Pre-commit hook** | Локальная защита: `.py` в корне, worktrees, submodule, WordData-валидация, bump `WordDataVersion.CURRENT` при любом изменении данных | `.githooks/pre-commit` | Перед каждым `git commit` |
 | 6 | **CI — blocking PR workflow** | Валидация только изменённых setIds. Красный = блокирует мерж | `.github/workflows/validate-words-pr.yml` | На push/PR к main при изменении WordData |
@@ -104,6 +104,7 @@ bash scripts/validate/tests/run_tests.sh
 | `validate_simple_definitions` | простое слово объяснено трудными |
 | `validate_american_english` | британские формы в словах, определениях, примерах и вариантах |
 | `validate_ipa` | транскрипция не нашего стиля, без ударения или с неамериканским произношением (словарь CMU; исключения — `ipa/exceptions.tsv`) |
+| `validate_option_difficulty` | у EPIC/LEGENDARY меньше 2/3 вариантов для вставки сопоставимы по трудности: ответ угадывается методом исключения |
 | `validate_quiz_reviewed` | набор без аудитора и слепого судьи или изменённый после них |
 
 Список старых наборов только сокращается (`check_legacy_shrinks.py` в pre-commit); убранный из него набор обязан пройти строгие проверки в том же коммите. Тесты: `python scripts/validate/tests/test_strict_gate.py`.
