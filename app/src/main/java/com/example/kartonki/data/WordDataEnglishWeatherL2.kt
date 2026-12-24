@@ -32,7 +32,7 @@ object WordDataEnglishWeatherL2 {
         // ╚══════════════════════════════════════════════════════════════════╝
 
         WordEntity(id = 37601, setId = 376, languagePair = "en-ru", rarity = "RARE",
-            original = "gloomy", transliteration = "[ˈɡluːmi]", translation = "мрачный, пасмурный",
+            original = "gloomy", transliteration = "[ˈglumi]", translation = "мрачный, пасмурный",
             definition = "Dark and a bit sad — like a sky covered with thick gray clouds.",
             definitionNative = "Тёмный и немного унылый — как небо, затянутое плотными серыми тучами.",
             example = "On dark, gloomy days without any sun, we keep the lights on.",
@@ -205,7 +205,7 @@ object WordDataEnglishWeatherL2 {
             quizConflicts = listOf(37607L, 37608L, 37610L, 37617L)),
 
         WordEntity(id = 37619, setId = 376, languagePair = "en-ru", rarity = "RARE",
-            original = "whirlwind", transliteration = "[ˈwɜːrlˌwɪnd]", translation = "вихрь",
+            original = "whirlwind", transliteration = "[ˈwɜrlˌwɪnd]", translation = "вихрь",
             definition = "A spinning column of air that sweeps up dust, leaves and small things.",
             definitionNative = "Вращающийся столб воздуха — поднимает пыль, листья и мелкие предметы.",
             example = "A small whirlwind spun round and round, lifting dry leaves off the ground.",

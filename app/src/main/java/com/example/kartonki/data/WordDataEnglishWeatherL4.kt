@@ -52,7 +52,7 @@ object WordDataEnglishWeatherL4 {
             quizConflicts = listOf(37801L, 37803L, 37804L)),
 
         WordEntity(id = 37803, setId = 378, languagePair = "en-ru", rarity = "EPIC",
-            original = "thermosphere", transliteration = "[ˈθɜːrməˌsfɪr]", translation = "термосфера",
+            original = "thermosphere", transliteration = "[ˈθɜrməˌsfɪr]", translation = "термосфера",
             definition = "A very hot upper layer where the sun heats thin gas to over a thousand degrees.",
             definitionNative = "Очень горячий верхний слой, где солнце нагревает разреженный газ более чем до тысячи градусов.",
             example = "The International Space Station orbits far above the stratosphere, in the hot, thin thermosphere.",
@@ -93,7 +93,7 @@ object WordDataEnglishWeatherL4 {
             quizConflicts = listOf(37807L, 37809L)),
 
         WordEntity(id = 37807, setId = 378, languagePair = "en-ru", rarity = "EPIC",
-            original = "balmy", transliteration = "[ˈbɑːmi]", translation = "мягкий и тёплый (о погоде)",
+            original = "balmy", transliteration = "[ˈbɑmi]", translation = "мягкий и тёплый (о погоде)",
             definition = "Pleasantly warm and gentle — like a soft summer evening by the sea.",
             definitionNative = "Приятный и ласковый — как летний вечер у моря.",
             example = "The warm, balmy evening was perfect for dinner on the terrace.",
@@ -133,7 +133,7 @@ object WordDataEnglishWeatherL4 {
             quizConflicts = listOf(37807L, 37808L)),
 
         WordEntity(id = 37811, setId = 378, languagePair = "en-ru", rarity = "EPIC",
-            original = "supercell", transliteration = "[ˈsuːpərˌsɛl]", translation = "суперъячейка",
+            original = "supercell", transliteration = "[ˈsupərˌsɛl]", translation = "суперъячейка",
             definition = "A long-lived rotating thunderstorm that can spin off the worst tornadoes.",
             definitionNative = "Долгоживущая вращающаяся гроза — порождает самые страшные торнадо.",
             example = "The supercell rotated for hours and produced three destructive tornadoes.",
@@ -200,7 +200,7 @@ object WordDataEnglishWeatherL4 {
         WordEntity(
             id = 37818, setId = 378, languagePair = "en-ru", rarity = "EPIC",
             pos = "noun", semanticGroup = "weather_l4_precipitation",
-            original = "slush", transliteration = "[sləʃ]", translation = "слякоть",
+            original = "slush", transliteration = "[slʌʃ]", translation = "слякоть",
             definition = "Partially melted snow or ice, often mixed with mud or water.",
             example = "The snow melted, and our boots got wet in the dirty gray slush.",
             exampleNative = "Снег растаял, и наши ботинки промокли в грязной серой slush.", definitionNative = "Частично подтаявший снег или лёд, обычно смешанный с грязью.",
@@ -210,7 +210,7 @@ object WordDataEnglishWeatherL4 {
         WordEntity(
             id = 37819, setId = 378, languagePair = "en-ru", rarity = "EPIC",
             pos = "noun", semanticGroup = "weather_l4_precipitation",
-            original = "flurry", transliteration = "[ˈfləri]", translation = "лёгкий снегопад / снежный вихрь",
+            original = "flurry", transliteration = "[ˈflɜri]", translation = "лёгкий снегопад / снежный вихрь",
             definition = "A short, light fall of snow blown about by the wind.",
             example = "A brief flurry of snow whitened the rooftops, then the sky cleared.",
             exampleNative = "Недолгий flurry выбелил крыши, а потом небо прояснилось.", definitionNative = "Недолгая круговерть белых хлопьев, которая быстро заканчивается.", fillInBlankExclusions = listOf(37820L),
@@ -220,7 +220,7 @@ object WordDataEnglishWeatherL4 {
         WordEntity(
             id = 37820, setId = 378, languagePair = "en-ru", rarity = "EPIC",
             pos = "noun", semanticGroup = "weather_l4_wind_light",
-            original = "gust", transliteration = "[gəst]", translation = "порыв ветра",
+            original = "gust", transliteration = "[gʌst]", translation = "порыв ветра",
             definition = "A sudden strong rush of wind that lasts only a short time.",
             example = "A strong gust of wind blew his hat into the river.",
             exampleNative = "Сильный gust ветра сдул его шляпу в реку.", definitionNative = "Внезапный резкий напор воздуха, который стихает через несколько секунд.",
@@ -230,7 +230,7 @@ object WordDataEnglishWeatherL4 {
         WordEntity(
             id = 37821, setId = 378, languagePair = "en-ru", rarity = "EPIC",
             pos = "noun", semanticGroup = "weather_l4_wind_light",
-            original = "lull", transliteration = "[ləl]", translation = "затишье",
+            original = "lull", transliteration = "[lʌl]", translation = "затишье",
             definition = "A temporary pause in wind, rain, or activity.",
             example = "There was a lull in the storm, and for a few minutes everything went quiet.",
             exampleNative = "Во время бури наступило lull, и на несколько минут всё стихло.", definitionNative = "Короткая передышка, когда ветер, дождь или суета ненадолго стихают.",

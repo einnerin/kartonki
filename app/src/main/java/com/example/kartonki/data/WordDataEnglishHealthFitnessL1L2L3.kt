@@ -154,7 +154,7 @@ object WordDataEnglishHealthFitnessL1L2L3 {
             pos = "noun", semanticGroup = "health_body", fillInBlankExclusions = listOf(34506L, 34507L, 34508L, 34510L),
             fillInBlankDistractors = listOf("step", "walk", "nap", "rest", "break", "pill", "heartbeat", "muscle", "shower", "seat", "photo", "test", "ride", "turn", "lesson", "note")),
 
-        WordEntity(id = 34510, setId = 345, languagePair = "en-ru", rarity = "COMMON",
+        WordEntity(id = 34510, setId = 345, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "weight", transliteration = "[weɪt]", translation = "вес",
             definition = "How heavy a person or thing is, often given in kilos.",
             definitionNative = "Насколько тяжёл человек или предмет — обычно это указывают в килограммах.",

@@ -55,7 +55,7 @@ object WordDataEnglishPoliticsL1 {
             fillInBlankDistractors = listOf("village", "castle", "palace", "street", "market", "bridge", "tower", "school", "house", "garden", "farm", "shop", "kitchen", "park", "hotel", "church", "forest"),
             quizConflicts = listOf(33019L, 33004L, 33020L)),
 
-        WordEntity(id = 33002, setId = 330, languagePair = "en-ru", rarity = "COMMON",
+        WordEntity(id = 33002, setId = 330, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "capital", transliteration = "[ˈkæpɪtəl]", translation = "столица",
             definition = "The main city of a land — where the leaders and parliament sit.",
             definitionNative = "Главный город страны — здесь работают правительство и парламент.",

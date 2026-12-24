@@ -45,7 +45,7 @@ object WordDataEnglishWeatherL5 {
 
         WordEntity(id = 37902, setId = 379, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "khamsin",
-            transliteration = "[xæmˈsiːn]",
+            transliteration = "[xæmˈsin]",
             translation = "хамсин (жаркий сухой ветер Северной Африки)",
             definition = "A hot dry desert wind that covers Egypt in sand and dust for days in spring.",
             definitionNative = "Знойный поток пыли и песка из пустыни, что весной накрывает Египет на несколько дней.",
@@ -93,7 +93,7 @@ object WordDataEnglishWeatherL5 {
 
         WordEntity(id = 37906, setId = 379, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "brumal",
-            transliteration = "[ˈbruːməl]",
+            transliteration = "[ˈbruməl]",
             translation = "зимний (поэтич./арх.)",
             definition = "Belonging to the coldest, darkest time of the year — a literary word.",
             definitionNative = "Относящийся к холодному тёмному времени года — книжное слово об этой поре.",
@@ -164,7 +164,7 @@ object WordDataEnglishWeatherL5 {
 
         WordEntity(id = 37912, setId = 379, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "gloaming",
-            transliteration = "[ˈɡloʊmɪŋ]",
+            transliteration = "[ˈgloʊmɪŋ]",
             translation = "сумерки (поэт.)",
             definition = "The soft hour after sunset when colors fade — a poetic word for early dusk.",
             definitionNative = "Тихий час после заката, когда краски тают, — старинное слово об этой поре.",
@@ -188,7 +188,7 @@ object WordDataEnglishWeatherL5 {
 
         WordEntity(id = 37914, setId = 379, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "empyrean",
-            transliteration = "[ˌɛmpɪˈriːən]",
+            transliteration = "[ˌɛmpɪˈriən]",
             translation = "эмпирей, горние небеса (поэт.)",
             definition = "The highest reaches of the sky — a literary word for the heavens above the clouds.",
             definitionNative = "Самая верхняя, светлая высь над облаками — обитель богов у старинных авторов.",
@@ -281,7 +281,7 @@ object WordDataEnglishWeatherL5 {
 
         WordEntity(id = 37922, setId = 379, languagePair = "en-ru", rarity = "EPIC",
             original = "gossamer",
-            transliteration = "[ˈɡɑsəmər]",
+            transliteration = "[ˈgɑsəmər]",
             translation = "паутинка / нечто тончайшее",
             definition = "Thin floating spider threads carried on autumn air, used for anything delicate and weightless.",
             definitionNative = "Лёгкие нити, что плывут в осеннем воздухе, — образ всего нежного и невесомого.",
@@ -293,7 +293,7 @@ object WordDataEnglishWeatherL5 {
         WordEntity(
             id = 37923, setId = 379, languagePair = "en-ru", rarity = "LEGENDARY",
             pos = "noun", semanticGroup = "weather_l5_winds_archaic",
-            original = "sirocco", transliteration = "[sɪˈrɒkoʊ]", translation = "сирокко",
+            original = "sirocco", transliteration = "[sɪˈrɑkoʊ]", translation = "сирокко",
             definition = "A hot, dry, dust-laden wind that blows from North Africa into Southern Europe.",
             example = "The sirocco blew from the Sahara and covered the Italian coast in red dust.",
             exampleNative = "Из Сахары подул sirocco и покрыл итальянское побережье красной пылью.", definitionNative = "Горячий сухой пыльный ветер из Северной Африки в Южную Европу.",

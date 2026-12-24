@@ -218,7 +218,7 @@ object WordDataEnglishHistory2 {
             fillInBlankExclusions = listOf(30616L, 30618L, 30619L, 30620L),
             fillInBlankDistractors = listOf("crown", "sword", "king", "queen", "prince", "army", "castle", "throne", "soldier", "coin", "money", "language", "weather", "summer", "winter", "sea", "food", "breakfast")),
 
-        WordEntity(id = 30618, setId = 306, languagePair = "en-ru", rarity = "COMMON",
+        WordEntity(id = 30618, setId = 306, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "crown", transliteration = "[kraʊn]", translation = "корона",
             definition = "A fancy gold headpiece with jewels, worn by kings and queens.",
             definitionNative = "Парадный золотой головной убор с камнями — для царствующих особ.",

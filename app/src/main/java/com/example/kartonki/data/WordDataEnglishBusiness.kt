@@ -103,7 +103,7 @@ object WordDataEnglishBusiness {
             exampleNative = "Хороший employer вовремя платит сотрудникам и даёт им оплачиваемый отпуск.",
             pos = "noun", semanticGroup = "business_people", fillInBlankExclusions = listOf(42001L, 42002L, 42004L, 42005L, 42007L, 42008L, 42009L),
             fillInBlankDistractors = listOf("employee", "customer", "client", "co-worker", "assistant", "intern", "trainee", "shopper", "supplier", "neighbour", "tenant", "passenger", "dentist", "patient", "student", "guest"),
-            quizConflicts = listOf(42011L, 42002L, 42010L, 42012L)),
+            quizConflicts = listOf(42011L, 42002L, 42010L, 42012L, 42014L)),
 
         WordEntity(id = 42004, setId = 420, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "employee", transliteration = "[ɪmˈplɔɪiː]", translation = "сотрудник",
@@ -176,7 +176,7 @@ object WordDataEnglishBusiness {
             exampleNative = "После университета она устроилась в небольшую firm, которая создаёт сайты.",
             pos = "noun", semanticGroup = "business_company_basics", fillInBlankExclusions = listOf(42012L, 42014L),
             fillInBlankDistractors = listOf("factory", "warehouse", "bakery", "farm", "restaurant", "hotel", "clinic", "hospital", "school", "library", "museum", "airport", "theatre", "nursery", "gym", "embassy", "cinema"),
-            quizConflicts = listOf(42011L, 42003L, 42012L, 42013L)),
+            quizConflicts = listOf(42011L, 42003L, 42012L, 42013L, 42014L)),
 
         WordEntity(id = 42011, setId = 420, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "small business", transliteration = "[smɔːl ˈbɪznɪs]", translation = "малое предприятие",
@@ -186,7 +186,7 @@ object WordDataEnglishBusiness {
             exampleNative = "Моя мама управляет small business, которое продаёт домашний сыр через интернет.",
             pos = "phrase", semanticGroup = "business_company_basics", fillInBlankExclusions = listOf(42013L),
             fillInBlankDistractors = listOf("petrol station", "travel agency", "driving school", "night school", "football club", "public library", "dance class", "care home", "youth club", "language course", "summer camp", "book club", "nursery school", "music festival", "hair salon", "city museum"),
-            quizConflicts = listOf(42002L, 42003L, 42010L, 42012L, 42013L)),
+            quizConflicts = listOf(42002L, 42003L, 42010L, 42012L, 42013L, 42014L)),
 
         WordEntity(id = 42012, setId = 420, languagePair = "en-ru", rarity = "COMMON",
             original = "factory", transliteration = "[ˈfæktəri]", translation = "завод, фабрика",
@@ -196,7 +196,7 @@ object WordDataEnglishBusiness {
             exampleNative = "Этот factory каждый день выпускает двести новых машин.",
             pos = "noun", semanticGroup = "business_company_basics", fillInBlankExclusions = listOf(42010L, 42014L),
             fillInBlankDistractors = listOf("office", "warehouse", "shop", "market", "garage", "farm", "bakery", "restaurant", "hotel", "hospital", "library", "museum", "airport", "school", "station", "theatre", "cinema"),
-            quizConflicts = listOf(42011L, 42010L, 42003L)),
+            quizConflicts = listOf(42011L, 42010L, 42003L, 42014L)),
 
         WordEntity(id = 42013, setId = 420, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "chain store", transliteration = "[tʃeɪn stɔːr]", translation = "сетевой магазин",
@@ -208,15 +208,15 @@ object WordDataEnglishBusiness {
             quizConflicts = listOf(42010L, 42011L, 42014L),
             fillInBlankDistractors = listOf("corner shop", "village shop", "antique shop", "second-hand shop", "flea market", "farmers' market", "fish market", "night market", "street stall", "village bakery", "garage sale", "art gallery", "city museum", "concert hall", "village pub", "village hall")),
 
-        WordEntity(id = 42014, setId = 420, languagePair = "en-ru", rarity = "UNCOMMON",
-            original = "storefront", transliteration = "[ˈstɔːrfrʌnt]", translation = "фасад магазина",
-            definition = "The side of a shop that faces the street, with its windows and door.",
-            definitionNative = "Передняя стена лавки, что смотрит на улицу — с окнами и дверью.",
-            example = "They painted the storefront bright yellow so people would notice the shop from the street.",
-            exampleNative = "Они покрасили storefront в ярко-жёлтый, чтобы люди замечали магазин с улицы.",
-            pos = "noun", semanticGroup = "business_company_basics", fillInBlankExclusions = listOf(42010L, 42012L),
-            fillInBlankDistractors = listOf("storeroom", "warehouse", "stockroom", "fitting room", "staff room", "back office", "cash register", "till", "cellar", "basement", "kitchen", "corridor", "ceiling", "lift", "toilet", "attic"),
-            quizConflicts = listOf(42013L)),
+        WordEntity(id = 42014, setId = 420, languagePair = "en-ru", rarity = "COMMON",
+            original = "company", transliteration = "[ˈkʌmpəni]", translation = "компания",
+            definition = "A group of people who work together to make or sell things for money.",
+            definitionNative = "Организация, которая что-то производит или продаёт, чтобы заработать.",
+            example = "My sister works for a big company that makes cars.",
+            exampleNative = "Моя сестра работает в большой company, которая делает машины.",
+            pos = "noun", semanticGroup = "business_company_basics",
+            fillInBlankDistractors = listOf("hospital", "library", "restaurant", "school", "museum", "bakery", "pharmacy", "hotel", "zoo", "farm", "newspaper", "bookstore", "bank", "theater", "supermarket"),
+            quizConflicts = listOf(42010L, 42011L, 42012L, 42013L, 42003L)),
 
         // ── business_goods_services (3) ───────────────────────────────────
 

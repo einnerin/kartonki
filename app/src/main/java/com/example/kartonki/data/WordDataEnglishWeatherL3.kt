@@ -41,7 +41,7 @@ object WordDataEnglishWeatherL3 {
             fillInBlankDistractors = listOf("geologist", "astronomer", "biologist", "chemist", "botanist", "zoologist", "archaeologist", "dentist", "historian", "surgeon", "lawyer", "architect", "economist", "linguist", "psychologist", "pharmacist", "accountant")),
 
         WordEntity(id = 37702, setId = 377, languagePair = "en-ru", rarity = "RARE",
-            original = "dew point", transliteration = "[ˈduːˌpɔɪnt]", translation = "точка росы",
+            original = "dew point", transliteration = "[ˈduˌpɔɪnt]", translation = "точка росы",
             definition = "The temperature to which damp air must cool for water drops to form.",
             definitionNative = "Температура, до которой нужно остудить влажный воздух, чтобы выпали капли воды.",
             example = "The damp air cooled to its dew point, and tiny drops appeared on the grass.",
@@ -79,7 +79,7 @@ object WordDataEnglishWeatherL3 {
             fillInBlankDistractors = listOf("certificate", "license", "permit", "ticket", "invoice", "voucher", "receipt", "passport", "visa", "stamp", "coin", "medal", "prescription", "banknote", "diploma", "refund", "check")),
 
         WordEntity(id = 37706, setId = 377, languagePair = "en-ru", rarity = "RARE",
-            original = "front", transliteration = "[frənt]", translation = "атмосферный фронт",
+            original = "front", transliteration = "[frʌnt]", translation = "атмосферный фронт",
             definition = "The line where warm air meets cold air and the sky often changes.",
             definitionNative = "Граница, где тёплый воздух встречается с холодным и небо часто меняется.",
             example = "The weather map shows a cold front moving in from the west with heavy rain.",
@@ -89,7 +89,7 @@ object WordDataEnglishWeatherL3 {
             quizConflicts = listOf(37703L, 37704L, 37710L)),
 
         WordEntity(id = 37707, setId = 377, languagePair = "en-ru", rarity = "RARE",
-            original = "jet stream", transliteration = "[ʤɛt strim]", translation = "струйное течение",
+            original = "jet stream", transliteration = "[ˈʤɛt ˌstrim]", translation = "струйное течение",
             definition = "A narrow river of fast wind very high up that planes often ride.",
             definitionNative = "Узкая река быстрого ветра высоко в небе, по которой часто летят самолёты.",
             example = "High above the Atlantic, the plane rode the jet stream and landed early.",
@@ -99,7 +99,7 @@ object WordDataEnglishWeatherL3 {
             quizConflicts = listOf(37704L, 37708L, 37710L)),
 
         WordEntity(id = 37708, setId = 377, languagePair = "en-ru", rarity = "EPIC",
-            original = "wind shear", transliteration = "[wɪnd ʃɪr]", translation = "сдвиг ветра",
+            original = "wind shear", transliteration = "[ˈwɪnd ˌʃɪr]", translation = "сдвиг ветра",
             definition = "A sudden change in the speed or direction of moving air over a short distance.",
             definitionNative = "Резкое изменение скорости или направления потока воздуха на коротком отрезке.",
             example = "Sudden wind shear just above the runway threw the landing plane off balance.",
@@ -121,7 +121,7 @@ object WordDataEnglishWeatherL3 {
             quizConflicts = listOf(37710L)),
 
         WordEntity(id = 37710, setId = 377, languagePair = "en-ru", rarity = "EPIC",
-            original = "squall line", transliteration = "[skwɔl laɪn]", translation = "линия шквалов",
+            original = "squall line", transliteration = "[ˈskwɔl ˌlaɪn]", translation = "линия шквалов",
             definition = "A long row of fierce thunderstorms that moves together across an area.",
             definitionNative = "Длинная цепочка яростных гроз, которая движется вместе над территорией.",
             example = "A long squall line of violent thunderstorms swept across the country from west to east.",
@@ -157,7 +157,7 @@ object WordDataEnglishWeatherL3 {
             fillInBlankDistractors = listOf("blizzard", "hailstorm", "frost", "gust", "downpour", "breeze", "drizzle", "shower", "tornado", "thunderclap", "snowdrift", "forecast", "temperature", "flood", "puddle", "landslide", "icicle")),
 
         WordEntity(id = 37714, setId = 377, languagePair = "en-ru", rarity = "EPIC",
-            original = "equatorial", transliteration = "[ˌɛkwəˈtɔriəl]", translation = "экваториальный",
+            original = "equatorial", transliteration = "[ˌikwəˈtɔriəl]", translation = "экваториальный",
             definition = "Of the hot wet belt around the middle line that splits the Earth.",
             definitionNative = "Относящийся к жаркому влажному поясу вдоль срединной линии планеты.",
             example = "Hot, wet equatorial forests grow along the middle line of the Earth.",
@@ -217,7 +217,7 @@ object WordDataEnglishWeatherL3 {
             quizConflicts = listOf(37720L)),
 
         WordEntity(id = 37720, setId = 377, languagePair = "en-ru", rarity = "RARE",
-            original = "engulf", transliteration = "[ɛnˈgəlf]", translation = "поглощать",
+            original = "engulf", transliteration = "[ɪnˈgʌlf]", translation = "поглощать",
             definition = "Cover something completely and suddenly — like fog swallowing a town.",
             definitionNative = "Полностью и внезапно скрывать под собой — как туман, накрывший город.",
             example = "The flames spread fast and began to engulf the whole building.",
@@ -237,7 +237,7 @@ object WordDataEnglishWeatherL3 {
             quizConflicts = listOf(37725L)),
 
         WordEntity(id = 37722, setId = 377, languagePair = "en-ru", rarity = "EPIC",
-            original = "muggy", transliteration = "[ˈməɡi]", translation = "душный и влажный",
+            original = "muggy", transliteration = "[ˈmʌgi]", translation = "душный и влажный",
             definition = "Warm and damp in a way that makes it hard to breathe.",
             definitionNative = "Тёплый и сырой — кожа становится липкой, и хочется открыть окно.",
             example = "The night was hot and muggy, and our clothes felt wet.",

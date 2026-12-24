@@ -32,7 +32,7 @@ object WordDataEnglishWeatherL1 {
         // ╚══════════════════════════════════════════════════════════════════╝
 
         WordEntity(id = 37501, setId = 375, languagePair = "en-ru", rarity = "COMMON",
-            original = "sunshine", transliteration = "[ˈsənˌʃaɪn]", translation = "солнце, солнечная погода",
+            original = "sunshine", transliteration = "[ˈsʌnˌʃaɪn]", translation = "солнце, солнечная погода",
             definition = "Bright warm light coming from the sky on a clear day.",
             definitionNative = "Тёплое яркое сияние с неба в ясный день — без облаков.",
             example = "The cat is sleeping in the warm sunshine by the window.",
@@ -43,7 +43,7 @@ object WordDataEnglishWeatherL1 {
             quizConflicts = listOf(37502L, 37503L, 37505L, 37509L, 37511L, 37516L)),
 
         WordEntity(id = 37502, setId = 375, languagePair = "en-ru", rarity = "UNCOMMON",
-            original = "sunlight", transliteration = "[ˈsənˌlaɪt]", translation = "солнечный свет",
+            original = "sunlight", transliteration = "[ˈsʌnˌlaɪt]", translation = "солнечный свет",
             definition = "Rays from our nearest star that reach the ground or come into a room.",
             definitionNative = "Лучи ближайшей к нам звезды — днём они падают на землю и в окна.",
             example = "Open the curtains and let some sunlight into this dark room.",
@@ -54,7 +54,7 @@ object WordDataEnglishWeatherL1 {
             quizConflicts = listOf(37501L, 37503L, 37509L, 37516L)),
 
         WordEntity(id = 37503, setId = 375, languagePair = "en-ru", rarity = "UNCOMMON",
-            original = "sunrise", transliteration = "[ˈsənˌraɪz]", translation = "восход",
+            original = "sunrise", transliteration = "[ˈsʌnˌraɪz]", translation = "восход",
             definition = "The moment in the morning when the sky first lights up.",
             definitionNative = "Раннее утро: небо светлеет, и над горизонтом появляется яркий диск.",
             example = "The sky gets light at sunrise, and a new day begins.",
@@ -65,7 +65,7 @@ object WordDataEnglishWeatherL1 {
             quizConflicts = listOf(37501L, 37502L)),
 
         WordEntity(id = 37504, setId = 375, languagePair = "en-ru", rarity = "UNCOMMON",
-            original = "sunset", transliteration = "[ˈsənˌsɛt]", translation = "закат",
+            original = "sunset", transliteration = "[ˈsʌnˌsɛt]", translation = "закат",
             definition = "The evening moment when the sky turns orange and the day ends.",
             definitionNative = "Вечер, когда небо становится оранжевым и дневное светило прячется.",
             example = "The evening sky turned orange and pink at sunset.",
@@ -117,7 +117,7 @@ object WordDataEnglishWeatherL1 {
             isFillInBlankSafe = true, fillInBlankExclusions = listOf(37506L, 37507L),
             fillInBlankDistractors = listOf("sandcastle", "snowball", "snowdrift", "castle", "tower", "treehouse", "house", "hut", "tent", "boat", "raft", "bridge", "wall", "fence", "bonfire", "kite", "nest", "garage")),
 
-        WordEntity(id = 37509, original = "sun", transliteration = "[sən]", translation = "солнце", rarity = "COMMON", setId = 375, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_l1_sun",
+        WordEntity(id = 37509, original = "sun", transliteration = "[sʌn]", translation = "солнце", rarity = "COMMON", setId = 375, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_l1_sun",
             definition = "The star that the Earth travels around, giving us light and warmth.", example = "The sun rises in the east and sets in the west.",
             definitionNative = "Звезда, вокруг которой вращается Земля и которая нас освещает и греет.", exampleNative = "На востоке sun встаёт, а на западе садится.",
             fillInBlankDistractors = listOf("wind", "rain", "cloud", "sky", "snow", "rainbow", "storm", "fog", "lightning", "river", "sea", "mountain", "ice", "tree", "beach", "hill", "lake"),
@@ -228,7 +228,7 @@ object WordDataEnglishWeatherL1 {
             quizConflicts = listOf(37513L, 37521L, 37523L)),
 
         WordEntity(id = 37521, setId = 375, languagePair = "en-ru", rarity = "UNCOMMON",
-            original = "thunderstorm", transliteration = "[ˈθəndərˌstɔrm]", translation = "гроза",
+            original = "thunderstorm", transliteration = "[ˈθʌndərˌstɔrm]", translation = "гроза",
             definition = "Bad weather with loud rumbles, bright flashes and heavy water from the sky.",
             definitionNative = "Ненастье с громкими раскатами, яркими вспышками и сильным потоком воды с неба.",
             example = "The thunderstorm began with a bright flash of lightning and a loud boom.",
@@ -261,7 +261,7 @@ object WordDataEnglishWeatherL1 {
             quizConflicts = listOf(37507L, 37512L, 37513L, 37520L, 37521L, 37522L)),
 
         WordEntity(id = 37524, setId = 375, languagePair = "en-ru", rarity = "UNCOMMON",
-            original = "hurricane", transliteration = "[ˈhərəˌkeɪn]", translation = "ураган",
+            original = "hurricane", transliteration = "[ˈhɜrəˌkeɪn]", translation = "ураган",
             definition = "A huge dangerous wind that spins and tears off roofs and trees.",
             definitionNative = "Огромный опасный вихрь — крутится и срывает крыши и деревья на своём пути.",
             example = "The hurricane tore the roofs off houses along the coast.",

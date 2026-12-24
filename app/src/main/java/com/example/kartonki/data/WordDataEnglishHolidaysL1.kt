@@ -156,7 +156,7 @@ object WordDataEnglishHolidaysL1 {
             quizConflicts = listOf(37008L, 37010L, 37005L),
             fillInBlankDistractors = listOf("balloon", "dress", "card", "cushion", "blouse", "skirt", "shirt", "blanket", "curtain", "pillow", "jacket", "glove", "robe", "carpet", "lampshade", "umbrella", "sheet")),
 
-        WordEntity(id = 37010, setId = 370, languagePair = "en-ru", rarity = "COMMON",
+        WordEntity(id = 37010, setId = 370, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "bow", transliteration = "[boʊ]", translation = "бант",
             definition = "A pretty knot with two loops, often on top of a present.",
             definitionNative = "Красивый узел с двумя петлями — часто его делают сверху подарка.",
