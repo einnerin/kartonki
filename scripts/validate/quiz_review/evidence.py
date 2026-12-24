@@ -6,6 +6,7 @@ import sys
 from common import set_dir, load, load_set, blank
 
 MIN_FIB = 12
+MAX_CONFLICTS = 17   # 24 соседа − 17 = 7 вариантов; больше конфликтов — общее слово среди своих частных (fruit среди фруктов)
 TEXT = ["original", "translation", "definition", "definitionNative", "example", "exampleNative"]
 
 
@@ -67,6 +68,8 @@ def problems(sid):
     for w in ws:
         if 0 < len(w["fillInBlankDistractors"]) < MIN_FIB:
             out.append(f'{w["original"]}: вариантов {len(w["fillInBlankDistractors"])}, нужно ≥{MIN_FIB} (или ни одного)')
+        if len(w["quizConflicts"]) > MAX_CONFLICTS:
+            out.append(f'{w["original"]}: конфликтов {len(w["quizConflicts"])} — вариантов для заданий не остаётся, слово перенести в другой набор')
     if not p:
         conf = {w["id"]: set(w["quizConflicts"]) for w in ws}
         for a, b, *_ in load(d / "judge_pairs.json")["conflicts"]:

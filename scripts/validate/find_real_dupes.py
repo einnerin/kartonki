@@ -475,26 +475,38 @@ def check_description_cefr(all_sets, staged_files):
     return errors
 
 
+def _sense_key():
+    """(lang, original, значение): bow «бант» и bow «лук» — разные слова с законно разной редкостью.
+    Значение en-ru берётся из единого списка rarity/registry.tsv; чего там нет, сравнивается по написанию."""
+    sys.path.insert(0, str(Path(__file__).parent / "rarity"))
+    import registry
+    rows = registry.load()
+
+    def key(w):
+        r = registry.find(rows, w["original"], w.get("translation") or "") if w["lang"] == "en-ru" else None
+        return (w["lang"], w["original"], r["translation"] if r else "")
+    return key
+
+
 def check_rarity_collisions(all_words, staged_files):
     """
-    Detect (lang, original) keys that map to >1 distinct rarity across the
-    base. The DB resolves such collisions silently via OnConflictStrategy.REPLACE
-    on UNIQUE(original, languagePair) — last seed file in WordRegistry order
-    wins. That makes the author of a new set unaware that they "stole" a
-    word's rarity from an older theme.
+    Одно слово в ОДНОМ значении обязано иметь одну редкость во всех наборах
+    (docs/claude/word-sets.md). Раньше сравнивалось только написание — из-за
+    UNIQUE(original, languagePair), которого в БД нет с миграции 37→38.
 
     Pre-existing collisions are returned as warnings (legacy debt).
     Collisions newly introduced by staged files are returned as blocking errors.
 
     Returns (new_errors, pre_existing_warnings), each a list of dicts:
-        {key: (lang, original), rarities: {rarity: [(file, setId), ...]}}
+        {key: (lang, original, sense), rarities: {rarity: [(file, setId), ...]}}
     """
+    sense = _sense_key()
     # ── Current state collisions ──
     current = defaultdict(lambda: defaultdict(list))
     for w in all_words:
         if w["setId"] == 0:  # achievement reward words live in their own ID block
             continue
-        current[(w["lang"], w["original"])][w["rarity"]].append((w["file"], w["setId"]))
+        current[sense(w)][w["rarity"]].append((w["file"], w["setId"]))
     current_collisions = {k: dict(v) for k, v in current.items() if len(v) > 1}
 
     if not staged_files or not current_collisions:
@@ -518,12 +530,12 @@ def check_rarity_collisions(all_words, staged_files):
             for w in parse_words_from_text(content, fname):
                 if w["setId"] == 0:
                     continue
-                head[(w["lang"], w["original"])][w["rarity"]].append((w["file"], w["setId"]))
+                head[sense(w)][w["rarity"]].append((w["file"], w["setId"]))
         else:
             for w in (x for x in all_words if x["file"] == fname):
                 if w["setId"] == 0:
                     continue
-                head[(w["lang"], w["original"])][w["rarity"]].append((w["file"], w["setId"]))
+                head[sense(w)][w["rarity"]].append((w["file"], w["setId"]))
     head_collision_keys = {k for k, v in head.items() if len(v) > 1}
 
     new_errors = [
@@ -714,23 +726,21 @@ def main():
             print("  ✅ Описания чистые от CEFR-меток\n")
 
     # ── 10. Rarity-коллизии — BLOCKING для новых, info для pre-existing ──────
-    # Same (lang, original) with different rarity in different files: DB resolves
-    # via REPLACE on UNIQUE(original, lang), last write wins. Silent breakage of
-    # preset decks, starter pack, and quiz pools — exactly the bug class fixed in
-    # 2026-04-26 (chiaroscuro EPIC vs LEGENDARY etc.). Block any new collision.
+    # Одно значение с разной редкостью в разных наборах (chiaroscuro EPIC vs
+    # LEGENDARY, 2026-04-26) сбивает колоды и паки. Новые случаи блокируются.
     new_collisions, pre_existing_collisions = check_rarity_collisions(all_words, staged_files)
     if staged_files:
         print(f"=== 10. Новые rarity-коллизии в staged файлах: {len(new_collisions)} ===\n")
         if new_collisions:
             has_errors = True
             for c in new_collisions:
-                lang, orig = c["key"]
+                lang, orig, meaning = c["key"]
                 rarities = c["rarities"]
-                print(f"  '{orig}' ({lang}) — {len(rarities)} разных rarity:")
+                print(f"  '{orig}' «{meaning}» ({lang}) — {len(rarities)} разных rarity:")
                 for r in sorted(rarities, key=lambda x: RARITY_INDEX.get(x, 99)):
                     locs = ", ".join(f"setId={sid} [{f}]" for f, sid in rarities[r])
                     print(f"    {r}: {locs}")
-                print(f"    → effective в БД (last write wins): см. порядок WordRegistry")
+                print("    → взять редкость из scripts/validate/rarity/registry.tsv")
             print()
         else:
             print("  ✅ Staged-изменения не вводят новых коллизий\n")

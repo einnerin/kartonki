@@ -34,7 +34,7 @@ CHECKS = [
     "validate_no_mixed_script_in_words", "validate_example_variety",
     "validate_fillinblank_exclusions_fresh", "validate_blank_ambiguity",
     "validate_rarity_registry", "validate_simple_definitions",
-    "validate_american_english", "validate_quiz_reviewed",
+    "validate_american_english", "validate_ipa", "validate_quiz_reviewed",
 ]
 
 mods = []

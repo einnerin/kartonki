@@ -5,6 +5,7 @@
      plan: {"<новый id>": {"from": <старый id>, "group": "<semanticGroup>"}} — цикл/перестановка: каждый
      освобождённый id должен быть кем-то занят. quizConflicts переезжают только для пар в одном наборе.
   edit_words.py rarity <setId>...        проставить редкость из единого списка (потом проверить разброс!)
+  edit_words.py ipa <setId>...           единый стиль транскрипции (без ː, ʌ/ɜr под ударением)
 После правок: recheck.py make → судья → merge; аудит; record.py."""
 import json
 import re
@@ -101,6 +102,14 @@ def main(mode, args):
                 if r and r["rarity"] != w["rarity"]:
                     new[w["id"]] = re.sub(r'\brarity = "\w+"', f'rarity = "{r["rarity"]}"', cur[w["id"]], count=1)
                     print(w["id"], w["original"], w["rarity"], "→", r["rarity"])
+    elif mode == "ipa":
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ipa"))
+        import cmu
+        for i, b in cur.items():
+            if str(i // 100) in args:
+                b2 = re.sub(r'\btransliteration = "([^"]*)"', lambda m: f'transliteration = "{cmu.clean(m[1])}"', b, count=1)
+                if b2 != b:
+                    new[i] = b2
     elif mode == "move":
         plan = {int(k): v for k, v in json.load(open(args[0], encoding="utf-8")).items()}
         nid = {v["from"]: k for k, v in plan.items()}

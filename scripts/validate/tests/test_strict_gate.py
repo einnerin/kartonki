@@ -15,7 +15,7 @@ def load(name):
     return importlib.import_module(name)
 
 
-A, Q, R, S = map(load, ("validate_american_english", "validate_quiz_reviewed", "validate_rarity_registry", "validate_simple_definitions"))
+A, I, Q, R, S = map(load, ("validate_american_english", "validate_ipa", "validate_quiz_reviewed", "validate_rarity_registry", "validate_simple_definitions"))
 import registry as G  # noqa: E402
 import simple_words  # noqa: E402
 
@@ -43,13 +43,29 @@ checks = {
     "американское — проходит": run(A) == 0,
     "colour — блок": run(A, example="The colour of the mouse is brown.") == 1,
     "lorry в вариантах — блок": run(A, fillInBlankDistractors=["lorry"]) == 1,
+    "верная транскрипция — проходит": not I.problems("muffin", "[ˈmʌfɪn]") and not I.problems("washing machine", "[ˈwɑʃɪŋ məˌʃin]"),
+    "британское произношение, долгота, нет ударения — блок": all(I.problems(*x) for x in (
+        ("fillet", "[ˈfɪlɪt]"), ("vegan", "[ˈviːgən]"), ("lion", "[laɪən]"), ("burrow", "[bəroʊ]"), ("muffin", "[ˈməfɪn]"))),
     "без судьи и аудитора — блок": run(Q) == 1,
     "формы": [A.american(x) for x in "colours organising travelled centre promise exercise glamour central surprised".split()]
              == ["colors", "organizing", "traveled", "center", None, None, None, None, None],
     "имена собственные не трудные": simple_words.hard_words("My friend Anna lives in Berlin.", "x") == [],
 }
+from _parser import ROOT, parse_registry_order  # noqa: E402
+checks["глобальные проверки видят все файлы со словами"] = {f.name for f in ROOT.glob("WordDataEnglish*.kt")} <= set(parse_registry_order())
+import subprocess  # noqa: E402
+_code = """
+import sys; sys.path.insert(0, 'scripts/validate')
+import find_real_dupes as F
+w = lambda s, t, r: dict(lang='en-ru', original='button', translation=t, rarity=r, file='нет.kt', setId=s)
+same = F.check_rarity_collisions([w(1, 'пуговица', 'COMMON'), w(2, 'пуговица', 'RARE')], set())[1]
+diff = F.check_rarity_collisions([w(1, 'пуговица', 'COMMON'), w(2, 'кнопка', 'RARE')], set())[1]
+sys.exit(0 if same and not diff else 1)
+"""
+checks["разная редкость: ловит одно значение, пропускает разные"] = subprocess.run(
+    [sys.executable, "-c", _code], cwd=Path(__file__).resolve().parents[3]).returncode == 0
 # одно слово в одном значении = одна редкость во всём списке (исключения — разные значения с общим словом в переводе)
-DIFFERENT = {"hand", "column", "epoch"}
+DIFFERENT = {"hand", "column", "epoch", "cloud", "funnel", "wing"}
 clash = {w for w, v in G.load().items() for a in v for b in v
          if a["rarity"] != b["rarity"] and G.senses(a["translation"]) & G.senses(b["translation"])} - DIFFERENT
 checks[f"список без противоречий {sorted(clash)}"] = not clash

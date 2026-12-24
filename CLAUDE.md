@@ -60,6 +60,7 @@
 | **FILL_IN_BLANK exclusions (активная задача)** | [`docs/claude/fill-in-blank-pipeline.md`](docs/claude/fill-in-blank-pipeline.md) — защита квиза от неоднозначных дистракторов, pipeline LLM + safety net |
 | **Рефакторинг существующих наборов** | [`docs/claude/rework-plan.md`](docs/claude/rework-plan.md) — там прогресс старых задач |
 | **Добавить / изменить набор слов** | skill [`add-words`](.claude/skills/add-words/SKILL.md) — порядок целиком; правила — [`docs/claude/word-sets.md`](docs/claude/word-sets.md) |
+| **Довести партию старых наборов до стандарта** | [`scripts/validate/batch/README.md`](scripts/validate/batch/README.md) — порядок, сценарии агентов, уроки |
 | Редкость слов | [`scripts/validate/rarity/README.md`](scripts/validate/rarity/README.md) — единый список, оценка новых слов |
 | Качество `definition`/`definitionNative` | [`docs/claude/quality_standards_definitions.md`](docs/claude/quality_standards_definitions.md) |
 | Качество `example`/`exampleNative` | [`docs/claude/quality_standards_examples.md`](docs/claude/quality_standards_examples.md) |

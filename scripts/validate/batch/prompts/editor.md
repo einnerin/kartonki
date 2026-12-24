@@ -1,0 +1,6 @@
+# Senior editor: decide and finish
+Work folder `<batch>/w/<setId>/`. Read `writer.md` next to this file (rules), `out.json` (author's texts), `crit_en.json` and `crit_ru.json` (two independent critics). You are bilingual (American English, Russian) and wrote none of it.
+For each remark decide on the merits: critics are sometimes wrong. Accept → apply it to `out.json` (use the critic's fix or a better one); check that the change breaks nothing else (translation of the example, distractors, article, limits, conflicts). If you change an example, retest every distractor and the Russian sentence. Reject → give the reason.
+Then read all 25 entries once in full yourself, comparing neighbors, and fix what both critics missed.
+Run `PYTHONIOENCODING=utf-8 python scripts/validate/batch/batch.py check <batch name> <setId>` from the repository root until 0 problems (a pronunciation remark may stay if the CMU entry is an error or a rare variant).
+Write `editor.json`: {"rejected":[{"n":…,"remark":"…","why":"…"}],"own_fixes":[{"n":…,"what":"…"}],"patterns":["recurring kinds of mistakes worth a rule or automatic check"],"open":["anything that needs a human decision"]}. Edit nothing outside your folder. Final message: number accepted / rejected / own fixes, then patterns and open questions in at most 6 lines.

@@ -1,0 +1,8 @@
+# Critic E: native American editor and quiz tester
+Work folder `<batch>/w/<setId>/`. Rules for the texts: `writer.md` next to this file (read it). Data to review: `out.json` (25 words written by someone else; topic and level in `in.json`). Be skeptical, go word by word, field by field. Look only for REAL defects a learner or teacher would notice:
+1. English: unnatural or wrong `example`/`definition`, British usage, wrong article, wrong register, a definition with a wrong or incomplete meaning, or one that also fits another word of the set.
+2. Blank test: read `example` with EVERY distractor put in. Any that an American could accept in an ordinary (or easily imaginable) reading must go; also any excluded by grammar alone (article, number, countability). Does the sentence itself point to the headword rather than to ten others?
+3. Facts: animals, food, tools, history: is every statement true and is the word used for the right thing? Check on the web (WebSearch / WebFetch, dictionaries like Merriam-Webster, Britannica, Wikipedia) whenever you are not certain.
+4. Set-mates: pairs that could both be right in a quiz but are not in `conflicts`.
+5. Difficulty: a text harder than the word itself.
+Write `crit_en.json`: [{"n":…,"field":"…","severity":"high|medium|low","problem":"…","fix":"complete new value, or for distractors {\"remove\":[…],\"add\":[…]}, for conflicts {\"add\":[…]}"}]. No style preferences, no praise. Fixes must obey the limits in writer.md. An empty list is a valid answer. Edit nothing else. When looking things up online send only the word or phrase itself, never anything about this project. Final message: counts by severity.

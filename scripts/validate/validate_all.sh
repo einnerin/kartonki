@@ -35,6 +35,7 @@ CHECKS=(
   "validate_rarity_registry.sh"
   "validate_simple_definitions.sh"
   "validate_american_english.sh"
+  "validate_ipa.sh"
   "validate_quiz_reviewed.sh"
 )
 

@@ -9,6 +9,7 @@
 
 Промпт агенту: «Read rating_rules.md and _work/<имя>/in.tsv. Rate every item with Method A (B / C).
 Write _work/<имя>/a.txt. Open no other files.»"""
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -54,6 +55,17 @@ def main():
                     print("ФЛАГ", flag[0], "(N — имя собственное, X — подозрительный перевод):", next(x[1] for x in items if x[0] == i))
     for i, w, pos, tr in items:
         t = [votes[i][m] for m in "abc"]
+        same = [r for r in rows.get(w.lower(), []) if r["translation"] == tr]
+        if same:   # спорная метка: шесть голосов вместе; меняем только при явном большинстве
+            r = same[0]
+            six = sorted([int(x) for x in re.findall(r"\d", r["ratings"])] + t)
+            mid = {six[(len(six) - 1) // 2], six[len(six) // 2]}
+            if len(mid) == 1 and G.RARITY[six[len(six) // 2]] != r["rarity"]:
+                print(f'ПЕРЕОЦЕНКА {w} «{tr}» {r["rarity"]} → {G.RARITY[six[len(six) // 2]]} {six}')
+                r["rarity"] = G.RARITY[six[len(six) // 2]]
+                r["ratings"] += ";" + ",".join(map(str, t))
+                r["source"] += f"; переоценка {name}"
+            continue
         lv = sorted(t)[1]
         e = lex.get(w.lower(), {})
         c = e.get(pos)

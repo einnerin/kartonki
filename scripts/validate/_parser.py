@@ -105,7 +105,7 @@ def parse_blocks(content, entity_name):
 
 def parse_registry_order():
     """
-    Read WordRegistry.kt's `allWords` section, return list of WordData*.kt
+    Read WordRegistry.kt's `_allWordsRaw` section, return list of WordData*.kt
     filenames in the order they're concatenated. Used to reproduce Room's
     insertion order for duplicate detection.
 
@@ -113,17 +113,19 @@ def parse_registry_order():
     """
     text = REGISTRY_FILE.read_text(encoding="utf-8")
     m = re.search(
-        r'val allWords.*?(?:get\(\)\s*=|by\s+lazy\s*\{)(.*?)(?=\n[ \t]*val |\n\})',
+        r'val _allWordsRaw.*?(?:get\(\)\s*=|by\s+lazy\s*\{)(.*?)(?=\n[ \t]*val |\n\})',
         text, re.DOTALL,
     )
     if not m:
-        raise RuntimeError("Could not find `val allWords` in WordRegistry.kt")
+        raise RuntimeError("Could not find `val _allWordsRaw` in WordRegistry.kt")
     body = m.group(1)
     seen, order = set(), []
     for obj in re.findall(r'(WordData\w+)\.', body):
         if obj not in seen:
             seen.add(obj)
             order.append(obj + ".kt")
+    if len(order) < 50:  # пустой список = все глобальные проверки молча проходят (так и было до 2026-12-25)
+        raise RuntimeError(f"WordRegistry.kt: найдено файлов со словами {len(order)} — разбор сломан")
     return order
 
 
