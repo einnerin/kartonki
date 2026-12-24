@@ -121,11 +121,11 @@ object WordDataEnglishCityLifeL3 {
             fillInBlankExclusions = listOf(36708L)),
 
         WordEntity(id = 36708, setId = 367, languagePair = "en-ru", rarity = "EPIC",
-            original = "pick-up point", transliteration = "[ˈpɪk ʌp pɔɪnt]", translation = "пункт выдачи (заказа)",
-            definition = "A nearby place where customers go to collect their parcels themselves.",
-            definitionNative = "Близкое место, куда покупатели сами приходят забрать посылки.",
-            example = "I chose a pick-up point near the metro instead of home delivery.",
-            exampleNative = "Я выбрал pick-up point у метро вместо доставки на дом.",
+            original = "parcel locker", transliteration = "[ˈpɑrsəl ˈlɑkər]", translation = "постамат",
+            definition = "A box in a public place that opens with a code so you can take out your delivery.",
+            definitionNative = "Уличный шкаф с ячейками: вводишь код и забираешь свою посылку.",
+            example = "I typed the code, a small door opened, and I took my package out of the parcel locker.",
+            exampleNative = "Я ввёл код, открылась маленькая дверца, и я достал посылку из parcel locker.",
             pos = "noun", semanticGroup = "city_delivery",
             fillInBlankExclusions = listOf(36706L, 36707L, 36710L)),
 

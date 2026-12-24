@@ -14408,7 +14408,7 @@ object WordDataEnglish {
                 // EPIC ×5
                 "ransomware", "bandwidth", "blockchain", "cryptography", "authentication",
                 // LEGENDARY ×2
-                "kubernetes", "deadlock",
+                "Kubernetes", "deadlock",
             ),
         ),
 
