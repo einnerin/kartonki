@@ -1,5 +1,5 @@
 """Apply manual field fixes found in review.  Usage: fix_fields.py fixes.json
-fixes.json: {"<id>": {"translation"|"definition"|"definitionNative"|"example"|"exampleNative": "...",
+fixes.json: {"<id>": {"original"|"transliteration"|"pos"|"translation"|"definition"|"definitionNative"|"example"|"exampleNative": "...",
                        "fillInBlankDistractors": [...], "addConflicts": [id, ...]}}
 Conflicts are added symmetrically. Re-run record.py for the touched sets afterwards."""
 import json
@@ -30,7 +30,7 @@ for kt in sorted(Path(DATA).glob("WordDataEnglish*.kt")):
         start, end = m.start(), m.end() + nxt.start()
         b = s[start:end]
         f = fixes.get(wid, {})
-        for k in ("translation", "definition", "definitionNative", "example", "exampleNative"):
+        for k in ("original", "transliteration", "pos", "translation", "definition", "definitionNative", "example", "exampleNative"):
             if k in f:
                 b = set_field(b, k, f[k])
         if "fillInBlankDistractors" in f:

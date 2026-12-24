@@ -14461,7 +14461,7 @@ object WordDataEnglish {
             level = 7,
             wordOriginals = listOf(
                 // RARE ×6
-                "siege", "feudalism", "renaissance", "imperialism",
+                "siege", "feudalism", "Renaissance", "imperialism",
                 "guerrilla", "exile",
                 // EPIC ×10
                 "historiography", "provenance", "antiquarian", "apocryphal",
