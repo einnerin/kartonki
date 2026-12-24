@@ -23,7 +23,7 @@ for kt in sorted(Path(DATA).glob("WordDataEnglish*.kt")):
     merge_apply.NL = "\r\n" if "\r\n" in s else "\n"
     changed = False
     for wid in sorted(todo):
-        m = re.search(r"WordEntity\(id = %d," % wid, s)
+        m = re.search(r"WordEntity\(\s*id = %d," % wid, s)
         if not m:
             continue
         nxt = re.search(r"\r?\n\s*(WordEntity\(|//|\)\s*\r?\n)", s[m.end():])

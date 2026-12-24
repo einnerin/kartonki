@@ -8,7 +8,11 @@ Rules (fail-safe):
 Usage: merge_apply.py <setId> [--dry]"""
 import re
 import sys
-from common import set_dir, load, dump, find_file_for_set_id, blank
+from pathlib import Path
+from common import set_dir, load, dump, blank
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from _parser import ROOT as DATA  # noqa: E402
 
 MIN_FIB = 5
 NL = "\n"
@@ -77,14 +81,21 @@ def main(sid, dry):
     print(stats)
     if dry:
         return
-    kt = find_file_for_set_id(sid)
-    s = open(kt, encoding="utf-8", newline="").read()   # keep the file's own line endings
+    # a set may be split across files (e.g. 87) → locate the file of every word, not of the set
+    texts = {}
+    for p in sorted(DATA.glob("WordData*.kt")):
+        t = open(p, encoding="utf-8", newline="").read()   # keep the file's own line endings
+        if any(re.search(r"WordEntity\(\s*id = %d," % wid, t) for wid in final):
+            texts[p] = t
     global NL
-    NL = "\r\n" if "\r\n" in s else "\n"
     for wid, f in final.items():
-        m = re.search(r"WordEntity\(id = %d," % wid, s)
-        if not m:
-            raise SystemExit(f"id {wid} not found")
+        rx = re.compile(r"WordEntity\(\s*id = %d," % wid)
+        kt = next((p for p, t in texts.items() if rx.search(t)), None)
+        if kt is None:
+            raise SystemExit(f"id {wid} not found")   # nothing written yet
+        s = texts[kt]
+        m = rx.search(s)
+        NL = "\r\n" if "\r\n" in s else "\n"
         nxt = re.search(r"\r?\n\s*(WordEntity\(|//|\)\s*\r?\n)", s[m.end():])
         start, end = m.start(), m.end() + nxt.start()
         b = s[start:end]
@@ -103,9 +114,10 @@ def main(sid, dry):
             b = re.sub(r",?\s*isFillInBlankSafe\s*=\s*false", "", b)
         b = set_list(b, "fillInBlankDistractors", f["fib"], kstr)
         b = set_list(b, "quizConflicts", f["conf"], lambda x: f"{x}L")
-        s = s[:start] + b + s[end:]
-    open(kt, "w", encoding="utf-8", newline="").write(s)
-    print(f"applied → {kt.name}")
+        texts[kt] = s[:start] + b + s[end:]
+    for p, t in texts.items():
+        open(p, "w", encoding="utf-8", newline="").write(t)
+    print(f"applied → {', '.join(p.name for p in texts)}")
 
 
 if __name__ == "__main__":
