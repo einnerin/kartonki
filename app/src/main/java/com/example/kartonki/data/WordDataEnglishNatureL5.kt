@@ -55,7 +55,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "Тёмный лес вдруг расступился, открыв солнечную glade, полную полевых цветов.",
             pos = "noun", semanticGroup = "nature_woods",
             quizConflicts = listOf(33308L, 33309L, 33310L, 33318L, 33321L),
-            fillInBlankDistractors = listOf("tunnel", "cellar", "basement", "cave", "elevator", "glacier", "reef", "harbor", "kitchen", "garage", "dungeon", "burrow", "iceberg", "attic", "lighthouse")),
+            fillInBlankDistractors = listOf("lagoon", "fjord", "reef", "glacier", "atoll", "geyser", "floe", "burrow", "iceberg", "dungeon", "turret", "cistern", "avalanche", "culvert", "strait")),
 
         WordEntity(id = 33302, setId = 333, languagePair = "en-ru", rarity = "EPIC",
             original = "thicket", transliteration = "[ˈθɪkɪt]", translation = "заросли, чаща",
@@ -65,7 +65,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "Шипы рвали ему пальто, когда он полз сквозь густые thicket за мячом.",
             pos = "noun", semanticGroup = "nature_woods",
             quizConflicts = listOf(33303L, 33304L, 33305L, 33308L, 33311L, 33312L, 33318L),
-            fillInBlankDistractors = listOf("meadow", "lawn", "pond", "desert", "beach", "glacier", "tunnel", "cave", "corridor", "snowdrift", "cloud", "basement", "stream", "garage", "dune")),
+            fillInBlankDistractors = listOf("granite", "basalt", "limestone", "sandstone", "lava", "permafrost", "silt", "coral", "glacier", "lagoon", "crater", "reef", "estuary", "obsidian", "quartz")),
 
         WordEntity(id = 33303, setId = 333, languagePair = "en-ru", rarity = "EPIC",
             original = "undergrowth", transliteration = "[ˈʌndərˌgroʊθ]", translation = "подлесок",
@@ -75,7 +75,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "Под высокими дубами сквозь густой undergrowth незаметно кралась лиса.",
             pos = "noun", semanticGroup = "nature_woods",
             quizConflicts = listOf(33302L, 33304L, 33311L, 33312L, 33318L),
-            fillInBlankDistractors = listOf("seaweed", "coral", "lava", "ice", "concrete", "foam", "marble", "plaster", "asphalt", "clay", "granite", "wax", "cement", "bark", "steel")),
+            fillInBlankDistractors = listOf("coral", "seaweed", "lava", "magma", "sap", "bark", "granite", "basalt", "limestone", "obsidian", "permafrost", "plaster", "plumage", "pumice", "marble")),
 
         WordEntity(id = 33304, setId = 333, languagePair = "en-ru", rarity = "EPIC",
             original = "foliage", transliteration = "[ˈfoʊliɪʤ]", translation = "листва",
@@ -85,7 +85,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "Осенью зелёная foliage клёнов становится красной и золотой.",
             pos = "noun", semanticGroup = "nature_woods",
             quizConflicts = listOf(33302L, 33303L, 33312L),
-            fillInBlankDistractors = listOf("bark", "sap", "wood", "timber", "resin", "soil", "pollen", "nectar", "trunk", "syrup", "sawdust", "lumber", "root", "stump", "firewood")),
+            fillInBlankDistractors = listOf("bark", "sap", "trunk", "timber", "twig", "thorn", "tuber", "rhizome", "humus", "topsoil", "bulb", "root", "rind", "thistle", "loam")),
 
         WordEntity(id = 33305, setId = 333, languagePair = "en-ru", rarity = "EPIC",
             original = "den", transliteration = "[dɛn]", translation = "логово, берлога",
@@ -95,7 +95,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "Медведица всю зиму спала в своём den.",
             pos = "noun", semanticGroup = "nature_animals",
             quizConflicts = listOf(33302L),
-            fillInBlankDistractors = listOf("river", "lake", "puddle", "boat", "canoe", "tent", "kitchen", "garden", "car", "pool", "swamp", "hammock", "cradle", "aquarium", "greenhouse")),
+            fillInBlankDistractors = listOf("geyser", "lagoon", "estuary", "fjord", "strait", "tributary", "moat", "rapids", "inlet", "rill", "plumage", "beak", "downpour", "torrent", "cyclone")),
 
         // ── nature_archaic_landscape (5) ──────────────────────────────────
 
@@ -107,7 +107,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "Сильный дождь прорезал в склоне холма глубокую gully.",
             pos = "noun", semanticGroup = "nature_valleys",
             quizConflicts = listOf(33307L, 33308L, 33309L, 33314L, 33315L),
-            fillInBlankDistractors = listOf("boulder", "island", "meadow", "hill", "beach", "forest", "mountain", "bush", "field", "orchard", "summit", "peninsula", "lawn", "desert", "garden")),
+            fillInBlankDistractors = listOf("knoll", "crag", "outcrop", "boulder", "dune", "reef", "glacier", "copse", "headland", "orchard", "prairie", "atoll", "savanna", "peninsula", "thicket")),
 
         WordEntity(id = 33307, setId = 333, languagePair = "en-ru", rarity = "EPIC",
             original = "ravine", transliteration = "[rəˈvin]", translation = "овраг, ущелье",
@@ -117,7 +117,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "Машина слетела с горной дороги и упала в глубокий ravine.",
             pos = "noun", semanticGroup = "nature_valleys",
             quizConflicts = listOf(33306L, 33308L, 33309L, 33313L, 33315L),
-            fillInBlankDistractors = listOf("hill", "island", "peak", "summit", "meadow", "plateau", "beach", "desert", "boulder", "peninsula", "prairie", "ridge", "tower", "rooftop", "orchard")),
+            fillInBlankDistractors = listOf("ridge", "plateau", "crag", "summit", "headland", "boulder", "peninsula", "mesa", "prairie", "steppe", "outcrop", "atoll", "savanna", "turret", "pier")),
 
         WordEntity(id = 33308, setId = 333, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "dell", transliteration = "[dɛl]", translation = "лощина, ложбина",
@@ -127,7 +127,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "Домик прятался в лесистой dell между двумя невысокими холмами.",
             pos = "noun", semanticGroup = "nature_valleys",
             quizConflicts = listOf(33301L, 33302L, 33306L, 33307L, 33309L, 33315L, 33318L, 33321L),
-            fillInBlankDistractors = listOf("summit", "highway", "desert", "reef", "glacier", "volcano", "iceberg", "river", "lagoon", "lighthouse", "tunnel", "cellar", "puddle", "rooftop", "boulder")),
+            fillInBlankDistractors = listOf("tarn", "floe", "scree", "geyser", "strait", "mesa", "culvert", "viaduct", "freshet", "jetty", "quay", "parapet", "glacier", "iceberg", "pier")),
 
         WordEntity(id = 33309, setId = 333, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "glen", transliteration = "[glɛn]", translation = "горная долина, глен",
@@ -137,7 +137,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "По шотландской glen между крутыми зелёными холмами вьётся река.",
             pos = "noun", semanticGroup = "nature_valleys",
             quizConflicts = listOf(33301L, 33306L, 33307L, 33308L, 33310L, 33315L),
-            fillInBlankDistractors = listOf("castle", "lighthouse", "summit", "mountaintop", "cathedral", "iceberg", "reef", "desert", "volcano", "jungle", "tower", "cellar", "sky", "bridge", "glacier")),
+            fillInBlankDistractors = listOf("knoll", "atoll", "geyser", "parapet", "jetty", "turret", "strait", "freshet", "rill", "obelisk", "wharf", "quay", "reef", "iceberg", "dune")),
 
         WordEntity(id = 33310, setId = 333, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "moor", transliteration = "[mʊr]", translation = "вересковая пустошь",
@@ -147,7 +147,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "На ветреной безлесной moor не росло ничего, кроме жёсткой травы и низких лиловых кустиков.",
             pos = "noun", semanticGroup = "nature_highlands",
             quizConflicts = listOf(33301L, 33309L, 33315L, 33320L, 33321L),
-            fillInBlankDistractors = listOf("orchard", "jungle", "rainforest", "vineyard", "forest", "glacier", "iceberg", "lagoon", "reef", "river", "lake", "pier", "highway", "seabed", "boat")),
+            fillInBlankDistractors = listOf("copse", "thicket", "undergrowth", "taiga", "mangrove", "tarn", "floe", "strait", "geyser", "foliage", "canopy", "torrent", "orchard", "reef", "iceberg")),
 
         // ── nature_archaic_flora (5) ──────────────────────────────────────
 
@@ -159,7 +159,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "Она исцарапала руки, собирая тёмные ягоды с колючей bramble.",
             pos = "noun", semanticGroup = "nature_woods",
             quizConflicts = listOf(33302L, 33303L),
-            fillInBlankDistractors = listOf("fern", "pine", "mushroom", "daisy", "reed", "tulip", "lily", "dandelion", "sunflower", "maple", "birch", "willow", "clover", "cabbage", "oak")),
+            fillInBlankDistractors = listOf("thistle", "tuber", "rhizome", "shallot", "mangrove", "kohlrabi", "mistletoe", "guava", "cardamom", "chive", "turnip", "artichoke", "tulip")),
 
         WordEntity(id = 33312, setId = 333, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "verdure", transliteration = "[ˈvɜrʤər]", translation = "свежая зелень (трава и листья)",
@@ -169,7 +169,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "После весенних дождей бурые холмы покрылись пышной verdure.",
             pos = "noun", semanticGroup = "nature_woods",
             quizConflicts = listOf(33302L, 33303L, 33304L),
-            fillInBlankDistractors = listOf("snow", "sand", "ash", "frost", "ice", "dust", "lava", "gravel", "fog", "smoke", "rust", "concrete", "asphalt", "foam", "plaster")),
+            fillInBlankDistractors = listOf("permafrost", "scree", "silt", "hoarfrost", "rime", "sediment", "basalt", "shale", "slate", "obsidian", "pumice", "sleet", "gravel", "lava", "granite")),
 
         WordEntity(id = 33313, setId = 333, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "tarn", transliteration = "[tɑrn]", translation = "горное озеро (маленькое)",
@@ -179,7 +179,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "Туристы остановились искупаться в ледяном tarn прямо под скалистой вершиной.",
             pos = "noun", semanticGroup = "nature_water",
             quizConflicts = listOf(33307L, 33314L, 33315L),
-            fillInBlankDistractors = listOf("meadow", "cliff", "forest", "boulder", "chapel", "cabin", "desert", "ridge", "cloud", "snowdrift", "tunnel", "tent", "valley", "orchard", "barn")),
+            fillInBlankDistractors = listOf("scree", "moraine", "escarpment", "copse", "knoll", "outcrop", "crag", "thicket", "mesa", "permafrost", "bramble", "glade", "plateau", "ridge", "boulder")),
 
         WordEntity(id = 33314, setId = 333, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "rill", transliteration = "[rɪl]", translation = "ручеёк",
@@ -189,7 +189,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "Между камнями сочился крошечный rill — такой узкий, что его можно было перешагнуть.",
             pos = "noun", semanticGroup = "nature_water",
             quizConflicts = listOf(33306L, 33313L, 33316L),
-            fillInBlankDistractors = listOf("pond", "lagoon", "glacier", "pebble", "lizard", "breeze", "cloud", "beetle", "meadow", "snail", "cave", "moth", "feather", "lake", "twig")),
+            fillInBlankDistractors = listOf("escarpment", "atoll", "knoll", "copse", "floe", "thicket", "fissure", "moraine", "mesa", "bog", "thistle", "outcrop", "glacier", "lagoon", "pebble")),
 
         WordEntity(id = 33315, setId = 333, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "slough", transliteration = "[slu]", translation = "топь, трясина",
@@ -199,7 +199,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "Телега ушла по самые оси в грязную slough и застряла.",
             pos = "noun", semanticGroup = "nature_water",
             quizConflicts = listOf(33306L, 33307L, 33308L, 33309L, 33310L, 33313L),
-            fillInBlankDistractors = listOf("cliff", "summit", "bridge", "haystack", "staircase", "windmill", "desert", "rooftop", "fence", "pier", "boulder", "tower", "glacier", "wall", "tree")),
+            fillInBlankDistractors = listOf("crag", "outcrop", "granite", "parapet", "jetty", "viaduct", "turret", "gable", "obelisk", "canopy", "wharf", "basalt", "boulder", "iceberg", "quay")),
 
         // ── nature_archaic_phenomena (5) ──────────────────────────────────
 
@@ -211,7 +211,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "Тающий снег вызвал freshet, и река затопила нижние поля.",
             pos = "noun", semanticGroup = "nature_water",
             quizConflicts = listOf(33314L),
-            fillInBlankDistractors = listOf("drought", "sandstorm", "heat wave", "mirage", "rainbow", "harvest", "wildfire", "hurricane", "breeze", "sunset", "tornado", "dust storm", "snowman", "blizzard", "volcano")),
+            fillInBlankDistractors = listOf("squall", "tempest", "sirocco", "haboob", "simoom", "khamsin", "mirage", "solstice", "supernova", "waterspout", "whiteout", "gale", "cyclone", "wildfire", "drought")),
 
         WordEntity(id = 33317, setId = 333, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "floe", transliteration = "[floʊ]", translation = "льдина",
@@ -221,7 +221,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "В ледяном море белый медведь прыгал с одной floe на другую.",
             pos = "noun", semanticGroup = "nature_water",
             quizConflicts = listOf(33320L),
-            fillInBlankDistractors = listOf("volcano", "canyon", "crater", "oasis", "puddle", "field", "bush", "nest", "star", "jungle", "cloud", "tree", "river", "cave", "desert")),
+            fillInBlankDistractors = listOf("copse", "thicket", "glade", "gully", "ravine", "steppe", "bramble", "dell", "glen", "bog", "taiga", "orchard", "prairie", "savanna", "meadow")),
 
         WordEntity(id = 33318, setId = 333, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "copse", transliteration = "[kɑps]", translation = "роща, перелесок",
@@ -231,7 +231,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "На вершине холма растёт небольшая берёзовая copse.",
             pos = "noun", semanticGroup = "nature_woods",
             quizConflicts = listOf(33301L, 33302L, 33303L, 33308L, 33321L),
-            fillInBlankDistractors = listOf("boulder", "dune", "cliff", "reef", "cave", "waterfall", "glacier", "volcano", "pond", "stream", "lake", "beach", "river", "puddle", "bay")),
+            fillInBlankDistractors = listOf("tarn", "moraine", "crag", "floe", "rill", "tributary", "ravine", "gully", "fissure", "estuary", "freshet", "burrow", "crater", "creek", "canyon")),
 
         WordEntity(id = 33319, setId = 333, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "plumage", transliteration = "[ˈplumɪʤ]", translation = "оперение",
@@ -240,7 +240,7 @@ object WordDataEnglishNatureL5 {
             example = "The male peacock spreads his bright plumage to impress the females.",
             exampleNative = "Самец павлина распускает своё яркое plumage, чтобы произвести впечатление на самок.",
             pos = "noun", semanticGroup = "nature_animals",
-            fillInBlankDistractors = listOf("nest", "beak", "burrow", "prey", "pollen", "venom", "honey", "web", "saddle", "milk", "hoof", "trunk", "egg", "habitat", "cage")),
+            fillInBlankDistractors = listOf("larynx", "trachea", "pharynx", "cartilage", "brow", "burrow", "den", "foliage", "undergrowth", "spawn", "sap", "beak", "claw", "jaw", "prey")),
 
         WordEntity(id = 33320, setId = 333, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "crag", transliteration = "[kræg]", translation = "утёс, скалистый выступ",
@@ -250,7 +250,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "Орёл свил гнездо на высоком каменистом crag над долиной.",
             pos = "noun", semanticGroup = "nature_highlands",
             quizConflicts = listOf(33310L, 33317L, 33321L),
-            fillInBlankDistractors = listOf("lake", "pond", "river", "lawn", "swamp", "lagoon", "canal", "puddle", "tunnel", "cellar", "stream", "cloud", "orchard", "ditch", "harbor")),
+            fillInBlankDistractors = listOf("tarn", "rill", "estuary", "canopy", "burrow", "bog", "freshet", "tributary", "bramble", "inlet", "torrent", "moat", "marsh", "swamp", "creek")),
 
         // ── nature_archaic_water (5) ──────────────────────────────────────
 
@@ -262,7 +262,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "Мы расстелили плед для пикника на травянистом knoll и смотрели на озеро внизу.",
             pos = "noun", semanticGroup = "nature_highlands",
             quizConflicts = listOf(33301L, 33308L, 33310L, 33318L, 33320L),
-            fillInBlankDistractors = listOf("puddle", "river", "cellar", "tunnel", "pond", "iceberg", "glacier", "canoe", "staircase", "reef", "swamp", "lagoon", "cloud", "basement", "stream")),
+            fillInBlankDistractors = listOf("rill", "fjord", "tributary", "canopy", "freshet", "fissure", "torrent", "bramble", "cascade", "maelstrom", "stratum", "lagoon", "creek", "avalanche", "canal")),
 
         WordEntity(id = 33322, setId = 333, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "gnarled", transliteration = "[nɑrld]", translation = "узловатый, корявый",
@@ -272,7 +272,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "У древнего дуба был толстый gnarled ствол, скрученный вековыми ветрами.",
             pos = "adjective", semanticGroup = "nature_description",
             quizConflicts = listOf(33323L),
-            fillInBlankDistractors = listOf("juicy", "salty", "sleepy", "liquid", "transparent", "silky", "polite", "woolen", "fluffy", "spicy", "shy", "foggy", "jealous", "hungry", "creamy")),
+            fillInBlankDistractors = listOf("diaphanous", "pellucid", "limpid", "lissome", "evanescent", "ephemeral", "nascent", "embryonic", "muggy", "fallow", "landlocked", "silky", "transparent", "spotless", "aquatic")),
 
         WordEntity(id = 33323, setId = 333, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "dappled", transliteration = "[ˈdæpəld]", translation = "пятнистый, в солнечных пятнах",
@@ -282,7 +282,7 @@ object WordDataEnglishNatureL5 {
             exampleNative = "Солнце пробивалось сквозь листья, и мы отдыхали в dappled тени.",
             pos = "adjective", semanticGroup = "nature_description",
             quizConflicts = listOf(33322L),
-            fillInBlankDistractors = listOf("plastic", "wooden", "crunchy", "rusty", "boiling", "sticky", "metallic", "edible", "leather", "greedy", "wealthy", "sour", "muscular", "rubber", "talkative")),
+            fillInBlankDistractors = listOf("arable", "perishable", "seismic", "tectonic", "alluvial", "piquant", "incandescent", "landlocked", "molecular", "crunchy", "geothermal", "extinct", "edible", "volcanic", "residential")),
 
         WordEntity(id = 33324, setId = 333, languagePair = "en-ru", rarity = "EPIC",
             original = "desolate", transliteration = "[ˈdɛsələt]", translation = "безлюдный, унылый",
@@ -291,7 +291,7 @@ object WordDataEnglishNatureL5 {
             example = "For hours we drove through a desolate landscape without a house or a tree.",
             exampleNative = "Несколько часов мы ехали по desolate местности без единого дома или дерева.",
             pos = "adjective", semanticGroup = "nature_description",
-            fillInBlankDistractors = listOf("crowded", "lively", "busy", "bustling", "leafy", "wooded", "shady", "tree-lined", "residential", "wealthy", "festive", "suburban", "populated", "cozy", "forested")),
+            fillInBlankDistractors = listOf("sylvan", "deciduous", "residential", "high-rise", "nautical", "neoclassical", "multicultural", "molecular", "perishable", "biodegradable", "wooded", "forested", "suburban", "populated", "leafy")),
 
         WordEntity(id = 33325, setId = 333, languagePair = "en-ru", rarity = "EPIC",
             original = "rustle", transliteration = "[ˈrʌsəl]", translation = "шелестеть, шуршать",
@@ -300,6 +300,6 @@ object WordDataEnglishNatureL5 {
             example = "The dry leaves rustle softly in the wind, like someone turning pages.",
             exampleNative = "Сухие листья тихо rustle на ветру, будто кто-то перелистывает страницы.",
             pos = "verb", semanticGroup = "nature_description",
-            fillInBlankDistractors = listOf("bark", "roar", "sneeze", "cough", "explode", "snore", "drown", "melt", "boil", "honk", "chew", "meow", "shout", "bleed", "evaporate")),
+            fillInBlankDistractors = listOf("kneel", "migrate", "evolve", "stumble", "simmer", "squat", "hiccup", "coalesce", "flourish", "sprint", "loiter", "persevere", "deteriorate", "metamorphose", "sprout")),
     )
 }

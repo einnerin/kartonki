@@ -52,7 +52,7 @@ object WordDataEnglishFoodL5 {
             exampleNative = "В должности главного sommelier она помогает гостям отеля выбрать подходящее вино к каждому блюду.",
             pos = "noun", semanticGroup = "gourmet_people",
             quizConflicts = listOf(32023L),
-            fillInBlankDistractors = listOf("baker", "butcher", "barista", "housekeeper", "porter", "gardener", "florist", "lifeguard", "coach", "nurse", "librarian", "accountant", "electrician", "mechanic", "hairdresser")),
+            fillInBlankDistractors = listOf("coroner", "locksmith", "midwife", "radiologist", "umpire", "proofreader", "seamstress", "surveyor", "paramedic", "undertaker", "chauffeur", "archaeologist", "sculptor", "prosecutor", "metallurgist")),
 
         WordEntity(id = 32002, setId = 320, languagePair = "en-ru", rarity = "EPIC",
             original = "decanter", transliteration = "[dɪˈkæntər]", translation = "декантер (графин для вина)",
@@ -61,7 +61,7 @@ object WordDataEnglishFoodL5 {
             example = "Pour the red wine into a decanter and let it breathe for an hour.",
             exampleNative = "Перелей красное вино в decanter и дай ему подышать час.",
             pos = "noun", semanticGroup = "gourmet_wine",
-            fillInBlankDistractors = listOf("corkscrew", "colander", "cork", "grater", "fork", "napkin", "tablecloth", "toaster", "menu", "whisk", "chopstick", "rolling pin", "vineyard", "recipe", "candle")),
+            fillInBlankDistractors = listOf("cleaver", "mandoline", "doily", "coaster", "trestle", "spatula", "whisk", "grater", "peeler", "corkscrew", "rolling pin", "crouton", "dish rack", "can opener", "tablecloth")),
 
         WordEntity(id = 32003, setId = 320, languagePair = "en-ru", rarity = "EPIC",
             original = "palate", transliteration = "[ˈpælət]", translation = "вкусовое чутьё, вкус",
@@ -71,7 +71,7 @@ object WordDataEnglishFoodL5 {
             exampleNative = "Благодаря своему утончённому palate шеф-повар может назвать каждую специю в карри.",
             pos = "noun", semanticGroup = "gourmet_senses",
             quizConflicts = listOf(32004L, 32005L, 32014L),
-            fillInBlankDistractors = listOf("recipe", "menu", "dining room", "cutlery", "accent", "handwriting", "posture", "wardrobe", "haircut", "signature", "necklace", "jawline", "kitchen", "apron", "wallpaper")),
+            fillInBlankDistractors = listOf("larynx", "vibrato", "posture", "footwork", "silhouette", "collarbone", "hairline", "nape", "prose", "brow", "stamina", "agility", "handshake", "embroidery", "countenance")),
 
         WordEntity(id = 32004, setId = 320, languagePair = "en-ru", rarity = "EPIC",
             original = "mouthfeel", transliteration = "[ˈmaʊθˌfil]", translation = "ощущение во рту (от еды или напитка)",
@@ -81,7 +81,7 @@ object WordDataEnglishFoodL5 {
             exampleNative = "Это мороженое очень вкусное, но кристаллики льда портят нежное mouthfeel.",
             pos = "noun", semanticGroup = "gourmet_senses",
             quizConflicts = listOf(32003L, 32005L),
-            fillInBlankDistractors = listOf("recipe", "menu", "slogan", "vitamin", "calorie", "price", "shelf life", "receipt", "appetite", "waiter", "diet", "discount", "kitchen", "chef", "logo")),
+            fillInBlankDistractors = listOf("rind", "marinade", "vinaigrette", "brine", "broth", "seasoning", "relish", "lard", "aspic", "crouton", "appetizer", "condiment", "provenance", "charcuterie", "sediment")),
 
         WordEntity(id = 32005, setId = 320, languagePair = "en-ru", rarity = "EPIC",
             original = "finish", transliteration = "[ˈfɪnɪʃ]", translation = "послевкусие (вина, виски)",
@@ -91,7 +91,7 @@ object WordDataEnglishFoodL5 {
             exampleNative = "У этого виски долгое finish: дым чувствуешь ещё минуту после глотка.",
             pos = "noun", semanticGroup = "gourmet_senses",
             quizConflicts = listOf(32003L, 32004L, 32011L),
-            fillInBlankDistractors = listOf("ladle", "spoon", "menu", "waiter", "appetite", "sleeve", "tail", "ceiling", "hallway", "vacation", "fork", "shadow", "speech", "meeting", "tablecloth")),
+            fillInBlankDistractors = listOf("rind", "marinade", "ladle", "corkscrew", "hem", "lapel", "gangway", "preface", "waybill", "hairline", "lease", "summons", "silhouette", "footnote", "spatula")),
 
         // ── food_tasting (5) ──────────────────────────────────────────────
 
@@ -103,7 +103,7 @@ object WordDataEnglishFoodL5 {
             exampleNative = "В меню есть foie gras — жирный французский деликатес из гусиной печени.",
             pos = "noun", semanticGroup = "gourmet_dishes",
             quizConflicts = listOf(32009L, 32010L),
-            fillInBlankDistractors = listOf("caviar", "ratatouille", "bouillabaisse", "gazpacho", "risotto", "sushi", "hummus", "guacamole", "tiramisu", "mozzarella", "paella", "marzipan", "coleslaw", "lasagna", "tofu")),
+            fillInBlankDistractors = listOf("ganache", "consommé", "vinaigrette", "saffron", "caviar", "veal", "kohlrabi", "bok choy", "roux", "lard", "trout", "cod", "horseradish", "papaya", "arugula")),
 
         WordEntity(id = 32007, setId = 320, languagePair = "en-ru", rarity = "EPIC",
             original = "succulent", transliteration = "[ˈsʌkjələnt]", translation = "сочный (о мясе, фруктах)",
@@ -113,7 +113,7 @@ object WordDataEnglishFoodL5 {
             exampleNative = "Запечённая баранина была такой succulent, что сок стекал у нас по подбородкам.",
             pos = "adjective", semanticGroup = "gourmet_flavors",
             quizConflicts = listOf(32016L, 32017L, 32025L),
-            fillInBlankDistractors = listOf("dry", "tough", "overcooked", "stringy", "rubbery", "leathery", "charred", "burnt", "stale", "frozen", "shriveled", "crumbly", "bony", "powdery", "dusty")),
+            fillInBlankDistractors = listOf("bland", "parched", "arid", "scrawny", "crunchy", "gaunt", "frigid", "perishable", "overpriced", "threadbare", "stale", "overcooked", "leathery", "tasteless", "brittle")),
 
         WordEntity(id = 32008, setId = 320, languagePair = "en-ru", rarity = "EPIC",
             original = "gastronomy", transliteration = "[gæˈstrɑnəmi]", translation = "гастрономия",
@@ -122,7 +122,7 @@ object WordDataEnglishFoodL5 {
             example = "Her blog is devoted to gastronomy: fine restaurants, rare wines, and new recipes.",
             exampleNative = "Её блог посвящён gastronomy: изысканным ресторанам, редким винам и новым рецептам.",
             pos = "noun", semanticGroup = "gourmet_dining",
-            fillInBlankDistractors = listOf("agriculture", "horticulture", "botany", "fashion", "photography", "architecture", "literature", "opera", "astronomy", "geology", "archaeology", "economics", "psychology", "philosophy", "sculpture")),
+            fillInBlankDistractors = listOf("cartography", "horticulture", "cryptography", "masonry", "jurisprudence", "meteorology", "genealogy", "embroidery", "upholstery", "asceticism", "archaeology", "choreography", "mythology", "astronomy", "taxidermy")),
 
         WordEntity(id = 32009, setId = 320, languagePair = "en-ru", rarity = "EPIC",
             original = "amuse-bouche", transliteration = "[əˌmuzˈbuʃ]", translation = "амюз-буш (комплимент от шефа)",
@@ -132,7 +132,7 @@ object WordDataEnglishFoodL5 {
             exampleNative = "Ужин начался с amuse-bouche на один укус — маленького подарка от шефа.",
             pos = "noun", semanticGroup = "gourmet_dining",
             quizConflicts = listOf(32006L, 32010L),
-            fillInBlankDistractors = listOf("main course", "brunch", "potluck", "buffet", "loaf", "banquet", "recipe", "birthday cake", "milkshake", "barbecue", "picnic", "cookout", "cheeseboard", "wedding cake", "feast")),
+            fillInBlankDistractors = listOf("tureen", "doily", "skillet", "ladle", "griddle", "marinade", "vinaigrette", "roux", "cleaver", "colander", "seasoning", "condiment", "gratuity", "brine", "napkin")),
 
         WordEntity(id = 32010, setId = 320, languagePair = "en-ru", rarity = "EPIC",
             original = "tartare", transliteration = "[tɑrˈtɑr]", translation = "тартар (блюдо из сырого мяса или рыбы)",
@@ -142,7 +142,7 @@ object WordDataEnglishFoodL5 {
             exampleNative = "Говяжий tartare подают сырым, с яичным желтком сверху.",
             pos = "noun", semanticGroup = "gourmet_dishes",
             quizConflicts = listOf(32006L, 32009L),
-            fillInBlankDistractors = listOf("stew", "casserole", "goulash", "sausage", "roast", "broth", "lasagna", "curry", "soup", "pie", "chili", "sandwich", "kebab", "gravy", "stroganoff")),
+            fillInBlankDistractors = listOf("broth", "stew", "consommé", "confit", "aspic", "marinade", "reduction", "seasoning", "roux", "crouton", "doneness", "goulash", "casserole", "gravy", "bouillon")),
 
         // ── food_haute_cuisine (5) ────────────────────────────────────────
 
@@ -154,7 +154,7 @@ object WordDataEnglishFoodL5 {
             exampleNative = "Меловая почва и прохладный морской ветер создают неповторимый terroir этого виноградника.",
             pos = "noun", semanticGroup = "gourmet_wine",
             quizConflicts = listOf(32005L, 32012L, 32013L),
-            fillInBlankDistractors = listOf("cork", "menu", "waiter", "owner", "tractor", "logo", "recipe", "fence", "sommelier", "corkscrew", "gate", "barrel", "password", "roof", "address")),
+            fillInBlankDistractors = listOf("aqueduct", "pergola", "gazebo", "moat", "balustrade", "portico", "parapet", "culvert", "cornice", "waybill", "scullery", "facade", "lineage", "irrigation", "payroll")),
 
         WordEntity(id = 32012, setId = 320, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "varietal", transliteration = "[vəˈraɪətəl]", translation = "сортовое вино (из одного сорта винограда)",
@@ -164,7 +164,7 @@ object WordDataEnglishFoodL5 {
             exampleNative = "В отличие от купажа, varietal делают в основном из одного сорта винограда.",
             pos = "noun", semanticGroup = "gourmet_wine",
             quizConflicts = listOf(32011L),
-            fillInBlankDistractors = listOf("lager", "stout", "cider", "cocktail", "lemonade", "milkshake", "soufflé", "pancake", "sandwich", "stew", "broth", "cheesecake", "pudding", "beer", "coffee")),
+            fillInBlankDistractors = listOf("ganache", "consommé", "roux", "crouton", "tureen", "decanter", "ramekin", "brine", "tartare", "rind", "caper", "scallop", "marinade", "broth", "corkscrew")),
 
         WordEntity(id = 32013, setId = 320, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "tannin", transliteration = "[ˈtænɪn]", translation = "танин",
@@ -174,7 +174,7 @@ object WordDataEnglishFoodL5 {
             exampleNative = "В молодом красном вине много tannin, и после него во рту сухо и шершаво.",
             pos = "noun", semanticGroup = "gourmet_wine",
             quizConflicts = listOf(32011L),
-            fillInBlankDistractors = listOf("gluten", "protein", "fat", "gelatin", "cream", "butter", "honey", "fiber", "calcium", "cholesterol", "oil", "milk", "cheese", "mustard", "garlic")),
+            fillInBlankDistractors = listOf("chlorophyll", "cortisol", "leptin", "glycogen", "methane", "saffron", "turmeric", "lard", "cardamom", "lactate", "marjoram", "gluten", "lactose", "collagen", "cholesterol")),
 
         WordEntity(id = 32014, setId = 320, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "gustatory", transliteration = "[ˈgʌstəˌtɔri]", translation = "вкусовой",
@@ -184,7 +184,7 @@ object WordDataEnglishFoodL5 {
             exampleNative = "Рецепторы посылают gustatory сигналы от языка в мозг.",
             pos = "adjective", semanticGroup = "gourmet_senses",
             quizConflicts = listOf(32003L),
-            fillInBlankDistractors = listOf("visual", "auditory", "optical", "acoustic", "verbal", "musical", "written", "seismic", "financial", "nautical", "lunar", "radio", "botanical", "postal", "military")),
+            fillInBlankDistractors = listOf("seismic", "gluteal", "clavicular", "nasolabial", "lacrimal", "scapular", "periorbital", "geothermal", "supraorbital", "tectonic", "nautical", "auditory", "optic", "cardiac", "pulmonary")),
 
         WordEntity(id = 32015, setId = 320, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "prix fixe", transliteration = "[ˌpriˈfiks]", translation = "комплексный обед (по фиксированной цене)",
@@ -193,7 +193,7 @@ object WordDataEnglishFoodL5 {
             example = "Choose the prix fixe: an appetizer, a main course, and dessert for thirty dollars.",
             exampleNative = "Выбери prix fixe: закуска, основное блюдо и десерт за тридцать долларов.",
             pos = "noun", semanticGroup = "gourmet_dining",
-            fillInBlankDistractors = listOf("side dish", "cheeseboard", "soup", "salad", "sorbet", "garnish", "sauce", "espresso", "omelet", "bread basket", "smoothie", "cocktail", "snack", "tip", "coffee")),
+            fillInBlankDistractors = listOf("charcuterie", "foie gras", "tartare", "amuse-bouche", "aspic", "consommé", "confit", "gratuity", "ganache", "mirepoix", "decanter", "varietal", "caviar", "veal", "condiment")),
 
         // ── food_descriptive (5) ──────────────────────────────────────────
 
@@ -205,7 +205,7 @@ object WordDataEnglishFoodL5 {
             exampleNative = "Медовый торт был ambrosial, и гости вздыхали от восторга с каждым кусочком.",
             pos = "adjective", semanticGroup = "gourmet_flavors",
             quizConflicts = listOf(32007L, 32017L, 32025L),
-            fillInBlankDistractors = listOf("bland", "stale", "burnt", "soggy", "rancid", "tasteless", "inedible", "undercooked", "bitter", "moldy", "greasy", "rubbery", "disgusting", "gritty", "lumpy")),
+            fillInBlankDistractors = listOf("parched", "arid", "leaden", "sallow", "fallow", "gnarled", "threadbare", "calamitous", "pernicious", "bloated", "haggard", "rancid", "moldy", "inedible", "overcooked")),
 
         WordEntity(id = 32017, setId = 320, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "unctuous", transliteration = "[ˈʌŋkʧuəs]", translation = "маслянистый, обволакивающий (о еде)",
@@ -215,7 +215,7 @@ object WordDataEnglishFoodL5 {
             exampleNative = "Свиная грудинка медленно томится, жир тает, и она становится мягкой и unctuous.",
             pos = "adjective", semanticGroup = "gourmet_flavors",
             quizConflicts = listOf(32007L, 32016L, 32025L),
-            fillInBlankDistractors = listOf("dry", "tough", "rubbery", "leathery", "chalky", "brittle", "powdery", "gritty", "frozen", "raw", "icy", "fizzy", "stale", "crunchy", "stiff")),
+            fillInBlankDistractors = listOf("crunchy", "arid", "parched", "frigid", "gelid", "gnarled", "wiry", "gaunt", "threadbare", "hirsute", "leathery", "brittle", "gritty", "stale", "petrified")),
 
         WordEntity(id = 32018, setId = 320, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "masticate", transliteration = "[ˈmæstəˌkeɪt]", translation = "пережёвывать, жевать (книжн.)",
@@ -225,7 +225,7 @@ object WordDataEnglishFoodL5 {
             exampleNative = "Коровы часами masticate траву, перетирая её плоскими задними зубами.",
             pos = "verb", semanticGroup = "gourmet_actions",
             quizConflicts = listOf(32022L),
-            fillInBlankDistractors = listOf("slice", "peel", "boil", "fry", "roast", "grill", "bake", "pour", "plant", "sow", "rake", "water", "wash", "weave", "fold")),
+            fillInBlankDistractors = listOf("graft", "propagate", "decant", "parboil", "blanch", "deglaze", "nurture", "drape", "baste", "emulsify", "infuse", "impound", "pollinate", "fertilize", "irrigate")),
 
         WordEntity(id = 32019, setId = 320, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "imbibe", transliteration = "[ɪmˈbaɪb]", translation = "пить, выпивать (о спиртном, книжн.)",
@@ -235,7 +235,7 @@ object WordDataEnglishFoodL5 {
             exampleNative = "С этими таблетками нельзя imbibe никакой алкоголь.",
             pos = "verb", semanticGroup = "gourmet_actions",
             quizConflicts = listOf(32021L, 32022L),
-            fillInBlankDistractors = listOf("chew", "wear", "sew", "plant", "hum", "fry", "peel", "grate", "knit", "carve", "roast", "fold", "iron", "climb", "bounce")),
+            fillInBlankDistractors = listOf("braise", "julienne", "debone", "parboil", "masticate", "sear", "dredge", "strum", "graft", "traverse", "appease", "regale", "knead", "mince", "chisel")),
 
         WordEntity(id = 32020, setId = 320, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "regale", transliteration = "[rɪˈgeɪl]", translation = "потчевать, угощать",
@@ -244,8 +244,8 @@ object WordDataEnglishFoodL5 {
             example = "Grandma loves to regale her guests with endless pies and homemade jam.",
             exampleNative = "Бабушка любит regale своих гостей бесконечными пирогами и домашним вареньем.",
             pos = "verb", semanticGroup = "gourmet_actions",
-            fillInBlankDistractors = listOf("bandage", "arrest", "measure", "polish", "marinate", "peel", "knead", "iron", "weigh", "vacuum", "park", "mow", "hire", "sue", "sew"),
-            quizConflicts = listOf(32021L)),
+            quizConflicts = listOf(32021L),
+            fillInBlankDistractors = listOf("extradite", "impeach", "acquit", "vilify", "castigate", "rebuke", "denounce", "usurp", "disenfranchise", "slander", "antagonize", "discredit", "impersonate", "evict", "deport")),
 
         // ── food_literary_verbs (5) ───────────────────────────────────────
 
@@ -256,8 +256,8 @@ object WordDataEnglishFoodL5 {
             example = "At dusk the monks sat down to sup on bread and cheese.",
             exampleNative = "В сумерках монахи сели sup хлебом и сыром.",
             pos = "verb", semanticGroup = "gourmet_actions",
-            fillInBlankDistractors = listOf("sleep", "kneel", "write", "paint", "sing", "knit", "gamble", "dance", "climb", "skate", "swim", "jump", "ride", "sketch", "bounce"),
-            quizConflicts = listOf(32019L, 32020L, 32022L)),
+            quizConflicts = listOf(32019L, 32020L, 32022L),
+            fillInBlankDistractors = listOf("abscond", "gallivant", "perambulate", "traipse", "saunter", "prowl", "meander", "stagger", "peregrinate", "slumber", "lurch", "decamp", "kneel", "hibernate", "glide")),
 
         WordEntity(id = 32022, setId = 320, languagePair = "en-ru", rarity = "EPIC",
             original = "savor", transliteration = "[ˈseɪvər]", translation = "смаковать",
@@ -266,8 +266,8 @@ object WordDataEnglishFoodL5 {
             example = "Don't gulp down the chocolate: let it melt on your tongue and savor it.",
             exampleNative = "Не глотай шоколад сразу: дай ему растаять на языке и savor его.",
             pos = "verb", semanticGroup = "gourmet_actions",
-            fillInBlankDistractors = listOf("slice", "fry", "bake", "peel", "grate", "wrap", "sell", "mail", "iron", "weigh", "boil", "pour", "sew", "bury", "freeze"),
-            quizConflicts = listOf(32018L, 32019L, 32021L)),
+            quizConflicts = listOf(32018L, 32019L, 32021L),
+            fillInBlankDistractors = listOf("decant", "knead", "whisk", "mince", "fillet", "sauté", "parboil", "julienne", "garnish", "debone", "marinate", "braise", "poach", "ferment", "grate")),
 
         WordEntity(id = 32023, setId = 320, languagePair = "en-ru", rarity = "EPIC",
             original = "connoisseur", transliteration = "[ˌkɑnəˈsɜr]", translation = "знаток, ценитель",
@@ -277,7 +277,7 @@ object WordDataEnglishFoodL5 {
             exampleNative = "Истинный connoisseur вина, мой дядя может назвать год урожая после одного глотка.",
             pos = "noun", semanticGroup = "gourmet_people",
             quizConflicts = listOf(32001L, 32024L),
-            fillInBlankDistractors = listOf("beginner", "novice", "plumber", "rookie", "newcomer", "trainee", "hater", "toddler", "janitor", "vandal", "burglar", "freshman", "pickpocket", "hostage", "clown")),
+            fillInBlankDistractors = listOf("usher", "umpire", "chauffeur", "undertaker", "vagabond", "misanthrope", "scapegoat", "whistleblower", "courier", "prizefighter", "notary", "coroner", "teetotaler", "novice", "philistine")),
 
         WordEntity(id = 32024, setId = 320, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "gourmand", transliteration = "[ˈgʊrmɑnd]", translation = "любитель вкусно поесть, чревоугодник",
@@ -287,7 +287,7 @@ object WordDataEnglishFoodL5 {
             exampleNative = "Настоящий gourmand, он съел четыре сытных блюда и попросил ещё десерта.",
             pos = "noun", semanticGroup = "gourmet_people",
             quizConflicts = listOf(32023L),
-            fillInBlankDistractors = listOf("dieter", "hermit", "coward", "pessimist", "miser", "pacifist", "minimalist", "loner", "poet", "mathematician", "librarian", "carpenter", "tailor", "violinist", "geologist")),
+            fillInBlankDistractors = listOf("stoic", "curmudgeon", "misanthrope", "polymath", "demagogue", "bibliophile", "cinephile", "numismatist", "sophist", "muckraker", "lexicographer", "hermit", "puritan", "dieter", "minimalist")),
 
         WordEntity(id = 32025, setId = 320, languagePair = "en-ru", rarity = "EPIC",
             original = "full-bodied", transliteration = "[ˌfʊlˈbɑdid]", translation = "полнотелый, насыщенный (о вине)",
@@ -297,6 +297,6 @@ object WordDataEnglishFoodL5 {
             exampleNative = "К стейку выбирай full-bodied красное вино, а не лёгкое и водянистое.",
             pos = "adjective", semanticGroup = "gourmet_flavors",
             quizConflicts = listOf(32007L, 32016L, 32017L),
-            fillInBlankDistractors = listOf("weak", "thin", "pale", "diluted", "flavorless", "tasteless", "delicate", "faint", "bland", "spoiled", "rancid", "moldy", "vinegary", "frozen", "powdered")),
+            fillInBlankDistractors = listOf("bland", "parched", "gaunt", "scrawny", "threadbare", "toxic", "counterfeit", "crunchy", "frigid", "salty", "sallow", "sluggish", "flimsy", "diluted", "rancid")),
     )
 }

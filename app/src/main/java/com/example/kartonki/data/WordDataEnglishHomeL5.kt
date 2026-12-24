@@ -51,8 +51,8 @@ object WordDataEnglishHomeL5 {
             example = "The cat scratched the velvet upholstery of our antique sofa to shreds.",
             exampleNative = "Кошка в клочья разодрала бархатную upholstery нашего старинного дивана.",
             pos = "noun", semanticGroup = "manor_furniture",
-            fillInBlankDistractors = listOf("wallpaper", "plumbing", "silverware", "laundry", "gravel", "insulation", "stationery", "jewelry", "scenery", "machinery", "pottery", "masonry", "firewood", "luggage", "footwear"),
-            quizConflicts = listOf(31802L, 31820L)),
+            quizConflicts = listOf(31802L, 31820L),
+            fillInBlankDistractors = listOf("stucco", "mortar", "masonry", "scaffolding", "grout", "drywall", "siding", "earthenware", "kindling", "mulch", "caulk", "plaster", "insulation", "sealant", "putty")),
 
         WordEntity(id = 31802, setId = 318, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "valance", transliteration = "[ˈvæləns]", translation = "ламбрекен, подзор",
@@ -62,7 +62,7 @@ object WordDataEnglishHomeL5 {
             exampleNative = "Карниз был спрятан за valance с оборками в тон шторам.",
             pos = "noun", semanticGroup = "manor_decor",
             quizConflicts = listOf(31801L),
-            fillInBlankDistractors = listOf("napkin", "apron", "bonnet", "nightgown", "mattress", "collar", "handkerchief", "doormat", "petticoat", "sock", "glove", "bathrobe", "bib", "sleeve", "bow tie")),
+            fillInBlankDistractors = listOf("lintel", "joist", "rafter", "sconce", "candelabra", "tureen", "finial", "balustrade", "gable", "parapet", "ladle", "trestle", "chiffonier", "mantelpiece", "latch")),
 
         WordEntity(id = 31803, setId = 318, languagePair = "en-ru", rarity = "EPIC",
             original = "ottoman", transliteration = "[ˈɑtəmən]", translation = "пуф",
@@ -71,7 +71,7 @@ object WordDataEnglishHomeL5 {
             example = "She sank into her armchair and put her tired feet up on the ottoman.",
             exampleNative = "Она опустилась в кресло и закинула уставшие ноги на ottoman.",
             pos = "noun", semanticGroup = "manor_furniture",
-            fillInBlankDistractors = listOf("chandelier", "ceiling", "doorknob", "keyhole", "doorbell", "chimney", "teapot", "vase", "candlestick", "light switch", "curtain rod", "lampshade", "sugar bowl", "roof", "mailbox")),
+            fillInBlankDistractors = listOf("chandelier", "thimble", "valance", "hinge", "gable", "cornice", "awning", "candelabra", "escutcheon", "decanter", "goblet", "dormer", "turret", "vestibule", "faucet")),
 
         WordEntity(id = 31804, setId = 318, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "chiffonier", transliteration = "[ˌʃɪfəˈnɪr]", translation = "высокий комод (узкий, с ящиками)",
@@ -81,7 +81,7 @@ object WordDataEnglishHomeL5 {
             exampleNative = "Перчатки и чулки она хранила в верхнем ящике chiffonier.",
             pos = "noun", semanticGroup = "manor_furniture",
             quizConflicts = listOf(31815L),
-            fillInBlankDistractors = listOf("armchair", "sofa", "rocking chair", "staircase", "fireplace", "chandelier", "footstool", "bathtub", "candlestick", "doormat", "mattress", "piano", "lampshade", "windowsill", "balcony")),
+            fillInBlankDistractors = listOf("ottoman", "candelabra", "sconce", "valance", "balustrade", "banister", "mantelpiece", "inglenook", "trestle", "tureen", "escutcheon", "samovar", "chandelier", "hammock", "tapestry")),
 
         WordEntity(id = 31805, setId = 318, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "scullery", transliteration = "[ˈskʌləri]", translation = "судомойня",
@@ -91,7 +91,7 @@ object WordDataEnglishHomeL5 {
             exampleNative = "Самая младшая служанка весь день отскребала в scullery жирные кастрюли.",
             pos = "noun", semanticGroup = "manor_rooms",
             quizConflicts = listOf(31806L),
-            fillInBlankDistractors = listOf("chapel", "library", "attic", "nursery", "ballroom", "bedroom", "hallway", "greenhouse", "balcony", "theater", "gallery", "closet", "elevator", "tower", "study")),
+            fillInBlankDistractors = listOf("nave", "apse", "transept", "topiary", "rotunda", "gazebo", "portico", "culvert", "necropolis", "colonnade", "turret", "armoire", "belfry", "dormer", "copse")),
 
         // ── home_rooms (5) ─────────────────────────────────────────────────
 
@@ -103,7 +103,7 @@ object WordDataEnglishHomeL5 {
             exampleNative = "Окорока, сыры и банки с вареньем хранились в прохладной larder.",
             pos = "noun", semanticGroup = "manor_rooms",
             quizConflicts = listOf(31805L),
-            fillInBlankDistractors = listOf("nursery", "ballroom", "library", "bathroom", "bedroom", "chapel", "greenhouse", "hallway", "theater", "elevator", "classroom", "playground", "office", "swimming pool", "gym")),
+            fillInBlankDistractors = listOf("gazebo", "pergola", "orchard", "moat", "apse", "nave", "kiln", "greenhouse", "glade", "inglenook", "colonnade", "ballroom", "courtyard", "concourse", "portico")),
 
         WordEntity(id = 31807, setId = 318, languagePair = "en-ru", rarity = "EPIC",
             original = "vestibule", transliteration = "[ˈvɛstɪˌbjul]", translation = "вестибюль, тамбур (у входа)",
@@ -113,7 +113,7 @@ object WordDataEnglishHomeL5 {
             exampleNative = "Мы отряхнули снег с пальто в vestibule, прежде чем войти в холл.",
             pos = "noun", semanticGroup = "manor_rooms",
             quizConflicts = listOf(31811L, 31823L),
-            fillInBlankDistractors = listOf("attic", "wine cellar", "nursery", "ballroom", "library", "pantry", "bedroom", "bathroom", "chimney", "dining room", "guest room", "dungeon", "greenhouse", "tower", "study")),
+            fillInBlankDistractors = listOf("larder", "pantry", "dungeon", "greenhouse", "armoire", "inglenook", "loft", "cistern", "moat", "chiffonier", "wine cellar", "ballroom", "turret", "trough", "hammock")),
 
         WordEntity(id = 31808, setId = 318, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "sconce", transliteration = "[skɑns]", translation = "бра (настенный светильник)",
@@ -123,7 +123,7 @@ object WordDataEnglishHomeL5 {
             exampleNative = "Свеча горела в железном sconce, закреплённом на стене коридора.",
             pos = "noun", semanticGroup = "manor_decor",
             quizConflicts = listOf(31824L),
-            fillInBlankDistractors = listOf("doorknob", "coat hook", "handrail", "radiator", "keyhole", "mailbox", "doorbell", "bathtub", "drainpipe", "hinge", "padlock", "picture frame", "curtain rod", "faucet", "clock")),
+            fillInBlankDistractors = listOf("banister", "hinge", "escutcheon", "latch", "rivet", "balustrade", "finial", "lintel", "joist", "rafter", "trowel", "crowbar", "padlock", "radiator", "spindle")),
 
         WordEntity(id = 31809, setId = 318, languagePair = "en-ru", rarity = "EPIC",
             original = "mantelpiece", transliteration = "[ˈmæntəlˌpis]", translation = "каминная полка",
@@ -133,7 +133,7 @@ object WordDataEnglishHomeL5 {
             exampleNative = "Рождественские открытки и часы стояли на mantelpiece, прямо над камином.",
             pos = "noun", semanticGroup = "manor_architecture",
             quizConflicts = listOf(31819L),
-            fillInBlankDistractors = listOf("ceiling", "floor", "doormat", "roof", "carpet", "mattress", "sofa", "armchair", "staircase", "doorstep", "chandelier", "bathtub", "balcony", "driveway", "footstool")),
+            fillInBlankDistractors = listOf("ottoman", "armoire", "chiffonier", "banister", "threshold", "windowsill", "countertop", "hammock", "tapestry", "valance", "veranda", "upholstery", "terrace", "chandelier", "doorstep")),
 
         WordEntity(id = 31810, setId = 318, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "escutcheon", transliteration = "[ɪˈskʌʧən]", translation = "накладка (вокруг замочной скважины)",
@@ -142,19 +142,19 @@ object WordDataEnglishHomeL5 {
             example = "A scratched brass escutcheon framed the keyhole of the old front door.",
             exampleNative = "Замочную скважину старой входной двери обрамляла поцарапанная латунная escutcheon.",
             pos = "noun", semanticGroup = "manor_decor",
-            fillInBlankDistractors = listOf("hinge", "coat hook", "bell", "candlestick", "handrail", "teapot", "kettle", "button", "thimble", "padlock", "curtain rod", "bucket", "spoon", "trumpet", "faucet")),
+            fillInBlankDistractors = listOf("rivet", "hinge", "finial", "tureen", "candelabra", "sconce", "thimble", "samovar", "goblet", "ladle", "trowel", "spindle", "anvil", "bobbin", "funnel")),
 
         // ── home_architecture (5) ──────────────────────────────────────────
 
         WordEntity(id = 31811, setId = 318, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "anteroom", transliteration = "[ˈæntiˌrum]", translation = "приёмная, передняя",
             definition = "A small waiting area that leads into a larger, more important hall.",
-            definitionNative = "Комнатка перед парадным залом, где посетители ждут, когда их позовут.",
+            definitionNative = "Комнатка рядом с парадным залом, где посетители ждут, когда их позовут.",
             example = "Visitors waited in the anteroom until the king received them in the throne room.",
             exampleNative = "Посетители ждали в anteroom, пока король не примет их в тронном зале.",
             pos = "noun", semanticGroup = "manor_rooms",
             quizConflicts = listOf(31807L, 31823L),
-            fillInBlankDistractors = listOf("attic", "chicken coop", "bathroom", "pantry", "closet", "laundry room", "haystack", "pigsty", "boiler room", "wine cellar", "chimney", "bathtub", "scullery", "larder", "dungeon")),
+            fillInBlankDistractors = listOf("larder", "scullery", "moat", "cistern", "culvert", "aqueduct", "armoire", "chiffonier", "dormer", "necropolis", "trough", "quarry", "pigsty", "henhouse", "dungeon")),
 
         WordEntity(id = 31812, setId = 318, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "chatelaine", transliteration = "[ˈʃætəˌleɪn]", translation = "хозяйка поместья (или замка)",
@@ -163,7 +163,7 @@ object WordDataEnglishHomeL5 {
             example = "The chatelaine wore keys to every room on her belt and ruled forty servants.",
             exampleNative = "Chatelaine носила на поясе ключи от всех комнат и командовала сорока слугами.",
             pos = "noun", semanticGroup = "manor_people",
-            fillInBlankDistractors = listOf("milkmaid", "shepherdess", "nun", "toddler", "ballerina", "schoolgirl", "bridesmaid", "seamstress", "fortune teller", "laundress", "beggar", "kitchen maid", "actress", "dairymaid", "waitress")),
+            fillInBlankDistractors = listOf("seamstress", "chambermaid", "peddler", "midwife", "scullion", "swain", "stevedore", "footman", "understudy", "vagabond", "bellhop", "amanuensis", "milkmaid", "shepherdess", "laundress")),
 
         WordEntity(id = 31813, setId = 318, languagePair = "en-ru", rarity = "EPIC",
             original = "chambermaid", transliteration = "[ˈʧeɪmbərˌmeɪd]", translation = "горничная",
@@ -173,7 +173,7 @@ object WordDataEnglishHomeL5 {
             exampleNative = "Chambermaid сменила нам простыни и оставила на кровати чистые полотенца.",
             pos = "noun", semanticGroup = "manor_people",
             quizConflicts = listOf(31814L),
-            fillInBlankDistractors = listOf("waiter", "doorman", "chef", "bartender", "gardener", "plumber", "accountant", "lifeguard", "pianist", "barber", "electrician", "taxi driver", "security guard", "dentist", "butcher")),
+            fillInBlankDistractors = listOf("sommelier", "locksmith", "undertaker", "notary", "chauffeur", "magistrate", "stevedore", "umpire", "coroner", "actuary", "astronomer", "peddler", "radiologist", "auctioneer", "scribe")),
 
         WordEntity(id = 31814, setId = 318, languagePair = "en-ru", rarity = "EPIC",
             original = "footman", transliteration = "[ˈfʊtmən]", translation = "лакей",
@@ -183,7 +183,7 @@ object WordDataEnglishHomeL5 {
             exampleNative = "Footman в ливрее спрыгнул вниз и открыл герцогине дверцу кареты.",
             pos = "noun", semanticGroup = "manor_people",
             quizConflicts = listOf(31813L),
-            fillInBlankDistractors = listOf("governess", "milkmaid", "bishop", "priest", "judge", "shepherd", "nun", "blacksmith", "monk", "toddler", "poet", "surgeon", "fisherman", "beggar", "ballerina")),
+            fillInBlankDistractors = listOf("midwife", "seamstress", "magistrate", "dowager", "sommelier", "peddler", "notary", "coroner", "stevedore", "scribe", "locksmith", "courtesan", "governess", "milkmaid", "margrave")),
 
         WordEntity(id = 31815, setId = 318, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "armoire", transliteration = "[ɑrmˈwɑr]", translation = "шкаф (старинный, для одежды)",
@@ -193,7 +193,7 @@ object WordDataEnglishHomeL5 {
             exampleNative = "Она открыла обе дверцы дубового armoire и повесила туда бальные платья.",
             pos = "noun", semanticGroup = "manor_furniture",
             quizConflicts = listOf(31804L),
-            fillInBlankDistractors = listOf("table", "bench", "barrel", "rocking chair", "stool", "fence", "ladder", "cradle", "picture frame", "headboard", "boat", "bucket", "sled", "floor", "staircase")),
+            fillInBlankDistractors = listOf("balustrade", "banister", "mantelpiece", "trestle", "lintel", "rafter", "easel", "loom", "ottoman", "spindle", "joist", "lathe", "headboard", "stool", "cradle")),
 
         // ── home_servants (5) ──────────────────────────────────────────────
 
@@ -205,7 +205,7 @@ object WordDataEnglishHomeL5 {
             exampleNative = "Кольцо было дешёвой trinket, поэтому никто не расстроился, когда оно исчезло.",
             pos = "noun", semanticGroup = "manor_keepsakes",
             quizConflicts = listOf(31825L),
-            fillInBlankDistractors = listOf("meal", "hotel", "haircut", "carpet", "sofa", "flight", "sandwich", "umbrella", "raincoat", "bicycle", "restaurant", "teapot", "pillow", "blanket", "lamp")),
+            fillInBlankDistractors = listOf("pendant", "brooch", "locket", "goblet", "decanter", "garter", "cravat", "thimble", "tassel", "corset", "bodice", "lantern", "buckle", "petticoat", "bracelet")),
 
         WordEntity(id = 31817, setId = 318, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "tureen", transliteration = "[təˈrin]", translation = "супница",
@@ -214,7 +214,7 @@ object WordDataEnglishHomeL5 {
             example = "She lifted the lid of the tureen and ladled hot soup into our bowls.",
             exampleNative = "Она сняла крышку с tureen и разлила горячий суп по нашим мискам.",
             pos = "noun", semanticGroup = "manor_tableware",
-            fillInBlankDistractors = listOf("teapot", "butter dish", "jam jar", "jewelry box", "piano", "suitcase", "laundry basket", "trash can", "treasure chest", "cookie jar", "toolbox", "milk jug", "mailbox", "coffee pot", "inkwell")),
+            fillInBlankDistractors = listOf("humidor", "hamper", "decanter", "ottoman", "cistern", "goblet", "chiffonier", "locket", "trough", "mortar", "lantern", "inkwell", "treasure chest", "toolbox", "jewelry box")),
 
         WordEntity(id = 31818, setId = 318, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "chinoiserie", transliteration = "[ʃinˈwɑzəri]", translation = "шинуазри (стиль)",
@@ -223,7 +223,7 @@ object WordDataEnglishHomeL5 {
             example = "Pagodas on the wallpaper, dragons on the vases: the room was pure chinoiserie.",
             exampleNative = "Пагоды на обоях, драконы на вазах — вся комната была выдержана в стиле chinoiserie.",
             pos = "noun", semanticGroup = "manor_decor",
-            fillInBlankDistractors = listOf("minimalism", "cubism", "impressionism", "futurism", "brutalism", "graffiti", "plumbing", "gardening", "arithmetic", "camouflage", "democracy", "astronomy", "carpentry", "journalism", "ballet")),
+            fillInBlankDistractors = listOf("brutalism", "constructivism", "expressionism", "sfumato", "serialism", "tenebrism", "minimalism", "futurism", "impressionism", "parametricism", "dieselpunk", "grisaille", "functionalism", "steampunk", "cubism")),
 
         WordEntity(id = 31819, setId = 318, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "inglenook", transliteration = "[ˈɪŋgəlˌnʊk]", translation = "ниша у камина",
@@ -233,7 +233,7 @@ object WordDataEnglishHomeL5 {
             exampleNative = "По обе стороны от огня в inglenook встроены две небольшие скамейки.",
             pos = "noun", semanticGroup = "manor_architecture",
             quizConflicts = listOf(31809L),
-            fillInBlankDistractors = listOf("pantry", "corridor", "doorstep", "skylight", "countertop", "radiator", "bathtub", "greenhouse", "garage", "driveway", "gutter", "mailbox", "wardrobe", "attic", "closet")),
+            fillInBlankDistractors = listOf("tureen", "finial", "hinge", "cornice", "parapet", "eaves", "rafter", "sconce", "valance", "candelabra", "lintel", "awning", "moat", "banister", "larder")),
 
         WordEntity(id = 31820, setId = 318, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "wainscoting", transliteration = "[ˈweɪnˌskoʊtɪŋ]", translation = "панельная обшивка",
@@ -242,8 +242,8 @@ object WordDataEnglishHomeL5 {
             example = "Dark oak wainscoting covered the lower half of the dining room walls.",
             exampleNative = "Тёмная дубовая wainscoting закрывала нижнюю половину стен столовой.",
             pos = "noun", semanticGroup = "manor_architecture",
-            fillInBlankDistractors = listOf("roofing", "bedding", "scaffolding", "seating", "firewood", "cutlery", "kitchenware", "packaging", "jewelry", "luggage", "crockery", "paving", "footwear", "stationery", "sawdust"),
-            quizConflicts = listOf(31801L)),
+            quizConflicts = listOf(31801L),
+            fillInBlankDistractors = listOf("masonry", "stucco", "millinery", "earthenware", "kindling", "mulch", "embroidery", "grout", "burlap", "loam", "bunting", "taffeta", "roofing", "bedding", "cutlery")),
 
         // ── home_atmosphere (5) ────────────────────────────────────────────
 
@@ -254,7 +254,7 @@ object WordDataEnglishHomeL5 {
             example = "The cathedral's vaulted ceiling rises in high stone arches above the visitors.",
             exampleNative = "Над посетителями высокими каменными арками поднимается vaulted потолок собора.",
             pos = "adjective", semanticGroup = "manor_architecture",
-            fillInBlankDistractors = listOf("flat", "low", "rubber", "thatched", "carpeted", "paved", "padded", "plastic", "cramped", "underground", "sunken", "folding", "portable", "inflatable", "paper")),
+            fillInBlankDistractors = listOf("prefabricated", "squat", "stunted", "threadbare", "frayed", "landlocked", "knitted", "buoyant", "stooped", "mushy", "perishable", "thatched", "inflatable", "retractable", "portable")),
 
         WordEntity(id = 31822, setId = 318, languagePair = "en-ru", rarity = "EPIC",
             original = "banister", transliteration = "[ˈbænɪstər]", translation = "перила (лестницы)",
@@ -263,17 +263,17 @@ object WordDataEnglishHomeL5 {
             example = "The boys slid down the banister instead of walking down the stairs.",
             exampleNative = "Мальчишки съехали по banister, вместо того чтобы спуститься по ступенькам.",
             pos = "noun", semanticGroup = "manor_architecture",
-            fillInBlankDistractors = listOf("ceiling", "doorknob", "chandelier", "windowsill", "doorbell", "bookshelf", "fireplace", "mirror", "keyhole", "sofa", "bathtub", "lampshade", "armchair", "vase", "pillow")),
+            fillInBlankDistractors = listOf("mantelpiece", "threshold", "windowsill", "lintel", "sconce", "valance", "larder", "chandelier", "vestibule", "parlor", "hinge", "radiator", "latch", "ottoman", "alcove")),
 
         WordEntity(id = 31823, setId = 318, languagePair = "en-ru", rarity = "EPIC",
             original = "parlor", transliteration = "[ˈpɑrlər]", translation = "гостиная (в старинном доме)",
             definition = "A formal sitting room where a family received visitors.",
-            definitionNative = "Нарядная комната, где хозяева принимали визитёров, угощали их чаем и вели беседы.",
+            definitionNative = "Нарядная комната, где хозяева принимали визитёров, пили с ними чай и вели беседы.",
             example = "After dinner, we drank tea in the parlor while Emma played the piano.",
             exampleNative = "После ужина мы пили чай в parlor, а Эмма играла на пианино.",
             pos = "noun", semanticGroup = "manor_rooms",
             quizConflicts = listOf(31807L, 31811L),
-            fillInBlankDistractors = listOf("attic", "pigsty", "bathroom", "stable", "wardrobe", "laundry room", "henhouse", "closet", "dungeon", "elevator", "chimney", "pantry", "wine cellar", "bathtub", "boiler room")),
+            fillInBlankDistractors = listOf("larder", "chimney", "dormer", "dungeon", "moat", "cistern", "culvert", "trough", "armoire", "aqueduct", "quarry", "necropolis", "pigsty", "closet", "boiler room")),
 
         WordEntity(id = 31824, setId = 318, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "candelabra", transliteration = "[ˌkændəˈlɑbrə]", translation = "канделябр",
@@ -283,7 +283,7 @@ object WordDataEnglishHomeL5 {
             exampleNative = "Она зажгла все пять свечей в серебряном candelabra на обеденном столе.",
             pos = "noun", semanticGroup = "manor_tableware",
             quizConflicts = listOf(31808L),
-            fillInBlankDistractors = listOf("teapot", "spoon", "fork", "mirror", "picture frame", "watch", "coin", "key", "kettle", "ring", "thimble", "knife", "butter dish", "button", "whistle")),
+            fillInBlankDistractors = listOf("ladle", "thimble", "brooch", "locket", "pendant", "spatula", "bobbin", "escutcheon", "grater", "spindle", "rivet", "corkscrew", "buckle", "whisk", "chisel")),
 
         WordEntity(id = 31825, setId = 318, languagePair = "en-ru", rarity = "EPIC",
             original = "heirloom", transliteration = "[ˈɛrˌlum]", translation = "фамильная реликвия",
@@ -293,6 +293,6 @@ object WordDataEnglishHomeL5 {
             exampleNative = "Это кольцо — драгоценная heirloom, когда-то принадлежавшая моей прабабушке.",
             pos = "noun", semanticGroup = "manor_keepsakes",
             quizConflicts = listOf(31816L),
-            fillInBlankDistractors = listOf("painting", "vase", "clock", "teapot", "carpet", "dress", "book", "violin", "sword", "lamp", "house", "letter", "hat", "chair", "horse")),
+            fillInBlankDistractors = listOf("pendant", "brooch", "locket", "tapestry", "goblet", "decanter", "samovar", "petticoat", "corset", "doily", "loom", "tureen", "chemise", "necklace", "chandelier")),
     )
 }

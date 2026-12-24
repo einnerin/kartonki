@@ -56,8 +56,8 @@ object WordDataEnglishFoodL4 {
             example = "If you temper chocolate correctly, it sets shiny and breaks with a snap.",
             exampleNative = "Если правильно temper шоколад, он застывает блестящим и ломается с хрустом.",
             pos = "verb", semanticGroup = "pro_kitchen_techniques",
-            fillInBlankDistractors = listOf("fry", "chop", "grate", "burn", "toast", "roast", "peel", "bake", "chew", "wrap", "spill", "weigh", "order", "sprinkle", "knead"),
-            quizConflicts = listOf(31909L)),
+            quizConflicts = listOf(31909L),
+            fillInBlankDistractors = listOf("poach", "marinate", "braise", "fillet", "blanch", "pickle", "sear", "sauté", "parboil", "baste", "dredge", "stew", "truss", "carve", "macerate")),
 
         WordEntity(id = 31902, setId = 319, languagePair = "en-ru", rarity = "EPIC",
             original = "clarify", transliteration = "[ˈklɛrəˌfaɪ]", translation = "осветлить (бульон, масло)",
@@ -67,7 +67,7 @@ object WordDataEnglishFoodL4 {
             exampleNative = "Чтобы clarify мутный бульон, шеф добавил яичные белки и процедил его.",
             pos = "verb", semanticGroup = "pro_kitchen_techniques",
             quizConflicts = listOf(31903L, 31914L, 31924L),
-            fillInBlankDistractors = listOf("freeze", "burn", "sweeten", "slice", "grill", "toast", "knead", "grate", "peel", "carve", "chop", "spill", "bake", "mash", "unwrap")),
+            fillInBlankDistractors = listOf("caramelize", "knead", "fillet", "julienne", "sear", "mince", "braise", "carve", "dredge", "poach", "baste", "sauté", "macerate", "marinate", "ferment")),
 
         WordEntity(id = 31903, setId = 319, languagePair = "en-ru", rarity = "EPIC",
             original = "skim", transliteration = "[skɪm]", translation = "снимать (пену, жир)",
@@ -77,7 +77,7 @@ object WordDataEnglishFoodL4 {
             exampleNative = "Возьми ложку, чтобы skim серую пену с кипящего бульона.",
             pos = "verb", semanticGroup = "pro_kitchen_techniques",
             quizConflicts = listOf(31902L, 31914L),
-            fillInBlankDistractors = listOf("knead", "grate", "roast", "toast", "freeze", "bake", "fry", "mash", "season", "stuff", "grill", "sprinkle", "crush", "pickle", "sharpen")),
+            fillInBlankDistractors = listOf("knead", "marinate", "truss", "poach", "garnish", "pickle", "infuse", "caramelize", "glaze", "temper", "ferment", "julienne", "sauté", "burnish", "mince")),
 
         WordEntity(id = 31904, setId = 319, languagePair = "en-ru", rarity = "EPIC",
             original = "infuse", transliteration = "[ɪnˈfjuz]", translation = "настаивать (травы, чай)",
@@ -87,7 +87,7 @@ object WordDataEnglishFoodL4 {
             exampleNative = "Чтобы приготовить мятный чай, infuse свежие листья в горячей воде десять минут.",
             pos = "verb", semanticGroup = "pro_kitchen_techniques",
             quizConflicts = listOf(31919L),
-            fillInBlankDistractors = listOf("fry", "roast", "grill", "toast", "burn", "freeze", "bake", "dry", "smoke", "knead", "carve", "sharpen", "broil", "plant", "barbecue")),
+            fillInBlankDistractors = listOf("drizzle", "caramelize", "glaze", "carve", "fillet", "garnish", "emulsify", "temper", "burnish", "zest", "grate", "skim", "decant", "mince", "barbecue")),
 
         WordEntity(id = 31905, setId = 319, languagePair = "en-ru", rarity = "EPIC",
             original = "cleaver", transliteration = "[ˈklivər]", translation = "тесак, секач",
@@ -97,7 +97,7 @@ object WordDataEnglishFoodL4 {
             exampleNative = "Мясник разрубил толстую кость одним ударом своего cleaver.",
             pos = "noun", semanticGroup = "pro_kitchen_tools",
             quizConflicts = listOf(31906L),
-            fillInBlankDistractors = listOf("whisk", "sieve", "ladle", "peeler", "spatula", "grater", "colander", "fork", "teaspoon", "corkscrew", "napkin", "apron", "sponge", "rolling pin", "kettle")),
+            fillInBlankDistractors = listOf("ladle", "sieve", "colander", "corkscrew", "spatula", "whisk", "peeler", "strainer", "ramekin", "decanter", "goblet", "funnel", "rasp", "tureen", "griddle")),
 
         // ── food_cuts (5) ─────────────────────────────────────────────────
 
@@ -118,7 +118,7 @@ object WordDataEnglishFoodL4 {
             example = "Each guest got a chocolate soufflé baked in a little white ramekin.",
             exampleNative = "Каждый гость получил шоколадное суфле, запечённое в маленьком белом ramekin.",
             pos = "noun", semanticGroup = "pro_kitchen_tools",
-            fillInBlankDistractors = listOf("sieve", "colander", "ladle", "teapot", "kettle", "grater", "spatula", "whisk", "napkin", "bottle", "lunch box", "bucket", "pitcher", "teaspoon", "wine glass")),
+            fillInBlankDistractors = listOf("sieve", "colander", "spatula", "whisk", "mandoline", "corkscrew", "strainer", "funnel", "peeler", "doily", "pestle", "cleaver", "decanter", "thermos", "rasp")),
 
         WordEntity(id = 31908, setId = 319, languagePair = "en-ru", rarity = "EPIC",
             original = "doneness", transliteration = "[ˈdʌnnəs]", translation = "степень прожарки, степень готовности",
@@ -127,7 +127,7 @@ object WordDataEnglishFoodL4 {
             example = "Cut into the middle of the steak to check its doneness: red means rare.",
             exampleNative = "Надрежь стейк посередине, чтобы проверить doneness: красный — значит с кровью.",
             pos = "noun", semanticGroup = "pro_kitchen_basics",
-            fillInBlankDistractors = listOf("saltiness", "spiciness", "sweetness", "sourness", "bitterness", "crunchiness", "weight", "price", "length", "width", "origin", "popularity", "smell", "sharpness", "packaging")),
+            fillInBlankDistractors = listOf("salinity", "viscosity", "umami", "provenance", "seasoning", "shelf life", "density", "circumference", "mouthfeel", "solubility", "terroir", "pedigree", "buoyancy", "zest", "brine")),
 
         WordEntity(id = 31909, setId = 319, languagePair = "en-ru", rarity = "EPIC",
             original = "ganache", transliteration = "[gəˈnɑʃ]", translation = "ганаш (шоколадный крем)",
@@ -136,8 +136,8 @@ object WordDataEnglishFoodL4 {
             example = "Pour hot cream over chopped chocolate and stir until you get a glossy ganache.",
             exampleNative = "Залей рубленый шоколад горячими сливками и мешай, пока не получится блестящий ganache.",
             pos = "noun", semanticGroup = "pro_kitchen_sauces",
-            fillInBlankDistractors = listOf("broth", "vinaigrette", "marinade", "salsa", "salad", "stew", "coleslaw", "curry", "pancake", "sorbet", "mayonnaise", "omelet", "jam", "meatball", "cracker"),
-            quizConflicts = listOf(31901L)),
+            quizConflicts = listOf(31901L),
+            fillInBlankDistractors = listOf("vinaigrette", "marinade", "consommé", "confit", "broth", "mirepoix", "crouton", "brine", "tartare", "aspic", "relish", "brunoise", "chiffonade", "roux", "granola")),
 
         WordEntity(id = 31910, setId = 319, languagePair = "en-ru", rarity = "EPIC",
             original = "dollop", transliteration = "[ˈdɑləp]", translation = "ложка (сметаны, крема)",
@@ -146,7 +146,7 @@ object WordDataEnglishFoodL4 {
             example = "She dropped a generous dollop of whipped cream onto her slice of pie.",
             exampleNative = "Она положила на свой кусок пирога щедрую dollop взбитых сливок.",
             pos = "noun", semanticGroup = "pro_kitchen_basics",
-            fillInBlankDistractors = listOf("loaf", "sprig", "clove", "bunch", "stick", "stalk", "fillet", "kernel", "branch", "pod", "pair", "leaf", "wedge", "bundle", "grain")),
+            fillInBlankDistractors = listOf("clove", "kernel", "fillet", "peppercorn", "rind", "sprout", "stem", "flock", "gust", "twig", "volley", "stalk", "loaf", "lentil", "branch")),
 
         // ── food_tools (5) ────────────────────────────────────────────────
 
@@ -157,8 +157,8 @@ object WordDataEnglishFoodL4 {
             example = "Boil the wine and stock down to a thick, dark reduction.",
             exampleNative = "Кипяти вино и бульон, пока не получится густой тёмный reduction.",
             pos = "noun", semanticGroup = "pro_kitchen_sauces",
-            fillInBlankDistractors = listOf("dough", "salad", "cookie", "pancake", "sorbet", "garnish", "smoothie", "omelet", "sandwich", "batter", "pastry", "loaf", "vinaigrette", "salsa", "burger"),
-            quizConflicts = listOf(31917L, 31924L, 31925L)),
+            quizConflicts = listOf(31917L, 31924L, 31925L),
+            fillInBlankDistractors = listOf("vinaigrette", "crouton", "scallop", "mirepoix", "brunoise", "chiffonade", "anchovy", "rind", "granola", "muesli", "kernel", "ganache", "omelet", "pastry", "sorbet")),
 
         WordEntity(id = 31912, setId = 319, languagePair = "en-ru", rarity = "EPIC",
             original = "sous-vide", transliteration = "[ˌsuˈvid]", translation = "су-вид (готовка в вакууме)",
@@ -168,7 +168,7 @@ object WordDataEnglishFoodL4 {
             exampleNative = "Для sous-vide запаяй стейк в пакет и готовь его в тёплой воде.",
             pos = "noun", semanticGroup = "pro_kitchen_basics",
             quizConflicts = listOf(31920L),
-            fillInBlankDistractors = listOf("grilling", "roasting", "frying", "baking", "searing", "barbecuing", "smoking", "toasting", "broiling", "deep-frying", "stir-frying", "pan-frying", "air-frying", "carving", "grinding")),
+            fillInBlankDistractors = listOf("searing", "sautéing", "caramelizing", "dredging", "carving", "mincing", "glazing", "tartare", "basting", "deglazing", "pickling", "filleting", "whisking", "grilling", "broiling")),
 
         WordEntity(id = 31913, setId = 319, languagePair = "en-ru", rarity = "EPIC",
             original = "crouton", transliteration = "[ˈkruˌtɑn]", translation = "крутон, сухарик",
@@ -177,7 +177,7 @@ object WordDataEnglishFoodL4 {
             example = "Each crouton in this salad is made from yesterday's bread, fried in garlic butter.",
             exampleNative = "Каждый crouton в этом салате сделан из вчерашнего хлеба, обжаренного в чесночном масле.",
             pos = "noun", semanticGroup = "pro_kitchen_dishes",
-            fillInBlankDistractors = listOf("olive", "mushroom", "shrimp", "tomato", "cucumber", "radish", "onion", "carrot", "avocado", "walnut", "potato", "bean", "egg", "grape", "strawberry")),
+            fillInBlankDistractors = listOf("scallop", "mussel", "anchovy", "caper", "shallot", "radish", "artichoke", "beet", "lentil", "fig", "clam", "peppercorn", "leek", "turnip", "olive")),
 
         WordEntity(id = 31914, setId = 319, languagePair = "en-ru", rarity = "EPIC",
             original = "decant", transliteration = "[dɪˈkænt]", translation = "декантировать, осторожно переливать",
@@ -187,7 +187,7 @@ object WordDataEnglishFoodL4 {
             exampleNative = "Медленно decant старое вино в графин, оставляя осадок в бутылке.",
             pos = "verb", semanticGroup = "pro_kitchen_techniques",
             quizConflicts = listOf(31902L, 31903L),
-            fillInBlankDistractors = listOf("freeze", "boil", "brew", "ferment", "chill", "uncork", "sip", "taste", "bake", "grate", "order", "swallow", "grind", "roast", "bury")),
+            fillInBlankDistractors = listOf("knead", "ferment", "caramelize", "marinate", "mince", "imbibe", "savor", "quaff", "garnish", "pickle", "poach", "grate", "dredge", "glaze", "zest")),
 
         WordEntity(id = 31915, setId = 319, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "emulsify", transliteration = "[ɪˈmʌlsəˌfaɪ]", translation = "эмульгировать",
@@ -196,7 +196,7 @@ object WordDataEnglishFoodL4 {
             example = "Add an egg yolk to emulsify the oil and vinegar into smooth mayonnaise.",
             exampleNative = "Добавь яичный желток, чтобы emulsify масло и уксус в однородный майонез.",
             pos = "verb", semanticGroup = "pro_kitchen_techniques",
-            fillInBlankDistractors = listOf("separate", "curdle", "ferment", "freeze", "chop", "grate", "roast", "slice", "peel", "evaporate", "toast", "bake", "burn", "rinse", "split")),
+            fillInBlankDistractors = listOf("braise", "sear", "parboil", "debone", "julienne", "dredge", "baste", "decant", "skim", "truss", "blanch", "imbibe", "grate", "pickle", "poach")),
 
         // ── food_concepts (5) ─────────────────────────────────────────────
 
@@ -207,8 +207,8 @@ object WordDataEnglishFoodL4 {
             example = "Take a sharp knife and julienne the carrots so they look like matchsticks.",
             exampleNative = "Возьми острый нож и julienne морковь, чтобы она стала похожа на спички.",
             pos = "verb", semanticGroup = "pro_kitchen_techniques",
-            fillInBlankDistractors = listOf("dice", "mash", "crush", "grind", "blend", "puree", "boil", "steam", "roast", "marinate", "pickle", "glaze", "bake", "juice", "melt"),
-            quizConflicts = listOf(31906L)),
+            quizConflicts = listOf(31906L),
+            fillInBlankDistractors = listOf("braise", "baste", "sauté", "glaze", "blanch", "parboil", "infuse", "dredge", "macerate", "emulsify", "skim", "sear", "marinate", "knead", "pickle")),
 
         WordEntity(id = 31917, setId = 319, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "deglaze", transliteration = "[diˈgleɪz]", translation = "деглазировать",
@@ -217,8 +217,8 @@ object WordDataEnglishFoodL4 {
             example = "Pour in some wine to deglaze the pan and scrape up the brown bits.",
             exampleNative = "Влей немного вина, чтобы deglaze сковороду, и соскреби поджаристые кусочки.",
             pos = "verb", semanticGroup = "pro_kitchen_techniques",
-            fillInBlankDistractors = listOf("caramelize", "marinate", "garnish", "poach", "toast", "bake", "whisk", "knead", "chop", "peel", "ferment", "dry", "sharpen", "freeze", "unplug"),
-            quizConflicts = listOf(31911L)),
+            quizConflicts = listOf(31911L),
+            fillInBlankDistractors = listOf("braise", "julienne", "debone", "truss", "sauté", "parboil", "imbibe", "emulsify", "blanch", "decant", "macerate", "spatchcock", "mince", "knead", "fillet")),
 
         WordEntity(id = 31918, setId = 319, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "charcuterie", transliteration = "[ʃɑrˈkutəri]", translation = "мясные деликатесы, мясная нарезка",
@@ -228,7 +228,7 @@ object WordDataEnglishFoodL4 {
             exampleNative = "Закуской была деревянная доска с charcuterie: ветчиной, салями и колбасой.",
             pos = "noun", semanticGroup = "pro_kitchen_dishes",
             quizConflicts = listOf(31920L, 31923L),
-            fillInBlankDistractors = listOf("seafood", "cheese", "sushi", "shellfish", "caviar", "salad", "fruit", "bread", "pastry", "chocolate", "candy", "fish", "cake", "asparagus", "ice cream")),
+            fillInBlankDistractors = listOf("crudites", "horseradish", "foie gras", "mussels", "scallops", "anchovies", "shallots", "capers", "arugula", "guava", "bok choy", "kohlrabi", "caviar", "shellfish", "artichokes")),
 
         WordEntity(id = 31919, setId = 319, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "baste", transliteration = "[beɪst]", translation = "поливать (мясо соком)",
@@ -238,7 +238,7 @@ object WordDataEnglishFoodL4 {
             exampleNative = "Каждые полчаса baste индейку её собственным соком, чтобы она оставалась сочной.",
             pos = "verb", semanticGroup = "pro_kitchen_techniques",
             quizConflicts = listOf(31904L),
-            fillInBlankDistractors = listOf("carve", "slice", "grill", "fry", "freeze", "pluck", "weigh", "toast", "wrap", "chop", "peel", "knead", "burn", "measure", "grate")),
+            fillInBlankDistractors = listOf("julienne", "debone", "spatchcock", "truss", "parboil", "blanch", "sear", "decant", "skim", "emulsify", "eviscerate", "masticate", "ferment", "carve", "whisk")),
 
         WordEntity(id = 31920, setId = 319, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "confit", transliteration = "[kɔnˈfi]", translation = "конфи (томлёное мясо)",
@@ -247,8 +247,8 @@ object WordDataEnglishFoodL4 {
             example = "Duck confit is slowly cooked in its own fat until the meat falls apart.",
             exampleNative = "Утиное confit медленно готовят в собственном жире, пока мясо не начнёт распадаться.",
             pos = "noun", semanticGroup = "pro_kitchen_dishes",
-            fillInBlankDistractors = listOf("soup", "salad", "pie", "broth", "tartare", "carpaccio", "sandwich", "egg", "pancake", "risotto", "omelet", "sushi", "dumpling", "taco", "jerky"),
-            quizConflicts = listOf(31912L, 31918L, 31923L)),
+            quizConflicts = listOf(31912L, 31918L, 31923L),
+            fillInBlankDistractors = listOf("tartare", "consommé", "roux", "coulis", "relish", "brine", "mirepoix", "brunoise", "chiffonade", "reduction", "crouton", "broth", "carpaccio", "salad", "risotto")),
 
         // ── food_finishing (5) ────────────────────────────────────────────
 
@@ -260,7 +260,7 @@ object WordDataEnglishFoodL4 {
             exampleNative = "Обжарь вместе лук, морковь и сельдерей, чтобы сделать mirepoix для рагу.",
             pos = "noun", semanticGroup = "pro_kitchen_sauces",
             quizConflicts = listOf(31925L),
-            fillInBlankDistractors = listOf("vinaigrette", "brine", "batter", "dough", "crust", "dessert", "sorbet", "pastry", "meringue", "custard", "cake", "smoothie", "milkshake", "pancake", "sandwich")),
+            fillInBlankDistractors = listOf("ganache", "crouton", "brine", "tartare", "consommé", "chiffonade", "scallop", "caper", "shallot", "mussel", "kernel", "vinaigrette", "meringue", "sorbet", "custard")),
 
         WordEntity(id = 31922, setId = 319, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "mise en place", transliteration = "[ˌmiz ɑn ˈplɑs]", translation = "мизанплас (подготовка продуктов)",
@@ -269,7 +269,7 @@ object WordDataEnglishFoodL4 {
             example = "Chefs call it mise en place: everything is chopped and measured before cooking starts.",
             exampleNative = "Повара называют это mise en place: всё нарезано и отмерено до начала готовки.",
             pos = "noun", semanticGroup = "pro_kitchen_basics",
-            fillInBlankDistractors = listOf("haute cuisine", "fine dining", "a la carte", "room service", "al dente", "bon appetit", "fast food", "self-service", "happy hour", "takeout", "food poisoning", "last call", "table manners", "doggy bag", "food delivery")),
+            fillInBlankDistractors = listOf("amuse-bouche", "prix fixe", "degustation", "laissez-faire", "sous-vide", "terroir", "umami", "charcuterie", "foie gras", "confit", "mouthfeel", "al dente", "a la carte", "last call", "table d'hôte")),
 
         WordEntity(id = 31923, setId = 319, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "aspic", transliteration = "[ˈæspɪk]", translation = "заливное (мясное желе)",
@@ -278,8 +278,8 @@ object WordDataEnglishFoodL4 {
             example = "Slices of cold tongue trembled in clear aspic on the holiday table.",
             exampleNative = "Ломтики холодного языка дрожали в прозрачном aspic на праздничном столе.",
             pos = "noun", semanticGroup = "pro_kitchen_dishes",
-            fillInBlankDistractors = listOf("mayonnaise", "mustard", "batter", "pastry", "sour cream", "ketchup", "pesto", "hummus", "butter", "dough", "flour", "icing", "yogurt", "rice", "porridge"),
-            quizConflicts = listOf(31918L, 31920L, 31924L)),
+            quizConflicts = listOf(31918L, 31920L, 31924L),
+            fillInBlankDistractors = listOf("ganache", "roux", "horseradish", "saffron", "turmeric", "mirepoix", "arugula", "tarragon", "foie gras", "marjoram", "sumac", "relish", "paprika", "mustard", "mayonnaise")),
 
         WordEntity(id = 31924, setId = 319, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "consommé", transliteration = "[ˌkɑnsəˈmeɪ]", translation = "консоме (прозрачный бульон)",
@@ -289,7 +289,7 @@ object WordDataEnglishFoodL4 {
             exampleNative = "Consommé было таким прозрачным, что виднелось дно миски.",
             pos = "noun", semanticGroup = "pro_kitchen_dishes",
             quizConflicts = listOf(31902L, 31911L, 31923L),
-            fillInBlankDistractors = listOf("gravy", "porridge", "custard", "stew", "chowder", "curry", "mustard", "batter", "pesto", "hummus", "ketchup", "yogurt", "oatmeal", "milkshake", "guacamole")),
+            fillInBlankDistractors = listOf("ganache", "roux", "relish", "mirepoix", "guava", "charcuterie", "confit", "foie gras", "horseradish", "coulis", "turmeric", "chowder", "porridge", "gravy", "custard")),
 
         WordEntity(id = 31925, setId = 319, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "roux", transliteration = "[ru]", translation = "ру (загуститель для соуса)",
@@ -299,6 +299,6 @@ object WordDataEnglishFoodL4 {
             exampleNative = "Прогрей масло с мукой до гладкого roux, прежде чем медленно вливать молоко.",
             pos = "noun", semanticGroup = "pro_kitchen_sauces",
             quizConflicts = listOf(31911L, 31921L),
-            fillInBlankDistractors = listOf("broth", "stew", "salsa", "salad", "omelet", "jelly", "sorbet", "marinade", "smoothie", "syrup", "vinaigrette", "jam", "lemonade", "sandwich", "meatball")),
+            fillInBlankDistractors = listOf("consommé", "crouton", "confit", "tartare", "aspic", "ganache", "coulis", "relish", "brine", "brunoise", "chiffonade", "vinaigrette", "broth", "sorbet", "marinade")),
     )
 }

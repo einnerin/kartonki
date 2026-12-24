@@ -60,7 +60,7 @@ object WordDataEnglishNatureL4 {
             exampleNative = "Озеро собирает дождевую и талую воду с watershed, где текут десятки ручьёв.",
             pos = "noun", semanticGroup = "eco_zones",
             quizConflicts = listOf(33216L),
-            fillInBlankDistractors = listOf("seabed", "reef", "whirlpool", "geyser", "sandbank", "dune", "desert", "tornado", "cave", "tunnel", "lighthouse", "tide", "drought", "beach", "strait")),
+            fillInBlankDistractors = listOf("floe", "geyser", "fissure", "dune", "boulder", "burrow", "reef", "strait", "mirage", "cistern", "knoll", "jetty", "sandbank", "whirlpool", "seabed")),
 
         WordEntity(id = 33203, setId = 332, languagePair = "en-ru", rarity = "EPIC",
             original = "biosphere", transliteration = "[ˈbaɪoʊˌsfɪr]", translation = "биосфера (область жизни на Земле)",
@@ -70,7 +70,7 @@ object WordDataEnglishNatureL4 {
             exampleNative = "В biosphere входят все живые существа — от бактерий до синих китов.",
             pos = "noun", semanticGroup = "eco_big_picture",
             quizConflicts = listOf(33201L, 33204L, 33211L),
-            fillInBlankDistractors = listOf("climate", "weather", "ozone layer", "tundra", "desert", "rainforest", "glacier", "volcano", "stratosphere", "harvest", "seabed", "meadow", "greenhouse", "farmland", "orchard")),
+            fillInBlankDistractors = listOf("stratosphere", "thermosphere", "ionosphere", "lithosphere", "asthenosphere", "magnetosphere", "mesosphere", "mantle", "permafrost", "tundra", "taiga", "undergrowth", "savanna", "estuary", "steppe")),
 
         WordEntity(id = 33204, setId = 332, languagePair = "en-ru", rarity = "EPIC",
             original = "hydrosphere", transliteration = "[ˈhaɪdrəˌsfɪr]", translation = "гидросфера (вся вода Земли)",
@@ -80,7 +80,7 @@ object WordDataEnglishNatureL4 {
             exampleNative = "Большая часть hydrosphere Земли — это солёная вода океанов.",
             pos = "noun", semanticGroup = "eco_big_picture",
             quizConflicts = listOf(33203L),
-            fillInBlankDistractors = listOf("atmosphere", "stratosphere", "core", "mantle", "orbit", "gravity", "vegetation", "wildlife", "population", "ozone layer", "soil", "sand", "farmland", "sunlight", "climate")),
+            fillInBlankDistractors = listOf("stratosphere", "troposphere", "ionosphere", "lithosphere", "asthenosphere", "magnetosphere", "mantle", "crust", "bedrock", "permafrost", "basalt", "granite", "methane", "sulfur", "vegetation")),
 
         WordEntity(id = 33205, setId = 332, languagePair = "en-ru", rarity = "EPIC",
             original = "speciation", transliteration = "[ˌspiʃiˈeɪʃən]", translation = "видообразование",
@@ -112,7 +112,7 @@ object WordDataEnglishNatureL4 {
             exampleNative = "Благодаря reforestation выгоревшие холмы снова зелёные от молодых деревьев.",
             pos = "noun", semanticGroup = "eco_care",
             quizConflicts = listOf(33206L, 33214L),
-            fillInBlankDistractors = listOf("pollution", "deforestation", "overpopulation", "erosion", "drought", "smog", "mining", "tourism", "logging", "traffic", "inflation", "overfishing", "construction", "evaporation", "poaching")),
+            fillInBlankDistractors = listOf("desertification", "salinization", "incineration", "overfishing", "erosion", "acidification", "deforestation", "contamination", "depletion", "combustion", "poaching", "overpopulation", "extinction", "drought", "bioluminescence")),
 
         WordEntity(id = 33208, setId = 332, languagePair = "en-ru", rarity = "EPIC",
             original = "pristine", transliteration = "[ˈprɪstin]", translation = "первозданный, нетронутый",
@@ -121,7 +121,7 @@ object WordDataEnglishNatureL4 {
             example = "The island is uninhabited, and its pristine beaches have never seen litter or hotels.",
             exampleNative = "Остров необитаем, и его pristine пляжи никогда не видели ни мусора, ни отелей.",
             pos = "adjective", semanticGroup = "eco_care",
-            fillInBlankDistractors = listOf("crowded", "polluted", "noisy", "overcrowded", "littered", "commercial", "artificial", "urban", "contaminated", "popular", "fashionable", "industrial", "congested", "filthy", "bustling")),
+            fillInBlankDistractors = listOf("landlocked", "residential", "hectic", "groomed", "refurbished", "overpriced", "prefabricated", "threadbare", "all-inclusive", "self-catering", "corporate", "monetized", "overcrowded", "bustling", "urban")),
 
         WordEntity(id = 33209, setId = 332, languagePair = "en-ru", rarity = "EPIC",
             original = "canopy", transliteration = "[ˈkænəpi]", translation = "полог (верхний ярус леса)",
@@ -131,7 +131,7 @@ object WordDataEnglishNatureL4 {
             exampleNative = "Сквозь густой canopy тропического леса до земли доходит мало солнечного света.",
             pos = "noun", semanticGroup = "eco_zones",
             quizConflicts = listOf(33211L),
-            fillInBlankDistractors = listOf("trunk", "root", "soil", "mud", "river", "stream", "seed", "petal", "nest", "valley", "shore", "cliff", "stem", "sand", "wildlife")),
+            fillInBlankDistractors = listOf("bark", "sap", "bedrock", "loam", "silt", "sediment", "gravel", "limestone", "groundwater", "permafrost", "plumage", "rhizome", "trunk", "fauna", "runoff")),
 
         WordEntity(id = 33210, setId = 332, languagePair = "en-ru", rarity = "EPIC",
             original = "dormancy", transliteration = "[ˈdɔrmənsi]", translation = "состояние покоя (у растений)",
@@ -140,7 +140,7 @@ object WordDataEnglishNatureL4 {
             example = "The seeds stay in dormancy all winter and begin to grow when spring comes.",
             exampleNative = "Всю зиму семена остаются в dormancy, а с приходом весны начинают расти.",
             pos = "noun", semanticGroup = "eco_processes",
-            fillInBlankDistractors = listOf("bloom", "navigation", "irrigation", "photosynthesis", "migration", "pollination", "reproduction", "blossom", "traffic", "combat", "conversation", "erosion", "competition", "evaporation", "decomposition")),
+            fillInBlankDistractors = listOf("pollination", "photosynthesis", "combustion", "decomposition", "speciation", "foraging", "condensation", "evaporation", "transpiration", "migration", "irrigation", "eruption", "bioluminescence", "efflorescence", "courtship")),
 
         // ── nature_processes (5) ──────────────────────────────────────────
 
@@ -152,7 +152,7 @@ object WordDataEnglishNatureL4 {
             exampleNative = "Деревья составляют большую часть biomass леса и весят намного больше всех его животных.",
             pos = "noun", semanticGroup = "eco_big_picture",
             quizConflicts = listOf(33203L, 33209L),
-            fillInBlankDistractors = listOf("fauna", "prey", "climate", "soil", "rainfall", "hibernation", "migration", "sunlight", "erosion", "birdsong", "pollination", "temperature", "silence", "humidity", "weather")),
+            fillInBlankDistractors = listOf("fauna", "prey", "salinity", "runoff", "sediment", "groundwater", "bedrock", "plumage", "precipitation", "erosion", "hibernation", "silt", "permafrost", "speciation", "pollination")),
 
         WordEntity(id = 33212, setId = 332, languagePair = "en-ru", rarity = "EPIC",
             original = "symbiosis", transliteration = "[ˌsɪmbaɪˈoʊsəs]", translation = "симбиоз",
@@ -182,7 +182,7 @@ object WordDataEnglishNatureL4 {
             exampleNative = "Заброшенная ферма постепенно снова превращается в лес благодаря естественной succession.",
             pos = "noun", semanticGroup = "eco_processes",
             quizConflicts = listOf(33205L, 33207L),
-            fillInBlankDistractors = listOf("predation", "hibernation", "extinction", "camouflage", "foraging", "instinct", "gravity", "talent", "beauty", "erosion", "evaporation", "gas", "curiosity", "charm", "echolocation")),
+            fillInBlankDistractors = listOf("desertification", "salinization", "camouflage", "bioluminescence", "combustion", "erosion", "extinction", "hibernation", "depletion", "eruption", "condensation", "acidification", "magnetism", "contamination", "evaporation")),
 
         WordEntity(id = 33215, setId = 332, languagePair = "en-ru", rarity = "EPIC",
             original = "apex predator", transliteration = "[ˈeɪˌpɛks ˈprɛdətər]", translation = "высший хищник",
@@ -191,7 +191,7 @@ object WordDataEnglishNatureL4 {
             example = "The orca is an apex predator that hunts seals and even large sharks.",
             exampleNative = "Косатка — это apex predator, который охотится на тюленей и даже на крупных акул.",
             pos = "noun", semanticGroup = "eco_relations",
-            fillInBlankDistractors = listOf("amphibian", "insect", "octopus", "aquatic plant", "extinct reptile", "invasive weed", "exotic flower", "evergreen tree", "oyster", "albatross", "edible mushroom", "antelope", "earthworm", "iguana", "ostrich")),
+            fillInBlankDistractors = listOf("amphibian", "arthropod", "arachnid", "invertebrate", "echidna", "ocelot", "ibex", "okapi", "aardvark", "opossum", "anchovy", "axolotl", "anglerfish", "octopus", "albatross")),
 
         // ── nature_conservation (5) ───────────────────────────────────────
 
@@ -203,7 +203,7 @@ object WordDataEnglishNatureL4 {
             exampleNative = "Идите только по деревянной дорожке, иначе ваши ботинки увязнут в bog.",
             pos = "noun", semanticGroup = "eco_zones",
             quizConflicts = listOf(33202L),
-            fillInBlankDistractors = listOf("cliff", "boulder", "cave", "rock", "hill", "forest", "bridge", "gorge", "waterfall", "tunnel", "fence", "wall", "bench", "ladder", "island")),
+            fillInBlankDistractors = listOf("bedrock", "granite", "basalt", "limestone", "boulder", "crag", "outcrop", "escarpment", "canopy", "slate", "sandstone", "quartz", "obsidian", "schist", "cliff")),
 
         WordEntity(id = 33217, setId = 332, languagePair = "en-ru", rarity = "EPIC",
             original = "salinization", transliteration = "[ˌsælənəˈzeɪʃən]", translation = "засоление (почвы)",
@@ -213,7 +213,7 @@ object WordDataEnglishNatureL4 {
             exampleNative = "Солёная вода для полива вызвала salinization, и на полях больше ничего не росло.",
             pos = "noun", semanticGroup = "eco_damage",
             quizConflicts = listOf(33222L, 33224L),
-            fillInBlankDistractors = listOf("hibernation", "migration", "pollination", "condensation", "photosynthesis", "overfishing", "germination", "fermentation", "hunting", "predation", "avalanches", "earthquakes", "deforestation", "logging", "traffic")),
+            fillInBlankDistractors = listOf("germination", "pollination", "photosynthesis", "reforestation", "afforestation", "overfishing", "speciation", "hibernation", "combustion", "bioluminescence", "poaching", "overpopulation", "incineration", "foraging", "magnetism")),
 
         WordEntity(id = 33218, setId = 332, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "mutualism", transliteration = "[ˈmjuʧuəˌlɪzəm]", translation = "мутуализм",
@@ -223,7 +223,7 @@ object WordDataEnglishNatureL4 {
             exampleNative = "Пчёлы и цветы — идеальный пример mutualism: выгоду получают обе стороны.",
             pos = "noun", semanticGroup = "eco_relations",
             quizConflicts = listOf(33212L),
-            fillInBlankDistractors = listOf("predation", "camouflage", "hibernation", "decomposition", "migration", "extinction", "competition", "aggression", "erosion", "pollution", "deforestation", "overfishing", "irrigation", "vegetation", "poaching")),
+            fillInBlankDistractors = listOf("commensalism", "dormancy", "speciation", "bioluminescence", "biomimicry", "bioaccumulation", "monoculture", "eutrophication", "allelopathy", "atavism", "torpor", "diapause", "sequestration", "afforestation", "remediation")),
 
         WordEntity(id = 33219, setId = 332, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "trophic", transliteration = "[ˈtroʊfɪk]", translation = "трофический (пищевой)",
@@ -232,7 +232,7 @@ object WordDataEnglishNatureL4 {
             example = "Plants form the first trophic level, and animals that eat them form the second.",
             exampleNative = "Растения образуют первый trophic уровень, а животные, которые их едят, — второй.",
             pos = "adjective", semanticGroup = "eco_relations",
-            fillInBlankDistractors = listOf("nocturnal", "aquatic", "migratory", "extinct", "marine", "tropical", "coastal", "genetic", "seasonal", "atmospheric", "polar", "volcanic", "urban", "lunar", "geological")),
+            fillInBlankDistractors = listOf("glacial", "seismic", "tectonic", "alluvial", "boreal", "crepuscular", "geothermal", "stellar", "subarctic", "oceanic", "equatorial", "deciduous", "barometric", "monsoonal", "periglacial")),
 
         WordEntity(id = 33220, setId = 332, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "Anthropocene", transliteration = "[ˈænθrəpəˌsin]", translation = "антропоцен (эпоха человека)",
@@ -241,7 +241,7 @@ object WordDataEnglishNatureL4 {
             example = "Some scientists call our time the Anthropocene because humans have changed the planet.",
             exampleNative = "Некоторые учёные называют наше время Anthropocene, потому что люди изменили планету.",
             pos = "noun", semanticGroup = "eco_big_picture",
-            fillInBlankDistractors = listOf("Pleistocene", "Jurassic", "Cretaceous", "Triassic", "Cambrian", "Ice Age", "Stone Age", "Bronze Age", "Iron Age", "Middle Ages", "Renaissance", "Reformation", "Victorian era", "Enlightenment", "Gold Rush")),
+            fillInBlankDistractors = listOf("Pleistocene", "Reformation", "Enlightenment", "Regency", "Interregnum", "Inquisition", "Hegira", "Jubilee", "Crusades", "Renaissance", "Jurassic", "Cretaceous", "Triassic", "Bronze Age", "Exodus")),
 
         // ── nature_diversity (5) ──────────────────────────────────────────
 
@@ -252,7 +252,7 @@ object WordDataEnglishNatureL4 {
             example = "Tadpoles live in water, but many adult toads are terrestrial animals.",
             exampleNative = "Головастики живут в воде, а многие взрослые жабы — terrestrial животные.",
             pos = "adjective", semanticGroup = "eco_zones",
-            fillInBlankDistractors = listOf("aquatic", "marine", "oceanic", "underwater", "tidal", "microscopic", "floating", "feathered", "winged", "vegetarian", "artificial", "furry", "domestic", "polar", "extinct")),
+            fillInBlankDistractors = listOf("aquatic", "oceanic", "tidal", "maritime", "offshore", "nautical", "hirsute", "embryonic", "inorganic", "invertebrate", "extinct", "anaerobic", "microscopic", "winged", "feathered")),
 
         WordEntity(id = 33222, setId = 332, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "eutrophication", transliteration = "[juˌtroʊfəˈkeɪʃən]", translation = "эвтрофикация (избыток питания в водоёме)",
@@ -262,7 +262,7 @@ object WordDataEnglishNatureL4 {
             exampleNative = "Удобрения, смытые в озеро, вызвали eutrophication: водоросли разрослись, и рыба погибла.",
             pos = "noun", semanticGroup = "eco_damage",
             quizConflicts = listOf(33217L, 33224L),
-            fillInBlankDistractors = listOf("evaporation", "erosion", "drought", "overfishing", "freezing", "condensation", "hibernation", "migration", "pollination", "deforestation", "desertification", "irrigation", "landslides", "earthquakes", "logging")),
+            fillInBlankDistractors = listOf("reforestation", "afforestation", "speciation", "pollination", "weathering", "incineration", "combustion", "sublimation", "cyclogenesis", "orogeny", "sequestration", "rewilding", "desertification", "overfishing", "erosion")),
 
         WordEntity(id = 33223, setId = 332, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "extirpated", transliteration = "[ˈɛkstərˌpeɪtəd]", translation = "истреблённый (на данной территории)",
@@ -271,7 +271,7 @@ object WordDataEnglishNatureL4 {
             example = "The wolf is an extirpated species here, but it still lives up north.",
             exampleNative = "Волк здесь — extirpated вид, но на севере он всё ещё живёт.",
             pos = "adjective", semanticGroup = "eco_damage",
-            fillInBlankDistractors = listOf("edible", "aquatic", "artificial", "imaginary", "ornamental", "evergreen", "underwater", "egg-laying", "oceanic", "undersea", "amphibious", "airborne", "agricultural", "annual", "indoor")),
+            fillInBlankDistractors = listOf("oceanic", "inorganic", "alluvial", "embryonic", "anaerobic", "invertebrate", "ungulate", "arthropod", "amphibian", "arachnid", "extremophile", "aquatic", "evergreen", "edible", "ornamental")),
 
         WordEntity(id = 33224, setId = 332, languagePair = "en-ru", rarity = "EPIC",
             original = "degradation", transliteration = "[ˌdɛgrəˈdeɪʃən]", translation = "деградация, ухудшение (почвы, среды)",
@@ -281,7 +281,7 @@ object WordDataEnglishNatureL4 {
             exampleNative = "Избыток овец привёл к degradation пастбища: теперь оно голое.",
             pos = "noun", semanticGroup = "eco_damage",
             quizConflicts = listOf(33217L, 33222L, 33225L),
-            fillInBlankDistractors = listOf("flowering", "improvement", "restoration", "recovery", "growth", "irrigation", "evaporation", "freezing", "invention", "planting", "beauty", "pollination", "protection", "discovery", "construction")),
+            fillInBlankDistractors = listOf("reforestation", "afforestation", "restoration", "irrigation", "germination", "rewilding", "pollination", "incineration", "conservation", "preservation", "revitalization", "evaporation", "eruption", "excavation", "hibernation")),
 
         WordEntity(id = 33225, setId = 332, languagePair = "en-ru", rarity = "EPIC",
             original = "monoculture", transliteration = "[ˈmɑnəˌkʌlʧər]", translation = "монокультура",
@@ -291,6 +291,6 @@ object WordDataEnglishNatureL4 {
             exampleNative = "Здешние фермеры выращивают только пшеницу, но такая monoculture истощает почву.",
             pos = "noun", semanticGroup = "eco_damage",
             quizConflicts = listOf(33224L),
-            fillInBlankDistractors = listOf("biodiversity", "variety", "composting", "crop rotation", "rewilding", "pollination", "forestry", "beekeeping", "poaching", "overfishing", "recycling", "tourism", "vandalism", "logging", "fishing")),
+            fillInBlankDistractors = listOf("biodiversity", "rewilding", "reforestation", "foraging", "composting", "overfishing", "poaching", "afforestation", "hydroponics", "camouflage", "symbiosis", "hibernation", "beekeeping", "forestry", "crop rotation")),
     )
 }
