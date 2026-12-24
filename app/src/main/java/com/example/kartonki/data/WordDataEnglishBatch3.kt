@@ -523,7 +523,7 @@ object WordDataEnglishBatch3 {
             rarity = "UNCOMMON", setId = 252, languagePair = "en-ru", pos = "noun", semanticGroup = "airport_flight_concepts", fillInBlankExclusions = listOf(25207L),
             fillInBlankDistractors = listOf("runway", "boarding pass", "luggage tag", "seat belt", "tray table", "suitcase", "passport", "carousel", "cabin crew", "guidebook", "hotel", "timetable", "postcard", "motorway", "embassy", "pillow", "souvenir", "wallet")),
 
-        WordEntity(id = 25210, original = "security check", transliteration = "[sɪˈkjʊərɪti tʃek]", translation = "досмотр (в аэропорту)",
+        WordEntity(id = 25210, original = "security check", transliteration = "[sɪˈkjʊərɪti tʃek]", translation = "досмотр",
             definition = "When airport staff scan people and bags for banned items.",
             definitionNative = "Проверка в аэропорту: сумки и пассажиров просвечивают на запрещённые вещи.",
             example = "They found my penknife when they X-rayed my bag at the security check.",
