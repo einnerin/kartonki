@@ -547,11 +547,11 @@ object WordDataEnglishEntertainmentL1L2L3 {
         // ── entertainment_film_craft (5) ──────────────────────────────────
 
         WordEntity(id = 35306, setId = 353, languagePair = "en-ru", rarity = "RARE",
-            original = "easter-egg", transliteration = "[ˈistər ɛɡ]", translation = "пасхалка (скрытая отсылка)",
-            definition = "A hidden joke or reference placed in a game or film for fans to find.",
-            definitionNative = "Скрытая шутка или отсылка в игре или фильме, которую находят внимательные фанаты.",
-            example = "Sharp viewers spotted an easter-egg about the director's earlier film.",
-            exampleNative = "Внимательные зрители нашли easter-egg, отсылающий к раннему фильму режиссёра.",
+            original = "plot hole", transliteration = "[ˈplɑt hoʊl]", translation = "сюжетная дыра (нестыковка)",
+            definition = "A mistake in a story that makes events impossible or illogical.",
+            definitionNative = "Ошибка в истории, из-за которой события не сходятся друг с другом.",
+            example = "If he was in prison that night, who drove the car? That's a huge plot hole!",
+            exampleNative = "Если в ту ночь он сидел в тюрьме, кто вёл машину? Это огромная plot hole!",
             pos = "noun", semanticGroup = "entertainment_film_craft"),
 
         WordEntity(id = 35307, setId = 353, languagePair = "en-ru", rarity = "RARE",
