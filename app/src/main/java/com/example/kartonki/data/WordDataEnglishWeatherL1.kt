@@ -36,7 +36,7 @@ object WordDataEnglishWeatherL1 {
             definition = "Bright warm light coming from the sky on a clear day.",
             definitionNative = "Тёплое яркое сияние с неба в ясный день — без облаков.",
             example = "The cat is sleeping in the warm sunshine by the window.",
-            exampleNative = "Кот спит у окна в тёплом sunshine.",
+            exampleNative = "Кот спит у окна на тёплом sunshine.",
             pos = "noun", semanticGroup = "weather_l1_sun",
             isFillInBlankSafe = true, fillInBlankExclusions = listOf(37502L, 37503L, 37504L),
             fillInBlankDistractors = listOf("fog", "snow", "ice", "frost", "hail", "thunder", "lightning", "rain", "wind", "storm", "moonlight", "rainbow", "smoke", "mud", "puddle", "river", "sky", "ceiling"),
@@ -50,7 +50,7 @@ object WordDataEnglishWeatherL1 {
             exampleNative = "Раздвинь шторы и впусти в эту тёмную комнату немного sunlight.",
             pos = "noun", semanticGroup = "weather_l1_sun",
             isFillInBlankSafe = true, fillInBlankExclusions = listOf(37501L, 37503L, 37504L),
-            fillInBlankDistractors = listOf("thunder", "rain", "snow", "darkness", "fog", "frost", "hail", "ice", "smoke", "sand", "petrol", "noise", "mud", "dust", "lightning", "gravity", "shade"),
+            fillInBlankDistractors = listOf("thunder", "rain", "snow", "darkness", "fog", "frost", "hail", "ice", "smoke", "sand", "gas", "noise", "mud", "dust", "lightning", "gravity", "shade"),
             quizConflicts = listOf(37501L, 37503L, 37509L, 37516L)),
 
         WordEntity(id = 37503, setId = 375, languagePair = "en-ru", rarity = "UNCOMMON",
@@ -82,7 +82,7 @@ object WordDataEnglishWeatherL1 {
             exampleNative = "Небо сегодня clear — нет ни одного облака.",
             pos = "adjective", semanticGroup = "weather_l1_sun",
             isFillInBlankSafe = true, fillInBlankExclusions = listOf(37510L, 37514L, 37519L),
-            fillInBlankDistractors = listOf("cloudy", "grey", "stormy", "rainy", "snowy", "foggy", "misty", "wet", "heavy", "low", "dirty", "thick", "busy", "noisy", "crowded", "narrow", "soft", "rough"),
+            fillInBlankDistractors = listOf("cloudy", "gray", "stormy", "rainy", "snowy", "foggy", "misty", "wet", "heavy", "low", "dirty", "thick", "busy", "noisy", "crowded", "narrow", "soft", "rough"),
             quizConflicts = listOf(37501L)),
 
         WordEntity(id = 37506, setId = 375, languagePair = "en-ru", rarity = "UNCOMMON",
@@ -137,11 +137,11 @@ object WordDataEnglishWeatherL1 {
         WordEntity(id = 37511, original = "heat", transliteration = "[hit]", translation = "жара / тепло", rarity = "COMMON", setId = 375, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_l1_temp_feel",
             definition = "Very high temperature, as on a summer day or near a fire.", example = "Our ice cream melted in seconds in the summer heat.",
             definitionNative = "Очень высокая температура — как в летний полдень или у костра.", exampleNative = "Наше мороженое растаяло за секунды на летней heat.", fillInBlankExclusions = listOf(37512L),
-            fillInBlankDistractors = listOf("snow", "frost", "fog", "hail", "thunder", "mist", "drizzle", "cold", "lightning", "shade", "darkness", "moonlight", "shadow", "silence", "humidity"),
-            quizConflicts = listOf(37501L, 37509L)),
+            quizConflicts = listOf(37501L, 37509L),
+            fillInBlankDistractors = listOf("snow", "frost", "fog", "hail", "thunder", "mist", "drizzle", "cold", "lightning", "shade", "darkness", "moonlight", "shadow", "silence")),
 
         WordEntity(id = 37512, original = "humidity", transliteration = "[hjuˈmɪdəti]", translation = "влажность", rarity = "UNCOMMON", setId = 375, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_l1_temp_feel",
-            definition = "The amount of water vapour present in the air.", example = "The humidity in the jungle was so high that our clothes never dried.",
+            definition = "The amount of water vapor present in the air.", example = "The humidity in the jungle was so high that our clothes never dried.",
             definitionNative = "Количество водяного пара в воздухе.", exampleNative = "В джунглях humidity была такой высокой, что наша одежда так и не высохла.",
             fillInBlankDistractors = listOf("sunshine", "drought", "breeze", "visibility", "air pressure", "frost", "thunder", "lightning", "snow", "rainbow", "noise", "speed", "gravity", "price", "moonlight", "volume", "forecast"),
             quizConflicts = listOf(37515L, 37523L)),
@@ -196,7 +196,7 @@ object WordDataEnglishWeatherL1 {
 
         WordEntity(id = 37518, setId = 375, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "freeze", transliteration = "[friz]", translation = "замерзать",
-            definition = "Turn into ice when the temperature drops below zero degrees.",
+            definition = "Turn into ice when it gets very cold — like a lake in winter.",
             definitionNative = "Превращаться в лёд, когда температура опускается ниже нуля градусов.",
             example = "In winter, lakes freeze and people skate on them.",
             exampleNative = "Зимой озёра freeze, и люди катаются по ним на коньках.",
@@ -279,6 +279,6 @@ object WordDataEnglishWeatherL1 {
             exampleNative = "Льёт как из ведра — надень raincoat и резиновые сапоги.",
             pos = "noun", semanticGroup = "weather_l1_storms",
             isFillInBlankSafe = true, fillInBlankExclusions = listOf(37521L, 37522L, 37523L, 37524L),
-            fillInBlankDistractors = listOf("swimsuit", "bikini", "sunglasses", "pyjamas", "nightdress", "sandals", "slippers", "shorts", "T-shirt", "shirt", "dress", "apron", "tie", "belt", "watch", "necklace", "ring", "earrings")),
+            fillInBlankDistractors = listOf("swimsuit", "bikini", "sunglasses", "pajamas", "nightdress", "sandals", "slippers", "shorts", "T-shirt", "shirt", "dress", "apron", "tie", "belt", "watch", "necklace", "ring", "earrings")),
     )
 }

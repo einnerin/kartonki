@@ -171,6 +171,7 @@ object WordRegistry {
                 WordDataEnglishWeatherL3.sets +
                 WordDataEnglishWeatherL4.sets +
                 WordDataEnglishWeatherL5.sets +
+                WordDataEnglishEverydayBasics.sets +
                 WordDataEnglishAppearanceL1.sets +
                 WordDataEnglishAppearanceL2.sets +
                 WordDataEnglishAppearanceL3.sets +
@@ -594,6 +595,7 @@ object WordRegistry {
                 WordDataEnglishWeatherL3.words +
                 WordDataEnglishWeatherL4.words +
                 WordDataEnglishWeatherL5.words +
+                WordDataEnglishEverydayBasics.words +
                 WordDataEnglishAppearanceL1.words +
                 WordDataEnglishAppearanceL2.words +
                 WordDataEnglishAppearanceL3.words +
