@@ -31,6 +31,7 @@ def ru_hit(st, text):
     return any(re.search(r"(?<![а-я])" + re.escape(s), t) for s in st)
 
 
+STOP = {"the", "and", "that", "for", "with", "off", "out", "one", "not", "from", "into", "over", "down", "your", "someone", "something"}
 n = 0
 for sid in (int(a) for a in sys.argv[1:] if a.isdigit()):
     ws = load_set(sid)
@@ -38,6 +39,10 @@ for sid in (int(a) for a in sys.argv[1:] if a.isdigit()):
         conf = set(w.get("quizConflicts") or [])
         if en_hit(w["original"], w["definition"]):
             n += 1; print(f"set {sid} {w['id']} {w['original']}: own word in definition: {w['definition']}")
+        elif len(_parts := re.findall(r"[a-z]{3,}", w["original"].lower())) > 1:   # compound: «price tag» → «…price…»
+            _leak = [p for p in _parts if p not in STOP and en_hit(p, w["definition"])]
+            if _leak:
+                n += 1; print(f"set {sid} {w['id']} {w['original']}: part of the answer {_leak} in definition: {w['definition']}")
         _m = re.search(r"\b(a|an)\s+" + re.escape(w["original"].lower()) + r"\b", w["example"].lower())
         if _m:
             _v = re.compile(r"^([aeiou]|x-|hour|honest|heir)")

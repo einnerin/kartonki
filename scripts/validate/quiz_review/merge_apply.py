@@ -35,7 +35,7 @@ def set_list(block, field, items, render):
         return block
     i = block.rstrip().rfind(')')
     indent = NL + "            "
-    return block[:i].rstrip() + "," + indent + field + " = listOf(" + ", ".join(render(x) for x in items) + ")" + block[i:]
+    return block[:i].rstrip().rstrip(",") + "," + indent + field + " = listOf(" + ", ".join(render(x) for x in items) + ")" + block[i:]
 
 
 def main(sid, dry):
