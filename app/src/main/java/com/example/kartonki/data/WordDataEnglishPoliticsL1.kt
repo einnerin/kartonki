@@ -161,7 +161,7 @@ object WordDataEnglishPoliticsL1 {
             fillInBlankDistractors = listOf("army", "border", "soldier", "weapon", "palace", "capital", "embassy", "flag", "kingdom", "country", "ambassador", "crown", "castle", "horse", "sword", "village", "throne"),
             quizConflicts = listOf(33016L, 33018L, 33014L)),
 
-        WordEntity(id = 33016, setId = 330, languagePair = "en-ru", rarity = "COMMON",
+        WordEntity(id = 33016, setId = 330, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "rule", transliteration = "[rul]", translation = "правило",
             definition = "Something that tells you what you may or may not do — in a game, say.",
             definitionNative = "То, что говорит, как можно и как нельзя поступать, — например, в игре или в школе.",

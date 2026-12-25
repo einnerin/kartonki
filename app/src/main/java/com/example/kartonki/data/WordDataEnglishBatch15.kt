@@ -894,7 +894,7 @@ object WordDataEnglishBatch15 {
             pos = "noun", semanticGroup = "arch_structural_ornaments", fillInBlankExclusions = listOf(29520L, 29521L, 29522L),
             fillInBlankDistractors = listOf("keystone", "finial", "volute", "oculus", "roof tile", "chimney pot", "windowsill", "doorstep", "mantelpiece", "floorboard", "rafter", "skylight", "gutter", "shutter", "hinge", "doorknob"),
             quizConflicts = listOf(29521L)),
-        WordEntity(id = 29524, setId = 295, languagePair = "en-ru", rarity = "EPIC",
+        WordEntity(id = 29524, setId = 295, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "chiaroscuro", transliteration = "[kiˌɑːrəˈskjʊroʊ]", translation = "кьяроскуро (игра света и тени)",
             definition = "A bold play of deep shadow and bright light — used in art and buildings.",
             definitionNative = "Резкое противопоставление яркого и тёмного — приём в живописи и зодчестве.",

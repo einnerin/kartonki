@@ -30,7 +30,7 @@ object WordDataEnglishBatch16 {
             pos = "noun", semanticGroup = "law_legal_concepts", fillInBlankExclusions = listOf(29602L, 29603L, 29604L, 29605L, 29616L, 29620L, 29621L, 29624L),
             fillInBlankDistractors = listOf("document", "passport", "stamp", "copy", "licence", "certificate", "clerk", "permit", "contract", "notice", "judge", "lawyer", "tax", "fine", "office", "letter", "bank"),
             quizConflicts = listOf(29602L, 29603L, 29619L, 29621L, 29624L)),
-        WordEntity(id = 29602, setId = 296, languagePair = "en-ru", rarity = "COMMON",
+        WordEntity(id = 29602, setId = 296, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "rule", transliteration = "[ruːl]", translation = "правило",
             definition = "A short order that tells you what is allowed or not.",
             definitionNative = "Краткое указание, что можно и что нельзя делать.",

@@ -133,7 +133,7 @@ object WordDataEnglishEmotionsL5 {
             fillInBlankDistractors = listOf("comic", "ridiculous", "banal", "mundane", "ordinary", "trivial", "commonplace", "everyday", "familiar", "practical", "domestic", "obvious", "cute", "cosy", "fashionable", "petty", "artificial"),
             quizConflicts = listOf(36417L, 36418L, 36419L)),
 
-        WordEntity(id = 36412, setId = 364, languagePair = "en-ru", rarity = "LEGENDARY",
+        WordEntity(id = 36412, setId = 364, languagePair = "en-ru", rarity = "EPIC",
             original = "pathos", transliteration = "[ˈpeɪθɒs]",
             translation = "трогательность, способность вызывать сострадание",
             definition = "That quality in art which tugs the heart and brings a tear of pity.",

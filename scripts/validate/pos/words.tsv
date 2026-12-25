@@ -1,16 +1,22 @@
 a	adjective adverb conjunction determiner interjection noun numeral preposition pronoun verb
+a cappella	adjective adverb noun
 a la carte	adjective adverb
 aardvark	noun
 abacus	noun
 abandon	noun verb
+abandoned	adjective verb
 abate	adjective noun verb
 abbot	noun
+abbreviation	noun
 abdicate	verb
 abdication	noun
 abdications	noun
 abduction	noun
 abhorrent	adjective
 ablation	noun
+abolish	verb
+abolition	noun
+abrogation	noun
 abscess	noun verb
 abscond	verb
 absence	noun
@@ -21,7 +27,10 @@ abstain	verb
 abstemious	adjective
 abstention	noun
 abstinence	noun
+abstract	adjective noun verb
+absurdity	noun
 abundance	noun
+abysmal	adjective
 abyss	noun
 academia	noun
 academic	adjective noun
@@ -29,16 +38,20 @@ accelerate	adjective verb
 accent	noun verb
 acceptance	noun
 access	noun verb
+accessible	adjective
 accident	adjective noun
 accolade	noun verb
 accomplice	noun
 accordion	noun verb
+accordions	noun verb
 account	noun verb
 account number	noun
 accountability	noun
 accountant	adjective noun
+accountants	noun
 accounting	noun verb
 accretion	noun
+acculturation	noun
 accumulate	adjective verb
 accuracy	noun
 accuse	noun verb
@@ -46,25 +59,32 @@ achievement	noun
 achilles tendon	noun
 acid	adjective noun
 acid rain	noun
+acidic	adjective
 acidification	noun
 acidity	noun
 acne	noun
 acorn	noun
 acorns	noun
+acoustic	adjective noun
 acoustics	noun
 acquit	verb
+acquittal	noun
 acquitted	adjective verb
 acrobat	noun verb
 acrobatic	adjective
+acronym	noun verb
 acrylic	adjective noun
 acting	adjective noun verb
 action	adjective interjection noun verb
+action movie	noun
+action-packed	adjective
 active	adjective noun
 actor	noun
 actress	noun
 actuary	noun
 acupuncture	noun verb
 adapt	adjective verb
+addendum	noun
 addictive	adjective noun
 address	noun verb
 adhd	adjective noun verb
@@ -74,6 +94,7 @@ adjective	adjective noun verb
 adjustable	adjective noun
 admiration	noun
 admire	verb
+admirer	noun
 admission	noun
 adolescence	noun
 adolescent	adjective noun
@@ -83,11 +104,19 @@ adorable	adjective
 adrenal	adjective noun
 adrenal gland	noun
 adrenaline	noun
+ads	noun
 adult	adjective noun verb
 adulthood	noun
+advent	noun verb
+adventure	noun verb
+adventurer	noun
 adventurous	adjective
+adverb	noun verb
+adversarial	adjective
 adversaries	noun
 adversary	noun
+adverse	adjective
+adverse selection	noun
 advertise	verb
 advertisement	noun
 advertising	noun verb
@@ -117,6 +146,7 @@ agent	noun
 aggravate	adjective verb
 aggravated	adjective verb
 aggregate	adjective noun verb
+aggressive	adjective noun
 agile	adjective noun
 agility	noun
 aging	adjective noun verb
@@ -124,8 +154,10 @@ agitated	adjective verb
 agonizing	adjective noun verb
 agree	verb
 agreeable	adjective noun
+agreement	noun
 agricultural	adjective noun
 agriculture	noun
+agronomy	noun
 ai	adjective noun verb
 aid	noun verb
 aileron	noun
@@ -140,9 +172,11 @@ air pressure	noun
 air pump	noun
 air traffic control	noun
 air travel	noun
+airfare	noun
 airline	noun
 airplane	noun verb
 airplane mode	noun
+airplanes	noun verb
 airport	noun
 airtight	adjective
 aisle	noun
@@ -165,12 +199,15 @@ alderman	noun
 alert	adjective noun verb
 algae	noun
 algebra	noun
+alias	adverb noun verb
 alibi	noun verb
 alibis	noun verb
 alimony	noun
 alive	adjective
+alkaline	adjective noun
 alkalinity	noun
 all-inclusive	adjective noun
+allegory	noun verb
 allelopathy	noun
 allergen	noun
 allergic	adjective noun
@@ -184,8 +221,10 @@ allotment	noun
 allowance	noun verb
 alloy	noun verb
 allspice	noun
+allusion	noun
 alluvial	adjective noun
 alluvium	noun
+almanac	noun
 almond	adjective noun
 almonds	noun
 alopecia	noun
@@ -193,8 +232,10 @@ alpenglow	noun
 alphabet	noun verb
 alphabetical	adjective noun
 alphabetical order	noun
+alphabetize	verb
 alpine	adjective noun
 altar	noun
+alternative	adjective noun
 altimeter	noun
 altitude	noun
 altruism	noun
@@ -202,14 +243,19 @@ altruistic	adjective
 aluminum	noun
 always	adverb noun
 amanuensis	noun
+amateur	adjective noun
+amateurish	adjective
 ambassador	noun
 amber	adjective noun verb
+ambidextrous	adjective
 ambience	noun
 ambiguity	noun
+ambiguous	adjective
 ambition	noun verb
 ambitious	adjective
 ambulance	noun verb
 ambulances	noun verb
+ambush	noun verb
 amethyst	adjective noun
 amiable	adjective
 ammonia	noun
@@ -220,8 +266,12 @@ amphibian	adjective noun
 amphibious	adjective
 amphitheater	noun
 amphora	noun
+amplification	noun
+amplifier	noun
 amplify	verb
 amputate	verb
+amputation	noun
+amulet	noun
 amuse	verb
 amuse-bouche	noun
 amused	adjective verb
@@ -230,15 +280,20 @@ anabolic	adjective noun
 anachronism	noun
 anachronisms	noun
 anaerobic	adjective
+anagram	noun verb
+analysis	noun
+analyst	noun
 anatomical	adjective
 ancestor	noun verb
 ancestors	noun verb
+ancestral	adjective noun
 ancestry	noun
 anchor	noun verb
 anchovies	noun
 anchovy	noun
 ancient	adjective noun
 anecdote	noun verb
+anecdotes	noun verb
 anemia	noun
 anemic	adjective noun
 anemometer	noun
@@ -246,31 +301,43 @@ anesthesia	noun
 anesthesiologist	noun
 anesthetic	adjective noun
 aneurysm	noun
+angel	noun verb
 angelic	adjective
 anger	noun verb
 angle	noun verb
 angle grinder	noun
 anglerfish	noun
+angles	noun verb
 angrily	adverb
 angry	adjective noun verb
+angst	noun verb
+anguish	noun verb
 angular	adjective noun
 animal	adjective noun
 animal control	noun
+animals	noun
+animation	noun
+animator	noun
 animosity	noun
 anise	noun
 ankle	noun verb
 ankles	noun verb
 anklet	noun
+annex	noun verb
 annexation	noun
 anniversary	adjective noun verb
+annotate	verb
 announce	verb
 announcement	noun
+annoying	adjective noun verb
 annual	adjective noun
 annual report	noun
 anonymity	noun
 anonymous	adjective
 answer	noun verb
+answers	noun verb
 ant	noun verb
+antagonist	noun
 antagonize	verb
 antagonized	adjective verb
 antediluvian	adjective noun
@@ -278,13 +345,18 @@ antelope	noun
 antenna	noun
 anteroom	noun
 anthem	noun verb
+anthems	noun verb
+anthologies	noun
 anthology	noun
 anthropologist	noun
+antibacterial	adjective noun
+antibiotics	noun
 antibodies	noun
 antibody	noun
 anticyclone	noun
 antidepressant	adjective noun
 antidote	noun verb
+antidotes	noun verb
 antimacassar	noun
 antiquarian	adjective noun
 antiquated	adjective verb
@@ -294,6 +366,7 @@ antiseptic	adjective noun
 antithesis	noun
 antitrust	adjective
 antler	noun
+antonym	noun
 anvil	noun verb
 anxiety	noun
 anxious	adjective
@@ -305,6 +378,7 @@ aphorisms	noun verb
 aphrodisiac	adjective noun
 apocalyptic	adjective noun
 apologetic	adjective noun
+apologise	verb
 apologize	verb
 apology	noun
 apothecary	noun
@@ -320,11 +394,13 @@ applaud	noun verb
 applause	noun verb
 apple	noun verb
 apple pie	noun verb
+appliance	noun
 application	noun
 application form	noun
 applique	noun verb
 apply	adjective verb
 appointment	noun
+appraisal	noun
 appraise	verb
 appreciation	noun
 apprehensive	adjective noun
@@ -332,8 +408,10 @@ apprentice	noun verb
 apprenticeship	noun
 approach	noun verb
 appropriation	noun
+approval	noun
 apricot	adjective noun
 april	noun
+april fools' day	noun
 apron	noun verb
 apse	noun
 aquarium	noun
@@ -347,6 +425,7 @@ arable	adjective noun
 arachnid	noun
 arbitration	noun
 arbitrators	noun
+arc	noun verb
 archaeological	adjective
 archaeologist	noun
 archaeology	noun
@@ -355,11 +434,14 @@ archery	noun
 archipelago	noun verb
 architect	noun verb
 architecture	noun
+archive	noun verb
 archives	noun verb
+archrival	noun
 arctic	adjective noun
 area	noun
 argue	verb
 argument	noun verb
+aria	noun
 arid	adjective
 aristocracy	noun
 aristocrat	noun
@@ -367,6 +449,7 @@ arithmetic	adjective noun
 arm	adjective noun verb
 armadillo	noun
 armchair	adjective noun verb
+armchairs	noun verb
 armed	adjective verb
 armed forces	noun
 armistice	noun
@@ -379,46 +462,66 @@ armrest	noun
 arms	noun verb
 army	noun
 aroma	noun
+aromatic	adjective noun
+arpeggio	noun verb
 arraignment	noun
 arraignments	noun
 arrange	noun verb
 arranging	noun verb
+arrears	noun
 arrest	noun verb
+arrive	verb
+arrogance	noun
 arrogant	adjective
 arson	noun verb
 arsonist	noun
 art	noun verb
 art gallery	noun
+art nouveau	noun
+artefact	noun
 artery	noun
 arthritis	noun
 arthropod	noun
 artichoke	noun
 artichokes	noun
 articulate	adjective noun verb
+artifact	noun
 artificial	adjective
+artificial intelligence	noun
 artist	adjective noun
 artistic	adjective adverb
+arts	noun
+arts and crafts	noun
+artwork	noun
 arugula	noun
 ascent	noun
 ascetic	adjective noun
 asceticism	noun
 ash	adverb noun verb
+ash wednesday	noun
 ashamed	adjective verb
 ashen	adjective verb
 ashtray	noun verb
 asleep	adjective
 asparagus	noun
+aspect	noun verb
+aspect ratio	noun
 asphalt	noun verb
 aspic	adjective noun
 assailant	adjective noun
+assassin	noun verb
 assemble	verb
+assessment	noun
 asset	noun
 assistance	noun
+assonance	noun
 assume	verb
 asteroid	noun
 asteroid belt	noun
 asthenosphere	noun
 asthma	noun
+asthmatic	adjective noun
+astigmatism	noun
 astray	adverb
 astrology	noun
 astronaut	noun
@@ -428,15 +531,21 @@ astronomy	noun
 astute	adjective
 asylum	noun verb
 atavism	noun
+atheism	noun
+atheist	adjective noun verb
 athlete	noun
 athletic	adjective noun
+atlas	noun
 atm	noun phrase
 atmosphere	noun
 atoll	noun
 atolls	noun
 atrium	noun
+atrocious	adjective
 atrophied	adjective verb
 atrophy	noun verb
+attack	adjective noun verb
+attempt	noun verb
 attendance	noun
 attendant	adjective noun
 attentive	adjective
@@ -449,10 +558,14 @@ auction	noun verb
 auctioneer	noun verb
 audible	adjective noun verb
 audience	noun
+audiobook	noun
+audiobooks	noun
 audit	noun verb
 audition	noun verb
+auditor	noun
 auditorium	noun
 auditory	adjective noun
+augment	noun verb
 augmentation	noun
 august	adjective noun verb
 aunt	noun
@@ -460,24 +573,35 @@ aurora	noun
 auscultation	noun
 austere	adjective
 austerity	noun
+auteur	noun verb
+auteur theory	noun
+authentic	adjective
 authentication	noun
 authenticity	noun
 author	noun verb
+autobiographical	adjective
 autobiography	noun
 autocorrect	noun verb
 autocracy	noun
 autodidact	noun
+autofocus	noun verb
 autograph	adjective noun verb
+autographed	adjective verb
+autographs	noun verb
+autoimmune	adjective
 automatic	adjective noun verb
 autonomy	noun
 autophagy	noun
 autopilot	noun verb
 autopsies	noun
 autopsy	noun verb
+autosave	noun verb
 autumn	noun verb
 autumnal	adjective
 avalanche	noun verb
+avant-garde	adjective noun
 avarice	noun
+avatar	noun
 avenue	noun
 average	adjective noun verb
 aversion	noun
@@ -486,6 +610,7 @@ aviation	noun
 avocado	adjective noun
 avoid	verb
 avuncular	adjective
+award	noun verb
 away	adjective adverb interjection verb
 awful	adjective adverb
 awkward	adjective noun
@@ -502,19 +627,26 @@ babyish	adjective
 babylonian	adjective noun
 babysit	verb
 babysitter	noun
+babysitters	noun
 babysitting	noun verb
 bachelor	noun
 back	adjective adverb noun verb
 back seat	noun
 backache	noun
 backbend	noun verb
+backdrop	noun verb
 backflip	noun verb
+backgammon	noun verb
 background	adjective noun verb
+background music	noun
 background noise	noun
 backlog	noun verb
 backorder	noun verb
 backpack	noun verb
+backpacker	noun
 backpacks	noun verb
+backstage	adjective adverb noun
+backstory	noun
 backward	adjective adverb noun verb
 backyard	noun
 bacon	noun
@@ -528,31 +660,38 @@ badger	noun verb
 badlands	noun
 badly	adjective adverb
 badminton	noun
+baffling	adjective noun verb
 bag	noun verb
 bagel	noun verb
 baggage	noun
 baggage claim	noun
 baggy	adjective noun
+bagpipes	noun
 bags	interjection noun verb
 bail	noun verb
 bake	noun verb
 bake sale	noun
 baked	adjective verb
 baker	noun
+bakers	noun
 bakery	noun
 baking	adjective noun verb
 balance	noun verb
+balanced	adjective verb
 balconies	noun
 balcony	noun
 bald	adjective noun verb
 baldness	noun
 ball	interjection noun verb
 ballad	noun verb
+ballads	noun
 ballast	noun verb
 ballerina	noun
 ballet	noun verb
 ballet dancer	noun
+ballet music	noun
 balloon	noun verb
+balloons	noun verb
 ballpark	adjective noun verb
 ballroom	noun verb
 ballroom dancing	noun
@@ -561,6 +700,7 @@ balmy	adjective
 baltic	adjective noun
 balustrade	noun
 bamboo	adjective noun verb
+banal	adjective
 banana	adjective noun
 band	noun verb
 bandage	noun verb
@@ -568,6 +708,8 @@ bandages	noun verb
 bandwidth	noun
 banish	verb
 banister	noun verb
+banjo	noun verb
+banjos	noun verb
 bank	noun verb
 bank account	noun
 bank balance	noun
@@ -580,6 +722,7 @@ banking	noun verb
 banknote	noun
 bankrupt	adjective noun verb
 bankruptcy	noun
+banned	adjective verb
 banner	adjective noun verb
 banquet	noun verb
 baptism	noun
@@ -597,6 +740,7 @@ barely	adverb
 bargain	noun verb
 bargains	noun verb
 barge	noun verb
+baritone	noun
 bark	interjection noun verb
 barn	noun verb
 barnacle	noun verb
@@ -606,13 +750,16 @@ barouche	noun
 barque	noun
 barracks	noun verb
 barracuda	noun
+barrel	noun verb
 barren	adjective noun
 barricade	noun verb
 barrier	noun verb
 bartender	noun
+bas-relief	adjective noun
 basalt	noun
 baseball	noun
 baseball cap	noun
+baseball field	noun
 basement	noun
 basements	noun
 bashful	adjective
@@ -621,6 +768,8 @@ basic training	noun
 basil	noun verb
 basket	noun verb
 basketball	noun verb
+bass	adjective noun verb
+bassoon	noun verb
 baste	noun verb
 basting	noun verb
 bastion	noun verb
@@ -634,11 +783,16 @@ bathroom	noun verb
 bathtub	noun
 bathtubs	noun
 bathymetric	adjective
+baton	noun verb
 batter	noun verb
 batteries	noun
 battery	adjective noun
+battery life	noun
+battery pack	noun
+battery power	noun
 battery-powered	adjective
 battle	adjective noun verb
+battlefield	noun
 bay	adjective noun verb
 bay leaf	noun
 beach	noun verb
@@ -650,17 +804,22 @@ bear	adjective noun verb
 beard	noun verb
 bearded	adjective noun verb
 beardless	adjective
+beat	adjective noun verb
 beautiful	adjective noun
 beauty	adjective interjection noun verb
+beauty contest	noun
 beauty pageant	noun
 beaver	noun verb
+bebop	noun verb
 bed	noun verb
 bedding	noun verb
 bedridden	adjective
 bedrock	noun verb
 bedroom	noun
 beds	noun verb
+bedspread	noun
 bedtime	noun
+bedtime stories	noun
 bedtime story	noun
 bee	noun verb
 beef	adjective noun verb
@@ -672,22 +831,33 @@ beet	noun verb
 beetle	adjective noun verb
 befriend	verb
 beggar	noun verb
+begin	noun verb
+beginner	noun
+beginning	adjective noun verb
 behavior	noun
 beige	adjective noun
 belated	adjective verb
 belfry	noun
+belief	noun
+believable	adjective
 believe	verb
 bell	noun verb
 bellhop	noun verb
 belligerent	adjective noun
+bellows	noun verb
 belong	preposition verb
 belt	noun verb
+belt buckle	noun
+beltane	noun
 belts	noun verb
 bench	noun verb
 bench press	noun verb
+benediction	noun
 beneficiary	adjective noun
 benevolence	noun
+benevolent	adjective
 benign	adjective
+bequeath	verb
 bequest	noun verb
 bereavement	noun
 beret	noun
@@ -695,10 +865,12 @@ berry	noun verb
 bespoke	adjective verb
 bestseller	noun
 betray	verb
+betrayal	noun
 betrayed	adjective verb
 betrothed	adjective noun verb
 beurre blanc	noun
 beverage	noun
+biblical	adjective
 bibliography	noun
 bibliophile	noun
 biceps	noun
@@ -715,15 +887,20 @@ bike path	noun
 bike rack	noun
 bike ride	noun
 bikini	noun
+bildungsroman	noun
 bile	noun verb
 bilge	noun verb
 bilingual	adjective noun
 bill	noun verb
 billboard	noun verb
 billboards	noun verb
+billiards	noun
 billion	noun numeral
 billionaire	noun
 bills	noun verb
+binary	adjective noun
+binary code	noun
+bingo	adjective interjection noun verb
 binnacle	noun
 binoculars	noun
 bioaccumulation	noun
@@ -734,8 +911,10 @@ biography	noun verb
 biologist	noun
 biology	noun
 bioluminescence	noun
+biomechanics	noun
 biometric	adjective noun
 biomimicry	noun
+biopic	noun
 biopsy	noun verb
 biosphere	noun
 bipartisan	adjective
@@ -753,6 +932,7 @@ birth rate	noun
 birthday	noun verb
 birthday cake	noun
 birthday card	noun
+birthday cards	noun
 birthday party	noun
 birthmark	noun
 birthplace	noun
@@ -763,7 +943,9 @@ bitterness	noun
 bivalve	noun
 black	adjective noun verb
 black eye	noun
+black friday	noun
 black pepper	noun
+black-and-white	adjective noun
 blackberry	noun verb
 blackboard	noun verb
 blackmail	noun verb
@@ -803,7 +985,9 @@ blistering	adjective noun verb
 blisters	noun
 blizzard	noun verb
 bloated	adjective verb
+block	noun verb
 blockade	noun verb
+blockbuster	noun
 blog	noun verb
 blond	adjective noun verb
 blood	noun verb
@@ -811,7 +995,9 @@ blood bank	noun
 blood pressure	noun
 blood test	noun verb
 blood type	noun
+bloodletting	noun verb
 bloodstream	noun
+bloodthirsty	adjective
 bloom	noun verb
 blossom	noun verb
 blouse	noun verb
@@ -820,16 +1006,22 @@ blowtorch	noun verb
 blue	adjective noun verb
 blue shirt	noun
 blueberry	adjective noun verb
+bluegrass	noun
 blueprint	noun verb
 blueprints	noun verb
+blues	noun verb
 bluetooth	noun verb
+bluff	adjective noun verb
 bluish	adjective
 blunder	noun verb
+blurb	noun verb
+blurry	adjective
 blush	noun verb
 blushing	adjective noun verb
 blustery	adjective
 bmi	noun
 board	noun verb
+board games	noun
 board meeting	noun
 boarding	noun verb
 boarding pass	noun
@@ -845,6 +1037,7 @@ bobbin	noun
 bodice	noun
 body	noun verb
 body armor	noun
+body double	noun verb
 body horror	noun
 body language	noun
 body odor	noun
@@ -861,11 +1054,14 @@ bok	adjective interjection verb
 bok choy	noun
 bollard	noun
 bollards	noun
+bolster	noun verb
 bombardment	noun
+bombastic	adjective
 bond	adjective noun verb
 bone	adjective adverb noun verb
 bone marrow	noun
 bonfire	noun verb
+bongos	noun verb
 bonnet	noun verb
 bonnets	noun
 bonobo	noun
@@ -873,13 +1069,16 @@ bonus	noun verb
 bony	adjective
 book	noun verb
 book club	noun
+book fair	noun
 book fairs	noun
 book signing	noun
 bookbinder	noun
 bookcase	noun
 bookkeeper	noun
 bookkeeping	noun verb
+bookmark	noun verb
 books	noun verb
+bookseller	noun
 bookshelf	noun
 bookstore	noun
 bookworm	noun
@@ -896,6 +1095,7 @@ boring	adjective noun verb
 borrow	noun verb
 borrowed	adjective verb
 boss	adjective noun verb
+boss fight	noun
 bossa	noun
 bossa nova	noun
 botanical	adjective noun
@@ -904,20 +1104,27 @@ botanist	noun
 botany	noun
 bottle	noun verb
 bottleneck	noun verb
+botulism	noun
 bouillon	noun
 boulder	noun verb
 bounce	noun verb
 bounced	adjective verb
 bouquet	noun
+bourgeoisie	noun
 bourse	noun
 boutique	noun
 bow	interjection noun verb
+bow tie	noun
 bowl	noun verb
 bowling	noun verb
 bowling alley	noun
 bowsprit	noun
 box	noun verb
+box art	noun
+box office	noun
+box-office	noun
 boxcar	adjective noun verb
+boxes	noun verb
 boxing	noun verb
 boxing ring	noun
 boy	interjection noun verb
@@ -932,8 +1139,10 @@ bracket	noun verb
 brag	adjective adverb noun verb
 braggart	adjective noun
 braid	adjective noun verb
+braille	adjective noun verb
 brain	noun verb
 brainstorming	noun verb
+brainwash	noun verb
 braise	noun verb
 braised	verb
 bramble	noun verb
@@ -949,38 +1158,52 @@ brass	adjective noun verb
 brass band	noun
 brasserie	noun
 brave	adjective noun verb
+bravery	noun
 bravest	adjective noun
+brawl	noun verb
 brawny	adjective
 breach	noun verb
+breach of contract	noun
 bread	noun verb
 break	noun verb
 break of day	noun
+breakable	adjective noun
 breakfast	noun verb
 breaking	noun verb
+breaking news	noun
 breaking point	noun
 breakthrough	adjective noun
 breakwater	noun
 breath	adjective noun verb
 breath mints	noun
+breathable	adjective
 breathe	verb
+breather	noun
 breathing	adjective noun verb
 breathtaking	adjective
 breeches	noun
+breed	noun verb
 breeding	adjective noun verb
 breeze	noun verb
 breezes	noun verb
 breezy	adjective noun
+brevity	noun
 brew	noun verb
 brewery	noun
 bribe	noun verb
 bribery	noun
 brick	adjective noun verb
+brick wall	noun verb
 bricklayer	noun
+bridal	adjective noun
+bridal shower	noun
 bride	noun verb
 bridesmaid	noun verb
 bridge	noun verb
+bridges	noun verb
 brief	adjective adverb noun verb
 briefcase	noun
+briefing	noun verb
 brigantine	noun
 bright	adjective adverb noun verb
 brightness	noun
@@ -993,8 +1216,11 @@ bristly	adjective
 british	adjective noun
 brittle	adjective noun verb
 broad	adjective noun
+broad daylight	noun
 broadcast	adjective adverb noun verb
+broadcaster	noun
 broadcasting	adjective noun verb
+broadway	noun
 brocade	noun verb
 broccoli	noun
 brochure	noun
@@ -1007,6 +1233,7 @@ bronze age	noun
 brooch	noun verb
 brooches	noun
 broom	interjection noun verb
+broomstick	noun verb
 broth	noun
 brother	interjection noun verb
 brougham	noun
@@ -1020,23 +1247,29 @@ brumal	adjective
 brunch	noun verb
 brunoise	noun verb
 brush	noun verb
+brutal	adjective
 brutalism	noun
 bubbly	adjective noun
 buccaneer	noun verb
 bucket	noun verb
+buckets	noun verb
 buckle	noun verb
 bucolic	adjective noun
 bud	noun verb
+buddhist	adjective noun
 budding	adjective noun verb
 budget	adjective noun verb
 budgie	noun
+buff	adjective noun verb
 buffalo	noun verb
 buffet	noun verb
 bug	noun verb
 build	noun verb
 builder	noun verb
 building	noun verb
+buildings	noun
 bulb	noun verb
+bulbs	noun verb
 bulk	adjective noun verb
 bulkhead	noun
 bulky	adjective
@@ -1065,6 +1298,7 @@ burbling	noun verb
 burden	noun verb
 bureaucracy	noun
 bureaucrat	noun
+bureaucratic	adjective
 burgeon	noun verb
 burger	noun
 burglar	noun verb
@@ -1072,6 +1306,7 @@ burglar alarm	noun
 burglary	noun
 burial	noun
 burlap	noun verb
+burlesque	adjective noun verb
 burly	adjective
 burn	noun verb
 burn down	verb
@@ -1093,6 +1328,8 @@ bus route	noun
 bus shelter	noun
 bus station	noun
 bus stop	noun
+bus stops	noun
+buses	noun verb
 bush	adjective adverb noun verb
 bushy	adjective noun
 busiest	adjective verb
@@ -1100,16 +1337,20 @@ business	adjective noun
 business card	noun
 business cards	noun
 business district	noun
+business lunch	noun
 business lunches	noun
 business school	noun
 business trip	noun
 businesslike	adjective
+businessman	noun
 busking	noun verb
 bustle	noun verb
 bustling	adjective noun verb
 busy	adjective noun verb
+busy bee	noun
 butcher	adjective noun verb
 butcher shop	noun
+butler	noun verb
 butter	noun verb
 buttered	adjective verb
 butterfly	noun verb
@@ -1123,11 +1364,13 @@ buyer	noun
 buying	noun verb
 by	adjective adverb interjection noun preposition
 bylaws	noun
+byline	noun verb
 bypass	noun verb
 bystander	noun
 bystanders	noun
 byzantine	adjective noun
 cab	noun verb
+cabaret	noun
 cabbage	noun verb
 cabbage patch	noun
 cabin	noun verb
@@ -1136,24 +1379,29 @@ cabinet	noun
 cable	noun verb
 cable television	noun
 caboose	noun
+cacophonous	adjective
 cactus	adjective noun
 cadaverous	adjective
 cadence	noun verb
 cadences	noun verb
+cadenza	noun verb
 cafe	noun
 cafeteria	noun
 caffeinated	adjective verb
 caffeine	noun
 cage	noun verb
 cake	noun verb
+cake stand	noun
 calamitous	adjective
 calcium	noun
 calculator	noun
 calculators	noun
+calculus	noun
 caldera	noun
 calendar	noun verb
 calendars	noun verb
 calf	noun
+calisthenics	noun
 call	noun verb
 call back	noun verb
 call option	noun
@@ -1165,8 +1413,14 @@ calm	adjective noun verb
 calorie	noun
 camaraderie	noun
 camel	adjective noun
+camels	noun
 cameo	noun verb
 camera	noun
+camera angle	noun
+camera angles	noun
+cameraman	noun
+cameras	noun
+camerawork	noun
 camouflage	noun verb
 camp	adjective noun verb
 campaign	noun verb
@@ -1183,16 +1437,23 @@ canal	noun verb
 canary	adjective noun verb
 cancel	noun verb
 canceled	adjective verb
+cancellation	noun
 candelabra	noun
 candid	adjective noun
+candidate	noun verb
 candle	noun verb
+candlemas	noun
 candles	noun verb
+candlestick	noun verb
+candlesticks	noun verb
 candy	noun verb
 candy bar	noun
 candy store	noun
 canned	adjective verb
+cannibalism	noun
 cannon	adjective noun verb
 canoe	noun verb
+canonization	noun
 canoodle	noun verb
 canopies	noun verb
 canopy	noun verb
@@ -1210,19 +1471,25 @@ capital	adjective interjection noun
 capital city	noun
 capital gain	noun
 capitalism	noun
+capitalization	noun
 capitulate	adjective noun verb
 capoeira	noun
 capstan	noun
 capsule	noun verb
 captain	noun verb
+caption	noun verb
+captivating	adjective verb
 captivity	noun
+capture	noun verb
 capybara	noun
 car	noun
 car alarm	noun
 car chase	noun
+car chases	noun
 car crash	noun
 car insurance	noun
 car radio	noun
+car show	noun
 car wash	noun
 carabiners	noun
 caracal	noun
@@ -1235,12 +1502,16 @@ caramelizing	verb
 carbohydrate	noun
 carbon	noun verb
 carbon footprint	noun
+carcinogenic	adjective noun
 card	noun verb
+card trick	noun
 cardamom	noun
 cardboard	adjective noun
+cardboard box	noun
 cardiac	adjective noun
 cardigan	noun
 cardiologist	noun
+cardiovascular	adjective
 cards	noun verb
 care	noun verb
 career	adjective noun verb
@@ -1250,19 +1521,23 @@ carefully	adverb
 careless	adjective
 cargo	noun verb
 caricature	adjective noun verb
+carnage	noun
 carnival	noun verb
 carnivore	noun
 carnivorous	adjective
 carolingian	adjective noun
+carols	noun verb
 carousel	noun verb
 carpaccio	noun
 carpenter	noun verb
+carpenters	noun verb
 carpentry	noun
 carpet	noun verb
 carpeted	adjective verb
 carpets	noun verb
 carpool	noun verb
 carrier	noun
+carriers	noun
 carrot	noun verb
 carry	noun verb
 carry-on	adjective noun
@@ -1274,12 +1549,14 @@ cartographer	noun
 cartography	noun
 carton	noun verb
 cartoon	noun verb
+cartoons	noun verb
 cartwheel	noun verb
 carve	noun verb
 carving	noun verb
 cascade	noun verb
 case	adjective noun verb
 cash	adjective noun verb
+cash cow	noun
 cash flow	noun
 cash register	noun
 cashback	noun
@@ -1287,30 +1564,41 @@ cashier	noun verb
 cashmere	noun
 casino	noun
 casserole	noun verb
+cassette	noun verb
 cassock	noun
+cast	adjective noun verb
+castanets	noun
 castaway	adjective noun
 castaways	noun
 castigate	adjective verb
 castigated	verb
 casting	noun verb
+casting call	noun
 castle	noun verb
+casualties	noun
 cat	adjective noun verb
 catabolic	adjective
 cataclysmic	adjective
 catacomb	noun
+catacombs	noun
+catalog	noun verb
 catamaran	noun
+catapult	noun verb
 cataract	noun verb
 cataracts	noun verb
 catarrh	noun
 catastrophe	noun
 catch	noun verb
+catchphrase	noun
 catering	noun verb
 caterpillar	noun verb
 catfish	noun verb
 cathedral	adjective noun
 cathedrals	noun
 catheter	noun
+catholic	adjective noun
 catwalk	noun
+caucus	noun verb
 cauldron	noun
 cauliflower	noun verb
 caulk	noun verb
@@ -1320,6 +1608,7 @@ cavern	noun verb
 caviar	noun
 cavity	noun
 cctv	noun
+cd	noun verb
 cdn	adjective noun
 ceasefire	noun
 ceiling	noun verb
@@ -1330,15 +1619,19 @@ celebration	noun
 celebrations	noun
 celebrity	noun
 celery	noun
+celibacy	noun
 celibate	adjective noun verb
 cellar	noun verb
 cellars	noun
 cellist	noun
 cello	noun
+cellos	noun
+celtic	adjective noun
 cement	noun verb
 cement mixer	noun
 cemetery	noun
 cenotaph	noun
+censor	noun verb
 censorship	noun
 censure	noun verb
 censured	adjective verb
@@ -1347,6 +1640,7 @@ center	adjective noun verb
 centipede	noun
 central	adjective noun
 central heating	noun
+centrifugal	adjective noun
 centrifugation	noun
 centurion	noun
 century	noun
@@ -1357,14 +1651,20 @@ cereal	adjective noun
 ceremonial	adjective noun
 ceremony	noun
 certificate	adjective noun verb
+cessation	noun
 cetacean	adjective noun
+cgi	noun verb
 chain	noun verb
+chains	noun verb
 chair	noun verb
 chairlift	noun
 chairs	noun verb
 chalet	noun
+chalice	noun
 chalk	noun verb
 chalky	adjective
+chamber	noun verb
+chamber music	noun
 chambermaid	noun
 chameleon	adjective noun
 chamomile	noun
@@ -1379,17 +1679,24 @@ chaotic	adjective noun
 chapel	adjective noun verb
 chaperone	noun verb
 chapter	noun verb
+character	noun verb
+character arc	noun
+charades	noun verb
 charcoal	adjective noun verb
 charcuterie	noun
 charge	noun verb
 charger	noun
 chariot	noun verb
+charisma	noun
 charitable	adjective
 charity	noun
 charming	adjective interjection noun verb
 charred	adjective verb
 chart	noun verb
+charter	adjective noun verb
 chase	noun verb
+chases	noun verb
+chastity	noun
 chat	interjection noun verb
 chat room	noun
 chatterbox	noun
@@ -1397,10 +1704,15 @@ chatty	adjective noun
 chauffeur	noun verb
 cheap	adjective adverb noun verb
 cheapskate	noun
+cheat	noun verb
+cheater	noun
 check	adjective interjection noun verb
 check in	verb
 check-in	noun
+checkbook	noun
 checkered	adjective verb
+checkers	noun verb
+checkout	noun
 checkpoint	noun verb
 checkup	noun
 cheek	noun verb
@@ -1408,6 +1720,7 @@ cheekbone	noun
 cheekbones	noun
 cheerful	adjective
 cheerleader	noun
+cheers	interjection noun verb
 cheese	interjection noun verb
 cheeseburger	noun verb
 cheesecake	noun
@@ -1423,17 +1736,23 @@ cherry	adjective noun verb
 cherubic	adjective
 chervil	noun
 chess	noun
+chess piece	noun
+chess player	noun
 chest	noun verb
 chestnut	adjective noun
 chew	noun verb
 chewy	adjective noun
 chi	noun
+chiaroscuro	adjective noun
+chiasmus	noun
 chic	adjective noun
 chick	noun verb
+chick flick	noun
 chicken	adjective noun verb
 chicken coop	noun
 chickenpox	noun
 chickpea	noun
+chief	adjective noun verb
 chiffon	noun
 chiffonade	noun verb
 chiffonier	noun
@@ -1448,14 +1767,18 @@ chili pepper	noun
 chili powder	noun
 chill	adjective noun verb
 chilled	adjective verb
+chilling	adjective noun verb
 chilly	adjective noun
 chimney	noun verb
 chin	noun verb
 chin-up	noun
 chinese	adjective noun
+chinoiserie	noun
 chinook	noun
 chipmunk	noun verb
+chips	noun verb
 chiropractor	noun
+chirpy	adjective noun
 chisel	noun verb
 chiseled	adjective verb
 chivalry	noun
@@ -1463,6 +1786,7 @@ chive	noun verb
 chlorine	noun
 chlorophyll	noun
 chocolate	adjective noun verb
+choice	adjective interjection noun
 choir	noun verb
 choirmaster	noun
 choker	noun
@@ -1471,19 +1795,30 @@ cholesterol	noun
 choose	conjunction noun verb
 chop	noun verb
 chop up	verb
+chopsticks	noun verb
+choral	adjective noun
 chore	noun verb
+choreograph	verb
 choreographer	noun
 choreography	noun
+chorus	noun verb
 chowder	noun verb
 christen	verb
+christian	adjective noun
 christmas	adjective interjection noun verb
+christmas carols	noun
+christmas day	noun
+christmas eve	noun
 chromatic	adjective
 chromosome	noun
 chromosphere	noun
+chronic	adjective noun
 chronicler	noun
 chrysalis	noun verb
 chubby	adjective noun
 church	interjection noun verb
+church bell	noun
+church organ	noun
 church tower	noun
 churn	noun verb
 cilantro	noun
@@ -1499,6 +1834,7 @@ circuit training	noun
 circulation	noun
 circumcision	noun
 circumference	noun verb
+circumlocution	noun
 circumnavigation	noun
 circus	noun verb
 cirrus	noun
@@ -1515,6 +1851,7 @@ city bus	noun
 city hall	noun
 civic	adjective
 civil	adjective
+civil law	noun
 civil service	noun
 civil suit	noun
 claim	noun verb
@@ -1525,12 +1862,17 @@ clamp	noun verb
 clangor	noun verb
 clap	noun verb
 clarify	verb
+clarinet	noun
+clarinets	noun
 clarity	noun
 clash	noun verb
 class	adjective noun verb
 class action	noun
 class reunion	noun
 classes	noun verb
+classical	adjective noun
+classical music	noun
+classicism	noun
 classmate	noun
 classroom	noun
 claustrophobia	noun
@@ -1544,6 +1886,7 @@ cleaning	noun verb
 cleanliness	noun
 clear	adjective adverb noun verb
 cleaver	noun
+clef	noun
 cleft	adjective noun verb
 cleft palate	noun
 clement	adjective
@@ -1552,12 +1895,21 @@ clerical error	noun
 clerk	noun verb
 clever	adjective
 client	noun
+clientele	noun
 clients	noun
 cliff	noun
+cliffhanger	noun
+cliffhangers	noun
 climate	noun verb
+climate change	noun
+climatic	adjective
+climax	adjective noun verb
 climb	noun verb
+climber	noun verb
 climbing	adjective noun verb
 clinic	noun
+clinical	adjective noun
+clip	noun verb
 clipboard	noun verb
 clipper	noun verb
 clippers	noun
@@ -1570,7 +1922,10 @@ cloister	noun verb
 cloistered	adjective verb
 cloisters	noun verb
 close	adjective adverb noun verb
+close-up	adjective noun
+closed	adjective verb
 closet	adjective noun verb
+closing	adjective noun verb
 clot	noun verb
 cloth	noun
 clothes	noun verb
@@ -1592,6 +1947,7 @@ clumsy	adjective noun
 clutter	noun verb
 cnidarian	adjective noun
 coach	adverb noun verb
+coaching	noun verb
 coachman	noun
 coagulate	adjective noun verb
 coal	adjective noun verb
@@ -1606,6 +1962,7 @@ coat hanger	noun
 coat of arms	noun
 coat rack	noun
 coats	noun verb
+coax	adjective noun verb
 cobbler	noun
 cobblestone	noun
 cobblestones	noun
@@ -1622,9 +1979,11 @@ cod	adjective noun verb
 code	noun verb
 codes	noun verb
 codpiece	noun
+coexist	verb
 coffee	adjective noun verb
 coffee break	noun
 coffee cup	noun
+coffee cups	noun
 coffee grinder	noun
 coffee machine	noun
 coffee maker	noun
@@ -1632,6 +1991,7 @@ coffee pot	noun
 coffee shop	noun
 coffee table	noun
 coffin	noun verb
+cogent	adjective
 cognitive	adjective noun
 cognitive dissonance	noun
 cohabit	verb
@@ -1652,6 +2012,7 @@ cold spell	noun
 cold-blooded	adjective
 collaborate	verb
 collaborative	adjective noun
+collage	noun verb
 collagen	noun
 collapse	noun verb
 collar	noun verb
@@ -1668,11 +2029,15 @@ collision	noun
 colloquial	adjective noun
 cologne	noun verb
 colon	noun
+colonialism	noun
 colonization	noun
 colonnade	noun
+colonoscopy	noun
 colony	noun verb
+colophon	noun
 color	adjective noun verb
 color blindness	noun
+color grading	noun
 colorblind	adjective
 colorful	adjective
 coloring	adjective noun verb
@@ -1680,6 +2045,8 @@ coloring book	noun
 colorless	adjective
 colors	noun verb
 colossal	adjective
+columbus day	noun
+column	noun
 columnar	adjective
 comatose	adjective verb
 comb	noun verb
@@ -1691,23 +2058,35 @@ comfort	noun verb
 comfort zone	noun
 comfortable	adjective noun
 comic	adjective noun
+comic book	noun
+comic relief	noun
 comic strip	noun
 comical	adjective
 command	noun verb
+commander	noun
+commander in chief	noun
+commemorate	adjective verb
 commend	noun verb
+commendation	noun
 commensalism	noun
+commentator	noun
 commercial	adjective noun
+commission	noun verb
 common	adjective noun verb
+common law	noun
 common sense	adjective noun
 commonplace	adjective noun verb
 communal	adjective
 communicate	adjective verb
+communique	noun
 commute	noun verb
 commuter	noun
+compact	adjective noun verb
 company	noun verb
 compass	adverb noun verb
 compassion	noun verb
 compassion fatigue	noun
+compendium	noun
 compensate	verb
 compete	verb
 competence	noun
@@ -1721,26 +2100,38 @@ complaint	noun
 complexion	noun verb
 compliant	adjective
 complicate	adjective verb
+complicated	adjective verb
 compliment	noun verb
 comply	verb
+compose	verb
 composer	noun
+composers	noun
 compositor	noun
 compost	noun verb
 composting	noun verb
 compromise	noun verb
 comptroller	noun
+compulsive	adjective noun
 compulsory	adjective noun
 computer	noun verb
+computer lab	noun
+computerize	verb
+computers	noun verb
+computing	noun verb
 concentrate	adjective noun verb
 concert	noun verb
 concert hall	noun
+concerto	noun
 concerts	noun verb
+concession	noun verb
 concierge	noun
+concise	adjective verb
 conclude	verb
 conclusion	noun
 concourse	noun
 concrete	adjective noun verb
 concussion	noun
+concussions	noun
 condensation	noun
 condescending	adjective noun verb
 condiment	noun verb
@@ -1749,18 +2140,24 @@ conditioner	noun
 conditioning	noun verb
 condolence	noun
 condolence card	noun
+condolences	interjection noun
+conduct	noun verb
 conductivity	noun
 conductor	noun
 cone	noun verb
+cones	noun verb
 confection	noun verb
 conference	noun verb
 conference room	noun
 confess	verb
+confession	noun
 confetti	noun verb
 confidant	noun
 confidence	noun
 confidential	adjective
 confinement	noun
+confiscate	adjective verb
+confiscation	noun
 confit	noun verb
 conflict	noun verb
 conflict of interest	noun
@@ -1768,6 +2165,7 @@ conform	verb
 confrontational	adjective
 confuse	adjective verb
 confused	adjective verb
+confusing	adjective verb
 confusion	noun
 congenital	adjective
 congested	adjective verb
@@ -1779,6 +2177,7 @@ coniferous	adjective
 conjecture	noun verb
 conjectures	noun verb
 conjugal	adjective
+conjunction	noun
 conjunctivitis	noun
 connection	noun
 connoisseur	noun
@@ -1787,6 +2186,7 @@ conquistador	noun
 conquistadors	noun
 conscience	noun
 conscientious	adjective
+consciousness	noun
 consensus	noun verb
 consent	noun verb
 conservation	noun
@@ -1794,17 +2194,22 @@ conservatory	adjective noun
 conserve	noun verb
 console	noun verb
 consommé	noun
+consonant	adjective noun
 conspiracy	noun verb
 conspiracy theories	noun
 conspiracy theory	noun
 constant	adjective noun
 constellation	noun
 constipation	noun
+constitution	noun
 construct	noun verb
 construction	noun
 construction site	noun
 constructivism	noun
 consultancy	noun
+consultation	noun
+consumerism	noun
+consumption	noun
 contact	noun verb
 contact lenses	noun
 contactless	adjective noun
@@ -1815,36 +2220,47 @@ contaminated	adjective verb
 contamination	noun
 contemporary	adjective noun
 contempt	noun
+contempt of court	noun
 contemptuous	adjective
 contented	adjective verb
 contest	noun verb
 contestant	noun
 continent	adjective noun
 contingency	noun
+continue	noun verb
+contraband	adjective noun verb
 contraceptive	adjective noun
 contract	adjective noun verb
 contractual	adjective noun
+contradictory	adjective noun
 contrail	noun verb
 contraindication	noun
+contralto	noun
 contribute	verb
 control	noun verb
 control tower	noun
+controller	noun
 controversy	noun
 conundrum	noun
 conurbation	noun
 convalescence	noun
 convection	noun
+conventional	adjective noun
 converge	verb
 conversation	noun verb
 converse	adjective noun verb
 convertible	adjective noun
+conveyor	noun
+conveyor belt	noun
 convince	verb
+convoluted	adjective verb
 cook	noun verb
 cookbook	noun
 cookie	noun verb
 cookie jar	noun
 cookies	noun verb
 cooking	adjective noun verb
+cooking show	noun
 cooking time	noun
 cool	adjective noun verb
 cooler	adjective noun
@@ -1852,6 +2268,7 @@ cooling-off period	noun
 coolness	noun
 coop	noun verb
 cooperate	verb
+cooperative	adjective noun
 coordination	noun
 cope	interjection noun verb
 copper	adjective noun verb
@@ -1859,6 +2276,10 @@ copse	noun verb
 copses	noun
 copy	interjection noun verb
 copy machine	noun
+copyedit	noun verb
+copyediting	noun verb
+copyright	noun verb
+copyrights	noun verb
 coral	adjective noun verb
 coral reef	noun
 corbel	noun verb
@@ -1876,9 +2297,11 @@ corn oil	noun
 cornea	noun
 corneas	noun
 corner	interjection noun verb
+cornet	noun
 cornfield	noun
 cornice	noun verb
 coronagraph	noun
+coronation	noun
 coroner	noun
 corporal	adjective noun
 corporal punishment	noun
@@ -1886,12 +2309,15 @@ corporate	adjective noun verb
 corporate law	noun
 corpse	noun verb
 corpulent	adjective
+correction	noun
 correctly	adverb
 correlate	noun verb
 correspond	verb
 corridor	noun
 corrode	verb
 corrosion	noun
+corrosive	adjective noun
+corrupt	adjective verb
 corruption	noun
 corset	noun verb
 corsets	noun verb
@@ -1900,7 +2326,10 @@ cosmetic	adjective noun
 cost	noun verb
 costly	adjective noun
 costume	noun verb
+costume designer	noun
+costume drama	noun
 costume party	noun
+costumes	noun verb
 cottage	noun verb
 cotton	adjective noun verb
 cotton ball	noun
@@ -1914,6 +2343,7 @@ coulis	noun
 council	noun verb
 counseling	noun verb
 count	adjective noun verb
+countdown	noun verb
 countenance	noun verb
 counter	adjective adverb noun verb
 counterclockwise	adjective adverb
@@ -1922,9 +2352,12 @@ counterfeiting	noun verb
 counterpart	noun verb
 countertop	noun
 country	adjective noun
+country music	noun
+countryside	noun
 coup	noun verb
 couple	adjective determiner noun verb
 couplet	noun
+couplets	noun
 coupon	noun verb
 coups	noun verb
 courage	noun verb
@@ -1932,7 +2365,9 @@ courier	noun verb
 course	adverb noun verb
 courses	noun verb
 court	noun verb
+court case	noun
 court reporter	noun
+court-martial	noun verb
 courteous	adjective
 courtesan	noun
 courthouse	noun
@@ -1944,9 +2379,12 @@ cousin	noun verb
 couture	noun
 couturier	noun
 cover	adjective noun verb
+cover art	noun
 cover letter	noun
 cow	noun verb
+coward	adjective noun verb
 cowardice	noun
+cowbell	noun
 cowboy	noun verb
 coworker	noun
 coworkers	noun
@@ -1954,10 +2392,14 @@ coyote	noun verb
 coziness	noun
 cozy	adjective noun verb
 cpr	noun
+cpu	noun
 crab	noun verb
 crack	adjective noun verb
+cracked	adjective verb
 cracker	noun
 cradle	noun verb
+crafts	noun verb
+craftsman	noun
 craftsmanship	noun
 crag	noun
 cramp	adjective noun verb
@@ -1980,13 +2422,16 @@ crease	noun verb
 creative	adjective noun
 creative writing	noun
 creativity	noun
+credentials	noun verb
 credibility	noun
+credible	adjective
 credit	noun verb
 credit card	noun
 credit limit	noun
 credit score	noun
 creditor	noun
 creditors	noun
+credits	noun verb
 creek	noun
 cremation	noun
 crematorium	noun
@@ -1997,23 +2442,37 @@ crevasse	noun verb
 crew	noun verb
 crewel	noun verb
 crib	noun verb
+cricket	noun verb
 crime	noun verb
 crime rate	noun
+crime scene	noun
 criminal	adjective noun
 crimson	adjective noun verb
+cringe	adjective interjection noun verb
+cringe comedy	noun
 crinoline	noun
+cripple	adjective noun verb
 crisp	adjective noun verb
 crispy	adjective noun
+critic	noun verb
+critical	adjective noun
 criticism	noun
 criticize	verb
 critics	noun
+critique	noun verb
+crochet	noun verb
 crocodile	noun verb
 croissant	noun
+croissants	noun
 crony	noun
 crony capitalism	noun
+cronyism	noun
 crooked	adjective verb
 crop	noun verb
 crop rotation	noun
+croquet	noun verb
+cross-examination	noun
+crossbow	noun
 crossing	adjective noun verb
 crossing guard	noun
 crossroads	noun
@@ -2021,18 +2480,25 @@ crosswalk	noun verb
 crosswalks	noun
 crossword	noun
 crossword puzzle	noun
+crossword puzzles	noun
 crosswords	noun
 crouch	noun verb
+croupier	noun
 crouton	noun
 crow	adjective noun verb
 crowbar	noun verb
 crowd	noun verb
+crowd-pleaser	noun
+crowd-pleasing	adjective
 crowded	adjective verb
+crowdfund	verb
 crown	adjective noun verb
+crowns	noun verb
 crudites	noun
 cruel	adjective adverb noun verb
 cruelty	noun
 cruise	noun verb
+cruise control	noun
 cruise ship	noun
 crumble	noun verb
 crumbly	adjective noun
@@ -2041,6 +2507,7 @@ crunches	noun verb
 crunchy	adjective noun
 crusade	noun verb
 crusades	noun verb
+crush	noun verb
 crust	noun verb
 crustacean	adjective noun
 crustless	adjective
@@ -2052,6 +2519,7 @@ crypt	noun
 cryptographer	noun
 cryptography	noun
 crystal	adjective noun
+crystal-clear	adjective
 crystallize	verb
 cub	noun verb
 cube	adjective noun verb
@@ -2061,12 +2529,14 @@ cucumber	noun
 cucumbers	noun
 cuddle	noun verb
 cuff	noun verb
+cufflinks	noun
 cuffs	noun verb
 cuisine	noun
 cul-de-sac	noun
 culinary	adjective
 culminate	adjective verb
 culpable	adjective
+culprit	noun
 cultivate	verb
 cultivation	noun
 cultivator	noun
@@ -2087,10 +2557,12 @@ cup of coffee	noun
 cupboard	noun verb
 cupcake	noun verb
 cups	noun verb
+curate	noun verb
 curator	noun
 curfew	noun
 curiosity	noun
 curious	adjective
+curling	adjective noun verb
 curly	adjective noun
 curmudgeon	noun
 currant	noun
@@ -2099,7 +2571,11 @@ currency exchange	noun
 current	adjective noun
 curriculum	noun
 curry	noun verb
+curse	noun verb
+curt	adjective verb
 curtain	noun verb
+curtain call	noun
+curtain rod	noun
 curtains	noun verb
 curtsy	noun verb
 curvature	noun
@@ -2108,25 +2584,34 @@ cushion	noun verb
 custard	noun
 custodian	noun
 custody	noun
+custom	adjective noun verb
 customer	noun
 customer service	noun
 customer support	noun
 customs	noun verb
 customs duty	noun
+customs officer	noun
 cut	adjective interjection noun verb
 cut-rate	adjective
 cute	adjective
 cutlery	noun
+cutscene	noun
 cutting	adjective noun verb
 cutting board	noun
 cuttlefish	noun
+cv	adjective noun
 cycle	noun verb
+cyclical	adjective noun
 cycling	adjective noun verb
 cyclist	noun
 cyclogenesis	noun
 cyclone	noun verb
+cymbal	noun
+cymbals	noun
+cynic	adjective noun
 cynicism	noun
 dad	noun verb
+dagger	noun verb
 daily	adjective adverb noun verb
 dainty	adjective noun
 dairy	adjective noun
@@ -2139,7 +2624,9 @@ dampness	noun
 damsel	noun
 dance	noun verb
 dance floor	noun
+dance moves	noun
 dance studio	noun
+danceable	adjective noun
 dancer	noun
 dancing	adjective noun verb
 dandruff	noun verb
@@ -2147,9 +2634,13 @@ danger	noun verb
 dangerous	adjective
 danish	adjective noun
 dapper	adjective noun
+daredevil	adjective noun verb
 dark	adjective noun verb
 dark mode	noun
 darkness	noun
+darkroom	noun
+dartboard	noun
+darts	noun verb
 dash	interjection noun verb
 dashboard	noun verb
 dashiki	noun
@@ -2169,19 +2660,30 @@ daybreak	noun
 daydream	noun verb
 daydreamer	noun
 daylight	noun verb
+daytime	adjective noun
 dazzling	adjective noun verb
 dead	adjective adverb noun verb
 deadline	noun verb
 deadlines	noun
+deadlock	noun verb
 deaf	adjective noun verb
+deafening	adjective noun verb
 deafness	noun
+deal	adjective noun verb
 death	noun
+death metal	noun
 death rate	noun
 debate	noun verb
+debauchery	noun
+debonair	adjective noun
 debone	verb
+debrief	noun verb
+debris	noun
 debt	noun
 debt collection	noun
+debtor	noun
 debts	noun
+debut	noun verb
 decade	noun
 decamp	verb
 decant	noun verb
@@ -2192,7 +2694,9 @@ decay	noun verb
 deceased	adjective noun
 deceive	verb
 december	noun
+decibel	noun
 deciduous	adjective
+decipher	noun verb
 decision	noun verb
 deck	noun verb
 decline	noun verb
@@ -2201,29 +2705,38 @@ decomposition	noun
 decorate	adjective verb
 decoration	noun
 decorative	adjective noun
+decorum	noun
 decree	noun verb
 decrepit	adjective
+dedicated	adjective verb
 dedication	noun
+deductible	adjective noun
 deep	adjective adverb noun verb
 deep water	noun
 deep-fried	adjective verb
 deep-fry	noun verb
 deep-sea	adjective
 deepen	verb
+deepest	adjective
 deer	noun
+defamation	noun
 defeat	noun verb
 defective	adjective adverb noun
 defendant	adjective noun
+defense	noun verb
+defense attorney	noun
 defiance	noun
 deficiency	noun
 deficit	noun
 define	noun verb
 definition	noun
+deflate	verb
 deforestation	noun
 defrost	noun verb
 deglaze	verb
 deglazing	noun verb
 degradation	noun
+degrade	verb
 degree	noun
 degustation	noun
 dehydrate	verb
@@ -2250,19 +2763,25 @@ delivery van	noun
 dell	noun
 delta	noun verb
 deluge	noun verb
+delusion	noun
 demagogue	noun verb
 demand	noun verb
 dementia	noun
+demo	adjective noun verb
 democracy	noun
 democratic	adjective noun
+demographic	adjective noun
 demolish	verb
 demolition	noun
 demonstrate	verb
 demotion	noun
 demure	adjective verb
 den	adverb noun verb
+denial	noun
 denim	noun
 denominator	noun
+denouement	noun
+denouements	noun
 denounce	verb
 denounced	verb
 density	noun
@@ -2272,6 +2791,7 @@ dental clinic	noun
 dental crown	noun
 dentist	noun
 dentistry	noun
+dentists	noun
 denudation	noun
 depart	noun verb
 department	noun
@@ -2284,18 +2804,23 @@ deposit	noun verb
 deposition	noun
 depositions	noun
 depreciation	noun
+depressing	adjective verb
 deprivation	noun
 depth	noun
 depth of field	noun
+derailment	noun
 derecho	noun
 dereliction	noun
+derivative	adjective noun
 dermatological	adjective noun
 dermatologist	noun
 desalination	noun
 descendant	adjective noun
 describe	verb
+description	noun
 desert	adjective noun verb
 deserted	adjective verb
+deserter	noun
 desertification	noun
 design	noun verb
 designer	adjective noun
@@ -2306,11 +2831,15 @@ desk lamp	noun
 desks	noun verb
 desolate	adjective verb
 despair	noun verb
+despised	adjective verb
+despondency	noun
+despotism	noun
 dessert	noun
 destroy	verb
 destruction	noun
 destructive	adjective
 detail	noun verb
+detailed	adjective verb
 detective	adjective noun verb
 detector	noun
 detectors	noun
@@ -2321,50 +2850,68 @@ deterioration	noun
 deterrent	adjective noun
 detestable	adjective
 detour	noun verb
+detractor	noun
+detrimental	adjective noun
 devaluation	noun
+development	noun
 deviate	adjective noun verb
+devoted	adjective verb
 devour	verb
 dew	noun verb
 dew point	noun
 dewy	adjective
 dhoti	noun
 diabetes	noun
+diabetic	adjective noun
+diagnose	verb
 diagnosis	noun verb
 diagonally	adverb
 dial	noun verb
 dialect	noun
 dialectical	adjective
 dialects	noun
+dialogue	noun verb
 dialysis	noun
 diamond	adjective noun verb
 diapause	noun verb
 diaphanous	adjective
 diaphragm	noun verb
 diary	adjective noun verb
+diatonic	adjective noun
+diatribe	noun
 dice	noun verb
+dictate	noun verb
 dictation	noun
 dictator	noun
 dictatorship	noun
 diction	noun
 dictionary	noun verb
 didactic	adjective noun
+didgeridoo	noun verb
 die	adverb noun verb
+diehard	adjective noun
 dieselpunk	noun
 diet	adjective noun verb
 dietary	adjective noun
 dieter	noun
 difference	noun verb
+difficulty	noun
+diffident	adjective
 dig	noun verb
 digestion	noun
 digestive	adjective noun
 digital	adjective noun
+digitize	verb
 dignified	adjective verb
 dignitary	adjective noun
 dilapidated	adjective verb
 diligence	noun
 diligent	adjective
 dill	noun verb
+dilute	adjective noun verb
 diluted	adjective verb
+dim	adjective noun verb
+diminish	verb
 diminutive	adjective noun
 dimple	noun verb
 dinghy	noun verb
@@ -2373,26 +2920,39 @@ dining room	noun
 dining table	noun
 dinner	noun verb
 dinner party	noun
+dinner plate	noun
+dinner table	noun
 dinnertime	noun
 dip	noun verb
 diphtheria	noun
+diphthong	noun
 diploma	noun
 diplomacy	noun
 diplomat	noun
+diplomatic	adjective noun
+diplomatic immunity	noun
 diplomats	noun
 dire	adjective
 direction	noun
 director	noun
+directory	adjective noun
+dirge	noun verb
 dirt	noun verb
 dirt-cheap	adjective
 dirty	adjective adverb noun verb
 disagree	verb
 disappear	verb
 disappointed	adjective verb
+disappointing	adjective verb
 disappointment	noun
 disarray	noun verb
 disaster	noun
+disaster film	noun
 disbarment	noun
+discipline	noun verb
+disclaimer	noun verb
+disco	noun verb
+discontinued	adjective verb
 discount	adjective noun verb
 discounted	adjective verb
 discourage	noun verb
@@ -2400,11 +2960,13 @@ discovery	noun
 discredit	noun verb
 discredited	adjective verb
 discreet	adjective
+discuss	verb
 disdainful	adjective
 disease	noun verb
 disenfranchise	verb
 disgruntled	adjective verb
 disguise	noun verb
+disgust	noun verb
 disgusted	adjective verb
 disgusting	adjective verb
 dish	noun verb
@@ -2414,49 +2976,68 @@ disheveled	adjective verb
 dishonest	adjective
 dishonesty	noun
 dishwasher	noun
+dishwashing	noun
 disinfectant	adjective noun
 disintegrate	verb
+dislike	noun verb
 dismal	adjective noun
 dismantle	verb
+dismay	noun verb
 dismiss	verb
 disorder	noun verb
+disparage	noun verb
+disparaging	adjective noun verb
+dispassionate	adjective verb
 dispatcher	noun
 dispensary	noun
 display	noun verb
 disposable	adjective noun
 disposal	noun
 dispute	noun verb
+disqualify	verb
 disrupt	adjective verb
 dissect	verb
 dissertation	noun
+dissertations	noun
 dissipate	adjective verb
+dissolution	noun
 dissolve	noun verb
 dissonance	noun
 distance	noun verb
 distant	adjective noun
+distill	verb
 distillation	noun
 distinguish	verb
 distract	adjective verb
 distraught	adjective
+distribution	noun
 distributor	noun
 district	adjective noun verb
 disturb	noun verb
+disturbing	adjective verb
 ditch	noun verb
 dither	noun verb
 diuretic	adjective noun
 diurnal	adjective noun
 dive	noun verb
 diver	noun
+diverse	adjective adverb verb
+diversification	noun
+divided	adjective verb
 dividend	noun verb
 dividends	noun verb
 diving	adjective noun verb
 diving board	noun
+division	noun
+division of labor	noun
 divorce	noun verb
 divorced	adjective verb
+diwali	noun
 diy	adjective noun verb
 dizziness	noun
 dlc	noun
 dna	noun phrase verb
+dns	noun phrase
 do	adverb noun numeral verb
 docile	adjective
 dock	noun verb
@@ -2464,12 +3045,20 @@ docks	noun verb
 doctor	noun verb
 doctor's	noun
 doctor's note	noun
+doctor's office	noun
+doctors	noun verb
+document	noun verb
+documentary	adjective noun
+documents	noun verb
+docuseries	noun
 doddering	adjective noun verb
+dodgeball	noun
 dog	adjective noun verb
 dog collar	noun
 dog food	noun
 dog show	noun
 dog walker	noun
+doggerel	adjective noun
 doghouse	noun
 dogs	noun verb
 doily	noun
@@ -2480,7 +3069,10 @@ dolphin	noun
 domain	noun
 domain name	noun
 domestic	adjective noun
+domesticate	noun verb
+dominoes	noun verb
 donate	verb
+donation	noun
 doneness	noun
 donkey	noun
 donut	noun
@@ -2501,8 +3093,12 @@ dormant	adjective noun
 dormer	noun
 dormitory	noun
 dosage	noun
+dose	noun verb
 double	adjective adverb noun verb
+double bass	noun
+double jeopardy	noun
 doublet	noun
+doubt	noun verb
 dough	noun verb
 doughnut	noun verb
 doughy	adjective noun
@@ -2510,15 +3106,18 @@ dovetail	noun verb
 dowager	noun
 dowdy	adjective noun verb
 down	adjective adverb noun preposition verb
+down-to-earth	adjective
 downburst	noun
 downdraft	noun
 downhill	adjective adverb noun verb
 download	noun verb
+downloadable	adjective noun
 downpour	noun verb
 downstairs	adjective adverb noun
 downtown	adjective adverb noun
 downward	adjective adverb
 dowry	noun verb
+doyen	noun
 doze	determiner noun verb
 doze off	noun verb
 dozen	determiner noun
@@ -2530,6 +3129,7 @@ drain	noun verb
 drainage	noun
 drama	noun
 dramatist	noun
+dramaturgy	noun
 drape	noun verb
 draw	interjection noun verb
 drawback	noun
@@ -2550,6 +3150,8 @@ dress codes	noun
 dress rehearsal	noun
 dress up	verb
 dressing	noun verb
+dressing room	noun
+dressing rooms	noun
 dried	adjective verb
 driftwood	noun
 drill	noun verb
@@ -2577,26 +3179,45 @@ drought	noun
 droughts	noun
 drown	verb
 drowning	noun verb
+drowsiness	noun
 drowsy	adjective
+drudge	noun verb
+drudgery	noun
 drum	noun verb
+drum and bass	noun
+drumbeat	noun
 drumlin	noun
 drumlins	noun
 drummer	noun
 drumming	noun verb
+drumroll	interjection noun
+drums	noun verb
+drumsticks	noun
 dry	adjective noun verb
 dry land	noun
 dryer	adjective noun
 dryness	noun
 drywall	noun verb
+dubbed	adjective verb
 dubbing	noun verb
+dubstep	noun
+duchess	noun verb
 duck	noun verb
 duckling	noun
+ductile	adjective
 ductility	noun
+due	adjective adverb noun
+due date	noun
 duel	noun verb
 dues	noun
+duet	noun verb
 dugong	noun
+dulcet	adjective
+dulcimer	noun
 dull	adjective noun verb
 dumbbell	noun
+dumbbells	noun
+dummy	adjective adverb noun verb
 dump	noun verb
 dump truck	noun
 dumping	noun verb
@@ -2615,6 +3236,7 @@ dusty	adjective noun
 dutch	adjective noun verb
 duty	noun
 duvet	noun
+dvd	noun
 dwindle	verb
 dye	noun verb
 dynamic	adjective noun
@@ -2622,6 +3244,7 @@ dynamic pricing	noun
 dynasty	noun
 dyslexia	noun
 dyspepsia	noun
+dystopian	adjective
 eager	adjective noun verb
 eagle	noun verb
 ear	noun verb
@@ -2632,10 +3255,13 @@ earlobe	noun
 earlobes	noun
 early	adjective adverb noun
 early retirement	noun
+earmuffs	noun
 earn	noun verb
 earplugs	noun verb
 earring	noun
 earrings	noun
+earth	noun verb
+earth day	noun
 earthenware	noun
 earthquake	noun verb
 easel	noun
@@ -2643,6 +3269,7 @@ easels	noun
 easily	adverb
 east	adjective adverb noun
 easter	adjective noun verb
+easter sunday	noun
 easy	adjective adverb interjection noun verb
 easygoing	adjective
 eat	noun verb
@@ -2652,9 +3279,11 @@ eaves	noun
 eavesdrop	noun verb
 eavesdropping	noun verb
 ebullient	adjective
+eccentric	adjective noun
 echidna	noun
 echo	noun verb
 echolocation	noun
+eclectic	adjective noun
 eclipse	noun verb
 economical	adjective
 economics	noun
@@ -2669,11 +3298,14 @@ editing	noun verb
 edition	noun
 editor	noun
 editorial	adjective noun
+editors	noun
 educate	adjective verb
 educated	adjective verb
 education	noun
+educational	adjective noun
 eel	noun verb
 effect	noun verb
+effects	noun verb
 effervesce	verb
 efficiency	noun
 efficient	adjective noun
@@ -2683,6 +3315,7 @@ egg	noun verb
 eggplant	noun
 eggs	noun verb
 eggy	adjective
+elaborate	adjective verb
 elastic	adjective noun
 elasticity	noun
 elated	adjective verb
@@ -2693,11 +3326,15 @@ elder sister	noun
 elderly	adjective noun
 eldest	adjective noun
 election	noun
+election day	noun
 electorate	noun
 electric	adjective noun
+electric guitar	noun
 electrical	adjective noun
 electrician	noun
+electricians	noun
 electricity	noun
+electrifying	adjective verb
 electrolysis	noun
 electronegativity	noun
 electronic	adjective noun
@@ -2709,9 +3346,11 @@ elementary school	noun
 elephant	noun
 elephantine	adjective noun
 elevator	noun verb
+elevator music	noun
 elevator shaft	noun
 elevators	noun
 eligibility	noun
+ellipsis	noun
 elocution	noun
 elope	verb
 eloquence	noun
@@ -2727,27 +3366,33 @@ embark	verb
 embarrassed	adjective verb
 embarrassment	noun
 embassy	noun
+embellish	verb
 embezzlement	noun
 embittered	adjective verb
 embrace	noun verb
 embroider	verb
+embroidered	adjective verb
 embroidery	noun
 embryo	noun
 embryonic	adjective
 emerald	adjective noun verb
 emergency	noun
+emergency exit	noun
 emergency room	noun
 emigrate	verb
 eminent	adjective
+eminent domain	noun
 emissary	noun
 emission	noun
 emperor	noun
 emphysema	noun
+empiricism	noun
 employ	noun verb
 employed	adjective verb
 employee	noun
 employer	noun
 employment	noun
+empower	verb
 emptiness	noun
 empty	adjective noun verb
 empyrean	adjective noun
@@ -2757,9 +3402,17 @@ enamel	noun verb
 enameled	adjective verb
 enchanted	adjective interjection verb
 enchanting	adjective noun verb
+encomium	noun
 encore	interjection noun verb
+encourage	verb
 encroach	noun verb
 encryption	noun
+encyclopedia	noun
+end-to-end	adjective
+ending	noun verb
+endings	noun
+endorse	noun verb
+endorsement	noun
 endothermic	adjective noun
 enemy	noun verb
 energetic	adjective noun
@@ -2771,19 +3424,25 @@ engineer	noun verb
 engineering	noun verb
 english	noun verb
 engraving	noun verb
+engrossing	adjective noun verb
+enhance	verb
 enjoy	verb
+enlightening	adjective verb
 enlightenment	noun
 enlist	noun verb
 ennui	noun verb
 enormous	adjective
 enroll	verb
 enrollment	noun
+ensemble	noun verb
 ensure	verb
 entertain	noun verb
 entertaining	adjective noun verb
 entertainment	noun
 enthralled	adjective verb
 enthusiastic	adjective
+entomology	noun
+entourage	noun
 entrance	noun verb
 entrance exam	noun
 entropy	noun
@@ -2796,9 +3455,14 @@ enzyme	noun
 enzymes	noun
 epaulet	noun
 epaulets	noun
+epaulettes	noun
 ephemeral	adjective noun
 epidemic	adjective noun
 epidemiologist	noun
+epidemiology	noun
+epigram	noun
+epigraph	noun verb
+epigraphs	noun
 epigraphy	noun
 epilepsy	noun
 epilogue	noun verb
@@ -2807,6 +3471,8 @@ episode	noun
 epistemology	noun
 epistolary	adjective noun
 epitaph	noun verb
+epithet	noun verb
+equal	adjective noun verb
 equality	noun
 equanimity	noun
 equator	noun
@@ -2817,9 +3483,12 @@ equinox	noun
 equipment	noun
 equitable	adjective
 equity	noun
+era	noun
+erase	noun verb
 eraser	noun
 erasers	noun
 erect	adjective verb
+ergonomic	adjective
 ermine	adjective noun verb
 erode	verb
 erosion	noun
@@ -2833,6 +3502,7 @@ escalator	noun verb
 escalators	noun verb
 escapade	noun
 escape	noun verb
+escapism	noun
 escarpment	noun
 escutcheon	noun
 esker	noun
@@ -2849,40 +3519,51 @@ estuary	noun
 etching	noun verb
 eternal	adjective noun
 etf	noun
+ethnic	adjective noun
 etiquette	noun
 etruscan	adjective noun
+etymology	noun
+eulogies	noun
 eulogy	noun
 euphemism	noun
 euphemisms	noun
+euphonious	adjective
 euphoria	noun
 euphoric	adjective noun
 eutrophication	noun
 evacuate	verb
+evacuation	noun
 evade	verb
 evanescent	adjective
 evaporate	adjective verb
 evaporation	noun
 evasion	noun
+eve	noun
 evening	noun verb
+eventful	adjective
 events	noun verb
 evergreen	adjective noun verb
 everlasting	adjective adverb noun
 everywhere	adverb noun
 evict	verb
 eviction	noun
+evictions	noun
 evidence	noun verb
 eviscerate	verb
+evocative	adjective
 evolution	noun
 evolve	verb
 ex-husband	noun
 ex-wife	noun
 exaggerate	adjective noun verb
+exaggerated	adjective verb
 exam	noun verb
 examine	noun verb
 example	noun verb
 exasperated	adjective verb
 excavate	adjective noun verb
 excavation	noun
+excel	verb
 excellence	noun
 excellent	adjective adverb
 excess	adjective noun verb
@@ -2894,21 +3575,25 @@ excited	adjective verb
 exciting	adjective noun verb
 exclusive	adjective noun
 excuse	noun verb
+execution	noun
 executioner	noun
 executive	adjective noun
 executive producer	noun
 exercise	noun verb
 exercise bike	noun
+exhale	noun verb
 exhaust	adjective noun verb
 exhaust pipes	noun
 exhausted	adjective verb
 exhaustion	noun
 exhibition	noun verb
 exhilarated	adjective verb
+exhilarating	adjective verb
 exhume	verb
 exile	noun verb
 existential	adjective noun
 exit	noun verb
+exit sign	noun
 exodus	noun verb
 exogamous	adjective
 exonerate	adjective verb
@@ -2919,24 +3604,34 @@ expansion	noun
 expatriates	noun
 expectant	adjective noun
 expedition	noun verb
+expenditure	noun
+expense	noun verb
 expensive	adjective
 experience	noun verb
 experiment	noun verb
+experimental	adjective noun
 expert	adjective noun verb
 expertise	noun verb
 expiration	noun
 expiration date	noun
 expire	verb
 expired	adjective verb
+explain	verb
+expletive	adjective noun
+explode	verb
 exploration	noun
 explorer	noun
 explorers	noun
+explosions	noun
 explosive	adjective noun
 export	adjective noun verb
 expressionism	noun
+expressive	adjective noun
 expropriation	noun
 expulsion	noun
 exquisite	adjective noun
+extension	noun
+extension cord	noun
 extinct	adjective noun verb
 extinction	noun
 extinguisher	noun
@@ -2968,20 +3663,29 @@ eyelids	noun
 eyeliner	noun
 eyes	noun verb
 eyesight	noun
+eyesore	noun
+eyewitness	noun verb
+fable	noun verb
+fabric	noun verb
 facade	noun verb
 face	adverb noun verb
+faceless	adjective
 facelift	noun verb
+facetious	adjective
 facial	adjective noun
 facial hair	noun
 factory	adjective noun
+factual	adjective noun
 faculty	noun
 fade	adjective noun verb
 faded	adjective verb
+failure	noun
 faint	adjective noun verb
 fair	adjective adverb noun verb
 fairs	interjection noun
 fairy	adjective noun
 fairy tale	noun
+faith	adverb interjection noun
 fake	adjective noun verb
 falcon	noun verb
 falconer	noun
@@ -2992,16 +3696,25 @@ fallacies	noun
 fallacy	noun
 fallow	adjective noun verb
 false	adjective adverb noun verb
+falsetto	noun verb
 faltering	adjective noun verb
 fame	noun verb
 familiar	adjective noun
 family	adjective noun
 family reunion	noun
 family tree	noun
+family-friendly	adjective
 famine	noun
 famous	adjective verb
 fan	noun verb
+fan letter	noun
+fan letters	noun
+fanatical	adjective
+fanfare	noun verb
 fantasize	verb
+fantasy	noun verb
+faq	noun
+farcical	adjective
 fare	noun verb
 farewell	adjective interjection noun verb
 farm	noun verb
@@ -3016,15 +3729,21 @@ farming	adjective noun verb
 farthingale	noun
 fascia	noun
 fashion	noun verb
+fashion design	noun
 fashion model	noun
 fashion sense	noun
 fashion show	noun
 fashionable	adjective noun
 fast	adjective adverb interjection noun verb
 fast fashion	noun
+fast food	adjective noun
+fast-paced	adjective
+fasten	verb
 fastest	adjective adverb verb
 fat	adjective noun verb
+fatalism	noun
 father	noun verb
+father's day	noun
 father-in-law	noun
 fatigue	noun verb
 fattening	adjective noun verb
@@ -3051,6 +3770,7 @@ feeble	adjective verb
 feed	noun verb
 feeling	adjective noun verb
 feint	adjective noun verb
+felony	noun
 felt	adjective noun verb
 feminine	adjective noun
 femur	noun
@@ -3060,9 +3780,11 @@ fender	noun verb
 fennec	noun
 fennel	noun
 fenugreek	noun
+fermata	noun
 ferment	noun verb
 fermentation	noun
 ferocious	adjective
+ferries	noun verb
 ferry	noun verb
 ferryman	noun
 fertile	adjective
@@ -3074,11 +3796,14 @@ festivals	noun
 festive	adjective
 festivities	noun
 feud	noun verb
+feudal	adjective
+feudalism	noun
 fever	noun verb
 fiasco	noun
 fiction	noun
 fictional	adjective
 fidgety	adjective
+fiduciary	adjective noun
 field	noun verb
 fiendish	adjective
 fiery	adjective
@@ -3086,10 +3811,12 @@ fifteenth	adjective noun
 fifth	adjective noun verb
 fig	noun verb
 fight	noun verb
+fighting	adjective noun verb
 figure	noun verb
 figure skater	noun
 figure skating	noun
 figurehead	noun verb
+figurine	noun
 file	noun verb
 file cabinet	noun
 file sharing	noun
@@ -3102,6 +3829,10 @@ fillet	noun verb
 filleting	noun verb
 film	noun verb
 film crew	noun
+film noir	noun
+film score	noun
+film set	noun
+filming	noun verb
 filter	noun verb
 filtering	noun verb
 filthy	adjective verb
@@ -3111,9 +3842,12 @@ final exam	noun
 finals	noun verb
 financial	adjective
 financial aid	noun
+financial independence	noun
 find	noun verb
 fine	adjective adverb interjection noun verb
 fine print	noun
+fines	noun verb
+finesse	noun verb
 finger	noun verb
 fingernail	noun
 fingernails	noun
@@ -3134,6 +3868,8 @@ fire hydrants	noun
 fire station	noun
 fire truck	interjection noun
 firefighter	noun
+firefighters	noun
+fireman	noun
 fireplace	noun
 fireproof	adjective verb
 firewood	noun
@@ -3142,6 +3878,7 @@ firm	adjective adverb noun verb
 firmament	noun
 first	adjective adverb noun verb
 first aid	noun
+first class	adjective noun
 first light	noun
 first name	noun
 fiscal	adjective noun
@@ -3165,12 +3902,16 @@ fjord	noun
 fjords	noun
 flabby	adjective
 flag	noun verb
+flag day	noun
 flagpole	noun verb
 flair	noun verb
+flamboyant	adjective noun
+flamenco	noun verb
 flames	noun verb
 flamingo	adjective noun
 flammable	adjective noun
 flannel	adjective noun verb
+flare	noun verb
 flash	adjective noun verb
 flash flood	noun
 flash point	noun
@@ -3183,6 +3924,7 @@ flattered	adjective verb
 flattery	noun
 flavor	noun verb
 flavorful	adjective
+flawed	adjective
 flawless	adjective verb
 flea	noun verb
 flea market	noun
@@ -3191,12 +3933,14 @@ flee	verb
 fleece	noun verb
 fleeting	adjective noun verb
 flexibility	noun
+flick	noun verb
 flight	adjective noun verb
 flight attendant	noun
 flight number	noun
 flightless	adjective
 flimsy	adjective noun verb
 flint	noun verb
+flippant	adjective
 flirt	adjective noun verb
 flirtatious	adjective
 float	noun verb
@@ -3209,10 +3953,14 @@ floodplain	noun
 floor	noun verb
 floor mat	noun
 floor plan	noun
+floorboard	noun verb
 floors	noun verb
+flop	adverb interjection noun verb
 flora	noun
 floral	adjective noun
+florid	adjective
 florist	noun
+florists	noun
 flotilla	noun
 flour	noun verb
 flourish	noun verb
@@ -3221,6 +3969,7 @@ flow	noun verb
 flower	noun verb
 flower bed	noun
 flower pot	noun
+flower pots	noun
 flowerbed	noun
 flowering	adjective noun verb
 flowerpot	noun
@@ -3235,12 +3984,16 @@ flurry	noun verb
 flute	noun verb
 flutter	noun verb
 fly	adjective noun verb
+flyer	adjective noun verb
 flywheel	noun
+fm	noun
 foal	noun verb
 foam	noun verb
 foam roller	noun
 focal	adjective noun
+focal length	noun
 focal point	noun
+focus	noun verb
 fog	noun verb
 foggy	adjective
 foie	noun
@@ -3255,14 +4008,19 @@ foley artist	noun
 foliage	noun
 folk	adjective noun
 folk music	noun
+folk song	noun
 folklore	noun
+folktale	noun
 follow	noun verb
+font	noun verb
 food	noun
 food allergy	noun
 food court	noun
+food critic	noun
 food desert	noun
 food poisoning	noun
 foolish	adjective
+foosball	noun
 foot	noun verb
 football	noun verb
 football match	noun
@@ -3275,8 +4033,11 @@ footnotes	noun verb
 footpath	noun
 footplate	noun verb
 footprint	noun
+footstool	noun
 footwear	noun
 footwork	noun
+for	conjunction preposition
+for rent	adjective adverb
 foraging	noun verb
 forbidden	adjective verb
 forces	noun verb
@@ -3284,6 +4045,7 @@ forearm	noun verb
 forearms	noun
 forebear	noun verb
 forecast	noun verb
+forecaster	noun
 forecasting	noun verb
 forecastle	noun
 forecasts	noun verb
@@ -3299,7 +4061,9 @@ forest	noun verb
 forested	adjective verb
 forestry	noun
 forever	adjective adverb noun
+foreword	noun
 forfeit	adjective noun verb
+forge	noun verb
 forged	adjective verb
 forgery	noun
 forget	verb
@@ -3312,7 +4076,10 @@ forklift	noun verb
 forks	noun verb
 forlorn	adjective noun verb
 form	noun verb
+formative	adjective noun
+formula	noun
 forthright	adjective adverb noun
+fortune	noun verb
 forward	adjective adverb noun verb
 forwarder	adjective noun
 fossil	noun
@@ -3327,15 +4094,19 @@ foundry	noun
 fountain	noun verb
 fountains	noun verb
 fox	noun verb
+foxtrot	noun verb
 fracture	noun verb
+fractures	noun verb
 fragile	adjective noun
 fragrance	noun verb
 fragrant	adjective
 frail	adjective noun verb
 frailty	noun
 frame	noun verb
+frame rate	noun
 franchise	noun verb
 frankincense	noun
+frantic	adjective noun
 fraternal	adjective noun
 fraternity	noun
 frayed	adjective verb
@@ -3344,23 +4115,30 @@ freckled	adjective
 freckles	noun
 free	adjective adverb noun numeral verb
 free trade	noun
+free verse	noun
 free will	noun
+freebie	noun
+freedom	adjective noun
+freedom of movement	noun
 freelancer	noun
 freeloader	noun
 freeway	noun
 freeze	noun verb
+freeze frame	noun verb
 freezer	noun
 freezing	adjective noun verb
 freezing point	noun
 freight	adjective noun verb
 freighter	noun
 french	adjective noun verb
+french horn	noun
 frenzy	adjective noun verb
 frequency	noun
 frequent	adjective verb
 fresco	noun verb
 fresh	adjective adverb noun verb
 fresh air	noun
+fresh water	noun
 freshen	verb
 freshet	noun
 freshness	noun
@@ -3370,6 +4148,7 @@ friction	noun
 friday	adverb noun
 fridge	noun verb
 fried	adjective verb
+fried chicken	noun
 friend	noun verb
 friendly	adjective adverb noun
 friendship	noun
@@ -3380,6 +4159,7 @@ frighten	verb
 frightened	adjective verb
 frigid	adjective
 fringe	adjective noun verb
+frivolity	noun
 frock	noun verb
 frock coat	noun
 frog	noun verb
@@ -3388,6 +4168,9 @@ front	adjective interjection noun verb
 front desk	noun
 front door	noun
 front gate	noun
+front office	noun
+front row	noun
+front seats	noun
 front yard	noun
 frost	noun verb
 frostbite	noun verb
@@ -3397,6 +4180,7 @@ frosty	adjective
 froth	noun verb
 frown	noun verb
 frozen	adjective verb
+frozen food	noun
 frugal	adjective
 frugality	noun
 fruit	noun verb
@@ -3404,26 +4188,34 @@ fruity	adjective noun
 fry	noun verb
 frying	noun verb
 frying pan	noun
+fu	interjection noun
 fuel	noun verb
 fuel tank	noun
 fugitive	adjective noun verb
+fugue	noun verb
 full	adjective adverb noun verb
 full moon	noun
+full-time	adjective adverb
 fumigate	verb
 fumigation	noun
 functionalism	noun
 fund	noun verb
+fundraising	adjective noun
 funeral	adjective noun
+funeral march	noun
+funeral service	noun
 funerals	noun
 fungal	adjective noun
 fungible	adjective noun
 funicular	adjective noun
+funk	noun verb
 funnel	noun verb
 funnels	noun verb
 funniest	adjective adverb
 funny	adjective adverb noun
 fur	conjunction noun preposition verb
 furious	adjective
+furlong	noun
 furnace	noun verb
 furnish	noun verb
 furniture	noun
@@ -3437,6 +4229,8 @@ futuristic	adjective
 gabardine	noun
 gable	noun
 gadabout	noun
+gadget	noun
+gagaku	noun
 gain	adjective adverb noun preposition verb
 gait	noun verb
 gale	noun verb
@@ -3447,14 +4241,21 @@ galley	noun
 gallivant	verb
 gallon	noun
 gallop	noun verb
+galvanize	verb
 gamble	noun verb
 gambler	noun
 gambling	noun verb
 game	adjective noun verb
+game show	noun
+gamelan	noun
+games	noun verb
 gamey	adjective
+gaming	noun verb
+gaming chair	noun
 ganache	noun verb
 gang	noun verb
 gangly	adjective
+gangster	adjective noun verb
 gangway	interjection noun verb
 gap	noun verb
 garage	noun verb
@@ -3464,11 +4265,14 @@ garam masala	noun
 garbage	adjective noun verb
 garbage collection	noun
 garbage truck	noun
+garbage trucks	noun
 garden	adjective noun verb
+garden gate	noun
 garden gnome	noun
 garden hose	noun
 garden shed	noun
 gardener	noun
+gardeners	noun
 gardening	noun verb
 gardens	noun verb
 gargling	noun verb
@@ -3476,6 +4280,7 @@ gargoyle	noun
 gargoyles	noun
 garland	noun verb
 garlic	noun verb
+garlic bread	noun
 garlic powder	noun
 garlicky	adjective
 garment	noun verb
@@ -3497,6 +4302,7 @@ gastropod	noun
 gate	noun verb
 gates	noun verb
 gather	noun verb
+gaudy	adjective noun
 gauge	noun verb
 gaunt	adjective
 gauntlet	noun
@@ -3504,6 +4310,7 @@ gauntlets	noun
 gavel	noun verb
 gazebo	noun
 gdp	noun
+gdpr	noun
 gearshift	noun verb
 gecko	noun verb
 gelatin	noun verb
@@ -3516,14 +4323,19 @@ generation gap	noun
 generosity	noun
 generous	adjective
 genetic	adjective
+genetic engineering	noun
 genetics	noun
 genial	adjective
+genius	adjective noun
+genomic	adjective
 genre	noun verb
 gentle	adjective noun verb
 gentle breezes	noun
 gentleman	noun
 gentrification	noun
+genuine	adjective
 geodesy	noun
+geographical	adjective noun
 geography	noun
 geolocation	noun
 geological	adjective
@@ -3533,6 +4345,7 @@ geometry	noun
 geomorphic	adjective
 geomorphology	noun
 geophysicist	noun
+geopolitical	adjective
 geothermal	adjective
 german	adjective noun
 germinate	verb
@@ -3543,6 +4356,8 @@ get on	interjection verb
 geyser	noun verb
 geysers	noun
 gharial	noun
+ghost	adjective noun verb
+ghost story	noun
 ghostwriter	noun
 ghoulish	adjective
 giant	adjective noun
@@ -3556,6 +4371,8 @@ gifts	noun verb
 gigantic	adjective
 giggle	noun verb
 gilded	adjective verb
+gin	conjunction noun verb
+gin rummy	noun
 ginger	adjective adverb noun verb
 giraffe	noun
 girl	noun verb
@@ -3582,17 +4399,24 @@ glaze	noun verb
 glazed	adjective noun verb
 glazing	noun verb
 gleaming	adjective noun verb
+gleeful	adjective
 glen	noun
 glide	noun verb
 glider	noun
 glitter	noun verb
+glittering	adjective noun verb
 gloaming	noun verb
 gloat	noun verb
 global	adjective adverb noun
 globe	noun verb
+globe-trotter	noun
 globetrotter	noun
 globetrotters	noun
+glockenspiel	noun
+glockenspiels	noun
+gloom	noun verb
 gloomy	adjective noun
+glorify	verb
 glorious	adjective
 glossary	noun
 glossy	adjective noun
@@ -3611,8 +4435,11 @@ glycemic	adjective
 glycogen	noun
 gnarled	adjective verb
 gnome	noun
+go-getter	noun
 go-kart	noun verb
+goal	noun verb
 goalkeeper	noun
+goalpost	noun
 goat	noun verb
 goblet	noun
 goblets	noun
@@ -3621,34 +4448,48 @@ godfather	noun verb
 goggles	noun verb
 gold	adjective adverb noun verb
 gold medal	noun
+gold mine	noun
 golden	adjective noun verb
 golden parachute	noun
 goldfish	noun
 golf	noun verb
+golf ball	noun
 golf cart	noun
 golf course	noun
+golfer	noun
 gondola	noun verb
+gondolas	noun
 gondolier	noun
+gong	noun verb
 good	adjective adverb interjection noun verb
+good friday	noun
 good luck	interjection noun
 good manners	noun
+goodwill	noun verb
 goose	noun verb
 gorge	adjective noun verb
 gorgeous	adjective
 gorilla	noun
+gory	adjective
 gosling	noun
+gospel	noun verb
 gossamer	adjective noun
 gossip	noun verb
 gothic	adjective noun
 gouache	noun verb
+gouging	noun verb
 goulash	noun
 gourmand	noun
+gourmet	adjective noun
 gout	noun verb
 governance	noun
 governess	noun verb
+governor	noun
 gps	noun verb
+gpu	noun
 graceful	adjective
 grade	noun verb
+grading	noun verb
 graduate	adjective noun verb
 graduate school	noun
 graduation	noun
@@ -3659,11 +4500,13 @@ grammar	noun verb
 grammatical	adjective
 grand	adjective noun
 grand jury	noun
+grand piano	noun
 grandchild	noun
 granddaughter	noun
 grandeur	noun
 grandfather	noun verb
 grandma	noun verb
+grandmaster	noun
 grandmother	noun
 grandpa	noun
 grandparent	noun verb
@@ -3673,6 +4516,9 @@ granola	adjective noun
 grant	noun verb
 grape	adjective noun verb
 grapefruit	noun
+graphic	adjective noun
+graphic design	noun
+graphics	noun
 grass	noun verb
 grasshopper	noun verb
 grate	adjective noun verb
@@ -3680,12 +4526,14 @@ grated	adjective verb
 grateful	adjective
 grater	noun
 graters	noun
+grating	adjective noun verb
 gratitude	noun
 gratuity	noun
 graupel	noun
 gravedigger	noun
 gravel	noun verb
 graveyard	noun
+gravitational	adjective
 gravity	noun
 gravy	noun verb
 gray	adjective noun verb
@@ -3701,6 +4549,7 @@ greed	noun verb
 greedy	adjective
 greek	adjective noun verb
 green	adjective interjection noun verb
+greenhorn	noun
 greenhouse	noun verb
 greenhouse effect	noun
 greenhouse gas	noun
@@ -3734,6 +4583,9 @@ gross	adjective noun verb
 grotesque	adjective noun verb
 ground	adjective noun verb
 ground frost	noun
+groundbreaking	adjective noun
+groundhog	noun
+groundhog day	noun verb
 groundsheets	noun
 groundwater	noun
 group	noun verb
@@ -3746,8 +4598,10 @@ grubby	adjective noun
 grudge	noun verb
 gruesome	adjective
 grumble	noun verb
+grunge	noun
 guard	noun verb
 guardian	noun
+guardian angel	noun
 guardrail	noun verb
 guava	noun
 guess	noun verb
@@ -3761,13 +4615,20 @@ guide dog	noun
 guidebook	noun
 guideline	noun verb
 guildsman	noun
+guilt	adjective noun verb
 guilty	adjective noun
 guitar	noun verb
+guitar string	noun
+guitar strings	noun
+guitarist	noun
+guitars	noun verb
 gulf	noun verb
 gullible	adjective noun
 gully	noun verb
 gum	noun verb
 gums	noun verb
+gunfight	noun verb
+gunfire	noun
 gurney	noun
 gusset	noun verb
 gust	noun verb
@@ -3779,31 +4640,40 @@ gutter	adjective noun verb
 gutters	noun verb
 gym	noun verb
 gym bag	noun
+gym rat	noun
 gymnasium	noun
+gymnast	noun
 gymnastics	noun
 habit	noun verb
 habitat	noun
 haboob	noun
+hackneyed	adjective verb
 hacksaw	noun verb
 hacksaws	noun verb
 haggard	adjective noun
 haggle	verb
 haggling	noun verb
+hagiography	noun
 haiku	noun
 hail	adjective interjection noun verb
 hailstone	noun
 hailstorm	noun
 hair	noun verb
+hair clip	noun
 hair clips	noun
 hair dryer	noun
 hair dye	noun
 hair loss	noun
 hair salon	noun
 hair spray	noun verb
+hair stylist	noun
+hair-raising	adjective
 hairbrush	noun verb
 haircut	noun verb
 haircuts	noun verb
 hairdresser	noun
+hairdressing	noun verb
+hairdryer	noun
 hairless	adjective noun
 hairline	noun
 hairspray	noun verb
@@ -3839,10 +4709,12 @@ handbag	noun verb
 handball	noun verb
 handcar	noun
 handcuff	noun verb
+handcuffs	noun verb
 handkerchief	noun
 handle	noun verb
 handmade	adjective noun
 handshake	noun verb
+handshakes	noun verb
 handsome	adjective verb
 handstand	noun verb
 handwriting	noun verb
@@ -3850,25 +4722,40 @@ handwritten	adjective verb
 hangar	noun verb
 hanger	noun
 hansom	noun
+hanukkah	noun
 haphazard	adjective adverb noun
 happiest	adjective
 happily	adverb
 happiness	noun
 happy	adjective noun verb
+happy ending	noun
+happy endings	noun
+harass	noun verb
 harassed	adjective verb
 harbor	noun verb
+hard	adjective adverb noun verb
+hard rock	noun
+hardcore	adjective adverb noun
+hardcover	adjective noun
 harden	noun verb
 hardship	noun verb
+hardware	noun
+hardware store	noun
 hardworking	adjective
 harmattan	noun
 harmful	adjective
 harmless	adjective
 harmonica	noun
+harmonious	adjective
 harmony	noun
 harness	noun verb
 harp	noun verb
 harpist	noun
 harpoon	noun verb
+harps	noun verb
+harpsichord	noun
+harpsichords	noun
+harrowing	adjective noun verb
 harsh	adjective verb
 harvest	noun verb
 harvest festival	noun
@@ -3877,6 +4764,7 @@ haste	noun verb
 hasten	verb
 hat	noun verb
 hatch	noun verb
+hatchet	noun verb
 hatchets	noun
 hate	noun verb
 hatred	noun
@@ -3900,8 +4788,10 @@ haze	noun verb
 hazel	adjective noun
 hazelnut	noun
 hazy	adjective noun
+hdmi	noun
 head	adjective noun verb
 head cold	noun
+head of state	noun
 head office	noun
 headache	noun
 headband	noun
@@ -3910,6 +4800,7 @@ headland	noun
 headlight	noun
 headline	noun verb
 headphones	noun
+headquarters	noun verb
 headrest	noun
 headset	noun
 headstand	noun verb
@@ -3917,6 +4808,7 @@ headwind	noun verb
 headwinds	noun verb
 heal	noun verb
 health	noun
+health bar	noun
 health food	noun
 health insurance	noun
 healthy	adjective
@@ -3932,6 +4824,9 @@ heart rate	noun
 heartbeat	noun
 heartbroken	adjective
 heartburn	noun
+heartfelt	adjective
+heartless	adjective
+heartwarming	adjective
 heat	noun verb
 heat wave	noun
 heated	adjective verb
@@ -3942,8 +4837,12 @@ heatstroke	noun
 heatwave	noun
 heatwaves	noun
 heaven	adjective noun verb
+heavenly	adjective adverb
 heavy	adjective adverb noun verb
+heavy industry	noun
 heavy machinery	noun
+heavy metal	noun
+heckler	noun
 hectic	adjective noun
 heddle	noun verb
 hedge	noun verb
@@ -3955,11 +4854,13 @@ heels	noun
 hefty	adjective
 hegira	noun
 height	noun
+heir	noun verb
 heiress	noun
 heirloom	noun
 heirlooms	noun
 heist	noun verb
 helicopter	noun verb
+helicopters	noun verb
 helipad	noun
 helium	noun
 helm	noun verb
@@ -3977,6 +4878,7 @@ hen	adverb noun verb
 henhouse	noun
 hennin	noun
 herb	noun
+herbal	adjective noun
 herbalist	noun
 herbivore	noun
 herd	noun verb
@@ -3989,21 +4891,27 @@ hermeneutic	adjective noun
 hermeneutics	noun
 hermit	noun
 hernia	noun
+hero	noun verb
 heroic	adjective noun
+heroine	adjective noun
 heron	noun
 herring	noun
 hesitant	adjective
 hesitate	verb
 hesitation	noun
+hexagon	noun
+hexameter	noun
 hiatus	noun
 hibernate	verb
 hibernation	noun
 hiccup	noun verb
 hiccups	noun verb
 hide	noun verb
+hide-and-seek	noun
 hideous	adjective
 hierarchy	noun
 hieroglyphics	noun
+hieroglyphs	noun verb
 high	adjective adverb noun verb
 high heels	noun
 high jump	noun
@@ -4015,6 +4923,9 @@ high society	noun
 high tide	adjective noun
 high tides	noun
 high-impact	adjective
+high-octane	adjective
+high-priced	adjective
+high-resolution	adjective
 high-rise	adjective noun
 high-speed	adjective
 high-tech	adjective
@@ -4036,6 +4947,7 @@ hindi	adjective noun
 hinge	noun verb
 hinterland	noun
 hip	adjective interjection noun verb
+hip-hop	noun verb
 hippo	noun
 hire	noun verb
 hirsute	adjective noun
@@ -4043,6 +4955,8 @@ historian	noun
 historic	adjective noun
 historical	adjective noun
 history	noun verb
+history book	noun
+histrionic	adjective
 hit	adjective noun pronoun verb
 hitchhike	noun verb
 hitchhiker	noun
@@ -4055,14 +4969,18 @@ hoary	adjective
 hoax	noun verb
 hobby	noun
 hockey	noun
+hockey puck	noun
 hoe	noun verb
 hoist	noun verb
 hold	adjective noun verb
 holder	noun
 hole	adjective noun verb
+holi	noun
 holiday	noun verb
 hollow	adjective adverb interjection noun verb
 holly	noun
+holy	adjective interjection noun
+homage	noun verb
 home	adjective adverb noun verb
 home cooking	noun
 home delivery	noun
@@ -4091,7 +5009,9 @@ hoof	noun verb
 hook	noun verb
 hoop	noun verb
 hop	noun verb
+hopeless	adjective
 hoplite	noun
+hopscotch	noun verb
 horizon	noun
 hormonal	adjective
 hormone	noun verb
@@ -4101,11 +5021,16 @@ hornet	noun
 horoscope	noun
 horrible	adjective noun
 horrified	adjective verb
+horrifying	adjective verb
 horror	noun
+horror movie	noun
 horse	noun verb
+horse race	noun
+horse racing	noun
 horseback	adverb noun
 horsepower	noun
 horseradish	noun
+horses	noun verb
 horticultural	adjective
 horticulture	noun
 hose	noun verb
@@ -4113,6 +5038,8 @@ hospitable	adjective
 hospital	adjective noun
 hospitality	noun
 hospitalize	verb
+hospitals	noun
+host	noun verb
 hostage	noun verb
 hostile	adjective noun
 hostility	noun
@@ -4123,9 +5050,12 @@ hot water	noun
 hotel	noun
 hotel room	noun
 hotelier	noun
+hotline	noun verb
 houppelande	noun
 hour	noun
+hourglass	noun verb
 hourly	adjective adverb noun
+hours	noun
 house	noun verb
 house fire	noun
 house number	noun
@@ -4133,6 +5063,7 @@ houseboat	noun
 housebound	adjective
 household	adjective noun
 household name	noun
+housekeepers	noun
 housekeeping	noun
 housework	noun
 housing	noun verb
@@ -4141,6 +5072,7 @@ hovercraft	noun
 howl	noun verb
 hr	noun
 html	noun
+https	noun
 hubcap	noun
 hubris	noun
 hug	noun verb
@@ -4151,11 +5083,15 @@ hula hoop	noun verb
 hulking	adjective noun verb
 hull	noun verb
 hum	interjection noun verb
+human	adjective noun verb
 humble	adjective noun verb
+humdrum	adjective noun
 humid	adjective
 humidity	noun
 humidor	noun
+humiliate	verb
 humiliated	adjective verb
+humiliation	noun
 humility	noun
 hummingbird	noun
 humor	noun verb
@@ -4170,6 +5106,8 @@ hungry	adjective
 hunt	noun verb
 hunter	noun
 hunting	noun verb
+hurdy-gurdy	adjective noun
+hurling	noun verb
 hurricane	noun verb
 hurry	noun verb
 hurry up	verb
@@ -4177,6 +5115,7 @@ hurtle	noun verb
 husband	noun verb
 hush	noun verb
 hush money	noun
+hushed	adjective verb
 hustle	noun verb
 hut	interjection noun verb
 hydrant	noun
@@ -4185,6 +5124,7 @@ hydrate	noun verb
 hydration	noun
 hydraulic	adjective verb
 hydrogen	noun
+hydrography	noun
 hydroponics	noun
 hydrosphere	noun
 hyemal	adjective
@@ -4193,7 +5133,10 @@ hygiene	noun verb
 hygienic	adjective
 hygrometer	noun
 hygrometers	noun
+hymn	noun verb
+hymns	noun verb
 hyperactive	adjective
+hyperbole	noun
 hyperborean	adjective noun
 hypertension	noun
 hypertrophy	noun verb
@@ -4201,23 +5144,30 @@ hypnosis	noun
 hypnotize	verb
 hypochondriac	adjective noun
 hypocrisy	noun
+hypocrite	noun
 hypocritical	adjective
+hypotaxis	noun
+hypotenuse	noun
 hypothermia	noun
 hypothesis	noun
 hypothetical	adjective noun
 hypoxia	noun
 hysteria	noun
 hysterical	adjective
+iambic	adjective noun
+iambic pentameter	noun
 iatrogenic	adjective
 ibex	noun
 ice	noun verb
 ice age	noun
+ice bucket	noun
 ice cream	noun
 ice cube	noun
 ice fishing	noun verb
 ice hockey	noun
 ice rink	noun
 ice sheet	noun
+ice skates	noun
 ice skating	noun
 ice storm	noun
 iceberg	noun
@@ -4226,17 +5176,20 @@ icicle	noun
 icicles	noun
 icy	adjective
 idea	noun
+idealism	noun
 ideas	noun
 identical	adjective noun
 identity	noun
 identity theft	noun
 ideologue	noun
 idle	adjective noun verb
+idolatry	noun
 idolize	verb
 idyllic	adjective noun
 igloo	noun
 ignite	verb
 ignition	noun
+ignoramus	noun verb
 ignorance	noun
 ignorant	adjective noun
 ignore	verb
@@ -4245,35 +5198,47 @@ ikat	noun
 ill-fitting	adjective
 illegal	adjective noun
 illegible	adjective
+illiteracy	noun
 illiterate	adjective noun
 illness	noun
+illogical	adjective
 illuminate	adjective noun verb
 illuminated	adjective verb
 illumination	noun
 illustrate	verb
+illustration	noun
+illustrator	noun
 imaginary	adjective noun
 imagination	noun
 imbibe	verb
 imitate	verb
 imitation	noun
 immaculate	adjective
+immersion	noun
+immigrant	adjective noun
 immigrants	noun
 immobile	adjective noun
 immunity	noun
 immunize	verb
 immutable	adjective noun
+impair	adjective noun verb
+impartial	adjective
+impartiality	noun
 impatience	noun
 impatient	adjective
 impeach	verb
 impeached	verb
+impeachment	noun
 impeccable	adjective
 impede	verb
 imperceptible	adjective noun
+impersonal	adjective noun
 impersonate	verb
 impersonated	verb
 import	noun verb
 impostor	noun
 impound	noun verb
+impresario	noun
 impress	noun verb
 impressionism	noun
 imprison	verb
@@ -4286,11 +5251,22 @@ impulse buying	noun
 impulsive	adjective noun
 impunity	noun
 in	adjective adverb noun preposition verb
+in a hurry	adjective adverb
+in bloom	adjective adverb
+in danger	adjective adverb
+in debt	adjective adverb
+in season	adjective adverb
+in stock	adjective adverb
 inaccessible	adjective noun
 inadequate	adjective noun
 inarticulate	adjective noun
+inaudible	adjective
 inaugural	adjective noun
+inauguration	noun
 incandescent	adjective noun
+incarceration	noun
+incense	noun verb
+inception	noun
 inch	adjective noun verb
 incineration	noun
 incipient	adjective noun
@@ -4299,16 +5275,25 @@ inclement	adjective
 incoherent	adjective
 income	noun
 income tax	noun
+incomprehensible	adjective noun
+inconsistent	adjective
 incubate	noun verb
+incubation	noun
 incumbent	adjective noun
+indebted	adjective verb
 indecisive	adjective
 indefatigable	adjective
 indelible	adjective
+independence	noun
+independence day	noun
 indestructible	adjective
+index	noun verb
+indian	adjective noun
 indict	verb
 indictment	noun
 indifference	noun
 indifferent	adjective adverb noun
+indigenous	adjective
 indigestion	noun
 indignant	adjective
 indisputable	adjective
@@ -4317,12 +5302,17 @@ indoors	adverb noun
 indulgence	noun verb
 industrial	adjective noun
 industrial park	noun
+industrialization	noun
 industry	noun
 inedible	adjective noun
+ineffable	adjective noun
 inefficient	adjective noun
+inept	adjective
 inert	adjective noun verb
 inertia	noun
+inevitable	adjective noun
 inexpensive	adjective
+inexperienced	adjective
 infancy	noun
 infant	adjective noun verb
 infatuation	noun
@@ -4336,16 +5326,22 @@ infertile	adjective
 infestation	noun
 infirmary	noun
 inflamed	adjective verb
+inflammation	noun
 inflatable	adjective noun
 inflate	verb
 inflated	adjective verb
 inflation	noun
 influenza	noun
+infomercial	noun
+informal	adjective
+informant	noun
 information	noun
 information desk	noun
 infringe	verb
+infringement	noun
 infuriated	adjective verb
 infuse	verb
+ingenious	adjective
 ingenuity	noun
 inglenook	noun
 ingredient	noun
@@ -4356,7 +5352,11 @@ inherit	verb
 inheritance	noun
 inheritance tax	noun
 inherited	adjective verb
+inimical	adjective
+inimitable	adjective
+initiation	noun
 injection	noun
+injunction	noun
 injured	adjective verb
 injury	noun verb
 ink	noun verb
@@ -4367,7 +5367,10 @@ inmate	noun
 innocence	noun
 innocent	adjective noun
 innovation	noun
+innovative	adjective
+inoculation	noun
 inorganic	adjective noun
+inquest	noun
 inquests	noun
 inquisition	noun verb
 inquisitive	adjective
@@ -4379,18 +5382,24 @@ insider	noun
 insider trading	noun
 insidious	adjective
 insightful	adjective
+insipid	adjective
 insolation	noun
 insole	noun verb
 insolent	adjective noun
 insolvency	noun
 insomnia	noun
+insomniac	adjective noun
+insouciant	adjective
 inspect	verb
 inspection	noun
 inspector	noun
+install	noun verb
 instant	adjective adverb noun verb
 instinct	adjective noun
 instructor	noun
 instrument	noun verb
+instruments	noun verb
+insubordinate	adjective noun verb
 insulate	adjective verb
 insulated	adjective verb
 insulation	noun
@@ -4400,11 +5409,17 @@ insulted	verb
 insurance	noun
 insure	verb
 insurgencies	noun
+intangible	adjective noun
 integration	noun
 integrity	noun
+intellectual	adjective noun
+intellectual property	noun
 intelligence	noun
+intelligentsia	noun
 intend	verb
 intensify	verb
+intercom	noun verb
+intercultural	adjective
 interest	noun verb
 interest rate	noun
 interfaith	adjective
@@ -4412,6 +5427,8 @@ interfere	verb
 interior	adjective noun
 interior design	noun
 interior designer	noun
+interjection	noun
+interminable	adjective noun
 intermission	noun
 intern	adjective noun verb
 internal	adjective
@@ -4423,26 +5440,39 @@ interrogate	verb
 interrogation	noun
 interrupt	noun verb
 intersection	noun
+intertextuality	noun
 interview	noun verb
 interviews	noun verb
 intestine	adjective noun
+intimate	adjective noun verb
 intimidated	adjective verb
 intoxicated	adjective verb
 intravenous	adjective noun
 introduce	verb
 introduction	noun
+introspective	adjective
 introvert	adjective noun verb
 intrude	verb
+intruder	noun
 intruders	noun
 intuition	noun
+intuitive	adjective noun
 inundated	adjective verb
 invade	verb
 invent	verb
+invention	noun
+inventive	adjective
 inventor	noun
 inventory	noun verb
 invertebrate	adjective noun
 invest	noun verb
+investigative	adjective
+investigative journalism	noun
+investigator	noun
+investor	noun
 investors	noun
+invigorate	adjective verb
+invigorating	adjective verb
 invisible	adjective noun verb
 invitation	noun
 invite	noun verb
@@ -4452,10 +5482,12 @@ inward	adjective adverb noun
 ionosphere	noun
 ipo	noun verb
 irascible	adjective
+irate	adjective
 iron	adjective noun verb
 ironing	noun verb
 ironing board	noun
 irony	adjective noun
+irredentism	noun
 irresistible	adjective
 irrigate	verb
 irrigation	noun
@@ -4472,6 +5504,8 @@ isotherms	noun
 isthmus	noun
 it	adjective determiner noun pronoun
 italian	adjective noun
+italicize	verb
+italics	noun
 itch	noun verb
 itchy	adjective
 item	adverb noun verb
@@ -4503,6 +5537,7 @@ jaundiced	adjective verb
 jaunty	adjective noun
 jaw	noun verb
 jawbone	noun verb
+jaywalk	verb
 jaywalking	noun verb
 jazz	noun verb
 jazz band	noun
@@ -4529,8 +5564,11 @@ jeweler	noun
 jewelry	noun verb
 jewelry box	noun
 jigsaw	noun verb
+jigsaw puzzle	noun
+jingle	noun verb
 job	noun verb
 job application	noun
+job fair	noun
 job interview	noun
 job interviews	noun
 job market	noun
@@ -4540,10 +5578,13 @@ job title	noun
 jobless	adjective
 jockey	noun verb
 jog	noun verb
+jogger	noun verb
 jogging	noun verb
 joinery	noun
 joist	noun verb
 joke	noun verb
+jokes	adjective noun verb
+jollity	noun
 jolly	adjective adverb noun verb
 journalism	noun
 journalist	noun
@@ -4568,6 +5609,7 @@ julienne	noun verb
 julienned	adjective verb
 july	noun
 jump	adjective adverb noun verb
+jump cut	noun verb
 jump rope	noun verb
 jumping	adjective noun verb
 jumping jack	noun
@@ -4575,6 +5617,7 @@ june	noun verb
 jungle	adjective noun
 juniper	noun
 junk	noun verb
+junk food	noun
 junk mail	noun
 jurassic	adjective noun
 jurisdiction	noun
@@ -4586,9 +5629,15 @@ jury duty	noun
 jury trial	noun
 justice	noun
 juvenile	adjective noun
+juxtaposition	noun verb
+k-drama	noun
+k-pop	noun
+kabaddi	noun
 kaftan	noun
 kakapo	noun
 kale	noun
+kaleidoscope	noun verb
+kaleidoscopic	adjective
 kangaroo	adjective noun verb
 karaoke	noun verb
 karate	noun verb
@@ -4624,6 +5673,7 @@ kidnapping	noun verb
 kidney	noun
 kidney stone	noun
 kidneys	noun
+killjoy	noun
 kiln	noun verb
 kilo	noun
 kilt	noun verb
@@ -4645,13 +5695,17 @@ kirtle	noun verb
 kiss	noun verb
 kit	noun verb
 kitchen	noun verb
+kitchen knives	noun
 kitchen sink	adjective noun verb
 kitchen table	noun
+kitchens	noun verb
 kite	noun verb
 kitten	noun verb
 kiwi	adjective noun verb
 kleptomania	noun
 kleptomaniac	noun
+klezmer	noun
+klutz	noun
 knack	noun verb
 knead	noun verb
 knee	noun verb
@@ -4660,9 +5714,11 @@ kneecap	noun verb
 kneecaps	noun
 kneel	verb
 knife	noun verb
+knight	noun verb
 knit	noun verb
 knitted	adjective verb
 knitting	noun verb
+knives	noun verb
 knoll	noun verb
 knowledge	noun verb
 knowledgeable	adjective noun
@@ -4673,15 +5729,22 @@ kohlrabi	noun
 kookaburra	noun
 korean	adjective noun
 kpi	noun
+kung fu	noun verb
+kwanzaa	noun
 lab	noun verb
 label	noun verb
 labor	noun verb
+labor day	noun
 laboratory	noun
 labyrinth	noun verb
+labyrinthine	adjective
 lace	noun verb
+lackadaisical	adjective
+lackluster	adjective noun
 laconic	adjective
 lacquer	noun verb
 lacrimal	adjective noun
+lacrosse	noun
 lactate	noun verb
 lactose	noun
 ladder	noun verb
@@ -4693,6 +5756,7 @@ lag	adjective noun verb
 lagomorph	noun
 lagoon	noun
 lagoons	noun
+laid-back	adjective
 laissez-faire	adjective noun
 lake	noun verb
 lamb	noun verb
@@ -4706,6 +5770,7 @@ lamps	noun verb
 lampshade	noun verb
 land	interjection noun verb
 landau	noun
+landfill	noun verb
 landing	noun verb
 landlady	noun
 landlocked	adjective
@@ -4718,6 +5783,7 @@ landslide	noun verb
 lane	noun
 language	interjection noun verb
 language barrier	noun
+languages	noun verb
 languid	adjective noun
 lanky	adjective
 lantern	adjective noun verb
@@ -4730,6 +5796,8 @@ larder	noun
 laryngitis	noun
 larynx	noun
 lascivious	adjective
+laser	noun verb
+laser tag	noun
 lassitude	noun
 last	adjective adverb determiner noun pronoun verb
 last call	noun
@@ -4739,9 +5807,14 @@ latch	noun verb
 late	adjective adverb noun
 latent	adjective noun
 lathe	noun verb
+latin	adjective noun
 latitude	noun
 laugh	noun verb
+laugh track	noun
+laughingstock	noun
 laughter	noun
+launch	noun verb
+launch pad	noun
 launder	noun verb
 laundering	noun verb
 laundress	noun verb
@@ -4749,10 +5822,12 @@ laundromat	noun
 laundry	noun
 laundry basket	noun
 laundry room	noun
+laureate	adjective noun verb
 lava	noun
 lavish	adjective noun verb
 law	interjection noun verb
 law school	noun
+lawless	adjective
 lawn	noun verb
 lawn mower	noun
 lawnmower	noun
@@ -4765,15 +5840,21 @@ layover	noun
 laziest	adjective
 laziness	noun
 lazy	adjective noun verb
+lead	adjective noun verb
 leaden	adjective verb
 leader	noun
+leaderboard	noun
+leadership	noun
 leaf	noun verb
 leafless	adjective
 leaflet	noun verb
 leafy	adjective
+league	adjective noun verb
 leak	adjective noun verb
 leakage	noun
+leaky	adjective
 lean	adjective noun verb
+leapfrog	noun verb
 learn	noun verb
 learning	noun verb
 learning curve	noun
@@ -4786,6 +5867,8 @@ leave	noun verb
 lectern	noun
 lecture	noun verb
 lecture hall	noun
+lecturer	noun
+led	adjective noun verb
 ledger	noun verb
 ledgers	noun
 leek	noun
@@ -4797,10 +5880,14 @@ leg press	noun
 legacy	adjective noun
 legal	adjective noun
 legal advice	noun
+legalese	noun
 legality	noun
+legend	noun verb
+legendary	adjective noun
 leggings	noun
 legible	adjective
 legislation	noun
+legislative	adjective noun
 leisure	noun
 leisurely	adjective adverb
 lemon	adjective noun verb
@@ -4809,9 +5896,14 @@ lemongrass	noun
 lemur	noun
 lend	noun verb
 length	noun verb
+lengthen	verb
 lengthwise	adjective adverb
 lenient	adjective noun
+lens	noun verb
+lens cap	noun
+lens flare	noun
 lenses	noun verb
+lent	noun verb
 lenticular	adjective noun
 lentil	noun
 lentils	noun
@@ -4822,17 +5914,21 @@ lesion	noun verb
 lesions	noun verb
 lesson	noun verb
 lessons	noun verb
+letdown	noun
 lethargic	adjective
 lethargy	noun
 letter	noun verb
 letter of recommendation	noun
 letterhead	noun
+letters	noun verb
 lettuce	noun
 level	adjective noun verb
 levitate	verb
 levitation	noun
+levity	noun
 levy	noun verb
 lexicographer	noun
+lexicography	noun
 liabilities	noun
 liability	noun
 liaison	noun verb
@@ -4842,12 +5938,16 @@ libel	noun verb
 liberate	adjective noun verb
 libertine	adjective noun
 librarian	noun
+librarians	noun
 library	noun
 library card	noun
+librettist	noun
+libretto	noun
 license	noun verb
 license plate	noun
 license plates	noun
 lichen	noun verb
+lick	noun verb
 lid	noun verb
 lie	noun verb
 lie down	verb
@@ -4857,6 +5957,7 @@ life insurance	noun
 life jacket	noun
 lifeboat	noun verb
 lifeguard	noun
+lifeguards	noun
 lifeless	adjective
 lifelong	adjective
 lifestyle	noun
@@ -4865,20 +5966,25 @@ lift	noun verb
 ligament	noun
 light	adjective adverb noun verb
 light bulb	noun
+light bulbs	noun
 light switch	noun
 lighter	adjective noun verb
 lighthearted	adjective
 lighthouse	noun
 lighting	noun verb
+lighting technician	noun
 lightning	adjective noun verb
 lightning rod	noun
 lights	noun verb
 lilac	adjective noun
+lilting	adjective noun verb
 lily	adjective noun
 lime	adjective noun verb
 limerick	noun
+limericks	noun
 limestone	noun
 limit	adjective noun verb
+limitations	noun
 limited	adjective noun verb
 limited edition	noun
 limousine	noun
@@ -4887,6 +5993,7 @@ limpid	adjective
 line	interjection noun verb
 line up	noun verb
 lineage	noun
+linear	adjective noun
 linen	adjective noun
 linesman	noun
 linger	verb
@@ -4900,28 +6007,38 @@ lintel	noun
 lion	adjective noun
 lion tamer	noun
 lip	noun verb
+lip reading	noun verb
 liposuction	noun verb
 lips	noun verb
 lipstick	noun verb
 liqueur	noun verb
 liquid	adjective noun
 liquidate	adjective verb
+liquidation	noun
 liquidity	noun
 lissome	adjective
 list	noun verb
 listen	noun verb
+listener	noun
+listings	noun
 listless	adjective
 liter	noun
 literacy	noun
 literary	adjective
+literary criticism	noun
+literate	adjective noun
 literature	noun
 lithograph	noun verb
 lithosphere	noun
 litigate	verb
 litigation	noun
+litotes	noun
 litter	adjective noun verb
 littering	noun verb
+little-known	adjective
+liturgical	adjective
 live	adjective adverb verb
+live-action	noun
 lively	adjective adverb noun
 liver	adjective noun
 livestock	noun
@@ -4930,14 +6047,17 @@ living room	noun
 lizard	noun
 loading	noun verb
 loading dock	noun
+loading screen	noun
 loaf	noun verb
 loam	adjective noun verb
 loan	noun verb
+loan officer	noun
 loathsome	adjective
 lobby	noun verb
 lobe	noun
 lobster	adjective noun verb
 local	adjective adverb noun
+location	noun
 lock	noun verb
 locker	noun
 locker room	adjective noun
@@ -4951,7 +6071,9 @@ log	noun verb
 log in	verb
 logbook	noun
 logging	noun verb
+logical	adjective
 login	noun verb
+logistical	adjective
 logistics	noun
 logo	noun
 loincloth	noun
@@ -4963,6 +6085,7 @@ lonely	adjective
 long	adjective adverb noun verb
 long jump	noun verb
 long line	noun
+long take	noun
 long-haired	adjective
 long-winded	adjective
 longevity	noun
@@ -4976,9 +6099,11 @@ loose	adjective interjection noun verb
 loose change	noun
 loosen	verb
 looted	verb
+looting	noun verb
 loquacious	adjective
 lose	noun verb
 loss	noun verb
+loss aversion	noun
 lost	adjective verb
 lot	adverb noun pronoun verb
 lottery	noun
@@ -4989,7 +6114,13 @@ loudly	adverb
 loudspeaker	noun
 love	noun verb
 love letter	noun
+love scene	noun
+love song	noun
+love songs	noun
+love story	noun
 lovely	adjective adverb noun
+lover	noun
+lovestruck	adjective
 low	adjective adverb noun verb
 low season	noun
 low-budget	adjective
@@ -5000,21 +6131,26 @@ low-priced	adjective
 lowland	noun
 loyal	adjective
 loyalty	noun
+lubricant	noun
 lubricate	verb
 luck	noun verb
 lucky	adjective noun
 lucrative	adjective
+ludicrous	adjective
 luggage	noun
 luggage rack	noun
 lugubrious	adjective
 lukewarm	adjective
 lull	noun verb
+lullabies	noun verb
 lullaby	noun verb
 lumbago	noun verb
 lumber	noun verb
 lumberjack	noun verb
 luminary	noun
+luminous	adjective
 lunar	adjective noun
+lunar new year	noun
 lunch	noun verb
 lunch box	noun
 lunch break	noun
@@ -5025,11 +6161,17 @@ lung	noun
 lungs	noun
 lunisolar	adjective
 lurch	noun verb
+lurker	noun
 lush	adjective noun verb
+lute	noun verb
 luxurious	adjective
 luxury	adjective noun
 lynx	noun
+lyre	noun verb
+lyric	adjective noun
 lyrical	adjective
+lyricist	noun
+lyrics	noun
 mace	noun verb
 macerate	noun verb
 macerated	verb
@@ -5039,9 +6181,11 @@ machines	noun verb
 macrame	noun verb
 macronutrient	noun
 maelstrom	noun
+maestro	noun
 magazine	noun
 magazines	noun
 magic	adjective noun verb
+magic realism	noun
 magical	adjective
 magical realism	noun
 magician	noun
@@ -5058,16 +6202,23 @@ magnetism	noun
 magnetosphere	noun
 magnifying	verb
 magnifying glass	noun
+magniloquent	adjective
 magpie	noun verb
+mahjong	interjection noun
 maiden	adjective noun
 maiden name	noun
+maiden voyage	noun
 mail	noun verb
 mail carrier	noun
+mail carriers	noun
 mailbox	noun
+mailing	noun verb
 mailman	noun
 main	adjective adverb noun verb
+main character	noun
 main course	noun
 mains	noun verb
+mainstream	adjective noun verb
 majestic	adjective
 majority	noun
 majority rule	noun
@@ -5076,7 +6227,13 @@ make-believe	adjective noun
 maker	noun
 makeshift	adjective noun
 makeup	noun verb
+makeup artist	noun
+malady	noun
+malaise	noun
+malapropism	noun
 malaria	noun
+malediction	noun
+malice	noun verb
 malicious	adjective
 malignant	adjective noun
 mall	noun verb
@@ -5090,6 +6247,9 @@ man-made	adjective
 management	noun
 manager	noun
 manatee	noun
+mandate	noun verb
+mandatory	adjective noun
+mandolin	noun verb
 mandoline	noun verb
 mango	noun verb
 mangrove	noun
@@ -5119,19 +6279,26 @@ maple	adjective noun
 maple leaf	noun
 maple syrup	noun
 maps	noun verb
+maracas	noun
 marathon	noun verb
 marauder	noun
 marble	adjective noun verb
+marbles	noun verb
 march	noun verb
 marching	adjective noun verb
 marching band	noun
+mardi gras	noun
 margarine	noun verb
 margin	noun verb
+margin call	noun
+marginal	adjective noun
 margrave	noun
 marina	noun
 marinade	noun verb
 marinate	adjective verb
 marine	adjective noun verb
+marionette	noun verb
+marionettes	noun
 maritime	adjective
 maritime law	noun
 marjoram	noun
@@ -5140,6 +6307,7 @@ markdown	noun
 marker	noun verb
 markers	noun verb
 market	noun verb
+market capitalization	noun
 market research	noun
 marketing	noun verb
 marketplace	noun
@@ -5147,6 +6315,7 @@ markup	noun
 marmoset	noun
 maroon	adjective noun verb
 marooned	verb
+marquetry	noun
 marriage	noun
 marriage certificate	noun
 married	adjective noun verb
@@ -5157,6 +6326,8 @@ marshes	noun
 marshmallow	noun verb
 marshy	adjective
 marsupial	adjective noun
+martial	adjective noun
+martial arts	noun
 marvel	noun verb
 masala	noun
 mascara	noun verb
@@ -5170,32 +6341,42 @@ masquerade	noun verb
 mass	adjective noun verb
 mass production	noun
 mass-produced	adjective verb
+massacre	noun verb
 massage	noun verb
 massage table	noun
 masseur	noun
 massive	adjective noun
 mast	noun verb
+master	adjective noun verb
+mastermind	noun verb
 masterpiece	noun
+masthead	noun verb
 masticate	verb
 mat	adjective noun verb
 match	noun verb
 matches	noun verb
 material	adjective noun verb
+materialism	noun
 maternal	adjective noun
 maternity	noun
 maternity leave	noun
 math	noun verb
+mathematical	adjective
 mathematics	noun
+matinee	noun verb
 matriarch	noun
 matriarchy	noun
 matriculation	noun
 matrilineal	adjective
 matrimony	noun
+matter-of-fact	adjective
 mattress	noun verb
 mausoleum	noun
 may	noun verb
+may day	noun
 mayonnaise	noun verb
 mayor	noun
+mazurka	noun
 meadow	noun verb
 meadows	noun verb
 meager	adjective verb
@@ -5203,6 +6384,8 @@ meal	noun verb
 meal prep	noun
 meals	noun
 meander	noun verb
+meandering	adjective noun verb
+meaningless	adjective
 measles	noun verb
 measurable	adjective noun
 measure	noun verb
@@ -5211,30 +6394,41 @@ measuring cup	noun
 meat	noun
 meatball	noun
 meatless	adjective
+meatloaf	noun
 meaty	adjective
 mechanic	adjective noun
 mechanical	adjective noun
 medal	noun verb
 medals	noun verb
 medical	adjective noun
+medical condition	noun
 medical report	noun
 medical school	noun
 medicinal	adjective noun
 medicine	noun verb
 medieval	adjective noun
+mediocre	adjective noun
+mediocrity	noun
 meditate	adjective verb
 meditation	noun
 meditative	adjective
 mediterranean	adjective noun
 meek	adjective verb
+meet	adjective noun verb
 meeting	noun verb
 meeting room	noun
 meetings	noun
 megalopolis	noun
+megaphone	noun verb
 melancholic	adjective noun
+melancholy	adjective noun
 melanin	noun
+mellifluous	adjective
 mellow	adjective noun verb
+melodic	adjective
 melodious	adjective
+melodrama	noun
+melodramatic	adjective
 melody	noun
 melon	adjective noun
 melt	noun verb
@@ -5242,28 +6436,42 @@ melted	adjective verb
 melting	adjective noun verb
 melting point	noun
 member	noun verb
+member of parliament	noun
 membership	noun verb
 membrane	noun
 membranes	noun
+memento	noun
 memoir	noun
 memoirs	noun
+memorabilia	noun
+memorandum	noun
+memorial	adjective noun
+memorial day	noun
 memorize	verb
 memory	noun
 memory card	noun
+menace	noun verb
 menaced	adjective verb
 menacing	adjective noun verb
 meniscus	noun
 menu	noun verb
+menus	noun
 mercantile	adjective
+mercantilism	noun
 mercenaries	noun
 mercenary	adjective noun
+merchandise	noun verb
+merchandising	noun verb
+merchant	noun verb
 mercury	noun verb
 merger	noun
 meridian	adjective noun verb
 meringue	noun verb
 meritocracy	noun
+merry-go-round	noun
 mesa	noun
 mesh	noun verb
+mesmerizing	adjective verb
 mesocyclone	noun
 mesopause	noun
 mesosphere	noun
@@ -5271,7 +6479,9 @@ mess	noun verb
 message	noun verb
 messy	adjective
 metabolism	noun
+metafiction	noun
 metal	adjective noun verb
+metal detector	noun
 metal detectors	noun
 metallic	adjective noun
 metallurgist	noun
@@ -5288,14 +6498,22 @@ meteorology	noun
 meter	noun verb
 meters	noun verb
 methane	noun
+method	noun verb
+method acting	noun
+methodical	adjective
 meticulous	adjective
 metronome	noun
+metronomes	noun
+metropolitan	adjective noun
 mezzanine	adjective noun verb
 mezzanines	noun verb
+mezzo-soprano	noun
+michaelmas	noun
 microbe	noun
 microbiology	noun
 microclimate	noun
 microphone	noun verb
+microphones	noun verb
 microscope	noun verb
 microscopic	adjective
 microwave	noun verb
@@ -5310,7 +6528,9 @@ middle school	noun
 middle-aged	adjective
 midmorning	noun
 midnight	adjective noun
+midsummer	adjective noun
 midwife	noun verb
+midwifery	noun
 migraine	noun
 migraines	noun
 migrate	verb
@@ -5321,7 +6541,9 @@ mile	noun
 mileage	noun
 milestone	noun verb
 milestones	noun
+militarization	noun
 military	adjective noun
+military service	noun
 milk	noun verb
 milkmaid	noun
 milkshake	noun verb
@@ -5336,6 +6558,7 @@ minaret	noun
 mince	noun verb
 minced	adjective verb
 mincing	adjective noun verb
+mindless	adjective
 mine	determiner noun pronoun verb
 mine shaft	noun
 miner	noun
@@ -5343,16 +6566,19 @@ mineral	adjective noun
 minerals	noun
 mineshaft	noun
 mingle	noun verb
+miniature	adjective noun verb
 minibar	noun
 minimalism	noun
 minimalist	adjective noun
 mining	noun verb
+miniseries	noun
 minivan	noun verb
 minoan	adjective noun
 minor	adjective noun verb
 mint	adjective noun verb
 mints	noun verb
 minty	adjective
+minuet	noun verb
 minute	adjective noun verb
 miracle	noun verb
 miraculous	adjective
@@ -5369,7 +6595,9 @@ miser	noun
 miserable	adjective noun
 misgivings	noun
 misinformation	noun
+misleading	adjective noun verb
 misplace	verb
+misprint	noun verb
 missed	verb
 missing	adjective noun verb
 missionary	adjective noun
@@ -5377,23 +6605,31 @@ mist	noun verb
 mistake	noun verb
 mistletoe	noun
 mistral	noun
+mistrust	noun verb
 misty	adjective
+misuse	noun verb
+mitosis	noun
 mitt	noun
 mitten	noun verb
 mittens	noun verb
 mix	noun verb
 mixer	noun
+mixing	adjective noun verb
 mizzenmast	noun
 mnemonic	adjective noun
 moat	noun verb
 moats	noun verb
+modal	adjective noun
 mode	noun
 model	adjective noun verb
+modem	noun verb
 moderate	adjective noun verb
+moderation	noun
 modern	adjective noun
 modern dance	noun
 modest	adjective
 modesty	noun
+modifier	noun
 mohair	noun
 moisten	verb
 moisture	noun
@@ -5411,27 +6647,40 @@ monarch	noun
 monarchy	noun
 monastery	noun
 monastic	adjective noun
+monasticism	noun
 monday	adverb noun
+monetarism	noun
 monetary	adjective
 monetized	verb
 money	adjective noun
 money laundering	noun
+moneylender	noun
+moneymaker	noun
 mongolian	adjective noun
 monitor	noun verb
 monk	noun verb
 monkey	noun verb
 monochrome	adjective noun
+monocle	noun
 monoculture	noun verb
 monogamous	adjective
+monogamy	noun
 monogram	noun verb
+monograph	noun verb
 monolith	noun verb
 monologue	noun verb
+monologues	noun verb
 monopoly	noun
+monosyllabic	adjective noun
+monotheism	noun
+monotheist	noun
 monotonous	adjective
 monotony	noun
 monotreme	adjective noun
 monsoon	noun
 monsoonal	adjective
+monster	adjective noun verb
+monster movie	noun
 monstrous	adjective
 montage	noun verb
 month	noun
@@ -5442,6 +6691,7 @@ mood	interjection noun
 moon	noun verb
 moonbeam	noun
 moonbeams	noun
+moonless	adjective
 moonlight	noun verb
 moonlighting	noun verb
 moor	noun verb
@@ -5451,12 +6701,19 @@ mop	noun verb
 moraine	noun
 moraines	noun
 moral	adjective noun verb
+moral duty	noun
 moral hazard	noun
+moral relativism	noun
 morale	noun
 moratorium	noun
+mordant	adjective noun verb
+morgue	noun
 morning	interjection noun
 morose	adjective
+morse	noun
+morse code	noun
 morsel	noun verb
+mortal	adjective adverb noun
 mortality	noun
 mortar	noun verb
 mortarboard	noun
@@ -5468,18 +6725,23 @@ mosquito	noun verb
 moss	noun verb
 moth	noun verb
 mother	noun verb
+mother's day	noun
 motif	noun
 motion	noun verb
+motion capture	noun verb
 motionless	adjective
 motivate	verb
 motivated	adjective verb
+motley	adjective noun verb
 motor	adjective noun verb
 motor scooter	noun
+motorboat	noun verb
 motorcycle	noun verb
 mottled	adjective verb
 motto	noun verb
 mountain	noun
 mountain bike	noun
+mountain climber	noun
 mountain climbing	noun
 mountain range	noun
 mourn	noun verb
@@ -5492,11 +6754,14 @@ mouthfeel	noun
 mouthwash	noun verb
 move	noun verb
 move out	verb
+movement	noun
+moves	noun verb
 movie	noun
 movie theater	noun
 movies	noun
 mow	noun verb
 mower	noun
+mp3	noun
 mri	noun verb
 muckraker	noun
 mucus	noun
@@ -5504,11 +6769,15 @@ mud	noun verb
 muddy	adjective noun verb
 muesli	noun
 muffin	noun verb
+muffled	adjective verb
 muffler	noun
 mug	adjective noun verb
 muggy	adjective
+mugshot	noun
 mulch	noun verb
+multicolored	adjective
 multicultural	adjective
+multiplex	adjective noun verb
 multiply	adjective adverb noun verb
 mumble	noun verb
 mundane	adjective noun
@@ -5527,9 +6796,13 @@ mushrooms	noun verb
 mushy	adjective
 music	adjective noun verb
 music room	noun
+music stand	noun
+music stands	noun
+music video	noun
 musical	adjective noun
 musician	noun
 musicology	noun
+muslim	adjective noun
 muslin	noun
 mussel	noun
 mussels	noun
@@ -5537,12 +6810,16 @@ mustache	noun
 mustard	adjective noun
 mustard seed	noun
 mute	adjective noun verb
+muted	adjective verb
 mutineer	noun verb
+mutiny	noun verb
 mutual	adjective noun
 mutual consent	noun verb
 mvp	noun
 myopia	noun
 mystery	noun
+mysticism	noun
+myth	noun
 mythological	adjective
 mythology	noun
 nail	noun verb
@@ -5553,6 +6830,7 @@ naked	adjective verb
 name	noun verb
 name tag	noun
 name tags	noun
+nameless	adjective noun
 nanny	noun verb
 nap	noun verb
 nape	noun verb
@@ -5560,8 +6838,13 @@ napkin	noun
 napkins	noun
 narcolepsy	noun
 narcotic	adjective noun
+narrate	verb
 narration	noun
+narrative	adjective noun
+narrative arc	noun
+narrator	noun
 narrow	adjective noun verb
+narrow-minded	adjective
 narwhal	noun
 nasa	noun
 nasal	adjective noun
@@ -5571,6 +6854,7 @@ nasolabial	adjective
 nasty	adjective noun verb
 national	adjective noun
 national holiday	noun
+nationalism	noun
 nationality	noun
 nationwide	adjective adverb
 native	adjective noun
@@ -5580,7 +6864,9 @@ natural	adjective adverb noun
 natural gas	noun
 natural resource	noun
 natural selection	noun
+naturalism	noun
 nature	noun verb
+nature lover	noun
 nature reserve	noun
 naughty	adjective
 nausea	noun
@@ -5607,7 +6893,9 @@ nectarine	adjective noun
 needle	noun verb
 needlework	noun
 neglect	noun verb
+neglected	adjective verb
 negligence	noun
+negligent	adjective
 negligible	adjective
 negotiate	verb
 negotiation	noun
@@ -5615,10 +6903,13 @@ neighbor	noun verb
 neighborhood	noun
 nemesis	noun
 neoclassical	adjective noun
+neolithic	adjective noun
+neologism	noun
 neon	adjective noun
 neophyte	noun
 nephew	noun
 nepotism	noun
+nerf	noun verb
 nerve	noun verb
 nervous	adjective
 nest	noun verb
@@ -5627,23 +6918,31 @@ net weight	noun
 netherworld	noun
 network	noun verb
 network effect	noun
+neume	noun
 neural	adjective
 neurologist	noun
+neutral	adjective noun
 neutron	noun
 neutron star	noun
 never	adverb interjection verb
+new	adjective adverb noun verb
+new year's day	noun
+new year's eve	noun
 newborn	adjective noun
 newcomer	noun
 newcomers	noun
 newlywed	adjective noun
 news	noun verb
 news anchor	noun
+news report	noun
 newsletter	noun
 newspaper	noun verb
 newsstand	noun
 newt	noun verb
+newtonian	adjective noun
 next	adjective adverb determiner noun preposition pronoun
 next week	adverb
+next-door	adjective adverb
 nice	adjective adverb interjection noun verb
 nicest	adjective adverb
 nickname	noun verb
@@ -5653,6 +6952,7 @@ night	interjection noun verb
 night mode	noun
 night school	noun
 night shift	noun
+night vision	noun
 night watchman	noun
 nightclub	noun verb
 nightdress	noun
@@ -5662,26 +6962,40 @@ nightlife	noun
 nightly	adjective adverb noun
 nightmare	noun verb
 nightmarish	adjective
+nightstand	noun
+nihilism	noun
 nimble	adjective verb
 nimbostratus	noun
 nimby	adjective noun phrase
+ninja	adjective noun verb
 ninth	adjective noun verb
 nippy	adjective noun
 nitrogen	noun
 no-frills	adjective
 nobility	noun
 nocturnal	adjective noun
+nocturne	noun
 nod	noun verb
+noir	adjective noun
 noise	noun verb
+noise reduction	noun
 noisy	adjective
+nom	interjection noun verb
+nom de plume	noun
 nomad	adjective noun
 nomadic	adjective
 nominate	adjective noun verb
 nomination	noun
+nonchalance	noun
 nonchalant	adjective
+noncompetitive	adjective
 nondescript	adjective noun
 nonexistent	adjective noun
+nonfiction	noun
 nonprofit	adjective noun
+nonstop	adjective adverb noun
+nonverbal	adjective noun
+nonviolent	adjective
 noodle	noun verb
 noodles	noun verb
 noon	noun verb
@@ -5695,11 +7009,14 @@ northern	adjective noun
 norwegian	adjective noun
 nose	noun verb
 nosebleed	noun
+noses	noun verb
 nostalgia	noun
+nostalgic	adjective noun
 nostril	noun
 nostrils	noun
 nosy	adjective noun verb
 notary	noun
+notation	noun
 note	noun verb
 notebook	noun
 notebooks	noun
@@ -5708,25 +7025,33 @@ notice	noun verb
 notice period	noun
 notoriety	noun
 nourish	noun verb
+nourishment	noun
+nouveau	adjective noun
 nova	noun
 novel	adjective noun
 novelist	noun
+novella	noun
+novellas	noun
 november	noun
 novice	adjective noun
 nozzle	noun
 npc	noun verb
+nuanced	adjective verb
 nuclear	adjective noun
 nuclear family	noun
 nuisance	noun
+nullification	noun
 nullify	verb
 numbat	noun
 number	adjective noun verb
 numbers	noun verb
+numerator	noun
 numismatist	noun
 nuptials	noun
 nurse	noun verb
 nursery	noun
 nursery rhyme	noun
+nursery rhymes	noun
 nursing	adjective noun verb
 nursing home	noun
 nurture	noun verb
@@ -5753,8 +7078,13 @@ obese	adjective noun
 obesity	noun
 obey	verb
 obfuscation	noun
+obituaries	noun
 obituary	adjective noun
 object	noun verb
+oboe	noun
+obon	noun
+obscure	adjective verb
+obscurity	noun
 observant	adjective
 observatory	noun
 observe	noun verb
@@ -5763,6 +7093,8 @@ obsolete	adjective noun verb
 obstacle	noun
 obstreperous	adjective
 obstruct	verb
+obstruction	noun
+obstruction of justice	noun
 obtain	verb
 occlusion	noun
 occupational	adjective
@@ -5771,10 +7103,12 @@ ocean floor	noun
 oceanic	adjective
 oceanography	noun
 ocelot	noun
+octave	adjective noun verb
 october	noun verb
 octogenarian	adjective noun
 octopus	noun verb
 oculus	noun
+ode	noun
 odometer	noun
 odor	noun
 odyssey	noun
@@ -5784,15 +7118,18 @@ offended	adjective verb
 offer	noun verb
 office	noun verb
 office building	noun
+office chairs	noun
 office party	noun
 officer	noun verb
 offshore	adjective adverb noun verb
+offstage	adjective adverb verb
 often	adjective adverb
 oil	noun verb
 oil painting	noun
 oily	adjective noun
 ointment	noun
 okapi	noun
+oktoberfest	noun
 old	adjective noun
 old age	noun
 old lady	noun
@@ -5807,6 +7144,11 @@ ombudsman	noun
 omelet	noun
 omelette	noun verb
 on	adjective adverb noun preposition verb
+on duty	adjective adverb
+on fire	adjective adverb
+on loan	adjective adverb
+on sale	adjective adverb
+on strike	adjective
 once	adverb conjunction noun
 one-time	adjective noun verb
 one-way	adjective noun verb
@@ -5817,16 +7159,22 @@ online banking	noun
 online dating	noun verb
 only	adjective adverb conjunction noun
 only daughter	noun
+onomatopoeia	noun
 opalescent	adjective
 open	adjective noun verb
 opener	adjective noun
+opening	adjective noun verb
+opening credits	noun
+opening hours	noun
 opera	noun
 opera house	noun
 opera singer	noun
+operatic	adjective
 operating	adjective noun verb
 operating room	noun
 operation	noun
 operational	adjective
+operator	noun
 opinion	noun verb
 opossum	noun
 opponent	adjective noun
@@ -5835,9 +7183,12 @@ oppressive	adjective
 optic	adjective noun
 optical	adjective noun
 optician	noun
+optics	noun
 optimism	noun
+optimist	noun
 option	noun verb
 optional	adjective noun
+optometrist	noun
 optometry	noun
 opulence	noun
 opulent	adjective
@@ -5850,19 +7201,32 @@ orca	noun
 orchard	noun
 orchards	noun
 orchestra	noun
+orchestra pit	noun
+orchestral	adjective noun
+orchestras	noun
+orchestrate	verb
+orchestration	noun
 orchid	adjective noun
 ordeal	noun
 order	noun verb
 orders	noun verb
+ordinance	noun
 ordinary	adjective noun
 ore	noun preposition
 oregano	noun
+organ	noun verb
+organic	adjective noun
+organic farming	noun
 organize	verb
 organized	adjective verb
+organum	noun
 organza	noun
 origami	noun verb
 origin	noun
+original	adjective noun
+ornament	noun verb
 ornamental	adjective noun
+ornate	adjective verb
 ornithology	noun
 orogeny	noun
 orphan	adjective noun verb
@@ -5874,16 +7238,21 @@ oscillate	verb
 oscillation	noun
 osmosis	noun
 ossify	verb
+ostentatious	adjective
 osteopath	noun
+ostinato	noun
 ostracized	adjective verb
 ostrich	noun
 otter	noun
 ottoman	noun
 out	adjective adverb interjection noun preposition verb
+out of date	adjective adverb
 outage	noun
 outages	noun
+outback	adjective adverb noun verb
 outcrop	noun verb
 outdated	adjective verb
+outdoor	adjective verb
 outer	adjective noun
 outer space	noun
 outlets	noun
@@ -5891,14 +7260,19 @@ outlive	verb
 outlook	noun verb
 outraged	adjective verb
 outrageous	adjective
+outrun	noun verb
 outside	adjective adverb noun preposition verb
+outsider	noun
 outsiders	noun
+outsource	verb
 outsourcing	noun verb
 outspoken	adjective verb
+outwit	verb
 ovary	noun
 ovation	noun verb
 oven	noun verb
 oven mitt	noun
+ovens	noun verb
 over-the-counter	adjective
 overalls	noun
 overcast	adjective noun verb
@@ -5914,6 +7288,7 @@ overfishing	noun verb
 overflow	noun verb
 overgrazing	noun verb
 overhear	verb
+overheat	noun verb
 overheated	adjective verb
 overjoyed	adjective verb
 overlap	noun verb
@@ -5922,16 +7297,20 @@ overpass	noun verb
 overpopulation	noun
 overpriced	adjective verb
 oversalted	verb
+overseas	adjective adverb
 oversleep	verb
 overspend	noun verb
 overstaffing	verb
 overtake	noun verb
 overtime	adjective adverb noun verb
+overtone	noun verb
 overture	adjective noun verb
 overweight	adjective noun verb
+overwrought	adjective verb
 owl	noun verb
 own	adjective noun pronoun verb
 owner	noun
+ownership	noun
 oxidation	noun
 oxidative	adjective
 oxidative stress	noun
@@ -5941,6 +7320,7 @@ oxymoron	noun
 oyster	adjective noun verb
 ozone	noun verb
 ozone layer	noun
+pace	adjective noun preposition verb
 pacemaker	noun
 pachyderm	noun
 pacifism	noun
@@ -5954,16 +7334,20 @@ pad	interjection noun verb
 padded	adjective verb
 paddle	noun verb
 padlock	noun verb
+pagan	adjective noun
 page	noun verb
 pageant	noun verb
+pageantry	noun
 pagoda	noun
 paid	adjective verb
 pain	noun verb
 painkiller	noun
 painkillers	noun
 paint	noun verb
+paintball	noun verb
 paintbrush	noun
 paintbrushes	noun
+painted	adjective verb
 painter	noun
 painting	noun verb
 paintings	noun
@@ -5979,6 +7363,7 @@ paleontologist	noun
 paleontology	noun
 paletot	noun
 palette	noun
+palindrome	noun
 palladian	adjective noun
 pallbearer	noun
 pallet	noun verb
@@ -5986,32 +7371,45 @@ palliative	adjective noun
 pallid	adjective
 pallor	noun
 palm	noun verb
+palm sunday	noun
 palms	noun verb
+pamper	noun verb
+pamphlet	noun verb
 pan	adjective noun verb
 panacea	noun
 pancake	noun verb
 pancreas	noun
 panda	noun
+panegyric	adjective noun
 panel	noun verb
 pangolin	noun
 panhandler	noun
 panic	adjective noun verb
 panicky	adjective
+panorama	noun
 pantograph	noun verb
+pantomime	noun verb
 pantry	noun
 pants	adjective noun verb
 papaya	noun
 paper	adjective noun verb
 paper airplane	noun
 paper bag	noun
+paper chains	noun
+paper cups	noun
+paper jam	noun
 paper money	noun
+paper plate	noun
 paper towels	noun
+paper-based	adjective
+paperback	adjective noun verb
 paperless	adjective
 paperweight	noun
 paperwork	noun
 paprika	adjective noun
 papyrus	noun
 parable	adjective noun verb
+parabola	noun
 parachute	noun verb
 parade	noun verb
 paradox	noun
@@ -6024,13 +7422,19 @@ paralyzed	adjective verb
 paramedic	adjective noun
 paramedics	noun
 parametricism	noun
+paranoia	noun
 parapet	noun
 parapets	noun
+paraphernalia	noun
+paraphrase	noun verb
 parasite	noun verb
 parasitic	adjective noun
+parasol	noun verb
+paratrooper	noun
 parboil	verb
 parcel	adverb noun verb
 parched	adjective verb
+parchment	noun
 parent	noun verb
 parental	adjective noun
 parental leave	noun
@@ -6044,6 +7448,7 @@ parking garage	noun
 parking lot	noun
 parking meter	noun
 parking permit	noun
+parking permits	noun
 parking space	noun
 parking spot	noun
 parking ticket	noun
@@ -6055,20 +7460,28 @@ parlor	adjective noun
 parole	noun verb
 parrot	noun verb
 parsimonious	adjective
+parsimony	noun
 parsley	noun verb
 parsnip	noun
 partial	adjective noun verb
 parties	noun verb
 partition	noun verb
 partlet	noun
+partner	noun verb
 partnership	noun
 party	adjective adverb noun verb
+party animal	noun
+party hat	noun
+party hats	noun
 party popper	noun
 pass	noun verb
+passage	adjective noun verb
 passenger	noun verb
+passengers	noun
 passerby	noun
 passion	noun verb
 passion fruit	noun
+passover	noun
 passport	noun verb
 passport control	noun
 passports	noun
@@ -6083,6 +7496,8 @@ pastry chef	noun
 patch	noun verb
 patent	adjective noun verb
 patent law	noun
+paternal	adjective noun
+paternity	noun
 path	noun verb
 pathology	noun
 patience	noun
@@ -6095,22 +7510,28 @@ patriotism	noun
 patrol	noun verb
 patronage	noun verb
 pattern	adjective noun verb
+patterns	noun verb
 paunchy	adjective
 pause	interjection noun verb
 paw	noun verb
 pawn	noun verb
+pawnbroker	noun
 pay	adjective noun verb
 pay back	verb
 pay raise	noun
 pay stub	noun
+pay-per-view	noun
 paycheck	noun
 payday	noun
 payment	noun
+payout	noun
 payroll	noun verb
+pdf	noun verb
 pea	noun
 peace	interjection noun verb
 peace and quiet	noun
 peaceful	adjective noun
+peacemaker	noun
 peach	adjective noun verb
 peaches	noun verb
 peacock	noun verb
@@ -6122,15 +7543,19 @@ pear	noun
 pearl	noun verb
 pearl necklace	noun
 peas	noun
+peasant	adjective noun
 peatland	noun
 peatlands	noun
 pebble	noun verb
 pedagogy	noun
 pedal	adjective noun verb
+pedant	adjective noun verb
 pedantic	adjective
+pedantry	noun
 peddler	noun
 pedestal	noun verb
 pedestrian	adjective noun
+pedestrianization	noun
 pediatrician	noun
 pedicure	noun verb
 pedigree	adjective noun verb
@@ -6140,24 +7565,32 @@ peeled	adjective verb
 peeler	noun
 peer	noun verb
 peer pressure	noun verb
+peer review	noun verb
+peeve	noun verb
 pelican	noun
 pellucid	adjective noun
 pelvis	noun
 pen	noun verb
+penalize	verb
 penalty	noun
+penance	noun verb
 pencil	noun verb
 pencil case	noun
 pencil sharpener	noun
 pencils	noun verb
 pendant	noun
+pendulum	noun
 penguin	noun
 penicillin	noun
 peninsula	noun
+penitentiary	adjective noun
 penniless	adjective
 penny-pincher	noun
 pension	noun verb
 pension fund	noun
 pensioner	noun
+pentameter	noun
+pentatonic	adjective noun
 penthouse	noun verb
 peplum	noun
 pepper	noun verb
@@ -6168,6 +7601,8 @@ perambulate	verb
 percentage	noun
 percolator	noun
 percolators	noun
+percussion	noun
+percussionist	noun
 peregrinate	adjective verb
 peregrination	noun
 peregrinations	noun
@@ -6175,14 +7610,17 @@ perennial	adjective noun
 perfect	adjective noun verb
 perfectionism	noun
 perfectionist	adjective noun
+perforated	adjective verb
 performance	noun
 performer	noun
 perfume	noun verb
+perfunctory	adjective
 pergola	noun
 perigee	noun
 periglacial	adjective
 perihelion	noun
 period	adjective interjection noun verb
+period drama	noun
 periodic	adjective
 periodic table	noun
 periodization	noun
@@ -6197,12 +7635,16 @@ permafrost	noun
 permeability	noun
 permission	noun verb
 permit	noun verb
+permits	noun verb
 pernicious	adjective
 perpendicular	adjective noun
+persecute	verb
+perseverance	noun
 persevere	verb
 persist	verb
 person	noun verb
 personality	noun
+personification	noun
 perspicacious	adjective
 perspiration	noun
 persuade	verb
@@ -6215,6 +7657,7 @@ pestle	noun verb
 pestles	noun verb
 pet	adjective noun verb
 pet insurance	noun
+pet peeve	noun
 pet store	noun
 petal	noun verb
 petals	noun verb
@@ -6228,15 +7671,20 @@ petting zoo	noun
 phaeton	noun
 pharaoh	noun
 pharmacist	noun
+pharmacological	adjective
 pharmacology	noun
 pharmacy	noun
 pharynx	noun
 philanthropic	adjective
 philanthropist	noun
 philanthropy	noun
+philately	noun
 philistine	adjective noun
+philosopher	noun
+philosophical	adjective
 philosophy	noun verb
 phlebotomy	noun
+phlegmatic	adjective noun
 phobia	noun
 phoenician	adjective noun
 phone	noun verb
@@ -6247,29 +7695,40 @@ phone case	noun
 phone number	noun
 phone numbers	noun
 phonetic	adjective noun
+phonetics	noun
 photo	noun verb
 photo album	noun
+photo shoot	noun
 photocopy	noun verb
 photogenic	adjective
 photograph	noun verb
 photographer	noun
+photographic	adjective
 photography	noun
+photorealistic	adjective
 photos	noun verb
 photosphere	noun
 photosynthesis	noun
 physical	adjective noun
 physical therapy	noun
 physics	noun verb
+physiological	adjective
+physiotherapist	noun
 physiotherapy	noun
+physique	noun
 pianist	noun
 piano	adjective adverb noun verb
+pianos	noun verb
+piccolo	adjective noun
 pick	noun verb
 pickle	noun verb
 pickled	adjective verb
 pickling	noun verb
 pickpocket	noun verb
 picnic	noun verb
+picnic area	noun
 picnic basket	noun
+picnic blanket	noun
 picnic table	noun
 picture	noun verb
 picture frame	noun
@@ -6277,6 +7736,8 @@ picturesque	adjective
 pie	noun verb
 piece	noun verb
 pier	noun
+piercing	adjective noun verb
+piety	noun
 pig	noun verb
 pigeon	noun verb
 piggy	adjective noun
@@ -6288,6 +7749,7 @@ pilgrim	noun verb
 pilgrimage	noun verb
 pilgrimages	noun
 pill	noun verb
+pillar	noun verb
 pillow	noun verb
 pillowcase	noun
 pillowcases	noun
@@ -6298,12 +7760,14 @@ pin	noun verb
 pinch	noun verb
 pincushion	noun verb
 pine	noun verb
+pine cones	noun
 pine tree	noun
 pineapple	interjection noun
 pink	adjective noun verb
 pinniped	adjective noun
 pins	noun verb
 pint	noun
+pious	adjective
 pipe	noun verb
 pipes	noun verb
 piquant	adjective
@@ -6311,11 +7775,17 @@ piracy	noun
 pirate	adjective noun verb
 pirouette	noun verb
 pistol	noun verb
+pit	noun verb
 pitch	adjective noun verb
+pitch-perfect	adjective
 pitcher	noun
+pithy	adjective
 pituitary	adjective noun
+pixel	noun verb
+pixelated	adjective verb
 pizza	noun
 place	noun verb
+place cards	noun
 placebo	noun
 placebo effect	noun
 placemat	noun
@@ -6323,7 +7793,9 @@ placement	noun
 placid	adjective
 plagiarism	noun
 plagiarize	verb
+plague	noun verb
 plain	adjective adverb noun verb
+plainsong	noun
 plaintiff	noun
 plaintiffs	noun
 plan	noun verb
@@ -6351,6 +7823,9 @@ play	noun verb
 player	noun
 playful	adjective
 playground	noun
+playing	noun verb
+playing card	noun
+playlist	noun verb
 playtime	noun
 playwright	noun
 plea	noun verb
@@ -6360,19 +7835,24 @@ pleasant	adjective noun
 pleasure	interjection noun verb
 pleat	noun verb
 pleated	adjective verb
+plebiscite	noun
 plebiscites	noun
 pleistocene	adjective noun
 pliers	noun
 plodding	adjective noun verb
 plot	noun verb
+plot hole	noun
 plot twist	noun
+plot twists	noun
 plow	noun verb
 plug	noun verb
 plug in	verb
 plum	adjective adverb noun verb
 plumage	noun
 plumber	noun verb
+plumbers	noun verb
 plumbing	noun
+plume	noun verb
 plummet	noun verb
 plump	adjective adverb noun verb
 plunger	noun
@@ -6382,18 +7862,26 @@ plywood	noun verb
 pneumonia	noun
 poach	noun verb
 poached	adjective verb
+poacher	noun
 poaching	noun verb
 pocket	adjective noun verb
 pocket money	noun
+pocket watch	noun verb
 pockets	noun verb
 pod	noun verb
 podcast	noun verb
 podiatrist	noun
 podium	noun verb
 poem	noun
+poems	noun
 poet	noun
+poetic	adjective
+poetic justice	noun
 poetry	noun
+poetry reading	noun
+poignant	adjective
 point	interjection noun verb
+pointless	adjective
 poison	noun verb
 poisoning	noun verb
 poisonous	adjective
@@ -6402,11 +7890,14 @@ polar	adjective noun
 polar bear	noun
 polar night	noun
 pole	noun verb
+polemic	adjective noun
 police	noun verb
 police car	noun
 police dogs	noun
 police officer	noun
+police report	noun
 police station	noun
+policeman	noun
 policy	noun verb
 polish	adjective noun verb
 polished	adjective verb
@@ -6414,7 +7905,10 @@ polite	adjective verb
 politely	adverb
 politeness	noun
 political	adjective noun
+political asylum	noun
+politician	noun
 politics	noun verb
+polka	noun verb
 pollen	noun verb
 pollinate	adjective verb
 pollination	noun
@@ -6426,9 +7920,15 @@ pollution	noun
 polo	interjection noun verb
 polyester	adjective noun
 polygamous	adjective
+polygamy	noun
 polymath	noun
 polymerization	noun
+polymorphism	noun
+polynomial	adjective noun
 polyphenol	noun
+polyphony	noun
+polysyndeton	noun
+polytheism	noun
 pomegranate	adjective noun
 poncho	noun
 pond	noun verb
@@ -6439,6 +7939,7 @@ pool	noun verb
 poor	adjective noun verb
 poorest	adjective
 pop	adjective interjection noun verb
+pop music	noun
 pop quiz	noun
 pop singer	noun
 popcorn	noun verb
@@ -6450,34 +7951,44 @@ porcelain	noun verb
 porch	noun
 porcupine	noun
 pork	noun verb
+porous	adjective
 porpoise	noun verb
 porridge	noun
 portable	adjective noun
+portfolio	noun
 porthole	noun
 portico	noun
 porticos	noun
 portly	adjective
 portrait	adjective noun verb
+portraiture	noun
 portuguese	adjective noun
 pose	noun verb
 post	adverb noun preposition verb
 post office	noun
 postage	noun
+postal	adjective noun
 postcard	noun verb
 postcards	noun verb
 poster	noun verb
 posterity	noun
+posters	noun
 posthumous	adjective
 postilion	noun
 postoperative	adjective noun
 postpone	verb
+postponed	adjective verb
 postscript	noun verb
+postural	adjective
 posture	noun verb
 pot	noun verb
 potato	interjection noun verb
+potato chips	noun
 potatoes	noun verb
 potentate	adjective noun
 pothole	noun
+potion	noun verb
+pots	noun verb
 potter	noun verb
 pottery	noun
 poultry	noun
@@ -6486,21 +7997,28 @@ poverty	noun
 powder	noun verb
 powdered	adjective verb
 power	adjective interjection noun verb
+power button	noun
 power cord	noun
 power line	noun
 power of attorney	noun
 power outage	noun
 power outages	noun
 power plant	noun
+power-up	noun
 powerlifting	noun verb
+powers	noun verb
 pr	adjective adverb noun verb
 practical	adjective noun
 practice	noun verb
+pragmatism	noun
 prairie	noun
 praise	noun verb
+prank	noun verb
 prankster	noun
+pray	adverb verb
 prayer	noun
 preach	interjection noun verb
+preachy	adjective
 precedent	adjective noun verb
 precipitation	noun
 precise	adjective verb
@@ -6524,24 +8042,28 @@ prejudice	adjective noun verb
 preliminary	adjective noun
 prelude	noun verb
 premiere	noun verb
+premieres	noun verb
 premium	adjective noun
 premonition	noun
 premonitions	noun
 prenatal	adjective noun
 prep	noun verb
 prepaid	adjective noun verb
+preposition	noun verb
 prerequisite	adjective noun
 preschool	adjective noun verb
 preschooler	noun
 prescient	adjective
 prescribe	verb
 prescription	noun
+prescriptions	noun
 presence	noun verb
 present	adjective noun verb
 preservation	noun
 preservative	adjective noun
 president	adjective noun verb
 presidential	adjective
+presidents' day	noun
 press	noun verb
 press conference	noun
 press pass	noun
@@ -6557,10 +8079,12 @@ preventive	adjective noun
 previous	adjective noun
 prey	noun verb
 price	noun verb
+price gouging	noun verb
 price list	noun
 price tag	noun
 price war	noun
 priceless	adjective
+prices	noun verb
 pricing	noun verb
 pride	noun verb
 priest	noun verb
@@ -6575,13 +8099,17 @@ primogeniture	noun
 prince	noun verb
 princess	noun
 principal	adjective noun
+principal photography	noun
 print	adjective noun verb
+printable	adjective noun
 printed	adjective verb
 printer	noun
+printing	noun verb
 prison	noun verb
 prison guard	noun
 prison sentence	noun
 prisoner	noun
+prisoner of war	noun
 prissy	adjective noun
 pristine	adjective
 privacy	noun
@@ -6592,6 +8120,7 @@ prize	adjective noun verb
 prizefighter	noun
 probation	noun
 probationary	adjective noun
+problem	adjective noun verb
 problems	noun verb
 procedural	adjective noun
 processing	noun verb
@@ -6611,6 +8140,7 @@ product placement	noun
 production	noun
 productive	adjective
 productivity	noun
+profanity	noun
 profession	noun
 professional	adjective noun
 professor	noun
@@ -6619,16 +8149,21 @@ profile picture	noun
 profit	noun verb
 profit margin	noun
 profitable	adjective
+profound	adjective noun verb
 progenitor	noun
+program	noun verb
 programmer	noun
 progress	noun verb
 prohibit	verb
 prohibitive	adjective noun
 project	noun verb
+projector	noun
+prolepsis	noun
 proliferate	verb
 proliferation	noun
 prologue	noun verb
 prolong	verb
+prom	noun verb
 promenade	noun verb
 promenades	noun
 promise	noun verb
@@ -6636,44 +8171,56 @@ promote	verb
 promotion	noun
 promulgate	verb
 pronation	noun
+pronoun	noun
 pronounce	noun verb
 pronunciation	noun
 proofread	noun verb
 proofreader	noun
 proofreading	noun verb
+propaganda	noun
 propagate	adjective verb
 propagation	noun
 propane	noun
 propeller	noun
 property	noun verb
 property tax	noun
+prophecy	noun verb
 prophylactic	adjective noun
 proposal	noun
 proprioception	noun
+props	interjection noun verb
 prosaic	adjective
 prose	noun verb
 prosecute	verb
 prosecutor	noun
 prosody	noun
 prospectus	noun
+prosper	verb
 prosperity	noun
 prosperous	adjective
+protagonist	noun
 protect	verb
 protection	noun
+protectionism	noun
 protest	noun verb
+prototype	noun verb
 proud	adjective
 provenance	noun verb
 proverb	noun verb
 province	noun
+provisions	noun verb
 provoked	verb
 prowl	noun verb
+prude	adjective noun
 prune	noun verb
 pruner	noun
 pruning	noun verb
 pruritus	noun
 pseudonym	adjective noun
+psychiatric	adjective noun
 psychiatrist	noun
 psychologist	noun
+psychology	noun
 ptsd	noun
 puberty	noun
 public	adjective noun verb
@@ -6687,12 +8234,14 @@ publicity	noun
 publish	verb
 publisher	noun
 publishing	noun verb
+puck	noun verb
 pudding	noun
 puddle	noun verb
 puddles	noun verb
 pudgy	adjective
 puffin	noun
 puffy	adjective
+pugilism	noun
 pull-up	noun verb
 pullover	noun
 pulmonary	adjective
@@ -6703,14 +8252,19 @@ puma	noun
 pumice	noun verb
 pump	noun verb
 pumpkin	noun
+punch	adjective noun verb
+punch line	noun
 punching	noun verb
 punching bag	noun
+punchline	noun
 punctual	adjective
 punctuality	noun
 punctuation	noun
 punish	verb
 punishment	noun
 punitive	adjective
+punk	adjective noun verb
+punk rock	noun
 puny	adjective noun
 pupil	noun
 puppet	noun verb
@@ -6721,8 +8275,10 @@ purchase	noun verb
 pure	adjective adverb noun verb
 puritan	adjective noun
 puritanical	adjective noun
+puritanism	noun
 purity	noun
 purple	adjective noun verb
+purpose	noun verb
 purse	noun verb
 push	noun verb
 push-up	adjective noun verb
@@ -6732,15 +8288,22 @@ put	noun verb
 put on	verb
 putty	adjective noun verb
 puzzle	noun verb
+puzzles	noun verb
+puzzling	adjective noun verb
+pve	noun
 pyrite	noun
 pyromaniac	noun
 pyrotechnics	noun
 python	noun
+qawwali	noun
+quadratic	adjective noun
 quaff	noun verb
 quaint	adjective noun
 quality	adjective noun
 quality control	noun
 qualms	noun
+quantum	adjective noun
+quantum computing	noun
 quarantine	noun verb
 quarrel	noun verb
 quarrelsome	adjective
@@ -6750,29 +8313,38 @@ quarter	adjective noun verb
 quarterly	adjective adverb noun
 quartet	noun
 quartz	noun
+quatrain	noun
 quay	adjective adverb noun verb
 quays	noun
 queen	noun verb
+querulous	adjective
 question	noun verb
 questionnaire	noun verb
+queue	noun verb
 quick	adjective adverb noun verb
 quickly	adverb
 quiet	adjective interjection noun verb
 quietest	adjective
 quietly	adverb
+quilt	noun verb
 quip	noun verb
 quirk	noun verb
 quitter	noun verb
+quixotic	adjective noun
 quiz	noun verb
+quiz show	noun
 quo	noun verb
 quokka	noun
 quorum	noun
+rabbi	noun
 rabbit	noun verb
 rabies	noun
 raccoon	noun
 race	noun verb
 race car	noun
 race condition	noun
+racing	noun verb
+racist	adjective noun
 rack	noun verb
 racket	noun verb
 radar	noun verb
@@ -6781,16 +8353,21 @@ radiator	noun
 radiators	noun
 radicalized	adjective verb
 radio	noun verb
+radio play	noun
 radio station	noun
 radioactive	adjective noun
 radiologist	noun
 radiosonde	noun
 radish	noun
+raffish	adjective
+raffle	noun verb
 raft	noun verb
 rafter	noun verb
 rafters	noun verb
+raga	noun
 rage	noun verb
 ragged	adjective verb
+ragtime	noun verb
 railing	adjective noun verb
 railroad	noun verb
 rain	noun verb
@@ -6811,11 +8388,15 @@ raise	noun verb
 raisin	noun verb
 raisins	noun verb
 rake	noun verb
+ramadan	noun
+rambling	adjective noun verb
 ramekin	noun
 ranch	noun verb
 rancid	adjective
+random	adjective noun verb
 range	noun verb
 ransom	noun verb
+rap	noun verb
 rapids	noun
 rapturous	adjective
 rare	adjective noun verb
@@ -6825,8 +8406,14 @@ rasp	noun verb
 raspberry	adjective noun verb
 rat	noun verb
 rate	noun verb
+ratification	noun
 ratify	verb
+rating	noun verb
+ratio	interjection noun verb
 ration	noun verb
+rational	adjective noun
+rationalism	noun
+raucous	adjective
 raunchy	adjective
 raven	adjective noun verb
 ravenous	adjective
@@ -6849,6 +8436,9 @@ real	adjective adverb noun
 real estate	noun
 real estate agent	noun
 realism	noun
+realistic	adjective
+reality	noun
+reality tv	noun
 rear	adjective adverb noun verb
 rearview	adjective noun
 rearview mirror	noun
@@ -6873,6 +8463,8 @@ recipe book	noun
 recipes	noun
 reciprocity	noun
 recital	noun
+recitation	noun
+recite	verb
 reckless	adjective
 recline	noun verb
 recluse	adjective noun verb
@@ -6883,19 +8475,29 @@ recommend	noun verb
 recommendation	noun
 reconcile	verb
 record	adjective noun verb
+record label	noun
+record-breaking	adjective
+recorder	noun
 recording	noun verb
 recovery	noun
 recruit	noun verb
 recruitment	noun
 rectangular	adjective
+recumbent	adjective noun
+recuperate	verb
 recycle	noun verb
 recycling	noun verb
 red	adjective interjection noun verb
+red carpet	noun
 red light	noun
+red ribbons	noun
 red tape	noun
+redact	verb
 reduction	noun
 redundancy	noun
+reed	noun verb
 reef	adjective noun verb
+reel	noun verb
 refer	noun verb
 referee	noun verb
 referendum	noun
@@ -6908,8 +8510,10 @@ reflex	adjective noun verb
 reforestation	noun
 reformation	noun
 refraction	noun
+refrain	noun verb
 refreshed	adjective verb
 refreshing	adjective noun verb
+refreshments	noun
 refrigerate	verb
 refrigeration	noun
 refrigerator	noun
@@ -6919,46 +8523,62 @@ refugees	noun verb
 refund	noun verb
 refundable	adjective noun
 refunded	verb
+refurbish	noun verb
 refurbished	adjective verb
+refurbishment	noun
+refusal	noun
 refuse	adjective noun verb
 refutation	noun
 refute	verb
 regale	noun verb
 regatta	noun
 regency	noun
+reggae	noun
+regicide	noun
 register	noun verb
 regolith	noun
 regret	noun verb
 regular	adjective adverb noun
 rehabilitation	noun
 rehearsal	noun
+rehearsals	noun
 rehearse	verb
 reign	noun verb
 reimburse	verb
 reimbursement	noun
 reincarnation	noun
 reindeer	noun verb
+reinforce	verb
 reinforced	adjective verb
 reinforcement	noun
 rejected	verb
+rejection	noun
+rejoice	verb
 rejuvenate	verb
+relapse	noun verb
 relative	adjective adverb noun
+relativism	noun
 relativity	noun
 relax	verb
 relaxation	noun
 relaxing	adjective noun verb
 relay	noun verb
+relay race	noun
 release	noun verb
 reliable	adjective noun
+relic	adjective noun verb
 relief	adjective noun
+religion	noun verb
 religious	adjective noun
 relinquish	verb
 relish	noun verb
 relocate	verb
 rem	adjective noun
+remake	noun verb
 remediation	noun
 remedy	noun verb
 reminisce	noun verb
+remission	noun verb
 remodeled	verb
 remorse	noun verb
 remorseful	adjective
@@ -6967,6 +8587,8 @@ remote control	noun
 removal	noun
 renaissance	adjective noun
 rename	noun verb
+renewable	adjective noun
+renewable energy	noun
 renovate	adjective verb
 renovated	verb
 renovation	noun
@@ -6976,7 +8598,10 @@ rental	adjective noun
 rented	verb
 repaint	noun verb
 repair	noun verb
+repeal	noun verb
 repeat	noun verb
+repertoire	noun
+repetitive	adjective
 replant	noun verb
 replenish	verb
 replica	noun
@@ -6992,19 +8617,24 @@ reptile	adjective noun
 repulsive	adjective
 reputation	noun
 request	noun verb
+requiem	noun
 rescue	noun verb
 research	noun verb
 research paper	noun
 resemblance	noun
+resentment	noun
 reservation	noun
 reserve	noun verb
 reservoir	noun verb
+residence	noun
 residential	adjective noun
 resign	verb
 resignation	noun
 resilience	noun
 resilient	adjective
 resin	noun verb
+resistance	noun
+resolution	noun
 resort	noun verb
 resource	noun verb
 respect	interjection noun verb
@@ -7016,6 +8646,7 @@ rest area	noun
 restate	verb
 restaurant	noun
 restful	adjective
+restitution	noun
 restock	noun verb
 restoration	noun
 restore	noun verb
@@ -7023,10 +8654,12 @@ restored	adjective verb
 restrain	verb
 restrained	adjective verb
 restraining	adjective noun verb
+restraining order	noun
 restraining orders	noun
 restroom	noun
 result	interjection noun verb
 resume	noun verb
+resuscitate	adjective verb
 resuscitation	noun
 retail	adjective adverb noun verb
 retail banking	noun
@@ -7040,27 +8673,47 @@ retiree	noun
 retirement	noun
 retirement home	noun
 retractable	adjective noun
+retraction	noun
+retrospective	adjective noun
 return	noun verb
 reunion	noun verb
+revelatory	adjective
 revelry	noun
+revenge	noun verb
+revenue	noun verb
+reverb	noun verb
+revere	noun verb
+reverence	noun verb
+reverie	noun verb
 reverse	adjective adverb noun verb
 reversible	adjective noun
 review	noun verb
+reviewer	noun
+reviewers	noun
 revitalization	noun
+revolting	adjective noun verb
 reward	noun verb
 rewilding	noun verb
+rewrite	noun verb
 rfq	noun
+rhapsody	noun verb
 rhetoric	adjective noun
 rhetorical	adjective noun
+rheumatism	noun
 rhinestone	adjective noun verb
 rhino	noun
 rhizome	noun
 rhizomes	noun
 rhubarb	adjective noun verb
 rhyme	noun verb
+rhymes	noun verb
+rhyming	adjective noun verb
+rhythm	noun verb
+rhythm and blues	noun
 rhythmic	adjective
 rib	noun verb
 ribbon	noun verb
+ribbons	noun verb
 rice	noun verb
 rich	adjective noun verb
 richest	adjective
@@ -7068,11 +8721,13 @@ rickets	noun verb
 rickety	adjective
 rickshaw	noun verb
 riddle	noun verb
+riddles	noun verb
 ride	noun verb
 ridge	noun verb
 ridiculous	adjective
 riding	noun verb
 rift	noun verb
+rig	noun verb
 rigging	noun verb
 rigid	adjective noun
 rill	adjective noun verb
@@ -7088,52 +8743,73 @@ ripe	adjective noun verb
 riptide	noun
 risk	noun verb
 risotto	noun
+rite	adjective adverb interjection noun
+rite of passage	noun
+ritual	adjective noun
 rival	adjective noun verb
 rivalry	noun
 rivals	noun verb
 river	noun verb
 riverbank	noun
+rivers	noun verb
 rivet	noun verb
+riveting	adjective noun verb
 road	adjective noun
 road map	noun
 road rage	noun verb
 road sign	noun
 road trip	noun verb
+roads	noun
 roadside	adjective noun
 roar	noun verb
 roast	adjective noun verb
+roast beef	noun
 roasted	adjective verb
+robber	noun
 robbery	noun
 robin	noun
 robot	noun verb
 robust	adjective
 rock	noun verb
+rock and roll	noun verb
 rock band	noun
 rock climbing	noun verb
 rocket	noun verb
+rocking	adjective noun verb
+rocking chair	noun
 rod	noun verb
 rodent	adjective noun
 roi	noun
+role	noun
+role model	noun
 roll	noun verb
 roller	noun verb
+roller coaster	noun
+rollicking	adjective noun verb
 rolling	adjective noun verb
 rolling pin	noun
 rolling pins	noun
+rom-com	noun
 romance	noun verb
+romanesque	adjective
 romantic	adjective noun
 roof	noun verb
 roof rack	noun
+roofer	noun
 roofing	noun verb
 rooftop	noun
+rookie	adjective noun verb
 room	adjective adverb noun verb
 room service	noun
 room temperature	noun
 roommate	noun
+rooms	noun verb
 rooster	noun
 root	noun verb
 root canal	noun
 rope	noun verb
 rosemary	noun
+roses	noun verb
 rosy	adjective noun verb
 rot	noun verb
 rotation	noun
@@ -7146,9 +8822,13 @@ rotund	adjective noun
 rotunda	noun
 rough	adjective adverb noun verb
 rough draft	noun
+roulette	noun verb
 round	adjective adverb noun preposition verb
+round-the-clock	adjective
 round-trip	noun verb
 roundabout	adjective noun verb
+roundelay	noun
+rousing	adjective noun verb
 route	noun verb
 router	noun verb
 routine	adjective noun
@@ -7162,9 +8842,11 @@ royal	adjective noun
 royal family	noun
 royalties	noun
 royalty	noun
+rsvp	noun phrase verb
 rubber	adjective noun verb
 ruby	adjective noun verb
 ruching	noun verb
+ruckus	noun
 rudder	noun
 ruddy	adjective adverb noun verb
 rude	adjective
@@ -7173,15 +8855,22 @@ rudimentary	adjective noun
 ruff	adjective interjection noun verb
 ruffs	noun verb
 rug	noun verb
+rugby	noun verb
 rule	noun verb
 rule of thirds	noun
+rulebook	noun
 ruler	noun verb
 ruminant	adjective noun
 ruminate	adjective verb
+rummy	adjective noun
 rumor	noun verb
+rumour	noun verb
 rumpled	adjective verb
 run	adjective noun verb
+runner	noun
 running	adjective adverb noun preposition verb
+running shoes	noun
+running time	noun
 running water	noun
 runny	adjective
 runny nose	noun
@@ -7199,16 +8888,20 @@ rusty	adjective noun
 ruthless	adjective
 sabbatical	adjective noun
 sabotage	noun verb
+sacred	adjective verb
+sacrilege	noun
 sad	adjective interjection noun verb
 saddle	noun verb
 sadistic	adjective
 sadness	noun
 safari	noun verb
 safe	adjective adverb noun verb
+safe mode	noun
 safeguard	noun verb
 safety	noun verb
 safety pin	noun
 saffron	adjective noun verb
+saga	noun
 sagacious	adjective
 sage	adjective interjection noun verb
 saharan	adjective noun
@@ -7216,6 +8909,7 @@ sail	noun verb
 sailboat	noun verb
 sailing	adjective noun verb
 sailor	noun
+saint	noun verb
 salad	noun
 salad bar	noun
 salad bowl	noun
@@ -7232,21 +8926,29 @@ sales tax	noun
 sales team	noun
 salesperson	noun
 salience	noun verb
+saline	adjective noun
 salinity	noun
 salinization	noun
 saliva	noun verb
+salivary	adjective noun
+salivate	verb
 sallow	adjective noun verb
 salmon	adjective noun verb
 salon	noun
+salsa	noun verb
 salt	adjective noun verb
 salt flat	noun
 salt shaker	noun
 salty	adjective
+salutation	noun
 salvage	noun verb
+samba	noun verb
 same	adjective adverb interjection pronoun
 samovar	noun
 sanatorium	noun
 sanctimonious	adjective
+sanctions	noun verb
+sanctity	noun
 sanctuary	noun
 sand	adjective noun verb
 sand dune	noun
@@ -7283,6 +8985,7 @@ satellite	noun verb
 satin	adjective noun verb
 satiny	adjective
 satire	noun
+satirical	adjective
 satrap	noun
 saturday	adverb noun verb
 sauce	noun verb
@@ -7295,6 +8998,7 @@ sauté	noun verb
 sautéing	verb
 savanna	noun
 savannah	noun
+savant	noun
 save	conjunction noun preposition verb
 save up	verb
 savings	noun
@@ -7303,6 +9007,7 @@ savor	noun verb
 saw	noun verb
 sawdust	noun verb
 sawmill	noun verb
+saxophone	noun verb
 scaffold	noun verb
 scaffolding	noun verb
 scald	adjective noun verb
@@ -7312,6 +9017,7 @@ scallop	noun verb
 scallops	noun
 scalp	noun verb
 scalpel	noun verb
+scandal	noun verb
 scandalous	adjective
 scandinavian	adjective noun
 scanner	noun
@@ -7326,9 +9032,13 @@ scarf	noun verb
 scarlet	adjective noun verb
 scarred	adjective verb
 scarves	noun
+scary	adjective adverb noun
+scathing	adjective verb
 scavenger	noun verb
+scenario	noun
 scene	interjection noun verb
 scenery	noun
+scenes	noun verb
 scenic	adjective noun
 scent	noun verb
 scepter	noun verb
@@ -7340,6 +9050,8 @@ scholarship	noun verb
 scholastic	adjective noun
 school	noun verb
 school bus	noun
+school buses	noun
+school day	noun
 school district	noun
 school uniform	noun
 school year	noun
@@ -7347,6 +9059,7 @@ schoolboy	adjective noun
 schoolgirl	noun verb
 schooner	noun
 science	noun verb
+science fair	noun
 science fiction	adjective noun
 science lab	noun
 science project	noun
@@ -7361,29 +9074,43 @@ scooter	noun verb
 scorching	adjective noun verb
 score	interjection noun verb
 scoreboard	interjection noun
+scorecard	noun
+scoreless	adjective
 scornful	adjective
 scorpion	noun
 scottish	adjective noun
+scouting	noun verb
 scowl	noun verb
 scramble	interjection noun verb
 scratch	adjective noun verb
+scratched	adjective verb
 scrawny	adjective
+scream	noun verb
 scree	noun verb
 screen	noun verb
 screen sharing	verb
+screen test	noun verb
 screenplay	noun verb
+screenshot	noun verb
+screenwriter	noun
+screenwriters	noun
 screwball	adjective noun
 screwball comedy	noun
 screwdriver	noun
 scribe	noun verb
 script	noun verb
+scripture	noun
+scriptwriting	noun
 scrub	adjective noun verb
 scruffy	adjective noun
+scrutinize	verb
 scrutiny	noun verb
 scuba	noun verb
 scuba diving	noun
 scullery	noun
 scullion	noun verb
+sculpt	noun verb
+sculpted	adjective verb
 sculptor	noun
 sculpture	noun verb
 sculptures	noun verb
@@ -7426,14 +9153,19 @@ seating	noun verb
 seating chart	noun
 seats	noun verb
 seaweed	noun
+seaworthy	adjective
+secession	noun
+secessionism	noun
 secluded	adjective verb
 seclusion	noun
 second	adjective adverb noun pronoun verb
+second-rate	adjective noun
 secondhand	adjective adverb noun
 secrecy	noun
 secret	adjective noun verb
 secret recipe	noun
 secretary	noun verb
+secular	adjective noun
 secularization	noun
 security	noun
 security camera	noun
@@ -7451,7 +9183,10 @@ seed	noun verb
 seedling	noun
 seedlings	noun
 seedy	adjective
+seesaw	adjective noun verb
+seesaws	noun verb
 segmentation	noun
+segregated	adjective verb
 segregation	noun
 seismic	adjective
 seismograph	noun
@@ -7462,13 +9197,18 @@ self-catering	adjective
 self-centered	adjective
 self-confidence	noun
 self-conscious	adjective
+self-defense	noun
 self-employed	adjective
 self-esteem	noun
+self-portrait	noun
 self-service	adjective noun
+self-timer	noun
 selfie	noun verb
+selfie stick	noun
 selfish	adjective
 selfishness	noun
 sell	noun verb
+seller	noun
 selling	noun verb
 selling point	noun
 selvage	noun verb
@@ -7480,28 +9220,46 @@ semicolon	noun
 semifinal	noun
 seminar	noun verb
 seminary	adjective noun
+semitone	noun
 senator	noun
 seniority	noun
+sensation	noun
 sense	noun verb
 sense of direction	noun
 sense of humor	noun
+sensible	adjective noun
+sensitivity	noun
 sentence	noun verb
+sentimental	adjective
 seo	noun
+separation	noun
+separation of powers	noun
 september	noun
 sepulchral	adjective
 sequel	noun
 sequestration	noun
 sequin	noun verb
+sequins	noun
 serenade	noun verb
+serenades	noun
 serendipity	noun
 serene	adjective noun verb
 serenity	noun
 serfdom	noun
 serialism	noun
+series	noun
 serious	adjective adverb
 sermon	noun verb
 serrated	adjective verb
+serve	noun verb
+server	noun
 service	noun verb
+session	noun verb
+set	adjective noun verb
+set design	noun
+set designer	noun
+setback	noun
+setting	adjective noun verb
 settlement	noun
 seventh	adjective noun
 severance	noun
@@ -7519,6 +9277,7 @@ sgraffito	noun verb
 shabby	adjective verb
 shade	noun verb
 shadow	adjective noun verb
+shadowy	adjective
 shaft	noun verb
 shaggy	adjective
 shaker	noun
@@ -7526,6 +9285,7 @@ shale	noun verb
 shallot	noun
 shallots	noun
 shallow	adjective noun verb
+shame	adjective interjection noun verb
 shameful	adjective
 shampoo	noun verb
 shape	noun verb
@@ -7559,6 +9319,7 @@ shelter	noun verb
 sheltered	adjective verb
 shepherd	noun verb
 shepherdess	noun
+shield	noun verb
 shift	noun verb
 shin	noun verb
 shine	noun verb
@@ -7567,20 +9328,25 @@ shiny	adjective noun
 ship	noun verb
 shipbuilding	noun
 shipwreck	noun verb
+shipwright	noun
 shipyard	noun
 shirt	noun verb
 shirts	noun
 shiver	noun verb
 shock	adjective noun verb
+shocking	adjective noun verb
 shoe	noun verb
 shoe polish	noun
 shoe size	noun
 shoe store	noun
 shoebox	noun
+shoegaze	noun verb
 shoelace	noun
 shoelaces	noun
 shoes	noun verb
+shoot	interjection noun verb
 shop	interjection noun verb
+shopaholic	noun
 shopkeeper	noun
 shoplift	noun verb
 shoplifter	noun
@@ -7588,17 +9354,22 @@ shoplifting	noun verb
 shopper	noun
 shopping	noun verb
 shopping bag	noun
+shopping basket	noun
 shopping cart	noun
 shopping list	noun
 shopping mall	noun
 shore	adjective adverb interjection noun verb
 short	adjective adverb noun preposition verb
+short film	noun
 short selling	noun verb
 short-lived	adjective
 short-sleeved	adjective
 shortage	noun
 shortcut	noun verb
 shortest	adjective
+shorthand	noun verb
+shortness	noun
+shortness of breath	noun
 shorts	noun verb
 shot	adjective interjection noun verb
 shoulder	noun verb
@@ -7609,14 +9380,19 @@ shovel	noun verb
 show	noun verb
 show business	noun
 shower	noun verb
+shower curtain	noun
+showmanship	noun
 shred	adjective noun verb
 shrewd	adjective
+shrill	adjective noun verb
 shrimp	noun verb
 shrink	noun verb
 shrinkage	noun
 shrivel	verb
 shrug	noun verb
 shudder	noun verb
+shuffle	noun verb
+shuffleboard	noun
 shuka	noun
 shutter	noun verb
 shutter speed	noun
@@ -7636,6 +9412,7 @@ sickly	adjective adverb verb
 side	adjective adverb noun verb
 side dish	noun
 sideburns	noun
+sidekick	noun
 sidereal	adjective
 sidewalk	noun
 sideways	adjective adverb noun
@@ -7656,6 +9433,8 @@ signpost	noun verb
 signs	noun verb
 silence	interjection noun verb
 silent	adjective noun
+silent mode	noun
+silent movie	noun
 silhouette	noun verb
 silicone	adjective noun verb
 silicosis	noun
@@ -7667,6 +9446,7 @@ silo	noun verb
 silt	noun verb
 silver	adjective noun verb
 silverware	noun
+simile	noun
 simmer	noun verb
 simmering	noun verb
 simoom	noun
@@ -7675,6 +9455,7 @@ sincere	adjective
 sincerity	noun
 sinewy	adjective
 sing	noun verb
+singe	noun verb
 singer	noun
 singing	adjective noun verb
 singing voice	noun
@@ -7691,11 +9472,15 @@ sisters	noun verb
 sit	noun verb
 sit-up	noun
 sit-ups	noun
+sitar	noun
+sitars	noun
+sitcom	noun
 site	noun verb
 sixth	adjective noun verb
 sixtieth	adjective noun
 size	noun verb
 sizzling	adjective noun verb
+ska	noun
 skate	adjective noun verb
 skateboard	noun verb
 skater	noun
@@ -7704,15 +9489,18 @@ skating	noun verb
 skating rink	noun
 skeletal	adjective noun
 skeleton	noun verb
+skeptic	adjective noun
 sketch	adjective noun verb
 skewer	adjective noun verb
 ski	noun verb
 ski lift	noun
 ski resort	noun
 ski slope	noun
+skier	noun
 skiing	noun verb
 skill	adjective noun verb
 skillet	noun verb
+skillful	adjective
 skills	noun verb
 skim	adjective noun verb
 skin	noun verb
@@ -7735,7 +9523,11 @@ skyward	adjective adverb
 slab	adjective noun verb
 slacker	adjective noun
 slander	noun verb
+slang	noun verb
+slapstick	noun
+slasher	noun
 slate	adjective noun verb
+slaughterhouse	noun
 sled	noun verb
 sleek	adjective adverb noun verb
 sleep	noun verb
@@ -7743,6 +9535,8 @@ sleep deprivation	noun
 sleep disorder	noun
 sleep hygiene	noun
 sleep in	verb
+sleep mode	noun
+sleepiness	noun
 sleeping	adjective noun verb
 sleeping bag	noun
 sleeping pill	noun
@@ -7755,6 +9549,8 @@ sleet	noun verb
 sleeve	noun verb
 sleeves	noun verb
 sleigh	adjective noun verb
+sleight	noun
+sleight of hand	noun
 slender	adjective verb
 slice	adjective noun verb
 sliced	adjective verb
@@ -7762,6 +9558,8 @@ slide	noun verb
 slight	adjective noun verb
 slim	adjective noun verb
 sling	noun verb
+slip	noun verb
+slip of the tongue	noun
 slipper	adjective noun verb
 slippers	noun verb
 slippery	adjective
@@ -7775,9 +9573,11 @@ sloth	noun verb
 slough	noun verb
 slovenly	adjective adverb
 slow	adjective adverb noun verb
+slow motion	noun
 slowly	adverb
 slug	noun verb
 sluggish	adjective
+slum	noun verb
 slumber	noun verb
 slush	noun verb
 small	adjective adverb noun verb
@@ -7785,6 +9585,9 @@ small talk	noun
 smallest	adjective adverb
 smallpox	noun
 smart	adjective noun verb
+smash	noun verb
+smash cut	noun
+smash hit	noun
 smashed	adjective verb
 smell	noun verb
 smelly	adjective noun
@@ -7795,10 +9598,12 @@ smog	noun verb
 smoke	noun verb
 smoke alarm	noun
 smoke detector	noun
+smoke machine	noun
 smoked	adjective verb
 smoking	adjective noun verb
 smooth	adjective adverb noun verb
 smoothie	noun
+sms	noun verb
 smug	adjective noun verb
 smuggle	verb
 smuggler	noun
@@ -7810,6 +9615,8 @@ snail	noun verb
 snake	noun verb
 snakebite	noun
 snap	adjective interjection noun verb
+snapshot	noun verb
+sneak	adjective noun verb
 sneakers	noun
 sneer	noun verb
 sneeze	noun verb
@@ -7827,6 +9634,7 @@ snow globe	noun
 snow shovel	noun
 snow-white	adjective noun
 snowball	adjective noun verb
+snowball fight	noun
 snowboarding	noun verb
 snowbound	adjective
 snowdrift	noun
@@ -7842,6 +9650,8 @@ snub	adjective noun verb
 soak	noun verb
 soaked	adjective verb
 soap	noun verb
+soap dish	noun
+soap opera	noun
 soar	noun verb
 sob	interjection noun verb
 sobriety	noun
@@ -7850,7 +9660,10 @@ soccer ball	noun
 soccer field	noun
 sociable	adjective noun
 social	adjective noun
+social butterfly	noun
+social realism	noun
 social worker	noun
+socialize	verb
 society	noun
 sociologist	noun
 sock	adjective interjection noun verb
@@ -7861,6 +9674,8 @@ sodden	adjective verb
 sofa	noun verb
 soft	adjective adverb interjection noun
 soft drink	noun
+soft drinks	noun
+softball	noun
 softly	adverb
 softness	noun
 software	noun
@@ -7874,19 +9689,27 @@ solar energy	noun
 solar panel	noun
 solar system	noun
 solar wind	noun
+sold-out	adjective
 soldering	noun verb
 soldering iron	noun
 soldier	noun verb
 solecism	noun
 solecisms	noun
 solemn	adjective
+solemnity	noun
+solicitor	noun
 solid	adjective adverb noun
 solidarity	noun
+soliloquies	noun verb
 soliloquy	noun verb
+solitaire	adjective noun
+solitary	adjective noun
 solitude	noun
 solo	adjective adverb noun verb
+soloist	noun
 solstice	noun
 solubility	noun
+soluble	adjective
 solvency	noun
 solvent	adjective noun
 somber	adjective verb
@@ -7902,6 +9725,7 @@ songbook	noun
 songs	noun
 songwriter	noun
 sonnet	noun verb
+sonnets	noun
 sonorous	adjective
 soon	adjective adverb
 soot	noun verb
@@ -7918,12 +9742,23 @@ sore eyes	noun
 sore throat	noun
 soreness	noun
 sorority	noun
+sorrow	noun verb
 sorting	noun verb
+soulful	adjective noun
 sound	adjective adverb interjection noun verb
+sound check	noun
+sound effect	noun
+sound effects	noun
+sound engineer	noun
+sound system	noun
+soundcheck	noun verb
 soundproof	adjective verb
 soundproofing	noun verb
+soundtrack	noun verb
+soundtracks	noun verb
 soup	noun verb
 soup kitchen	noun
+soup spoon	noun
 soups	noun verb
 sour	adjective noun verb
 sour cream	noun
@@ -7937,10 +9772,12 @@ sovereignty	noun
 soy	adjective noun verb
 soy sauce	noun
 space	noun verb
+space opera	noun
 spacecraft	noun
 spacious	adjective
 spade	noun verb
 spaghetti	noun verb
+spaghetti western	noun
 spam	noun verb
 spandex	noun
 spanish	adjective noun verb
@@ -7958,8 +9795,11 @@ spatula	noun verb
 spawn	noun verb
 speak	noun verb
 speaker	noun
+speakers	noun
 speaking	adjective interjection noun verb
 special	adjective noun verb
+special effects	noun
+specialist	adjective noun
 speciation	noun
 specimen	noun
 spectacular	adjective noun
@@ -7967,6 +9807,7 @@ spectator	noun
 speculate	verb
 speech	noun verb
 speech therapist	noun
+speeches	noun verb
 speechless	adjective
 speed	interjection noun verb
 speed bump	noun
@@ -7982,10 +9823,14 @@ speedometer	noun
 speedy	adjective verb
 spell	noun verb
 spell check	noun verb
+spell-check	noun verb
+spellbinding	adjective noun
 spellcheck	noun verb
 spelling	noun verb
 spelling bee	noun
+spend	noun verb
 spendthrift	adjective noun
+spf	adjective noun
 spice	noun verb
 spicy	adjective
 spider	noun verb
@@ -7997,6 +9842,7 @@ spinal	adjective noun
 spinal cord	noun
 spindle	noun verb
 spine	noun
+spine-chilling	adjective
 spinner	noun
 spinster	noun
 spiral	adjective noun verb
@@ -8014,22 +9860,28 @@ sponsorship	noun
 spontaneity	noun
 spontaneous	adjective
 spoon	noun verb
+spoonerism	noun
 spoonful	noun
 spoons	adjective noun verb
 sport	noun verb
 sports	adjective noun verb
 sports car	noun
+sports fan	noun
+sports mode	noun
 sportsmanship	noun
 sportswear	noun
 spot	adjective noun verb
 spotless	adjective
 spotlight	noun verb
+spotlights	noun verb
 spouse	noun verb
 sprain	noun verb
 sprained	adjective verb
 spray	noun verb
 spray paint	noun verb
 spread	noun verb
+spreadsheet	noun verb
+sprightly	adjective adverb
 spring	noun verb
 spring break	noun
 springlike	adjective
@@ -8039,28 +9891,42 @@ sprint	noun verb
 sprints	noun
 sprout	noun verb
 spruce	adjective noun verb
+spurs	noun verb
 spy	noun verb
+squabble	noun verb
 squalid	adjective noun
 squall	noun verb
 squall line	noun
+squalor	noun
 squander	verb
 square	adjective adverb noun verb
+square dancing	noun
 squash	interjection noun verb
 squat	adjective noun verb
 squatter	adjective noun verb
+squeaky	adjective
 squeegee	noun verb
 squeeze	noun verb
 squid	noun verb
 squint	adjective noun verb
+squirm	noun verb
 squirrel	noun verb
+st.	noun
+st. patrick's day	noun
 stable	adjective noun verb
 stables	noun
+staccato	adjective adverb noun
 stadium	noun
 staff	noun verb
 stage	noun verb
+stage door	noun verb
 stage fright	noun
+stage lights	noun
 stage presence	noun
 stagecoach	noun verb
+stagehand	noun
+stages	noun verb
+stagflation	noun
 stagger	noun verb
 stagnant	adjective
 stagnate	adjective verb
@@ -8070,6 +9936,7 @@ stainless	adjective noun
 staircase	noun verb
 staircases	noun
 stairs	noun
+stairway	noun
 stalactite	noun
 stalagmite	noun
 stale	adjective noun verb
@@ -8083,11 +9950,17 @@ stampede	noun verb
 stamps	noun verb
 stand	noun verb
 stand-up	adjective noun
+stand-up comedy	noun
 standardized	adjective verb
+standby	adjective noun verb
+standing	adjective noun verb
+standing ovation	noun
+stands	noun verb
 stanza	noun
 stapler	noun
 star	noun verb
 star anise	noun
+star-studded	adjective
 starch	adjective noun verb
 starchy	adjective
 stardom	noun
@@ -8097,18 +9970,27 @@ stargazing	noun verb
 starlight	noun
 starry	adjective
 stars	noun verb
+startling	adjective noun verb
 starvation	noun
 state	adjective noun verb
 statement	adjective noun verb
+static	adjective noun
 station	noun verb
 stationary	adjective noun
 stationery	adjective noun
+statistic	adjective noun verb
+statistical	adjective
 statistics	noun verb
 statue	noun verb
 statues	noun verb
 statuesque	adjective
+statuette	noun
 status	noun
 status quo	noun
+statute	noun
+statute of limitations	noun
+statutory	adjective
+statutory law	noun
 stay	adjective adverb noun verb
 steadfast	adjective
 steak	noun verb
@@ -8120,10 +10002,12 @@ steamy	adjective
 steel	adjective noun verb
 steel mill	noun
 steep	adjective noun verb
+steer	noun verb
 steering	noun verb
 steering wheel	noun
 stellar	adjective
 stem	noun verb
+stencil	noun verb
 stenographer	noun
 stenosis	noun
 stentorian	adjective
@@ -8134,6 +10018,8 @@ stepfather	noun
 stepladder	noun
 stepmother	noun
 steppe	noun
+stepping	noun verb
+stepping stone	noun
 steps	noun verb
 stepson	noun
 stereo	adjective noun verb
@@ -8154,36 +10040,47 @@ sticky	adjective noun verb
 stiff	adjective adverb noun verb
 stifling	adjective noun verb
 stilettos	noun
+still	adjective adverb noun verb
+still life	noun
 stillness	noun
+stilts	noun verb
 stimulant	adjective noun
 stimulus	noun
 stinginess	noun
 stingray	noun
+stingy	adjective
 stipend	noun verb
+stipulation	noun
 stir	noun verb
 stock	adjective noun verb
 stock market	noun
+stock prices	noun
 stockbroker	noun
 stocking	noun verb
 stockroom	noun
 stocky	adjective
 stoic	adjective noun
+stoichiometry	noun
 stoicism	noun
 stolen	adjective noun verb
 stomach	noun verb
 stomach ulcer	noun
 stomachache	noun
 stone	adjective adverb noun verb
+stonemason	noun verb
 stool	noun verb
 stooped	adjective verb
 stop	noun verb
+stop motion	noun
 stop sign	noun
+stopover	noun
 stops	noun verb
 stopwatch	noun verb
 storage	noun verb
 store	noun verb
 store window	noun
 storefront	noun
+stories	noun verb
 stork	noun
 storm	noun verb
 storm cloud	noun
@@ -8191,6 +10088,8 @@ storm drain	noun
 stormy	adjective
 story	interjection noun verb
 story time	noun
+storyboard	noun verb
+storyline	noun
 stout	adjective noun verb
 stove	noun verb
 stowaway	noun
@@ -8203,6 +10102,9 @@ stranger	adjective noun verb
 strangers	noun
 strangulation	noun
 strap	noun verb
+stratagem	noun
+strategy	noun
+strategy guide	noun
 stratigraphy	noun
 stratosphere	noun
 stratum	noun
@@ -8212,6 +10114,8 @@ strawberry	adjective noun verb
 stray	adjective noun verb
 stray dog	noun
 stream	noun verb
+stream of consciousness	noun
+streamlined	adjective verb
 street	adjective noun verb
 street address	noun
 street art	noun
@@ -8222,18 +10126,23 @@ street musician	noun
 street name	noun
 street performer	noun
 street sign	noun
+street signs	noun
 streetcar	noun
 streetlight	noun
+streets	noun verb
 strength	noun verb
 strengthen	verb
 stress	noun verb
 stretch	noun verb
 stretcher	noun verb
 strict	adjective
+strident	adjective noun
 strides	noun verb
 strike	noun verb
+striker	noun
 string	noun verb
 string quartet	noun
+strings	noun verb
 strip	noun verb
 stripe	noun verb
 striped	adjective verb
@@ -8265,10 +10174,12 @@ stunt	noun verb
 stunt double	noun
 stunted	adjective verb
 stuntman	noun
+stunts	noun verb
 sturdy	adjective noun
 sturgeon	noun
 stutter	noun verb
 stylish	adjective
+stylist	noun
 subarctic	adjective noun
 subduction	noun
 subdued	adjective verb
@@ -8276,14 +10187,18 @@ subject	adjective noun verb
 subjugate	adjective noun verb
 subjugated	verb
 sublimation	noun
+sublime	adjective noun verb
 submarine	adjective noun verb
+submarines	noun verb
 submerged	adjective verb
 submissive	adjective noun
 submit	verb
 subordinate	adjective noun verb
 subordinates	noun verb
+subplot	noun verb
 subpoena	noun verb
 subpoenaed	verb
+subpoenas	noun verb
 subpolar	adjective
 subscribe	verb
 subscriber	noun
@@ -8294,17 +10209,22 @@ subsidize	verb
 subsidy	noun
 substantial	adjective noun
 substitute	noun verb
+substitute teacher	noun
 subterranean	adjective noun
+subtitle	noun verb
+subtitled	adjective verb
 subtitles	noun
 subtract	verb
 subtropical	adjective noun
 suburb	noun
 suburban	adjective noun
 suburbs	noun
+subversive	adjective noun
 subway	noun verb
 success	noun
 successful	adjective
 successor	noun
+succinct	adjective adverb
 succulent	adjective noun
 sudden	adjective adverb noun
 sue	verb
@@ -8325,9 +10245,11 @@ sultry	adjective
 sumac	noun verb
 sumerian	adjective noun
 summarize	verb
+summary	adjective noun
 summer	noun verb
 summer camp	noun verb
 summer vacation	noun
+summer vacations	noun
 summery	adjective noun
 summit	noun pronoun verb
 summons	noun verb
@@ -8358,14 +10280,17 @@ sunshine	adjective noun
 sunstroke	noun
 suntan	noun verb
 sunup	noun
+superb	adjective
 supercell	noun
 superficial	adjective noun
+superhero	noun
 superhighway	noun
 superintendent	adjective noun
 superior	adjective noun
 supermarket	noun
 supernatural	adjective noun
 supernova	noun
+superstar	noun
 superstition	noun
 superstitious	adjective
 supervise	verb
@@ -8377,18 +10302,22 @@ supplies	noun verb
 supply	adverb noun verb
 supply chain	noun
 support	noun verb
+suppress	verb
 supraorbital	adjective noun
 surcharge	noun verb
 surf	noun verb
 surfboard	noun verb
 surfing	noun verb
 surgeon	noun
+surgeons	noun
 surgery	noun
 surgical	adjective
 surly	adjective adverb
 surname	noun verb
 surplus	adjective noun verb
 surprised	adjective verb
+surprising	adjective noun verb
+surrealism	noun
 surrender	noun verb
 surrey	noun
 surveillance	noun
@@ -8397,6 +10326,7 @@ surveyor	noun
 survival	noun
 sushi	noun verb
 suspenders	noun
+suspense	adjective noun
 suspenseful	adjective
 suspicion	noun verb
 suspicious	adjective
@@ -8410,7 +10340,9 @@ swain	noun
 swallow	noun verb
 swamp	noun verb
 swan	noun verb
+swarm	noun verb
 swarthy	adjective noun
+swashbuckling	adjective
 sweat	noun verb
 sweater	noun verb
 sweaters	noun verb
@@ -8428,28 +10360,40 @@ swell	adjective adverb noun verb
 sweltering	adjective noun verb
 swift	adjective adverb noun
 swim	noun verb
+swim meet	noun
+swimmer	noun
 swimming	noun verb
 swimming pool	noun
+swimming trunks	noun
 swimsuit	noun
+swindle	noun verb
 swing	noun verb
 switch	adjective noun verb
 swollen	adjective verb
 sword	noun verb
 sword fight	noun
+sword fighting	noun
 swordfish	noun verb
+sworn	adjective verb
 sycophant	noun verb
 syllable	noun verb
 syllabus	noun
+syllogism	noun
 sylvan	adjective noun
 symbiosis	noun
 symbol	noun verb
+symbolism	noun
+symmetrical	adjective
 symmetry	noun
 sympathetic	adjective noun
 sympathize	verb
 sympathy	noun
+symphony	noun
 symptom	noun
 syncopation	noun
 syncopations	noun
+syndicalism	noun
+synonym	noun verb
 synopsis	noun
 syntax	noun
 synthetic	adjective noun
@@ -8460,15 +10404,20 @@ system	noun
 t-shirt	noun
 table	noun verb
 table d'hôte	adjective noun
+table lamp	noun
 table manners	noun
+table read	noun
 table tennis	noun
 tablecloth	noun
+tablecloths	noun
 tables	noun verb
 tablet	noun verb
+taboo	adjective noun verb
 tachometer	noun
 tacit	adjective
 taciturn	adjective
 taco	noun verb
+tacos	noun verb
 tactful	adjective
 tadpole	noun
 taffeta	noun
@@ -8491,9 +10440,11 @@ takeoff	noun
 tale	noun verb
 talent	noun
 talent contest	noun
+talent show	noun
 talented	adjective
 talisman	noun verb
 talk	noun verb
+talk show	noun
 talkative	adjective
 tall	adjective noun
 tallest	adjective
@@ -8504,10 +10455,12 @@ tame	adjective verb
 tamer	adjective noun
 tamper	noun verb
 tangerine	adjective noun
+tango	noun verb
 tank	adjective noun verb
 tanker	noun verb
 tanned	adjective verb
 tannin	noun
+tantrum	noun verb
 tap	noun verb
 tap water	noun
 tape	noun verb
@@ -8518,6 +10471,7 @@ tapir	noun
 tar	noun verb
 tarantula	noun
 tariff	noun verb
+tariffs	noun verb
 tarmac	noun verb
 tarn	noun
 tarpaulin	noun verb
@@ -8552,8 +10506,10 @@ taxi driver	noun
 taxidermist	noun
 taxidermy	noun verb
 taxiway	noun
+taxonomy	noun
 taxpayers	noun
 tea	adjective noun verb
+tea ceremony	noun
 teach	noun verb
 teacher	noun
 teaching	noun verb
@@ -8563,21 +10519,33 @@ team building	noun
 teammate	noun
 teamwork	noun
 teapot	noun
+teapots	noun
 tear	noun verb
+tear-jerker	noun
 tease	noun verb
 teaspoon	noun verb
 teatime	noun
 tech	noun verb
 tech support	noun
+technical	adjective noun
+technical support	noun
+technician	noun
+techno	noun
 technocracy	noun
+technophobe	noun
 tectonic	adjective
 teddy	noun
 teddy bear	noun
 tedious	adjective
+tedium	noun
 teeming	adjective verb
+teen	adjective noun verb
 teenage	adjective noun
 teenager	noun
+teeth	noun verb
 teetotaler	noun
+telegram	noun verb
+telepathic	adjective
 telepathy	noun
 telephone	noun verb
 telescope	noun verb
@@ -8591,12 +10559,15 @@ tempest	noun verb
 tempestuous	adjective
 temple	noun verb
 tempo	noun
+temporary	adjective noun
 tenacity	noun
 tenant	noun verb
 tenants	noun verb
+tender	adjective adverb noun verb
 tenderness	noun
 tendinitis	noun
 tendon	noun
+tendons	noun
 tenebrism	noun
 tenement	noun
 tenet	noun
@@ -8605,10 +10576,15 @@ tennis ball	noun
 tennis balls	noun
 tennis club	noun
 tennis court	noun
+tennis player	noun
 tennis racket	noun
+tennis shoes	noun
+tenor	adjective noun
+tense	adjective noun verb
 tension	noun verb
 tent	noun verb
 tenth	adjective noun verb
+tenuous	adjective
 tenure	noun verb
 tepid	adjective
 term	adjective noun verb
@@ -8619,14 +10595,21 @@ terrain	noun
 terrestrial	adjective noun
 terrible	adjective adverb
 terrified	adjective verb
+terrifying	adjective verb
 terroir	noun
 terry	noun
 terry cloth	noun
+terse	adjective
 test	noun verb
+testament	noun verb
 testify	verb
+testimonial	adjective noun
 testimony	noun
+testing	adjective noun verb
+tetrameter	noun
 text	noun verb
 text message	noun verb
+text-based	adjective
 textbook	adjective noun
 textbooks	noun
 texture	adjective noun verb
@@ -8638,7 +10621,10 @@ thaw	noun verb
 theater	noun
 theatrical	adjective noun
 theft	noun
+theme	noun verb
+theme song	noun
 theocracy	noun
+theocratic	adjective
 theology	noun
 theoretical	adjective
 theories	noun
@@ -8653,6 +10639,7 @@ thermos	noun
 thermoses	noun
 thermosphere	noun
 thermostat	noun
+thesaurus	noun
 thesis	noun
 thick	adjective adverb determiner noun verb
 thicken	verb
@@ -8669,6 +10656,7 @@ thin	adjective adverb noun verb
 think	noun verb
 thinking	noun verb
 third	adjective noun verb
+third-rate	adjective noun
 thirds	noun verb
 thirsty	adjective noun
 thirtieth	adjective noun
@@ -8678,6 +10666,7 @@ thorn	noun verb
 thorns	noun verb
 thorny	adjective
 thoroughfare	noun
+thought-provoking	adjective
 thousand	numeral
 thousandth	adjective noun
 thread	noun verb
@@ -8700,6 +10689,7 @@ thumbnail	noun verb
 thunder	noun verb
 thunderclap	noun verb
 thunderhead	noun
+thunderous	adjective
 thunderstorm	noun
 thursday	adverb noun
 thwart	adjective adverb noun preposition verb
@@ -8720,6 +10710,8 @@ tidiness	noun
 tidy	adjective interjection noun verb
 tidy up	verb
 tie	noun verb
+tiebreaker	noun
+tied	adjective verb
 ties	noun verb
 tiger	noun
 tight	adjective adverb verb
@@ -8730,6 +10722,7 @@ tile	noun verb
 tiles	noun verb
 tiller	noun verb
 timber	interjection noun verb
+timbre	noun
 time	interjection noun preposition verb
 time management	noun
 time zone	noun
@@ -8740,19 +10733,28 @@ timetable	noun verb
 timid	adjective
 timidity	noun
 timing	noun verb
+timpani	noun
 tin	adjective noun verb
+tincture	noun verb
 tingle	noun verb
 tinker	noun verb
 tinnitus	noun
+tinny	adjective noun
 tint	noun verb
 tiny	adjective noun
 tip	noun verb
 tipping	noun verb
 tipping point	noun
+tips	noun verb
+tirade	noun verb
 tire	noun verb
 tired	adjective verb
 tireless	adjective
+tiresome	adjective
 title	interjection noun verb
+title card	noun
+title page	noun
+tls	noun
 toad	noun verb
 toast	noun verb
 toasted	adjective verb
@@ -8772,6 +10774,8 @@ toggles	noun verb
 toil	noun verb
 toile	noun
 toilet	noun verb
+toiletries	noun
+token	adjective noun verb
 tolerant	adjective noun
 tolerate	verb
 toll	noun verb
@@ -8782,16 +10786,23 @@ tollway	noun
 tomato	adjective noun verb
 tomato juice	noun
 tombstone	noun verb
+tomfoolery	noun
 tomorrow	adverb noun
+tonal	adjective noun
+tone	noun pronoun verb
 toned	adjective verb
+tongs	noun verb
 tongue	noun verb
+tongue twister	noun
 tongue-tied	adjective verb
 tonight	adverb noun
 tonnage	noun
 tonsil	noun
+tonsillectomy	noun
 tonsillitis	noun
 tonsils	noun
 toolbox	noun
+tools	noun verb
 tooth	noun verb
 tooth decay	noun
 toothache	noun
@@ -8804,6 +10815,7 @@ top	adjective adverb interjection noun verb
 top speed	adjective noun
 topaz	adjective noun
 topiary	adjective noun
+topic	adjective noun
 topography	noun
 topsoil	noun verb
 torch	noun verb
@@ -8821,7 +10833,9 @@ torso	noun
 tort	adjective noun
 tort law	noun
 tortoise	noun
+totalitarianism	noun
 totem	noun
+toupee	noun
 tour	noun verb
 tour bus	noun
 tour group	noun
@@ -8839,6 +10853,7 @@ towels	noun verb
 tower	noun verb
 towering	adjective noun verb
 town	noun
+town hall	noun
 township	noun
 toxic	adjective
 toxicity	noun
@@ -8850,9 +10865,11 @@ toys	noun verb
 trachea	noun
 tracheotomy	noun
 track	noun verb
+track and field	noun
 tracking	noun verb
 tracksuit	noun
 tractor	noun verb
+tractors	noun verb
 trade	adjective noun verb
 trade deficit	noun
 trade fair	noun
@@ -8862,21 +10879,25 @@ trade winds	noun
 trademark	adjective noun verb
 trading	adjective noun verb
 tradition	noun verb
+traditional	adjective noun
 traffic	adjective noun verb
 traffic circle	noun
 traffic cone	noun
 traffic jam	noun
 traffic light	noun
+traffic lights	noun
 tragedy	noun
 tragic	adjective noun
 trail	noun verb
 trailer	noun verb
 trailer park	noun
+trailers	noun verb
 train	noun verb
 train station	noun
 train ticket	noun
 trainee	noun
 trainees	noun
+trainer	noun
 training	noun verb
 traipse	noun verb
 traitor	adjective noun verb
@@ -8884,10 +10905,13 @@ trajectory	noun
 tram	noun verb
 trample	noun verb
 trampoline	noun verb
+trance	noun verb
 tranquil	adjective
 tranquility	noun
 tranquilize	verb
 transaction	noun
+transcendent	adjective noun
+transcribe	verb
 transcript	noun verb
 transept	noun
 transfusion	noun
@@ -8895,8 +10919,10 @@ transient	adjective noun
 transit	noun verb
 transitory	adjective
 translate	noun verb
+translated	verb
 translation	noun
 translator	noun
+translators	noun
 translucent	adjective noun
 transparency	noun
 transparent	adjective noun
@@ -8904,6 +10930,9 @@ transpiration	noun
 transplant	noun verb
 transport	noun verb
 transportation	noun
+transpose	adjective noun verb
+trapdoor	noun verb
+trapezoid	noun
 trapezoidal	adjective
 trash	noun verb
 trash can	noun
@@ -8912,7 +10941,10 @@ traumatized	adjective verb
 travel	noun verb
 travel agency	noun
 travel agent	noun
+travel documents	noun
+travel guide	noun
 travel insurance	noun
+travelogue	noun
 traverse	adjective adverb noun verb
 trawler	noun
 tray	noun verb
@@ -8926,48 +10958,63 @@ treat	noun verb
 treaties	noun
 treatise	noun
 treaty	noun verb
+treble	adjective adverb noun verb
+treble clef	noun
 tree	noun numeral verb
 treehouse	noun
 treeless	adjective
 trek	noun verb
 trellis	noun verb
 tremble	noun verb
+tremolo	noun
 tremor	noun verb
 trench	noun verb
+trepidation	noun
 trespass	noun verb
 trespassers	noun
 trespassing	noun verb
 trestle	noun
 trial	adjective noun verb
 trial and error	noun
+trial run	noun
+triangle	noun verb
 triassic	adjective noun
 triathlon	noun
 tribunal	noun
 tributaries	noun
 tributary	adjective noun
 tribute	noun verb
+trick	adjective noun verb
 trickle	noun verb
+tricky	adjective
 tricycle	noun verb
+trigonometry	noun
 trillion	noun numeral
+trilogy	noun
 trim	adjective adverb noun verb
 trinket	noun verb
 trinkets	noun verb
 trio	noun
 trip	adjective noun verb
+trip-hop	noun
 tripod	noun verb
 triumph	noun verb
 triumphant	adjective
 trivet	noun
 trivets	noun
+trivial	adjective noun
 trolley	noun verb
 trombone	noun verb
+trombones	noun
 trombonist	noun
+trompe-l'oeil	noun
 trophy	noun verb
 tropical	adjective noun
 tropical fruit	noun
 tropics	noun
 tropopause	noun
 troposphere	noun
+troublemaker	noun
 trough	noun verb
 trousseau	noun
 trout	noun verb
@@ -8976,15 +11023,23 @@ truancy	noun
 truce	noun verb
 truck	noun verb
 truck driver	noun
+trucks	noun verb
 truculent	adjective
+true	adjective adverb noun verb
+true crime	noun
 truffle	noun
+truism	noun
 trumpet	noun verb
 trumpeter	noun
+trumpets	noun verb
 trunk	noun verb
+trunks	noun verb
 truss	noun verb
+truthful	adjective
 try	adjective noun verb
 try on	verb
 tsunami	noun
+tuba	noun
 tube	noun verb
 tuber	noun
 tuberculosis	noun
@@ -8992,6 +11047,7 @@ tubers	noun
 tuck	noun verb
 tuck in	verb
 tuesday	adverb noun
+tug-of-war	noun
 tugboat	noun verb
 tuition	noun
 tulip	noun
@@ -9000,7 +11056,11 @@ tumble	noun verb
 tumor	noun
 tuna	noun
 tundra	noun
+tuneless	adjective
+tuner	noun
 tunic	noun
+tuning	noun verb
+tuning fork	noun
 tunnel	noun verb
 turban	noun verb
 turbine	noun
@@ -9008,6 +11068,7 @@ turbines	noun
 turbulence	noun
 tureen	noun
 tureens	noun
+turgid	adjective
 turkey	noun
 turkish	adjective noun
 turmeric	noun
@@ -9021,16 +11082,21 @@ turnout	noun
 turnover	adjective noun
 turnstile	noun
 turnstiles	noun
+turntable	noun verb
 turpentine	noun verb
+turquoise	adjective noun
 turret	noun
 turtle	noun verb
 tutor	noun verb
+tutorial	adjective noun
 tuxedo	noun
 tv	noun
 tv guide	noun
+twee	adjective noun
 tweed	noun
 tweezers	noun verb
 twelfth	adjective noun
+twelfth night	noun
 twentieth	adjective noun
 twice	adverb
 twig	noun verb
@@ -9038,18 +11104,26 @@ twilight	adjective noun verb
 twin	adjective noun verb
 twinkling	adjective noun verb
 twist	noun verb
+twister	noun
+twists	noun verb
 tycoon	noun
 tympanum	noun
 type	adverb noun verb
+typed	adjective verb
+typeface	noun
 typewriter	noun
+typewriters	noun
 typhoid	adjective noun
 typhoon	noun verb
 typical	adjective noun
 typing	noun verb
 typist	noun
+typography	noun
 tyranny	noun
 tyrant	adjective noun verb
 ugly	adjective noun verb
+ukulele	noun
+ukuleles	noun
 ulcer	noun verb
 ultimatum	noun
 ultraviolet	adjective noun
@@ -9057,19 +11131,30 @@ umami	noun
 umbrella	noun verb
 umbrellas	noun verb
 umpire	noun verb
+unadorned	adjective verb
 unaffordable	adjective
 unanimous	adjective
+unassuming	adjective
+unavailable	adjective noun
 unbreakable	adjective noun
 uncle	interjection noun verb
+unclear	adjective verb
 unconscious	adjective noun
+unconventional	adjective noun
 uncooked	adjective verb
 uncouth	adjective
 undamaged	adjective
+under	adjective adverb noun preposition
+under arrest	adjective adverb
 underage	adjective noun
+underexposed	verb
 underground	adjective adverb noun verb
 undergrowth	noun
+undermine	verb
+underpaid	adjective
 underpriced	adjective
 understaffed	adjective
+understated	adjective verb
 understudies	noun verb
 understudy	noun verb
 undertaker	noun
@@ -9081,40 +11166,68 @@ uneducated	adjective noun
 unemployed	adjective noun
 unemployment	noun
 unemployment rate	noun
+uneventful	adjective
 unexpected	adjective noun
 unfair	adjective verb
 unfinished	adjective
 unflappable	adjective
+unflattering	adjective verb
 unfold	noun verb
+unforgettable	adjective
 ungainly	adjective adverb noun
 ungrateful	adjective noun
 ungulate	adjective noun
+unhurried	adjective
 unicycle	adjective noun verb
 uniform	adjective noun verb
 uniforms	noun verb
 uninhabited	adjective
+uninspired	adjective verb
 union	adjective adverb noun verb
+unison	noun
 universal	adjective noun
 university	noun
 unkempt	adjective
+unknown	adjective noun verb
 unload	noun verb
 unlock	noun verb
+unloved	adjective verb
+unmanned	adjective verb
 unmarried	adjective noun
+unnerving	adjective verb
+unobtrusive	adjective
+unoccupied	adjective
+unoriginal	adjective noun
 unpack	verb
 unpaid	adjective
+unplayable	adjective
+unpleasant	adjective
 unplug	verb
 unpopular	adjective
+unprecedented	adjective
+unpredictable	adjective noun
+unprofitable	adjective noun
+unreleased	adjective
 unreliable	adjective noun
+unremarkable	adjective noun
+unscored	adjective
+unsentimental	adjective
 unshaven	adjective
 unsightly	adjective
 unstable	adjective verb
+unsuccessful	adjective
+untalented	adjective
 untidy	adjective verb
+untracked	adjective
+untrained	adjective
 unused	adjective
 unwanted	adjective noun
+unwinnable	adjective
 unwrap	noun verb
 up	adjective adverb noun preposition verb
 up-to-date	adjective
 upbeat	adjective noun
+upbringing	noun
 updraft	noun
 uphill	adjective adverb noun verb
 upholster	noun verb
@@ -9128,51 +11241,65 @@ upward	adjective adverb noun
 uranium	noun
 urban	adjective
 urbanization	noun
+url	noun
 usb	noun
+used	adjective verb
 useful	adjective
 useless	adjective
 user	noun
 user manual	noun
+username	noun
 usher	noun verb
 usually	adverb
 usurp	verb
 usurper	noun
 usury	noun
 utensil	noun
+utensils	noun
+utilitarianism	noun
 utility	adjective noun
 vacancy	noun
 vacant	adjective
 vacation	noun verb
+vacations	noun verb
 vaccinate	verb
 vaccinated	adjective verb
 vaccination	noun
+vaccinations	noun
 vaccine	adjective noun verb
 vacuum	noun verb
 vacuum cleaner	noun
 vagabond	adjective noun verb
 vagrant	adjective noun
+vague	adjective noun verb
 valance	noun
 valedictorian	noun
 valence	noun
+valentine's day	noun
 valet	noun verb
 valet parking	noun
 valid	adjective
 valley	noun verb
 value	noun verb
+vampire	noun verb
 van	noun verb
 vandal	noun
 vandalism	noun
+vandalize	verb
 vane	noun
 vanilla	adjective noun
 vanish	noun verb
 vanishing	adjective verb
 vanishing point	noun
+vanity	noun
 var	noun
+varied	adjective verb
 varietal	adjective noun
 varnish	noun verb
 vase	noun verb
 vasectomy	noun
 vat	adjective noun verb
+vaudeville	noun
 vault	noun verb
 vaulted	adjective verb
 veal	noun verb
@@ -9185,6 +11312,7 @@ vegetarianism	noun
 vegetate	verb
 vegetation	noun
 vehicle	noun verb
+vehicles	noun
 veil	noun verb
 vein	noun verb
 velocipede	noun verb
@@ -9208,7 +11336,9 @@ ventriloquism	noun
 ventriloquist	noun
 venture	noun verb
 venture capital	noun
+venue	noun
 veranda	noun
+verb	noun verb
 verbal	adjective noun verb
 verbose	adjective
 verdant	adjective
@@ -9227,31 +11357,42 @@ vertebrate	adjective noun
 vertical	adjective noun
 vertical integration	noun
 vertically	adverb
+vesak	noun
 vest	noun verb
 vestibule	noun verb
 vestibules	noun
+vestigial	adjective noun
 vestment	noun
 vestments	noun
 vet	noun verb
 veteran	adjective noun
+veterans	noun
+veterans day	noun
 veterinarian	adjective noun
+veterinary	adjective noun
 viaduct	noun
 vibration	noun
 vibrato	adjective noun
 vicinity	noun
+vicious	adjective
 victim	noun verb
 victorian	adjective noun
 victorious	adjective
 victory	interjection noun verb
 video	noun verb
+video games	noun verb
+videotape	noun verb
 view	noun verb
 viewer	noun
+viewers	noun
 vigilant	adjective
 vigorous	adjective
 vilified	verb
 vilify	verb
 village	noun
+villain	noun verb
 villanelle	noun
+villanelles	noun
 vinaigrette	noun
 vindicate	verb
 vindictive	adjective
@@ -9260,11 +11401,16 @@ vinegar	noun verb
 vineyard	noun
 vineyards	noun
 vinyl	adjective noun
+viola	interjection noun
+violas	noun
 violation	noun
 violations	noun
+violence	noun verb
+violent	adjective noun verb
 violet	adjective noun
 violin	noun verb
 violinist	noun
+vip	noun
 viral	adjective noun
 virginal	adjective noun
 virtualization	noun
@@ -9275,6 +11421,7 @@ virulent	adjective
 virus	noun verb
 visa	noun verb
 visage	noun
+visceral	adjective
 viscosity	noun
 viscount	noun
 vise	noun verb
@@ -9283,16 +11430,22 @@ vision	noun verb
 visit	noun verb
 visitor	noun
 visor	noun verb
+visual	adjective noun
 vitality	noun
 vitamin	noun verb
 vitamins	noun verb
 viticulture	noun
 vitiligo	noun
+vivacious	adjective
+vivid	adjective noun
 vocabulary	noun
 vocal	adjective noun
 vocation	noun
 voice	noun verb
+voice acting	noun verb
+voice actor	noun
 voicemail	noun verb
+voiceover	noun verb
 volatile	adjective noun
 volatility	noun
 volcanic	adjective noun
@@ -9350,6 +11503,7 @@ wander	noun verb
 wanderlust	noun verb
 wane	noun verb
 war	noun verb
+war movie	noun
 war zone	noun
 ward	noun verb
 wardrobe	noun verb
@@ -9357,6 +11511,8 @@ warehouse	noun verb
 warm	adjective noun verb
 warm up	verb
 warmth	noun
+warn	verb
+warranties	noun verb
 warranty	noun verb
 warrior	noun
 wart	noun
@@ -9378,6 +11534,7 @@ water	noun verb
 water bottle	noun
 water cooler	adjective noun
 water fountain	noun
+water level	noun
 water mains	noun
 water meters	noun
 water park	noun
@@ -9393,7 +11550,9 @@ watering cans	noun
 waterlogged	adjective
 watermelon	noun
 waterproof	adjective noun verb
+waterslide	noun
 waterspout	noun
+watertight	adjective
 watery	adjective
 wave	noun verb
 wavelength	noun
@@ -9405,27 +11564,36 @@ wayfarer	noun
 wayfarers	noun
 waypoint	noun
 weak	adjective
+weaken	verb
 weakest	adjective
 weakness	noun
 wealth	noun
 wealthy	adjective noun
 weapon	noun verb
+weapons	noun verb
 wear	noun verb
 weary	adjective verb
 weather	adjective noun verb
 weather balloon	noun
 weather forecast	noun
+weather forecaster	noun
 weather forecasting	noun
 weather map	noun
 weather report	noun
+weather reports	noun
 weather vane	noun
 weathered	adjective verb
 weathering	noun verb
 weathervane	noun verb
 weave	noun verb
 weaver	noun
+weaving	adjective noun verb
+webcam	noun verb
 webinar	noun
+website	noun
 wedding	noun verb
+wedding cake	noun
+wedding march	noun
 wedding party	noun
 wedding planner	noun
 wedding reception	noun
@@ -9438,9 +11606,11 @@ weekly	adjective adverb noun
 weep	noun verb
 weigh	noun verb
 weight	noun verb
+weight loss	noun
 weightless	adjective
 weightlifting	noun verb
 welcome	adjective interjection noun verb
+welder	noun
 welding	noun verb
 welfare	noun verb
 well	adjective adverb interjection noun verb
@@ -9449,6 +11619,7 @@ well-dressed	adjective
 well-kept	adjective
 welsh	adjective noun verb
 west	adjective adverb noun verb
+western	adjective noun
 wet	adjective noun verb
 wetsuit	noun
 whale	noun verb
@@ -9458,8 +11629,11 @@ wheel	noun verb
 wheelbarrow	noun verb
 wheelchair	noun verb
 wheels	noun verb
+wheeze	noun verb
 whiff	adjective interjection noun verb
 whim	noun verb
+whimper	noun verb
+whimsical	adjective
 whine	noun verb
 whiplash	noun verb
 whipped	adjective verb
@@ -9477,8 +11651,10 @@ whistles	noun verb
 white	adjective noun verb
 whiteboard	noun verb
 whiteout	noun
+whodunits	noun
 whole-grain	adjective
 wholesale	adjective adverb noun verb
+wholesome	adjective
 whooping	noun verb
 whooping cough	noun
 wide	adjective adverb noun
@@ -9489,6 +11665,7 @@ widower	noun
 width	noun
 wife	noun verb
 wig	interjection noun verb
+wigs	noun
 wild	adjective adverb noun verb
 wild animal	noun
 wildebeest	noun
@@ -9521,6 +11698,7 @@ windy	adjective noun
 wine	adjective noun verb
 wine cellar	noun
 wine glass	noun
+wine glasses	noun
 winery	noun
 wing	noun verb
 winged	adjective verb
@@ -9532,6 +11710,8 @@ winsome	adjective
 winter	noun verb
 winter break	noun
 winter coat	noun
+winter coats	noun
+winters	adverb noun verb
 wintry	adjective
 wipe	noun verb
 wipe down	verb
@@ -9540,8 +11720,11 @@ wire	noun verb
 wireless	adjective noun verb
 wiry	adjective
 wisdom	noun
+wisecrack	noun verb
+wish	noun verb
 wishful	adjective
 wishful thinking	noun
+wistful	adjective
 wither	adverb noun verb
 withered	adjective verb
 witness	noun verb
@@ -9561,6 +11744,8 @@ woolen	adjective noun
 word	interjection noun verb
 word of mouth	noun
 word processing	noun verb
+wordless	adjective
+wordy	adjective
 work	noun verb
 work experience	noun
 work out	verb
@@ -9575,10 +11760,13 @@ workplace	noun
 workshop	noun verb
 world	noun verb
 world peace	noun
+world-class	adjective
+world-famous	adjective
 worldly	adjective adverb
 worm	noun verb
 worn-out	adjective
 worsen	verb
+worst	adjective adverb noun verb
 worthless	adjective
 wrap	noun verb
 wrapping	noun verb
@@ -9586,17 +11774,22 @@ wrapping paper	noun
 wreath	noun verb
 wrench	noun verb
 wrestle	noun verb
+wrestler	noun
 wrestling	noun verb
 wrinkle	noun verb
 wrinkled	adjective verb
 wrist	noun verb
+wristband	noun
 wristwatch	noun
+writ	noun verb
 write	noun verb
 writer	noun
 writing	noun verb
 wrong	adjective adverb noun verb
 wrong number	noun
 x-ray	adjective noun verb
+xylophone	noun verb
+xylophones	noun verb
 yacht	noun verb
 yard	noun verb
 yarn	noun verb
@@ -9605,12 +11798,14 @@ yawning	adjective noun verb
 year	noun
 yearbook	noun
 yearly	adjective adverb noun
+yell	adjective noun verb
 yellow	adjective interjection noun verb
 yellow journalism	noun
 yesterday	adverb noun
 yodel	noun verb
 yoga	noun
 yogurt	noun
+yom kippur	noun
 young	adjective noun verb
 youngest	adjective noun
 youthful	adjective
@@ -9623,7 +11818,10 @@ zip	interjection noun verb
 zip code	noun verb
 zip up	verb
 zipper	noun verb
+zither	noun verb
+zombie	noun
 zone	noun verb
 zoo	noun
 zoologist	noun
+zoology	noun
 zucchini	noun

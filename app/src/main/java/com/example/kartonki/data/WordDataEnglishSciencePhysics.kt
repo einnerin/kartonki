@@ -204,7 +204,7 @@ object WordDataEnglishSciencePhysics {
             definitionNative = "Изогнутый кусок стекла или пластика, преломляющий лучи света и собирающий из них чёткую картинку.",
             example = "This magnifying glass has a single curved lens that makes small letters look bigger.",
             exampleNative = "В этой лупе всего одна изогнутая lens, которая делает мелкие буквы крупнее на вид.",
-            rarity = "UNCOMMON", setId = 465, languagePair = "en-ru", pos = "noun",
+            rarity = "RARE", setId = 465, languagePair = "en-ru", pos = "noun",
             semanticGroup = "science_physics_optics_waves", fillInBlankExclusions = listOf(46516L, 46517L, 46518L, 46520L),
             fillInBlankDistractors = listOf("wire", "magnet", "insulator", "circuit", "photon", "battery", "bulb", "spring", "handle", "ruler", "needle", "shadow", "pendulum", "lever", "cable", "hook", "blade"),
             quizConflicts = listOf(46517L, 46518L)),

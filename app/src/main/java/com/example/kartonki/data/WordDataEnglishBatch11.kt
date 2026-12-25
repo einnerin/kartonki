@@ -560,7 +560,7 @@ object WordDataEnglishBatch11 {
             pos = "verb", semanticGroup = "comm_asking_telling", fillInBlankExclusions = listOf(27601L, 27602L, 27603L, 27609L, 27610L, 27620L, 27621L),
             fillInBlankDistractors = listOf("talk", "speak", "nod", "wave", "smile", "whisper", "shout", "apologize", "sing", "pray", "walk", "run", "travel", "dance", "clap", "drive", "climb"),
             quizConflicts = listOf(27601L, 27602L)),
-        WordEntity(id = 27613, setId = 276, languagePair = "en-ru", rarity = "COMMON",
+        WordEntity(id = 27613, setId = 276, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "clap", transliteration = "[klæp]", translation = "хлопать в ладоши",
             definition = "To hit your hands together quickly — usually to show you liked something.",
             definitionNative = "Ударять одной рукой о другую снова и снова — обычно в знак одобрения.",

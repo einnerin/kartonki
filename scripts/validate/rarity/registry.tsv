@@ -2233,6 +2233,7 @@ complacency	самодовольство/самоуспокоенность	EPIC
 complain	жаловаться	UNCOMMON	1,1,1	calib-2026-12
 complaint	жалоба	UNCOMMON	1,1,1	calib-2026-12
 complaint	жалоба / заявление	UNCOMMON	1,1,1	calib-2026-12
+completionist	комплеционист (проходит всё до конца)	EPIC	3,3,3	calib-2026-12
 completionist	комплиционист (проходит всё на 100%)	EPIC	3,3,3	calib-2026-12
 complex	сложный	UNCOMMON	1,1,2	calib-2026-12
 complexion	цвет лица	RARE	2,2,2	batch10
@@ -2676,6 +2677,7 @@ cruel	жестокий, безжалостный	UNCOMMON	1,2,1	n6
 cruise	круиз	UNCOMMON	1,2,1	n1
 crunch	скручивание (упражнение на пресс)	RARE	2,2,2	n2
 crunchy	зубодробительный (сложный)	EPIC	3,3,2	calib-2026-12
+crunchy	мозголомный (об игре)	EPIC	3,3,2	calib-2026-12
 crusade	крестовый поход	EPIC	3,3,3	calib-2026-12
 crush	увлечение, тайная влюблённость	RARE	2,2,2	n6
 crust	земная кора	RARE	2,2,3	calib-2026-12
@@ -4152,6 +4154,7 @@ fertilizer	удобрение	RARE	2,2,2	calib-2026-12
 fervent	пылкий	EPIC	3,3,3	calib-2026-12
 fervor	пыл, рвение	EPIC	3,3,3	n6
 festival	фестиваль	UNCOMMON	1,1,1	calib-2026-12
+festivity	праздничное настроение	RARE	2,2,2	calib-2026-12
 festivity	торжество / праздничность	RARE	2,2,2	calib-2026-12
 feud	многолетняя вражда	EPIC	3,3,2	calib-2026-12
 feudalism	феодализм	EPIC	3,3,3	calib-2026-12
@@ -4410,7 +4413,7 @@ foreigner	иностранец	UNCOMMON	1,1,1	set473
 forensic scientist	судебный эксперт	RARE	2,2,2	calib-2026-12
 forerunner	предтеча	EPIC	3,3,3	n6
 foreshadow	предвещать, предвосхищать	EPIC	3,3,3	calib-2026-12
-foreshadowing	предвосхищение	EPIC	3,3,3	calib-2026-12
+foreshadowing	предзнаменование (в литературе)	EPIC	3,3,3	calib-2026-12
 foreshortening	перспективное сокращение / ракурс	LEGENDARY	4,4,3	calib-2026-12
 forest	лес	COMMON	0,0,0	calib-2026-12
 forever	навсегда	UNCOMMON	1,0,1	n6
@@ -5299,6 +5302,7 @@ hoarfrost	иней	LEGENDARY	4,4,3	weather
 hoary	седой, убелённый сединами	LEGENDARY	4,4,4	calib-2026-12
 hoax	фейк, мистификация	RARE	2,3,2	calib-2026-12
 hobby	хобби	COMMON	0,1,0	calib-2026-12
+hobbyist	любитель, энтузиаст	RARE	2,2,2	calib-2026-12
 hobbyist	хоббист (энтузиаст)	RARE	2,2,2	calib-2026-12
 hobnob	водить дружбу, якшаться	LEGENDARY	4,4,3	n2
 hocket	гокет (дробление мелодии между голосами)	LEGENDARY	4,4,4	calib-2026-12
@@ -6881,7 +6885,7 @@ metabolism	метаболизм / обмен веществ	RARE	2,2,2	calib-202
 Metabolism	обмен веществ, метаболизм	RARE	2,2,3	calib-2026-12
 metadata	метаданные	EPIC	3,2,3	calib-2026-12
 metafiction	метапроза/метафикция	LEGENDARY	4,3,4	calib-2026-12
-metafictional	метафикциональный	EPIC	4,3,4	calib-2026-12
+metafictional	метапрозаический	EPIC	4,3,4	calib-2026-12
 metagame	метаигра (игра вокруг игры)	LEGENDARY	4,3,3	calib-2026-12
 metal	металл	UNCOMMON	1,1,1	calib-2026-12
 metal detector	металлоискатель	RARE	2,2,2	n1
@@ -6958,6 +6962,7 @@ millinery	шляпное дело	LEGENDARY	4,4,4	calib-2026-12
 million	миллион	COMMON	0,0,1	calib-2026-12
 millisecond	миллисекунда	RARE	1,2,2	calib-2026-12
 mimesis	мимезис	LEGENDARY	4,4,4	calib-2026-12
+mimesis	мимесис	LEGENDARY	4,4,4	calib-2026-12
 minaret	минарет	EPIC	3,3,3	calib-2026-12
 mince	очень мелко рубить ножом	RARE	2,3,3	calib-2026-12
 mind	разум	UNCOMMON	1,1,1	calib-2026-12
@@ -7181,7 +7186,7 @@ muffin	маффин	UNCOMMON	1,2,1	calib-2026-12
 mug	кружка	UNCOMMON	1,1,1	calib-2026-12
 muggy	душный и влажный	EPIC	3,3,2	weather
 mulch	мульча	EPIC	3,3,3	calib-2026-12
-mulligan	маллиган (пересдача руки)	EPIC	4,4,3	calib-2026-12
+mulligan	муллиган (пересдача руки)	EPIC	4,4,3	calib-2026-12
 multicolored	разноцветный	UNCOMMON	1,2,1	n2
 multicultural	мультикультурный	RARE	2,1,2	calib-2026-12
 multilateral	многосторонний	EPIC	3,2,3	calib-2026-12
@@ -7340,6 +7345,7 @@ new urbanism	«новый урбанизм» (движение)	EPIC	3,2,3	calib
 New Year's Day	первое января	COMMON	0,0,0	n3
 New Year's Eve	канун Нового года	UNCOMMON	0,1,1	calib-2026-12
 newbie	новенький, неопытный игрок	RARE	2,2,2	n3
+newbie	новичок	RARE	2,2,2	n3
 newborn	новорождённый	UNCOMMON	1,2,1	calib-2026-12
 news	новости	COMMON	0,0,1	calib-2026-12
 news feed	лента новостей	UNCOMMON	2,1,1	calib-2026-12
@@ -7987,7 +7993,7 @@ pay	платить	COMMON	0,0,0	calib-2026-12
 pay back	вернуть долг	UNCOMMON	1,1,1	calib-2026-12
 pay stub	расчётный листок	EPIC	3,3,2	n5
 pay through the nose	платить втридорога	RARE	3,3,2	calib-2026-12
-pay-to-win	пэй-ту-вин, «плати и побеждай»	RARE	1,2,1	calib-2026-12
+pay-to-win	с преимуществом за деньги	RARE	1,2,1	calib-2026-12
 paycheck	зарплата (чек на руки)	RARE	2,2,2	n1
 payload	полезная нагрузка (данные сообщения)	EPIC	3,3,3	calib-2026-12
 payment	платёж, оплата	UNCOMMON	1,1,1	calib-2026-12
@@ -8052,7 +8058,7 @@ penniless	без гроша	RARE	2,2,2	n5
 penny dreadful	грошовый роман ужасов (викторианский)	EPIC	4,4,4	calib-2026-12
 penny-pincher	крохобор, скупердяй	EPIC	3,3,2	n2
 pension	пенсия	RARE	2,2,2	calib-2026-12
-pentameter	пентаметр	LEGENDARY	4,4,4	calib-2026-12
+pentameter	пятистопный стих	LEGENDARY	4,4,4	calib-2026-12
 pentathlon	пятиборье	EPIC	4,3,3	n6
 pentimento	пентименто (проступившее авторское исправление)	LEGENDARY	4,4,4	calib-2026-12
 penumbra	полутень	LEGENDARY	4,4,4	n4
@@ -8936,6 +8942,7 @@ raft	плот	RARE	2,2,2	n1
 rafter	стропило	LEGENDARY	4,4,3	calib-2026-12
 RAG	генерация, дополненная поиском	LEGENDARY	4,4,4	calib-2026-12
 raga	рага	LEGENDARY	4,4,4	calib-2026-12
+rage-quit	бросить игру со злости	RARE	2,2,2	n3
 rage-quit	выйти из игры в ярости	RARE	2,2,2	n3
 ragtime	рэгтайм	EPIC	4,3,3	calib-2026-12
 raid	рейд	RARE	2,2,2	calib-2026-12
@@ -11753,6 +11760,7 @@ unattractive	непривлекательный	UNCOMMON	1,2,1	batch10
 unbalanced	несбалансированный	RARE	2,2,2	n3
 unbiased	непредвзятый	RARE	2,2,2	n6
 unboxing	анбоксинг (распаковка на видео)	RARE	2,2,2	calib-2026-12
+unboxing	распаковка (на видео)	RARE	2,2,2	calib-2026-12
 uncanny	жутковатый, необъяснимо странный	EPIC	3,3,2	calib-2026-12
 uncertainty	неопределённость	RARE	2,2,2	n5
 uncle	дядя	COMMON	0,0,0	calib-2026-12
@@ -11986,7 +11994,7 @@ viewfinder	видоискатель	EPIC	3,3,3	calib-2026-12
 viewpoint	точка зрения	RARE	2,2,2	n5
 vigil	всенощное бдение	EPIC	3,3,3	n3
 vigilantism	самосуд	EPIC	4,3,3	n6
-vignette	виньетка (короткая сценка)	EPIC	3,4,4	calib-2026-12
+vignette	зарисовка (короткая сценка)	EPIC	3,4,4	calib-2026-12
 vilify	очернять/поливать грязью	EPIC	3,3,3	calib-2026-12
 villa	вилла	UNCOMMON	1,2,1	n1
 village	деревня	COMMON	0,0,0	calib-2026-12

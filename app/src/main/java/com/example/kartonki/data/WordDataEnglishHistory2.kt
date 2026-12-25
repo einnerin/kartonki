@@ -102,7 +102,7 @@ object WordDataEnglishHistory2 {
             fillInBlankDistractors = listOf("family", "class", "club", "orchestra", "choir", "school", "castle", "ship", "village", "farm", "church", "office", "hospital", "shop", "garden", "train", "boat", "horse"),
             quizConflicts = listOf(30610L)),
 
-        WordEntity(id = 30609, setId = 306, languagePair = "en-ru", rarity = "COMMON",
+        WordEntity(id = 30609, setId = 306, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "hero", transliteration = "[ˈhɪroʊ]", translation = "герой",
             definition = "A brave person admired for great deeds, often in tales of old.",
             definitionNative = "Храбрый человек, прославленный подвигами — часто в старых сказаниях.",
