@@ -29,6 +29,8 @@ import com.example.kartonki.domain.model.Rarity
 import com.example.kartonki.ui.theme.LocalAppStrings
 import com.example.kartonki.ui.theme.localizedName
 import com.example.kartonki.ui.theme.localizedShortName
+import com.example.kartonki.ui.theme.CONTRAST_LARGE_TEXT
+import com.example.kartonki.ui.theme.readable
 
 /**
  * Filter chips for word rarity.
@@ -89,7 +91,7 @@ fun RarityFilterChips(
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = if (isActive || overLimit) FontWeight.ExtraBold else FontWeight.Bold,
                             textAlign = TextAlign.Center,
-                            color = if (isActive) Color.White else chipColor,
+                            color = if (isActive) Color.White else chipColor.readable(),
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier
@@ -101,7 +103,7 @@ fun RarityFilterChips(
                             text = "★".repeat(rarity.ordinal + 1),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = if (isActive) FontWeight.Bold else FontWeight.Medium,
-                            color = if (isActive) Color.White else chipColor,
+                            color = if (isActive) Color.White else chipColor.readable(CONTRAST_LARGE_TEXT),
                             textAlign = TextAlign.Center,
                             maxLines = 1,
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),

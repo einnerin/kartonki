@@ -395,19 +395,8 @@ class AchievementRepository @Inject constructor(
     }
 
     private suspend fun calculateCurrentStreak(lang: String): Int {
-        val days = studyStreakDao.getAllForLang(lang).map { it.date }
-        if (days.isEmpty()) return 0
-        var streak = 0
-        var expectedDay = localEpochDay(todayMs())
-        for (day in days) {
-            val d = localEpochDay(day)
-            when {
-                d == expectedDay -> { streak++; expectedDay-- }
-                d <  expectedDay -> return streak   // gap → streak ends
-                // d > expectedDay: duplicate entry for an already-counted day → skip
-            }
-        }
-        return streak
+        val days = studyStreakDao.getAllForLang(lang).map { localEpochDay(it.date) }
+        return currentStreak(days, today = localEpochDay(todayMs()))
     }
 
 }

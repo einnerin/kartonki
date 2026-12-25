@@ -63,6 +63,8 @@ import com.example.kartonki.ui.theme.AccentGold
 import com.example.kartonki.ui.theme.LocalAppStrings
 import com.example.kartonki.ui.theme.AccentPurple
 import com.example.kartonki.ui.theme.glowEffect
+import com.example.kartonki.ui.theme.CONTRAST_LARGE_TEXT
+import com.example.kartonki.ui.theme.readable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -102,7 +104,7 @@ fun OnlineMatchmakingScreen(
             Icon(
                 Icons.AutoMirrored.Filled.ArrowBack,
                 contentDescription = LocalAppStrings.current.back,
-                tint = AccentGold.copy(alpha = 0.8f),
+                tint = AccentGold.copy(alpha = 0.8f).readable(CONTRAST_LARGE_TEXT),
             )
         }
 
@@ -159,7 +161,7 @@ private fun DeckSelectContent(
             text = "Онлайн PvP",
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
-            color = AccentGold,
+            color = AccentGold.readable(CONTRAST_LARGE_TEXT),
         )
         Spacer(Modifier.height(8.dp))
         Text(

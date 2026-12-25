@@ -52,6 +52,7 @@ import com.example.kartonki.ui.component.RarityBadge
 import com.example.kartonki.ui.component.RarityFilterChips
 import com.example.kartonki.ui.theme.LocalAppStrings
 import kotlin.math.roundToInt
+import com.example.kartonki.ui.theme.readable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -185,7 +186,7 @@ private fun ProblemWordsBannerStats(
                     text = s.wordStatsProblemTitle(count),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    color = warningColor,
+                    color = warningColor.readable(),
                 )
                 Text(
                     text = s.wordStatsProblemSubtitle,
@@ -193,7 +194,7 @@ private fun ProblemWordsBannerStats(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Text("›", fontSize = 22.sp, color = warningColor)
+            Text("›", fontSize = 22.sp, color = warningColor.readable())
         }
     }
 }
@@ -237,7 +238,7 @@ private fun WordStatRow(stat: WordStat) {
                 s.wordStatsErrors(errorPercent),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
-                color = errorColor,
+                color = errorColor.readable(),
             )
             Text(
                 s.wordStatsEncounters(stat.encounters),

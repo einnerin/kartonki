@@ -48,6 +48,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.kartonki.ui.theme.AccentBlue
 import com.example.kartonki.ui.theme.AccentGold
 import com.example.kartonki.ui.theme.glowEffect
+import com.example.kartonki.ui.theme.CONTRAST_LARGE_TEXT
+import com.example.kartonki.ui.theme.readable
 
 @Composable
 fun LoginScreen(
@@ -88,13 +90,13 @@ fun LoginScreen(
             verticalArrangement = Arrangement.Center,
         ) {
             // Logo
-            Text(text = "✦", fontSize = 48.sp, color = AccentGold)
+            Text(text = "✦", fontSize = 48.sp, color = AccentGold.readable(CONTRAST_LARGE_TEXT))
             Spacer(Modifier.height(12.dp))
             Text(
                 text = "KARTONKI",
                 style = MaterialTheme.typography.displaySmall.copy(letterSpacing = 6.sp),
                 fontWeight = FontWeight.ExtraBold,
-                color = AccentGold,
+                color = AccentGold.readable(CONTRAST_LARGE_TEXT),
             )
             Spacer(Modifier.height(8.dp))
             Text(
@@ -108,7 +110,7 @@ fun LoginScreen(
 
             if (uiState.isLoading) {
                 CircularProgressIndicator(
-                    color = AccentGold,
+                    color = AccentGold.readable(CONTRAST_LARGE_TEXT),
                     modifier = Modifier.size(48.dp),
                 )
             } else {

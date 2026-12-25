@@ -40,6 +40,8 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.kartonki.domain.model.StudyStep
 import com.example.kartonki.ui.theme.LocalAppStrings
+import com.example.kartonki.ui.theme.CONTRAST_LARGE_TEXT
+import com.example.kartonki.ui.theme.readable
 
 private val ColorCorrect   = Color(0xFF66BB6A)
 private val ColorIncorrect = Color(0xFFEF5350)
@@ -52,13 +54,14 @@ fun ProblemWordsSessionScreen(
     viewModel: ProblemWordsSessionViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val onBack = lessonExitGuard(uiState.isUnderWay, onExit = onNavigateBack)
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(LocalAppStrings.current.problemWordsTitle) },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
+                    IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = LocalAppStrings.current.back)
                     }
                 },
@@ -200,13 +203,13 @@ private fun ProblemWordsCompleteContent(
         Row(horizontalArrangement = Arrangement.spacedBy(32.dp)) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("$correctCount", style = MaterialTheme.typography.displaySmall,
-                    color = ColorCorrect, fontWeight = FontWeight.Bold)
+                    color = ColorCorrect.readable(CONTRAST_LARGE_TEXT), fontWeight = FontWeight.Bold)
                 Text(s.problemWordsCorrectLabel, style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("$incorrectCount", style = MaterialTheme.typography.displaySmall,
-                    color = ColorIncorrect, fontWeight = FontWeight.Bold)
+                    color = ColorIncorrect.readable(CONTRAST_LARGE_TEXT), fontWeight = FontWeight.Bold)
                 Text(s.problemWordsIncorrectLabel, style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -315,7 +318,7 @@ private fun OutcomeBanner(
                 text = text,
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
-                color = color,
+                color = color.readable(),
                 modifier = Modifier.weight(1f),
             )
         }

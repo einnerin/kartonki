@@ -334,17 +334,17 @@ val RuStrings = AppStrings(
     studyBack  = "← Назад",
 
     studyQTranslation      = "Выберите перевод:",
-    studyQReverseTranslation = "Как это сказать на изучаемом языке?",
+    studyQReverseTranslation = "Как это по-английски?",
     studyQDefinition       = "Выберите определение:",
     studyQDefinitionNative = "Выберите описание:",
     studyQWordFromDef      = "Выберите слово по определению:",
     studyQWordFromDefNative= "Выберите слово по описанию:",
     studyQFillBlank        = "Выберите слово для пропуска:",
     studyContinue          = "Продолжить",
-    studySessionComplete   = "Сессия завершена!",
+    studySessionComplete   = "Урок пройден!",
     studyCorrectLabel      = "Правильно",
     studyIncorrectLabel    = "Ошибок",
-    studyNewSession        = "Новая сессия",
+    studyNewSession        = "Ещё урок",
     studyBackHome          = "На главную",
     studyNoWords           = "Нет слов для изучения.",
 
@@ -498,8 +498,8 @@ val RuStrings = AppStrings(
     pvpReportWrongOutcomeInstruction = "Опишите, что произошло в матче (например, «была победа, засчиталась как поражение»). Ниже — данные о матче и устройстве.",
 
     quizModeLabels = linkedMapOf(
-        "foreign" to "На изучаемом языке",
-        "native"  to "На родном языке",
+        "foreign" to "На английском",
+        "native"  to "На русском",
         "both"    to "Оба варианта",
     ),
     quizTypeLabels = linkedMapOf(

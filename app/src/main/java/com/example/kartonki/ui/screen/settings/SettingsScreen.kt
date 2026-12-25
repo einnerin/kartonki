@@ -57,7 +57,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.Image
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -415,6 +414,12 @@ fun SettingsScreen(
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.clickable { viewModel.onShowQuizTypesPicker() },
+                )
+            }
+            SettingsRow(label = "Озвучивать слово после ответа") {
+                Switch(
+                    checked = state.autoSpeakAfterAnswer,
+                    onCheckedChange = { viewModel.onAutoSpeakToggle(it) },
                 )
             }
             SettingsRow(label = s.settingsProblemWordsSource) {

@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import com.example.kartonki.domain.model.Word
 import com.example.kartonki.ui.theme.LocalAppStrings
 import com.example.kartonki.ui.theme.localizedName
+import com.example.kartonki.ui.theme.readable
 
 // ─── Answer state ─────────────────────────────────────────────────────────────
 
@@ -78,8 +79,8 @@ fun PvpAnswerButton(
     )
 
     val (bgColor, borderColor, textColor) = when (answerState) {
-        PvpAnswerState.Correct -> Triple(CorrectGreen.copy(alpha = 0.25f), CorrectGreenBorder, CorrectGreenBorder)
-        PvpAnswerState.Wrong   -> Triple(WrongRed.copy(alpha = 0.25f),    WrongRedBorder,     WrongRedBorder)
+        PvpAnswerState.Correct -> Triple(CorrectGreen.copy(alpha = 0.25f), CorrectGreenBorder, CorrectGreenBorder.readable())
+        PvpAnswerState.Wrong   -> Triple(WrongRed.copy(alpha = 0.25f),    WrongRedBorder,     WrongRedBorder.readable())
         PvpAnswerState.Dimmed  -> Triple(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.4f),       MaterialTheme.colorScheme.outline.copy(alpha = 0.4f),  MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f))
         PvpAnswerState.Normal  -> Triple(MaterialTheme.colorScheme.surfaceContainer,                          MaterialTheme.colorScheme.outline, MaterialTheme.colorScheme.onSurface)
     }
@@ -128,8 +129,9 @@ fun PvpResultPanel(
     isCorrect: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val accentColor = if (isCorrect) Color(0xFF66BB6A) else Color(0xFFEF5350)
-    val bgColor     = accentColor.copy(alpha = 0.15f)
+    val baseColor   = if (isCorrect) Color(0xFF66BB6A) else Color(0xFFEF5350)
+    val accentColor = baseColor.readable()
+    val bgColor     = baseColor.copy(alpha = 0.15f)
     val borderColor = if (isCorrect) Color(0xFF4CAF50) else Color(0xFFC62828)
 
     Column(
@@ -237,12 +239,12 @@ fun PvpHandCard(
             Text(
                 text = word.rarity.localizedName(LocalAppStrings.current),
                 style = MaterialTheme.typography.labelSmall,
-                color = rarityColor,
+                color = rarityColor.readable(),
             )
             Text(
                 text = "+${word.rarity.points}",
                 style = MaterialTheme.typography.labelSmall,
-                color = rarityColor,
+                color = rarityColor.readable(),
                 fontWeight = FontWeight.Bold,
             )
         }
@@ -288,7 +290,7 @@ fun MultiplierBadge(multiplier: Int, streak: Int, modifier: Modifier = Modifier)
                 text = "×$multiplier",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.ExtraBold,
-                color = color,
+                color = color.readable(),
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {

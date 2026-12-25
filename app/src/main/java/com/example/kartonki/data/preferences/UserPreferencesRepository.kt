@@ -64,6 +64,7 @@ class UserPreferencesRepository @Inject constructor(
         const val TESTER_MODE_ENABLED           = "tester_mode_enabled"         // Boolean — анонимный маркер для фильтрации аналитики
         const val INSTALL_COHORT_WEEK           = "install_cohort_week"         // String "YYYY-WW" — для cohort-аналитики
         const val LOCK_PORTRAIT_ORIENTATION     = "lock_portrait_orientation"   // Boolean — заблокировать вертикальную ориентацию
+        const val AUTO_SPEAK_AFTER_ANSWER       = "auto_speak_after_answer"     // Boolean — озвучивать слово после ответа в уроке
     }
 
     companion object {
@@ -90,6 +91,7 @@ class UserPreferencesRepository @Inject constructor(
 
     val isDarkTheme: Flow<Boolean>      = prefsFlow().map { it.getBoolean(Keys.IS_DARK_THEME, true) }
     val lockPortraitOrientation: Flow<Boolean> = prefsFlow().map { it.getBoolean(Keys.LOCK_PORTRAIT_ORIENTATION, false) }
+    val autoSpeakAfterAnswer: Flow<Boolean> = prefsFlow().map { it.getBoolean(Keys.AUTO_SPEAK_AFTER_ANSWER, false) }
     val username: Flow<String>          = prefsFlow().map { it.getString(Keys.USERNAME, "Игрок") ?: "Игрок" }
     val avatarChoice: Flow<String>      = prefsFlow().map { it.getString(Keys.AVATAR_CHOICE, "🎮") ?: "🎮" }
     // Coerced: a pair stored before it was disabled (e.g. he-ru) falls back to the default.
@@ -114,6 +116,7 @@ class UserPreferencesRepository @Inject constructor(
 
     fun setDarkTheme(isDark: Boolean)    = prefs.edit().putBoolean(Keys.IS_DARK_THEME, isDark).apply()
     fun setLockPortraitOrientation(lock: Boolean) = prefs.edit().putBoolean(Keys.LOCK_PORTRAIT_ORIENTATION, lock).apply()
+    fun setAutoSpeakAfterAnswer(on: Boolean) = prefs.edit().putBoolean(Keys.AUTO_SPEAK_AFTER_ANSWER, on).apply()
     fun setUsername(name: String)        = prefs.edit().putString(Keys.USERNAME, name).apply()
     fun setAvatarChoice(choice: String)  = prefs.edit().putString(Keys.AVATAR_CHOICE, choice).apply()
     fun setLanguagePair(pair: String)    = prefs.edit().putString(Keys.LANGUAGE_PAIR, LanguageAvailability.coerce(pair)).apply()

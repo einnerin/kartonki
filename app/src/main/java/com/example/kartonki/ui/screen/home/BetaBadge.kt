@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.sp
 import com.example.kartonki.ui.theme.AccentGold
 import com.example.kartonki.ui.theme.LocalAppStrings
 import kotlinx.coroutines.launch
+import com.example.kartonki.ui.theme.readable
 
 const val FEEDBACK_EMAIL = "kartonki.feedback@gmail.com"
 
@@ -91,7 +92,7 @@ fun BetaInfoDialog(
             Text(
                 text = s.betaDialogTitle,
                 fontWeight = FontWeight.Bold,
-                color = AccentGold,
+                color = AccentGold.readable(),
             )
         },
         text = {
@@ -126,13 +127,13 @@ fun BetaInfoDialog(
                         Text(
                             text = "✉",
                             fontSize = 16.sp,
-                            color = AccentGold,
+                            color = AccentGold.readable(),
                         )
                         Text(
                             text = FEEDBACK_EMAIL,
                             style = MaterialTheme.typography.bodyMedium,
                             fontSize = 13.sp,
-                            color = AccentGold,
+                            color = AccentGold.readable(),
                             fontWeight = FontWeight.Medium,
                             maxLines = 1,
                             softWrap = false,
@@ -170,7 +171,7 @@ fun BetaInfoDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text(s.betaDialogClose, color = AccentGold)
+                Text(s.betaDialogClose, color = AccentGold.readable())
             }
         },
     )

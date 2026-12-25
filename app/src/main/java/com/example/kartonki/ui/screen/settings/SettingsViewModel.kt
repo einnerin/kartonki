@@ -100,6 +100,8 @@ data class SettingsUiState(
     val testerModeEnabled: Boolean = false,
     // Display
     val lockPortraitOrientation: Boolean = false,
+    // Lessons
+    val autoSpeakAfterAnswer: Boolean = false,
 )
 
 val AVATAR_EMOJI_OPTIONS = listOf(
@@ -138,6 +140,11 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             prefs.lockPortraitOrientation.collect { lock ->
                 _uiState.update { it.copy(lockPortraitOrientation = lock) }
+            }
+        }
+        viewModelScope.launch {
+            prefs.autoSpeakAfterAnswer.collect { on ->
+                _uiState.update { it.copy(autoSpeakAfterAnswer = on) }
             }
         }
         viewModelScope.launch {
@@ -211,6 +218,7 @@ class SettingsViewModel @Inject constructor(
                         // otherwise main combine() rebuild zeroes them.
                         testerModeEnabled            = current.testerModeEnabled,
                         lockPortraitOrientation      = current.lockPortraitOrientation,
+                        autoSpeakAfterAnswer         = current.autoSpeakAfterAnswer,
                     )
                 }
             }
@@ -251,6 +259,8 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun onThemeToggle(isDark: Boolean) = viewModelScope.launch { prefs.setDarkTheme(isDark) }
+
+    fun onAutoSpeakToggle(on: Boolean) = prefs.setAutoSpeakAfterAnswer(on)
 
     fun onLockPortraitToggle(lock: Boolean) = viewModelScope.launch {
         prefs.setLockPortraitOrientation(lock)

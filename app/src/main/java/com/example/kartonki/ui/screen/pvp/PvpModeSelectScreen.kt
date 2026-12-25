@@ -41,6 +41,8 @@ import com.example.kartonki.ui.theme.AccentGold
 import com.example.kartonki.ui.theme.LocalAppStrings
 import com.example.kartonki.ui.theme.AccentPurple
 import com.example.kartonki.ui.theme.glowEffect
+import com.example.kartonki.ui.theme.CONTRAST_LARGE_TEXT
+import com.example.kartonki.ui.theme.readable
 
 @Composable
 fun PvpModeSelectScreen(
@@ -66,7 +68,7 @@ fun PvpModeSelectScreen(
             Icon(
                 Icons.AutoMirrored.Filled.ArrowBack,
                 contentDescription = LocalAppStrings.current.back,
-                tint = AccentGold.copy(alpha = 0.8f),
+                tint = AccentGold.copy(alpha = 0.8f).readable(CONTRAST_LARGE_TEXT),
             )
         }
 
@@ -86,7 +88,7 @@ fun PvpModeSelectScreen(
                 text = "PvP — Выбор режима",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
-                color = AccentGold,
+                color = AccentGold.readable(CONTRAST_LARGE_TEXT),
             )
             Spacer(Modifier.height(8.dp))
             Text(
@@ -122,7 +124,7 @@ fun PvpModeSelectScreen(
             ModeCard(
                 emoji = "📱",
                 title = "На одном устройстве",
-                subtitle = "Pass & play с другом рядом",
+                subtitle = "Вдвоём на одном телефоне, по очереди",
                 gradient = Brush.horizontalGradient(
                     listOf(Color(0xFF1565C0), Color(0xFF1A88C0))
                 ),

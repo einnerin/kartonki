@@ -75,6 +75,7 @@ import com.example.kartonki.ui.component.OnResume
 import com.example.kartonki.ui.component.RarityFilterChips
 import com.example.kartonki.ui.component.SearchBar
 import com.example.kartonki.ui.theme.glowEffect
+import com.example.kartonki.ui.theme.readable
 
 private val FavoriteGold = Color(0xFFFFC107)
 
@@ -470,7 +471,7 @@ private fun ProblemWordsChip(
             style = MaterialTheme.typography.labelMedium,
             maxLines = 1,
             softWrap = false,
-            color = ProblemRed,
+            color = ProblemRed.readable(),
             fontWeight = FontWeight.Bold,
         )
     }
@@ -655,6 +656,7 @@ private fun WordSetCard(
                 color = rarityColor,
                 trackColor = rarityColor.copy(alpha = 0.15f),
                 strokeCap = StrokeCap.Round,
+                drawStopIndicator = {},
             )
         }
     }

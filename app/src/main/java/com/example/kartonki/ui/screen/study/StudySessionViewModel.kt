@@ -48,6 +48,9 @@ data class SessionUiState(
     val currentStep: StudyStep? get() = steps.getOrNull(currentStepIndex)
     val progress: Float get() = if (steps.isEmpty()) 0f else currentStepIndex.toFloat() / steps.size
     val totalSteps: Int get() = steps.size
+    /** At least one question is behind and the lesson isn't finished — leaving loses it. */
+    val isUnderWay: Boolean get() = !isLoading && !isSessionComplete && currentStep != null &&
+        (currentStepIndex > 0 || answerState != AnswerState.Unanswered)
 }
 
 @HiltViewModel

@@ -1,11 +1,10 @@
 package com.example.kartonki.ui.screen.pvp
 
 import androidx.compose.ui.text.AnnotatedString
+import com.example.kartonki.ui.component.QuestionLayout
 import com.example.kartonki.ui.component.withSense
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -51,6 +50,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.kartonki.domain.model.Word
 import com.example.kartonki.ui.theme.AccentGold
 import com.example.kartonki.ui.theme.LocalAppStrings
+import com.example.kartonki.ui.theme.CONTRAST_LARGE_TEXT
+import com.example.kartonki.ui.theme.readable
 
 private val OnlineSurrenderRed = Color(0xFFEF5350)
 
@@ -373,39 +374,23 @@ private fun OnlineQuizScreen(
                 },
             )
         },
-        bottomBar = {
-            if (timeRemaining <= 15 && !answered) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .navigationBarsPadding()
-                        .padding(bottom = 12.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    TimerWidget(timeRemaining)
-                }
-            }
-        },
     ) { innerPadding ->
         Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             MultiplierRow(players = players, highlightIndex = highlightIndex)
             HorizontalDivider(color = MaterialTheme.colorScheme.surfaceContainer)
 
-            Column(modifier = Modifier.weight(1f)) {
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 20.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Spacer(Modifier.height(16.dp))
-
+            QuestionLayout(
+                questionKey = phase.question,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 20.dp)
+                    .padding(top = 16.dp),
+                question = {
                     // Context banner: shows the user whose card they are being quizzed on
                     Text(
                         text = "⚔ $opponentName сыграл карту",
                         style = MaterialTheme.typography.labelMedium,
-                        color = AccentGold,
+                        color = AccentGold.readable(),
                         fontWeight = FontWeight.SemiBold,
                     )
 
@@ -424,25 +409,6 @@ private fun OnlineQuizScreen(
                         softWrap = true,
                     )
 
-                    Spacer(Modifier.height(4.dp))
-
-                    phase.options.forEach { option ->
-                        val isCorrect = option == phase.correctAnswer
-                        val isSelected = option == phase.selectedAnswer
-                        val ansState = when {
-                            !answered  -> PvpAnswerState.Normal
-                            isCorrect  -> PvpAnswerState.Correct
-                            isSelected -> PvpAnswerState.Wrong
-                            else       -> PvpAnswerState.Dimmed
-                        }
-                        PvpAnswerButton(
-                            text = option,
-                            answerState = ansState,
-                            enabled = !answered,
-                            onClick = { onAnswerSelected(option) },
-                        )
-                    }
-
                     if (answered) {
                         val isCorrect = phase.selectedAnswer == phase.correctAnswer
                         PvpResultPanel(
@@ -451,21 +417,48 @@ private fun OnlineQuizScreen(
                             senseNote = phase.playedCardSenseNote,
                             isCorrect = isCorrect,
                         )
-                        Spacer(Modifier.height(8.dp))
                     }
-                }
+                },
+                options = {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        phase.options.forEach { option ->
+                            val isCorrect = option == phase.correctAnswer
+                            val isSelected = option == phase.selectedAnswer
+                            val ansState = when {
+                                !answered  -> PvpAnswerState.Normal
+                                isCorrect  -> PvpAnswerState.Correct
+                                isSelected -> PvpAnswerState.Wrong
+                                else       -> PvpAnswerState.Dimmed
+                            }
+                            PvpAnswerButton(
+                                text = option,
+                                answerState = ansState,
+                                enabled = !answered,
+                                onClick = { onAnswerSelected(option) },
+                            )
+                        }
+                    }
+                },
+            )
 
+            // Fixed slot: the timer and then «Продолжить» appear without moving the options.
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 12.dp)
+                    .height(56.dp),
+                contentAlignment = Alignment.Center,
+            ) {
                 if (answered) {
                     Button(
                         onClick = onConfirm,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp)
-                            .padding(top = 8.dp, bottom = 24.dp),
+                        modifier = Modifier.fillMaxSize(),
                         shape = RoundedCornerShape(14.dp),
                     ) {
                         Text(s.pvpContinue, fontWeight = FontWeight.Bold)
                     }
+                } else if (timeRemaining <= 15) {
+                    TimerWidget(timeRemaining)
                 }
             }
         }
@@ -513,7 +506,7 @@ private fun OnlineGameOverScreen(
                 text = when { isDraw -> s.pvpDraw; iWon -> "Победа!"; else -> "Поражение" },
                 style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.ExtraBold,
-                color = when { isDraw -> AccentGold; iWon -> Color(0xFF4CAF50); else -> Color(0xFFF44336) },
+                color = (when { isDraw -> AccentGold; iWon -> Color(0xFF4CAF50); else -> Color(0xFFF44336) }).readable(CONTRAST_LARGE_TEXT),
                 textAlign = TextAlign.Center,
             )
 

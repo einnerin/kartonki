@@ -37,3 +37,16 @@ internal fun localEpochDay(ms: Long): Long {
     val offset = cal.get(Calendar.ZONE_OFFSET) + cal.get(Calendar.DST_OFFSET)
     return Math.floorDiv(ms + offset, DAY_MS)
 }
+
+/**
+ * Current streak: consecutive study days ending today or — while today's lesson is still
+ * ahead — yesterday, so the streak doesn't read 0 every morning until the first lesson.
+ * [studyDays] and [today] are [localEpochDay] indices; order and duplicates don't matter.
+ */
+internal fun currentStreak(studyDays: Collection<Long>, today: Long): Int {
+    val days = studyDays.toSet()
+    var day = if (today in days) today else today - 1
+    var streak = 0
+    while (day in days) { streak++; day-- }
+    return streak
+}

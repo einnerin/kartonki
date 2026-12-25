@@ -52,6 +52,7 @@ import com.example.kartonki.domain.model.Word
 import com.example.kartonki.ui.component.OnResume
 import com.example.kartonki.ui.component.WordDetailOverlay
 import com.example.kartonki.ui.theme.LocalAppStrings
+import com.example.kartonki.ui.theme.readable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -152,6 +153,8 @@ fun WordSetDetailScreen(
                                 else uiState.introducedWords.toFloat() / uiState.words.size
                             },
                             modifier = Modifier.fillMaxWidth(),
+                            trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                            drawStopIndicator = {},
                         )
                     }
                     HorizontalDivider()
@@ -210,7 +213,7 @@ private fun WordListItem(
         Text(
             text = word.translation,
             style = MaterialTheme.typography.bodyMedium,
-            color = rarityColor,
+            color = rarityColor.readable(),
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.End,
@@ -222,7 +225,7 @@ private fun WordListItem(
                 text = if (isKnown) "✓" else "○",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
-                color = if (isKnown) ColorKnown else MaterialTheme.colorScheme.outline,
+                color = if (isKnown) ColorKnown.readable() else MaterialTheme.colorScheme.outline,
                 modifier = Modifier.semantics {
                     contentDescription = if (isKnown) "Вернуть в изучение" else "Я знаю это слово"
                 },

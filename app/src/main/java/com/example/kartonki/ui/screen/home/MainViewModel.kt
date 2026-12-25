@@ -30,4 +30,7 @@ class MainViewModel @Inject constructor(
 
     val lockPortraitOrientation: StateFlow<Boolean> = prefs.lockPortraitOrientation
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    val autoSpeakAfterAnswer: StateFlow<Boolean> = prefs.autoSpeakAfterAnswer
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 }

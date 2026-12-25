@@ -57,6 +57,7 @@ import com.example.kartonki.ui.component.RarityBadge
 import com.example.kartonki.ui.theme.AccentGold
 import com.example.kartonki.ui.theme.LocalAppStrings
 import com.example.kartonki.ui.theme.glowEffect
+import com.example.kartonki.ui.theme.readable
 
 @Composable
 fun PackOpeningScreen(
@@ -194,7 +195,7 @@ private fun StackRevealPhase(
             text = s.packOpeningTitle,
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.ExtraBold,
-            color = AccentGold,
+            color = AccentGold.readable(),
             letterSpacing = 2.sp,
         )
         Spacer(Modifier.height(4.dp))
@@ -280,7 +281,7 @@ private fun SummaryPhase(
             text = s.packOpeningTitle,
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.ExtraBold,
-            color = AccentGold,
+            color = AccentGold.readable(),
             letterSpacing = 2.sp,
         )
         Spacer(Modifier.height(4.dp))
@@ -296,7 +297,7 @@ private fun SummaryPhase(
                 text = s.packOpeningCompensation(compensationTokens),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Bold,
-                color = AccentGold,
+                color = AccentGold.readable(),
             )
         }
 

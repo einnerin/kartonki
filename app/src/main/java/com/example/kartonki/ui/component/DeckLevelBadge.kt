@@ -21,6 +21,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.kartonki.domain.model.Rarity
+import com.example.kartonki.ui.theme.CONTRAST_LARGE_TEXT
+import com.example.kartonki.ui.theme.readable
 
 /**
  * Compact chip showing deck difficulty.
@@ -67,7 +69,7 @@ fun DeckLevelBadge(level: Int, modifier: Modifier = Modifier, onClick: (() -> Un
         Text(
             text = "★",
             style = MaterialTheme.typography.bodyMedium,
-            color = color,
+            color = color.readable(CONTRAST_LARGE_TEXT),
             fontWeight = FontWeight.Bold,
         )
     }
@@ -127,7 +129,7 @@ fun DeckInvalidBadge(modifier: Modifier = Modifier) {
         Text(
             text = "!",
             style = MaterialTheme.typography.bodyMedium,
-            color = color,
+            color = color.readable(CONTRAST_LARGE_TEXT),
             fontWeight = FontWeight.ExtraBold,
         )
     }

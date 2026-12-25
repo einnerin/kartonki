@@ -17,6 +17,7 @@ import com.example.kartonki.ui.navigation.AppNavGraph
 import com.example.kartonki.ui.screen.home.MainViewModel
 import com.example.kartonki.ui.theme.KartonkiTheme
 import com.example.kartonki.ui.theme.LocalAppStrings
+import com.example.kartonki.ui.theme.LocalAutoSpeak
 import com.example.kartonki.ui.theme.LocalTtsManager
 import com.example.kartonki.ui.theme.appStringsFor
 import com.example.kartonki.util.TtsManager
@@ -38,6 +39,7 @@ class MainActivity : ComponentActivity() {
             val isDarkTheme by mainViewModel.isDarkTheme.collectAsStateWithLifecycle()
             val nativeLanguage by mainViewModel.nativeLanguage.collectAsStateWithLifecycle()
             val lockPortrait by mainViewModel.lockPortraitOrientation.collectAsStateWithLifecycle()
+            val autoSpeak by mainViewModel.autoSpeakAfterAnswer.collectAsStateWithLifecycle()
             // Applies setting reactively — toggle in Settings updates orientation
             // immediately without requiring an app restart.
             LaunchedEffect(lockPortrait) {
@@ -58,6 +60,7 @@ class MainActivity : ComponentActivity() {
                 CompositionLocalProvider(
                     LocalAppStrings provides appStringsFor(nativeLanguage),
                     LocalTtsManager provides ttsManager,
+                    LocalAutoSpeak provides autoSpeak,
                 ) {
                     val navController = rememberNavController()
                     AppNavGraph(navController = navController, authManager = authManager)

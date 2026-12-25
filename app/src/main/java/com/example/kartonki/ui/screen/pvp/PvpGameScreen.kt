@@ -1,14 +1,13 @@
 package com.example.kartonki.ui.screen.pvp
 
 import androidx.compose.ui.text.AnnotatedString
+import com.example.kartonki.ui.component.QuestionLayout
 import com.example.kartonki.ui.component.withSense
 import com.example.kartonki.ui.theme.ruPlural
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -300,19 +299,6 @@ private fun QuizScreen(
                 },
             )
         },
-        bottomBar = {
-            if (state.timeRemaining <= 15 && !answered) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .navigationBarsPadding()
-                        .padding(bottom = 12.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    TimerWidget(state.timeRemaining)
-                }
-            }
-        },
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -329,16 +315,13 @@ private fun QuizScreen(
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.surfaceContainer)
 
-            Column(modifier = Modifier.weight(1f)) {
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 20.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Spacer(Modifier.height(16.dp))
-
+            QuestionLayout(
+                questionKey = phase.quiz,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 20.dp)
+                    .padding(top = 16.dp),
+                question = {
                     Text(
                         text = phase.quiz.questionLabel,
                         style = MaterialTheme.typography.labelLarge,
@@ -356,25 +339,6 @@ private fun QuizScreen(
                         softWrap = true,
                     )
 
-                    Spacer(Modifier.height(4.dp))
-
-                    phase.quiz.options.forEach { option ->
-                        val isCorrect = option == phase.quiz.correctAnswer
-                        val isSelected = option == phase.selectedAnswer
-                        val ansState = when {
-                            !answered  -> PvpAnswerState.Normal
-                            isCorrect  -> PvpAnswerState.Correct
-                            isSelected -> PvpAnswerState.Wrong
-                            else       -> PvpAnswerState.Dimmed
-                        }
-                        PvpAnswerButton(
-                            text = option,
-                            answerState = ansState,
-                            enabled = !answered,
-                            onClick = { onAnswerSelected(option) },
-                        )
-                    }
-
                     if (answered) {
                         val isCorrect = phase.selectedAnswer == phase.quiz.correctAnswer
                         PvpResultPanel(
@@ -383,21 +347,48 @@ private fun QuizScreen(
                             senseNote = phase.quiz.playedCard.senseNote,
                             isCorrect = isCorrect,
                         )
-                        Spacer(Modifier.height(8.dp))
                     }
-                }
+                },
+                options = {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        phase.quiz.options.forEach { option ->
+                            val isCorrect = option == phase.quiz.correctAnswer
+                            val isSelected = option == phase.selectedAnswer
+                            val ansState = when {
+                                !answered  -> PvpAnswerState.Normal
+                                isCorrect  -> PvpAnswerState.Correct
+                                isSelected -> PvpAnswerState.Wrong
+                                else       -> PvpAnswerState.Dimmed
+                            }
+                            PvpAnswerButton(
+                                text = option,
+                                answerState = ansState,
+                                enabled = !answered,
+                                onClick = { onAnswerSelected(option) },
+                            )
+                        }
+                    }
+                },
+            )
 
+            // Fixed slot: the timer and then «Продолжить» appear without moving the options.
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 12.dp)
+                    .height(56.dp),
+                contentAlignment = Alignment.Center,
+            ) {
                 if (answered) {
                     Button(
                         onClick = onConfirm,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp)
-                            .padding(top = 8.dp, bottom = 24.dp),
+                        modifier = Modifier.fillMaxSize(),
                         shape = RoundedCornerShape(14.dp),
                     ) {
                         Text(LocalAppStrings.current.pvpContinue, fontWeight = FontWeight.Bold)
                     }
+                } else if (state.timeRemaining <= 15) {
+                    TimerWidget(state.timeRemaining)
                 }
             }
         }

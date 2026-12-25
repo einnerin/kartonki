@@ -61,6 +61,11 @@ import com.example.kartonki.ui.theme.AccentGold
 import com.example.kartonki.ui.theme.AccentPurple
 import com.example.kartonki.ui.theme.AccentTeal
 import com.example.kartonki.ui.theme.glowEffect
+import com.example.kartonki.ui.theme.ruPlural
+import com.example.kartonki.ui.theme.CONTRAST_LARGE_TEXT
+import com.example.kartonki.ui.theme.readable
+
+private val StreakOrange = Color(0xFFFF8A3D)
 
 @Composable
 fun HomeScreen(
@@ -69,6 +74,7 @@ fun HomeScreen(
     onNavigateToCollection: () -> Unit,
     onNavigateToSettings: () -> Unit,
     onNavigateToShop: () -> Unit,
+    onNavigateToStats: () -> Unit,
     packViewModel: PackShopViewModel = hiltViewModel(),
     homeViewModel: HomeViewModel = hiltViewModel(),
 ) {
@@ -77,6 +83,7 @@ fun HomeScreen(
     val packState by packViewModel.uiState.collectAsStateWithLifecycle()
     // Whole packs the current balance pays for (not the shop's multi-pack selection).
     val packsReady = packState.tokensBalance / UserPreferencesRepository.TOKENS_PER_PACK
+    val streak by homeViewModel.streak.collectAsStateWithLifecycle()
     val s = LocalAppStrings.current
     var showBetaDialog by remember { mutableStateOf(false) }
 
@@ -110,7 +117,7 @@ fun HomeScreen(
                     Text(
                         text = "✦",
                         fontSize = 36.sp,
-                        color = AccentGold,
+                        color = AccentGold.readable(CONTRAST_LARGE_TEXT),
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
@@ -119,7 +126,7 @@ fun HomeScreen(
                             letterSpacing = 6.sp,
                         ),
                         fontWeight = FontWeight.ExtraBold,
-                        color = AccentGold,
+                        color = AccentGold.readable(CONTRAST_LARGE_TEXT),
                         textAlign = TextAlign.Center,
                     )
                     Spacer(Modifier.height(8.dp))
@@ -129,10 +136,19 @@ fun HomeScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
                     )
+                    // Hidden until the first finished lesson: «0 дней» would only discourage.
+                    if (streak.days > 0) {
+                        Spacer(Modifier.height(20.dp))
+                        StreakChip(
+                            days = streak.days,
+                            studiedToday = streak.studiedToday,
+                            onClick = onNavigateToStats,
+                        )
+                    }
                 }
             }
 
-            Spacer(Modifier.height(40.dp))
+            Spacer(Modifier.height(32.dp))
 
             // ── Buttons ───────────────────────────────────────────────────────
             AnimatedVisibility(
@@ -216,7 +232,7 @@ fun HomeScreen(
                 .align(Alignment.TopEnd)
                 .padding(8.dp),
         ) {
-            Text("⚙", fontSize = 22.sp, color = AccentGold.copy(alpha = 0.8f))
+            Text("⚙", fontSize = 22.sp, color = AccentGold.copy(alpha = 0.8f).readable(CONTRAST_LARGE_TEXT))
         }
 
         // Beta badge (bottom center) — clicking opens feedback dialog
@@ -295,6 +311,42 @@ private fun TokensIndicator(
                 color = labelColor,
             )
         }
+    }
+}
+
+/**
+ * «🔥 5 дней подряд» — bright once today's lesson is done, muted with a reminder while the
+ * streak still waits for it. Opens the player statistics.
+ */
+@Composable
+private fun StreakChip(days: Int, studiedToday: Boolean, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(20.dp)
+    val count = "$days ${ruPlural(days, "день", "дня", "дней")}"
+    Row(
+        modifier = Modifier
+            .clip(shape)
+            .background(
+                if (studiedToday) StreakOrange.copy(alpha = 0.16f)
+                else MaterialTheme.colorScheme.surfaceVariant
+            )
+            .border(1.dp, StreakOrange.copy(alpha = if (studiedToday) 0.8f else 0.3f), shape)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text("🔥", fontSize = 16.sp)
+        Text(
+            text = when {
+                !studiedToday -> "$count — продли сегодня"
+                days == 1 -> "1 день — начало серии"
+                else -> "$count подряд"
+            },
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = if (studiedToday) MaterialTheme.colorScheme.onSurface
+                    else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

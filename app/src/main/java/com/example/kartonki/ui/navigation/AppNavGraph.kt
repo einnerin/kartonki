@@ -82,6 +82,7 @@ fun AppNavGraph(navController: NavHostController, authManager: FirebaseAuthManag
                 onNavigateToCollection = { navController.navigateSingleTop(Route.MyDecks.path) },
                 onNavigateToSettings = { navController.navigateSingleTop(Route.Settings.path) },
                 onNavigateToShop = { navController.navigateSingleTop(Route.PackShop.path) },
+                onNavigateToStats = { navController.navigateSingleTop(Route.PlayerStats.path) },
             )
         }
 

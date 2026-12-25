@@ -47,6 +47,7 @@ import com.example.kartonki.ui.theme.AccentGold
 import com.example.kartonki.ui.theme.LocalAppStrings
 import com.example.kartonki.ui.theme.RarityLegendary
 import com.example.kartonki.ui.theme.glowEffect
+import com.example.kartonki.ui.theme.readable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -64,7 +65,7 @@ fun PackShopScreen(
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface,
-                    titleContentColor = AccentGold,
+                    titleContentColor = AccentGold.readable(),
                     navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
                 ),
                 title = {
@@ -147,7 +148,7 @@ private fun TokenBalanceHeader(
             text = if (isCapReached) s.shopDailyLimitReached
                    else s.shopDailyProgress(dailyDone, dailyMax),
             style = MaterialTheme.typography.bodySmall,
-            color = if (isCapReached) RarityLegendary.copy(alpha = 0.85f) else MaterialTheme.colorScheme.onSurfaceVariant,
+            color = if (isCapReached) RarityLegendary.copy(alpha = 0.85f).readable() else MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
     }
@@ -191,7 +192,7 @@ private fun FreePackSection(
             text = s.shopPackNameFor(state.languagePair),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.ExtraBold,
-            color = AccentGold,
+            color = AccentGold.readable(),
             textAlign = TextAlign.Center,
         )
         Text(
@@ -237,7 +238,7 @@ private fun FreePackSection(
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = if (canAfford) AccentGold else MaterialTheme.colorScheme.onSurfaceVariant,
+                            contentColor = if (canAfford) AccentGold.readable() else MaterialTheme.colorScheme.onSurfaceVariant,
                         ),
                         border = androidx.compose.foundation.BorderStroke(
                             1.dp,
@@ -258,7 +259,7 @@ private fun FreePackSection(
         Text(
             text = s.shopCost(state.cost),
             style = MaterialTheme.typography.bodyMedium,
-            color = if (state.canAfford) AccentGold else MaterialTheme.colorScheme.onSurfaceVariant,
+            color = if (state.canAfford) AccentGold.readable() else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
         )

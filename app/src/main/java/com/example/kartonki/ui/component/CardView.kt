@@ -32,6 +32,7 @@ import com.example.kartonki.ui.theme.LocalAppStrings
 import com.example.kartonki.ui.theme.LocalTtsManager
 import com.example.kartonki.ui.theme.glowEffect
 import com.example.kartonki.ui.theme.localizedName
+import com.example.kartonki.ui.theme.readable
 
 @Composable
 fun WordCard(
@@ -104,7 +105,7 @@ fun WordCard(
             Text(
                 text = word.translation,
                 style = MaterialTheme.typography.headlineSmall,
-                color = rarityColor,
+                color = rarityColor.readable(),
                 fontWeight = FontWeight.Medium,
                 textAlign = textAlign,
                 modifier = Modifier.fillMaxWidth(),
@@ -137,7 +138,7 @@ fun RarityBadge(rarity: Rarity, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
         color = color.copy(alpha = 0.18f),
-        contentColor = color,
+        contentColor = color.readable(),
         shape = RoundedCornerShape(6.dp),
     ) {
         Text(

@@ -31,7 +31,7 @@ class StatsRepository @Inject constructor(
         }
 
         val sortedDays = studyStreakDao.getAll().map { it.date }.sorted()
-        val currentStreak = calculateCurrentStreak(sortedDays.sortedDescending())
+        val currentStreak = currentStreak(sortedDays.map(::localEpochDay), localEpochDay(todayMs()))
         val longestStreak = calculateLongestStreak(sortedDays)
 
         val pvp = computePvpStats(pvpMatchDao.getAll())
@@ -46,6 +46,15 @@ class StatsRepository @Inject constructor(
             pvpDraws      = pvp.draws,
             bestPvpScore  = pvp.bestScore,
         )
+    }
+
+    /** Streak for the home screen; [Streak.studiedToday] = today already counts. */
+    data class Streak(val days: Int = 0, val studiedToday: Boolean = false)
+
+    suspend fun getStreak(): Streak {
+        val today = localEpochDay(todayMs())
+        val days = studyStreakDao.getAll().map { localEpochDay(it.date) }
+        return Streak(days = currentStreak(days, today), studiedToday = today in days)
     }
 
     /** Aggregated PvP counters — extracted as a pure function for unit testing. */
@@ -198,21 +207,6 @@ class StatsRepository @Inject constructor(
         minErrorRate: Float = 0.30f,
         dismissedIds: Set<Long> = emptySet(),
     ): Int = problemPairs(source, languagePair, minErrors, minErrorRate, dismissedIds).size
-
-    private fun calculateCurrentStreak(sortedDesc: List<Long>): Int {
-        if (sortedDesc.isEmpty()) return 0
-        var streak      = 0
-        var expectedDay = localEpochDay(todayMs())
-        for (day in sortedDesc) {
-            val d = localEpochDay(day)
-            when {
-                d == expectedDay -> { streak++; expectedDay-- }
-                d <  expectedDay -> return streak   // gap → streak ends
-                // d > expectedDay: duplicate entry for an already-counted day → skip
-            }
-        }
-        return streak
-    }
 
     private fun calculateLongestStreak(sortedAsc: List<Long>): Int {
         if (sortedAsc.isEmpty()) return 0

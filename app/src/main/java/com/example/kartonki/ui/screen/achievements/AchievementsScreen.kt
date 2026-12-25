@@ -36,7 +36,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -50,6 +49,7 @@ import com.example.kartonki.ui.theme.glowEffect
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.example.kartonki.ui.theme.readable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -235,7 +235,7 @@ private fun AchievementCard(state: AchievementState, currentLanguagePair: String
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(
-                        if (isUnlocked) Color(RarityLegendary.value.toLong()).copy(alpha = 0.12f)
+                        if (isUnlocked) RarityLegendary.copy(alpha = 0.12f)
                         else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
                         RoundedCornerShape(8.dp),
                     )
@@ -246,13 +246,13 @@ private fun AchievementCard(state: AchievementState, currentLanguagePair: String
                     Text(
                         text = LocalAppStrings.current.achievementsReward,
                         style = MaterialTheme.typography.labelSmall,
-                        color = if (isUnlocked) RarityLegendary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = if (isUnlocked) RarityLegendary.readable() else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
                         text = id.rewardOriginalFor(currentLanguagePair),
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
-                        color = if (isUnlocked) RarityLegendary
+                        color = if (isUnlocked) RarityLegendary.readable()
                                 else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -372,7 +372,7 @@ private fun HiddenAchievementCard(state: AchievementState, currentLanguagePair: 
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(
-                        if (isUnlocked) Color(RarityLegendary.value.toLong()).copy(alpha = 0.15f)
+                        if (isUnlocked) RarityLegendary.copy(alpha = 0.15f)
                         else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f),
                         RoundedCornerShape(8.dp),
                     )
@@ -383,14 +383,14 @@ private fun HiddenAchievementCard(state: AchievementState, currentLanguagePair: 
                     Text(
                         text = LocalAppStrings.current.achievementsReward,
                         style = MaterialTheme.typography.labelSmall,
-                        color = if (isUnlocked) RarityLegendary
+                        color = if (isUnlocked) RarityLegendary.readable()
                                 else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
                     )
                     Text(
                         text = if (isUnlocked) id.rewardOriginalFor(currentLanguagePair) else "???",
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
-                        color = if (isUnlocked) RarityLegendary
+                        color = if (isUnlocked) RarityLegendary.readable()
                                 else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.25f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

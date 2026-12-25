@@ -3,6 +3,7 @@ package com.example.kartonki.ui.screen.study
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.text.AnnotatedString
+import com.example.kartonki.ui.component.QuestionLayout
 import com.example.kartonki.ui.component.withSense
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -17,10 +18,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -53,13 +52,14 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.kartonki.domain.model.StudyQuizType
 import com.example.kartonki.domain.model.StudyStep
 import com.example.kartonki.ui.theme.LocalAppStrings
+import com.example.kartonki.ui.theme.LocalAutoSpeak
 import com.example.kartonki.ui.theme.LocalTtsManager
+import com.example.kartonki.ui.theme.CONTRAST_LARGE_TEXT
+import com.example.kartonki.ui.theme.readable
 
 private val ColorCorrect       = Color(0xFF66BB6A)
-private val ColorCorrectBg     = Color(0xFF1A3A1A)
 private val ColorCorrectBorder = Color(0xFF4CAF50)
 private val ColorIncorrect     = Color(0xFFEF5350)
-private val ColorIncorrectBg   = Color(0xFF3A1A1A)
 private val ColorIncorrectBorder = Color(0xFFC62828)
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -70,13 +70,14 @@ fun StudySessionScreen(
     viewModel: StudySessionViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val onBack = lessonExitGuard(uiState.isUnderWay, onExit = onNavigateBack)
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(LocalAppStrings.current.studyTitle) },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
+                    IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = LocalAppStrings.current.back)
                     }
                 },
@@ -160,142 +161,149 @@ internal fun QuizContent(
 ) {
     val answered = answerState as? AnswerState.Answered
     val s = LocalAppStrings.current
+    val ttsManager = LocalTtsManager.current
+    val autoSpeak = LocalAutoSpeak.current
 
-    // Sticky-bottom "Continue": scrollable content fills the remaining space,
-    // the button sits below and is always reachable no matter how long the
-    // question text or translation panel gets.
+    val isHebrew = step.word.languagePair.startsWith("he")
+    // Options are RTL when they contain Hebrew words or Hebrew definitions.
+    val isHebrewOptionsRtl = isHebrew && step.type in setOf(
+        StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION,
+        StudyQuizType.MULTIPLE_CHOICE_DEFINITION,
+        StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF,
+        StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF_NATIVE,
+        StudyQuizType.FILL_IN_BLANK,
+    )
+
     Column(modifier = modifier) {
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            val label = when (step.type) {
-                StudyQuizType.MULTIPLE_CHOICE_TRANSLATION          -> s.studyQTranslation
-                StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION  -> s.studyQReverseTranslation
-                StudyQuizType.MULTIPLE_CHOICE_DEFINITION           -> s.studyQDefinition
-                StudyQuizType.MULTIPLE_CHOICE_DEFINITION_NATIVE    -> s.studyQDefinitionNative
-                StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF        -> s.studyQWordFromDef
-                StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF_NATIVE -> s.studyQWordFromDefNative
-                StudyQuizType.FILL_IN_BLANK                        -> s.studyQFillBlank
-            }
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.SemiBold,
-            )
-            val isHebrew = step.word.languagePair.startsWith("he")
-            // Question is RTL for all types where the question text is primarily Hebrew:
-            // translation (word.original), definition (word.original or word.definition),
-            // word-from-def (word.definition), fill-in-blank (word.example).
-            // Excluded: DEFINITION_NATIVE (question = Russian), WORD_FROM_DEF_NATIVE (Russian).
-            val isHebrewQuestionRtl = isHebrew && step.type in setOf(
-                StudyQuizType.MULTIPLE_CHOICE_TRANSLATION,
-                StudyQuizType.MULTIPLE_CHOICE_DEFINITION,
-                StudyQuizType.MULTIPLE_CHOICE_DEFINITION_NATIVE,
-                StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF,
-                StudyQuizType.FILL_IN_BLANK,
-            )
-            // Options are RTL when they contain Hebrew words or Hebrew definitions.
-            val isHebrewOptionsRtl = isHebrew && step.type in setOf(
-                StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION,
-                StudyQuizType.MULTIPLE_CHOICE_DEFINITION,
-                StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF,
-                StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF_NATIVE,
-                StudyQuizType.FILL_IN_BLANK,
-            )
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                // Force the question-card's layout direction explicitly. textDirection
-                // on the Text style alone is unreliable when the string starts with
-                // neutral chars (e.g. FILL_IN_BLANK begins with the underscore blank
-                // "_____ tahanat haotobus?" — without an explicit layout direction
-                // the paragraph renders LTR-aligned, putting the blank on the left
-                // instead of at the right where the Hebrew sentence logically begins).
-                val questionDirection =
-                    if (isHebrewQuestionRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
-                CompositionLocalProvider(LocalLayoutDirection provides questionDirection) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 24.dp),
-                    ) {
-                        // Sense hint («key (в музыке)») only when the prompt IS the foreign
-                        // word — not for reverse translation / definitions / sentences.
-                        val questionIsForeignWord = step.type in setOf(
-                            StudyQuizType.MULTIPLE_CHOICE_TRANSLATION,
-                            StudyQuizType.MULTIPLE_CHOICE_DEFINITION,
-                            StudyQuizType.MULTIPLE_CHOICE_DEFINITION_NATIVE,
-                        )
-                        Text(
-                            text = if (questionIsForeignWord) withSense(step.question, step.word.senseNote)
-                                   else AnnotatedString(step.question),
-                            style = MaterialTheme.typography.headlineMedium.copy(
-                                textDirection = if (isHebrewQuestionRtl) TextDirection.Rtl else TextDirection.Ltr,
-                            ),
-                            fontWeight = FontWeight.Bold,
-                            textAlign = TextAlign.Center,
-                        )
-                    }
+        QuestionLayout(
+            questionKey = step,
+            modifier = Modifier.weight(1f),
+            question = {
+                val label = when (step.type) {
+                    StudyQuizType.MULTIPLE_CHOICE_TRANSLATION          -> s.studyQTranslation
+                    StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION  -> s.studyQReverseTranslation
+                    StudyQuizType.MULTIPLE_CHOICE_DEFINITION           -> s.studyQDefinition
+                    StudyQuizType.MULTIPLE_CHOICE_DEFINITION_NATIVE    -> s.studyQDefinitionNative
+                    StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF        -> s.studyQWordFromDef
+                    StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF_NATIVE -> s.studyQWordFromDefNative
+                    StudyQuizType.FILL_IN_BLANK                        -> s.studyQFillBlank
                 }
-            }
-            MultipleChoiceSection(
-                options = step.options,
-                answered = answered,
-                optionsRtl = isHebrewOptionsRtl,
-                onOptionSelected = onOptionSelected,
-            )
-            if (answered != null) {
-                TranslationPanel(
-                    original = step.word.original,
-                    senseNote = step.word.senseNote,
-                    translation = step.word.translation,
-                    transliteration = if (isHebrew) null else step.word.transliteration,
-                    languagePair = step.word.languagePair,
-                    isCorrect = answered.isCorrect || answered.disputed,
-                    isRtl = isHebrew,
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.SemiBold,
                 )
-                if (!answered.isCorrect && onDispute != null) {
-                    if (answered.disputed) {
-                        Text(
-                            "Засчитано как правильный ответ. Спасибо — этот вариант больше не появится, а мы поправим задание.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                    } else {
-                        TextButton(
-                            onClick = onDispute,
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                // Question is RTL for all types where the question text is primarily Hebrew:
+                // translation (word.original), definition (word.original or word.definition),
+                // word-from-def (word.definition), fill-in-blank (word.example).
+                // Excluded: DEFINITION_NATIVE (question = Russian), WORD_FROM_DEF_NATIVE (Russian).
+                val isHebrewQuestionRtl = isHebrew && step.type in setOf(
+                    StudyQuizType.MULTIPLE_CHOICE_TRANSLATION,
+                    StudyQuizType.MULTIPLE_CHOICE_DEFINITION,
+                    StudyQuizType.MULTIPLE_CHOICE_DEFINITION_NATIVE,
+                    StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF,
+                    StudyQuizType.FILL_IN_BLANK,
+                )
+                Surface(
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    shape = MaterialTheme.shapes.medium,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    // Force the question-card's layout direction explicitly. textDirection
+                    // on the Text style alone is unreliable when the string starts with
+                    // neutral chars (e.g. FILL_IN_BLANK begins with the underscore blank
+                    // "_____ tahanat haotobus?" — without an explicit layout direction
+                    // the paragraph renders LTR-aligned, putting the blank on the left
+                    // instead of at the right where the Hebrew sentence logically begins).
+                    val questionDirection =
+                        if (isHebrewQuestionRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
+                    CompositionLocalProvider(LocalLayoutDirection provides questionDirection) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 24.dp),
                         ) {
+                            // Sense hint («key (в музыке)») only when the prompt IS the foreign
+                            // word — not for reverse translation / definitions / sentences.
+                            val questionIsForeignWord = step.type in setOf(
+                                StudyQuizType.MULTIPLE_CHOICE_TRANSLATION,
+                                StudyQuizType.MULTIPLE_CHOICE_DEFINITION,
+                                StudyQuizType.MULTIPLE_CHOICE_DEFINITION_NATIVE,
+                            )
                             Text(
-                                "Мой ответ тоже правильный",
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                text = if (questionIsForeignWord) withSense(step.question, step.word.senseNote)
+                                       else AnnotatedString(step.question),
+                                style = MaterialTheme.typography.headlineMedium.copy(
+                                    textDirection = if (isHebrewQuestionRtl) TextDirection.Rtl else TextDirection.Ltr,
+                                ),
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                textAlign = TextAlign.Center,
                             )
                         }
                     }
                 }
-            }
-        }
-        if (answered != null) {
-            Spacer(Modifier.height(12.dp))
-            Button(onClick = onContinue, modifier = Modifier.fillMaxWidth()) {
-                Text(s.studyContinue)
-            }
-        } else if (onKnowWord != null) {
-            TextButton(
-                onClick = onKnowWord,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-            ) {
-                Text(
-                    "✓  Я знаю это слово — не показывать",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                if (answered != null) {
+                    TranslationPanel(
+                        original = step.word.original,
+                        senseNote = step.word.senseNote,
+                        translation = step.word.translation,
+                        transliteration = if (isHebrew) null else step.word.transliteration,
+                        languagePair = step.word.languagePair,
+                        isCorrect = answered.isCorrect || answered.disputed,
+                        isRtl = isHebrew,
+                    )
+                    if (!answered.isCorrect && onDispute != null) {
+                        if (answered.disputed) {
+                            Text(
+                                "Засчитано как правильный ответ. Спасибо — этот вариант больше не появится, а мы поправим задание.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        } else {
+                            TextButton(
+                                onClick = onDispute,
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                            ) {
+                                Text(
+                                    "Мой ответ тоже правильный",
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                    }
+                }
+            },
+            options = {
+                MultipleChoiceSection(
+                    options = step.options,
+                    answered = answered,
+                    optionsRtl = isHebrewOptionsRtl,
+                    onOptionSelected = {
+                        onOptionSelected(it)
+                        if (autoSpeak) ttsManager?.speak(step.word.original, step.word.languagePair)
+                    },
                 )
+            },
+        )
+        // Same height before and after the answer, so the options don't move.
+        Box(
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp).height(52.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (answered != null) {
+                Button(onClick = onContinue, modifier = Modifier.fillMaxSize()) {
+                    Text(s.studyContinue)
+                }
+            } else if (onKnowWord != null) {
+                TextButton(onClick = onKnowWord, modifier = Modifier.fillMaxSize()) {
+                    Text(
+                        "✓  Я знаю это слово — не показывать",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
     }
@@ -329,8 +337,8 @@ private fun MultipleChoiceSection(
                         MaterialTheme.colorScheme.outline,
                         MaterialTheme.colorScheme.onSurface,
                     )
-                    isCorrect -> Triple(ColorCorrectBg, ColorCorrectBorder, ColorCorrect)
-                    isWrong   -> Triple(ColorIncorrectBg, ColorIncorrectBorder, ColorIncorrect)
+                    isCorrect -> Triple(ColorCorrect.copy(alpha = 0.22f), ColorCorrectBorder, ColorCorrect.readable())
+                    isWrong   -> Triple(ColorIncorrect.copy(alpha = 0.22f), ColorIncorrectBorder, ColorIncorrect.readable())
                     else      -> Triple(
                         MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                         MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
@@ -352,7 +360,7 @@ private fun MultipleChoiceSection(
                         disabledContainerColor = bgColor,
                         disabledContentColor = textColor,
                     ),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                 ) {
                     Text(
                         text = option,
@@ -440,7 +448,7 @@ private fun TranslationPanel(
                 text = translation,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = accentColor,
+                color = accentColor.readable(),
                 textAlign = textAlign,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -474,14 +482,14 @@ private fun SessionCompleteContent(
         Row(horizontalArrangement = Arrangement.spacedBy(32.dp)) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("$correctCount", style = MaterialTheme.typography.displaySmall,
-                    color = ColorCorrect, fontWeight = FontWeight.Bold)
+                    color = ColorCorrect.readable(CONTRAST_LARGE_TEXT), fontWeight = FontWeight.Bold)
                 Text(s.studyCorrectLabel,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("$incorrectCount", style = MaterialTheme.typography.displaySmall,
-                    color = ColorIncorrect, fontWeight = FontWeight.Bold)
+                    color = ColorIncorrect.readable(CONTRAST_LARGE_TEXT), fontWeight = FontWeight.Bold)
                 Text(s.studyIncorrectLabel,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -516,7 +524,7 @@ private fun AllKnownContent(onStudyAll: () -> Unit, onBack: () -> Unit, modifier
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text("✓", style = MaterialTheme.typography.displayMedium, color = ColorCorrect)
+        Text("✓", style = MaterialTheme.typography.displayMedium, color = ColorCorrect.readable(CONTRAST_LARGE_TEXT))
         Text(
             "Все слова этого набора отмечены как знакомые",
             style = MaterialTheme.typography.titleMedium,
