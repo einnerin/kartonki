@@ -13,6 +13,9 @@ if NEW=$(git ls-files --others --exclude-standard -- $D | grep .); then echo "н
  python record.py $1)
 python scripts/validate/validate_fast.py $1
 python scripts/validate/validate_preset_decks.py | tail -1
+# расхождения редкости видны только по staged-файлам; лучше узнать до сборки
+git diff --name-only HEAD -- $D | xargs git add
+python scripts/validate/find_real_dupes.py > scripts/validate/quiz_review/_work/dupes.log 2>&1 || { grep -A30 '=== 10' scripts/validate/quiz_review/_work/dupes.log; exit 1; }
 LOG=scripts/validate/quiz_review/_work/build.log
 ./gradlew assembleDebug testDebugUnitTest --console=plain > $LOG 2>&1 || { grep -E '^e:|FAILED|BUILD' $LOG; exit 1; }
 echo "сборка и тесты OK"

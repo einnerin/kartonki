@@ -107,6 +107,8 @@ admire	восхищаться, любоваться	UNCOMMON	1,1,1	calib-2026-12
 admirer	поклонник, воздыхатель	RARE	2,2,2	calib-2026-12
 admit	признавать	UNCOMMON	1,1,1	calib-2026-12
 adolescent	подросток (формально)	RARE	2,2,2	calib-2026-12
+adopt	усыновить, удочерить	RARE	2,2,2	batch10
+adopt	усыновлять / удочерять	RARE	2,2,2	batch10
 adoption	усыновление / удочерение	RARE	2,2,1	calib-2026-12
 adoration	обожание, преклонение	EPIC	3,2,3	calib-2026-12
 adore	обожать, души не чаять	UNCOMMON	2,2,1	calib-2026-12
@@ -429,6 +431,7 @@ armadillo	броненосец	RARE	4,3,2	calib-2026-12
 armchair	кресло	COMMON	1,1,0	calib-2026-12
 armistice	перемирие	EPIC	3,3,3	calib-2026-12
 armoire	высокий старинный шкаф	LEGENDARY	4,4,4	batch50
+armpit	подмышка	RARE	2,2,2	batch10
 army	армия	UNCOMMON	1,0,1	calib-2026-12
 aromatic	ароматный	RARE	2,2,2	batch50
 around	вокруг	COMMON	0,1,0	calib-2026-12
@@ -455,6 +458,7 @@ arugula	руккола	EPIC	3,3,3	batch50
 as a result	в результате	UNCOMMON	1,1,1	calib-2026-12
 asceticism	аскетизм	EPIC	4,3,3	calib-2026-12
 ashamed	пристыженный/стыдящийся	UNCOMMON	1,1,1	calib-2026-12
+ashen	мертвенно-бледный	EPIC	4,3,3	batch10
 aside	реплика в сторону	EPIC	3,3,3	calib-2026-12
 ask	спрашивать	COMMON	0,0,0	calib-2026-12
 ask	спрашивать, просить	COMMON	0,0,0	calib-2026-12
@@ -492,6 +496,7 @@ atavism	атавизм / возврат к предку	LEGENDARY	4,4,4	calib-20
 atavistic	атавистический, унаследованный от далёких предков	LEGENDARY	4,4,4	calib-2026-12
 atelier	ателье / мастерская модельера	EPIC	3,3,4	calib-2026-12
 athletic	атлетический	UNCOMMON	1,1,1	calib-2026-12
+athletic	спортивный, подтянутый	UNCOMMON	1,1,1	calib-2026-12
 athletics	лёгкая атлетика	UNCOMMON	1,1,1	calib-2026-12
 atlas	атлас	RARE	2,2,2	calib-2026-12
 ATM	банкомат	UNCOMMON	1,1,1	calib-2026-12
@@ -515,6 +520,7 @@ attenuate	ослаблять/уменьшать	LEGENDARY	4,4,3	calib-2026-12
 attestation	письменное свидетельство / упоминание	LEGENDARY	4,4,4	calib-2026-12
 attic	чердак	UNCOMMON	1,2,1	calib-2026-12
 attitude	отношение/установка	UNCOMMON	1,1,1	calib-2026-12
+attractive	привлекательный	UNCOMMON	1,0,1	batch10
 attribute	приписывать	RARE	3,2,3	calib-2026-12
 attribution	атрибуция / приписывание	EPIC	3,3,3	calib-2026-12
 attribution	ссылка на источник	EPIC	3,3,3	calib-2026-12
@@ -568,6 +574,7 @@ aversion	отвращение	EPIC	3,3,3	calib-2026-12
 avionics	авионика	EPIC	4,3,4	calib-2026-12
 avocado	авокадо	UNCOMMON	1,1,0	calib-2026-12
 avoidant attachment	избегающая привязанность	EPIC	3,3,3	calib-2026-12
+avuncular	добродушный, как дядюшка	LEGENDARY	4,4,4	batch10
 award	награда / приз	UNCOMMON	1,1,1	calib-2026-12
 awareness	осведомлённость / осознание	UNCOMMON	2,1,2	calib-2026-12
 awe	благоговение, восторг	RARE	2,2,2	calib-2026-12
@@ -582,6 +589,8 @@ axolotl	аксолотль	EPIC	4,3,4	calib-2026-12
 B-movie	малобюджетный фильм категории «Б»	RARE	2,2,2	calib-2026-12
 baby	младенец/малыш	COMMON	0,0,0	calib-2026-12
 baby shower	вечеринка перед рождением ребёнка	UNCOMMON	1,2,1	calib-2026-12
+babysit	присматривать за чужими детьми	UNCOMMON	1,2,1	batch10
+babysitter	няня (на несколько часов)	UNCOMMON	1,1,1	batch10
 baccalaureate	степень бакалавра	EPIC	3,3,3	calib-2026-12
 back	спина	COMMON	0,0,0	calib-2026-12
 back away	пятиться, отступать	RARE	1,2,1	calib-2026-12
@@ -632,6 +641,7 @@ band	группа	COMMON	0,1,1	calib-2026-12
 bandage	бинт / повязка	UNCOMMON	1,2,1	calib-2026-12
 bandwagon effect	эффект присоединения к большинству (эффект толпы)	EPIC	3,3,3	calib-2026-12
 bandwidth	пропускная способность	EPIC	3,3,2	calib-2026-12
+bangs	чёлка	RARE	2,2,2	batch10
 banister	перила лестницы	EPIC	3,3,3	batch50
 bank	банк	COMMON	0,0,0	calib-2026-12
 bank balance	остаток на счёте	UNCOMMON	1,1,1	calib-2026-12
@@ -648,6 +658,7 @@ baptism	крещение	EPIC	3,2,2	calib-2026-12
 barbell	штанга	RARE	2,3,2	calib-2026-12
 barbershop	парикмахерская	UNCOMMON	1,1,1	calib-2026-12
 barcode	штрих-код	RARE	2,2,1	calib-2026-12
+barefoot	босой	RARE	2,2,2	batch10
 bargain	выгодная покупка	UNCOMMON	1,2,1	calib-2026-12
 barge	баржа	EPIC	3,3,3	calib-2026-12
 bark	кора	RARE	2,2,2	calib-2026-12
@@ -705,6 +716,7 @@ bean	фасоль / боб	UNCOMMON	1,1,1	calib-2026-12
 bear	медведь	COMMON	0,1,0	calib-2026-12
 bear market	медвежий рынок (падение цен)	EPIC	2,3,2	calib-2026-12
 beard	борода	UNCOMMON	1,1,1	calib-2026-12
+bearded	бородатый	UNCOMMON	1,2,1	batch10
 beat	бит / ритм	UNCOMMON	1,2,1	calib-2026-12
 beat around the bush	ходить вокруг да около	EPIC	3,3,2	calib-2026-12
 beat reporter	профильный корреспондент	EPIC	3,3,3	calib-2026-12
@@ -734,6 +746,7 @@ beige	бежевый	UNCOMMON	1,1,1	calib-2026-12
 belief	убеждение / мнение	UNCOMMON	1,1,2	calib-2026-12
 belief	убеждение/верование	UNCOMMON	1,1,2	calib-2026-12
 bellhop	коридорный (носильщик в отеле)	EPIC	3,3,3	calib-2026-12
+belly	живот, пузо	UNCOMMON	1,2,1	batch10
 below	ниже / под	COMMON	0,1,0	calib-2026-12
 belt	ремень	COMMON	0,1,0	calib-2026-12
 Beltane	Бельтайн (праздник начала лета у кельтов)	LEGENDARY	4,4,4	calib-2026-12
@@ -753,6 +766,7 @@ beside yourself	вне себя	EPIC	3,3,2	calib-2026-12
 besotted	без ума (от кого-то)	LEGENDARY	4,4,3	calib-2026-12
 bespoke	сшитый на заказ	EPIC	3,3,3	calib-2026-12
 bespoke	сшитый на заказ (по индивидуальной мерке)	EPIC	3,3,3	calib-2026-12
+best man	шафер, свидетель жениха	RARE	2,2,2	batch10
 beta	коэффициент бета	EPIC	3,2,3	calib-2026-12
 betake yourself	отправиться, удалиться	LEGENDARY	4,4,4	calib-2026-12
 betrothed	обручённый / -ая (литер.)	LEGENDARY	4,3,3	calib-2026-12
@@ -774,6 +788,7 @@ Big Bang	Большой взрыв	UNCOMMON	1,1,1	calib-2026-12
 Big Dipper	ковш Большой Медведицы	RARE	3,3,2	calib-2026-12
 big screen	большой экран (кинотеатр)	UNCOMMON	1,1,1	calib-2026-12
 big-O	О-большое (асимптотическая оценка сложности)	EPIC	4,4,4	calib-2026-12
+bigamy	двоежёнство	EPIC	4,3,3	batch10
 bigbox	бигбокс (большая коробка)	LEGENDARY	2,3,4	calib-2026-12
 bikeability	удобство для велосипедистов	EPIC	2,3,3	calib-2026-12
 bilby	билби	LEGENDARY	4,4,4	calib-2026-12
@@ -814,6 +829,7 @@ bipartisan	двухпартийный	EPIC	3,3,2	calib-2026-12
 bird	птица	COMMON	0,0,0	calib-2026-12
 bird of prey	хищная птица	RARE	2,2,2	batch50
 birds of a feather flock together	рыбак рыбака видит издалека	EPIC	2,3,2	calib-2026-12
+birth	рождение	COMMON	1,0,1	batch10
 birthday	день рождения	COMMON	0,0,0	calib-2026-12
 birthmark	родимое пятно	RARE	2,2,2	calib-2026-12
 bison	бизон	RARE	2,2,2	calib-2026-12
@@ -856,6 +872,7 @@ blonde	светловолосый	COMMON	0,1,1	calib-2026-12
 blood loss	кровопотеря	UNCOMMON	1,1,1	calib-2026-12
 blood pressure	артериальное давление	UNCOMMON	1,1,1	calib-2026-12
 bloodline	кровная линия / род	RARE	2,2,2	calib-2026-12
+bloodshot	налитый кровью (о глазах)	EPIC	3,3,2	batch10
 bloom	цвести / цветение	RARE	2,2,2	calib-2026-12
 blooper	ляп (смешной неудачный дубль)	RARE	3,3,2	calib-2026-12
 blouse	блузка	UNCOMMON	1,1,1	calib-2026-12
@@ -905,6 +922,7 @@ bonnet	чепец, капор	EPIC	3,3,3	batch50
 bonobo	бонобо	EPIC	4,3,3	calib-2026-12
 bonspiel	бонспил (турнир по кёрлингу)	LEGENDARY	4,4,4	calib-2026-12
 bonus	бонус/премия	UNCOMMON	1,1,1	calib-2026-12
+bony	костлявый	RARE	2,2,2	batch10
 book	книга	COMMON	0,0,0	calib-2026-12
 bookcase	книжный шкаф	UNCOMMON	1,1,1	calib-2026-12
 booking	бронь / запись на услугу	UNCOMMON	1,1,1	calib-2026-12
@@ -979,6 +997,7 @@ brave	смелый	UNCOMMON	1,1,1	calib-2026-12
 brawny	крепкий, мускулистый	RARE	4,3,2	calib-2026-12
 bread	хлеб	COMMON	0,0,0	calib-2026-12
 breadcrumbing	пустые знаки внимания	EPIC	3,4,3	calib-2026-12
+breadwinner	кормилец семьи	RARE	2,2,2	batch10
 break	перемена	COMMON	0,1,0	calib-2026-12
 break a leg	ни пуха ни пера	UNCOMMON	1,2,1	calib-2026-12
 break down	сломаться, выйти из строя	UNCOMMON	1,1,1	calib-2026-12
@@ -1010,6 +1029,7 @@ bring	приносить	COMMON	0,0,0	calib-2026-12
 bring about	вызвать, повлечь за собой	RARE	2,2,2	calib-2026-12
 bring up	поднять тему, упомянуть	RARE	1,2,2	calib-2026-12
 brisk	бодрящий, свежий	RARE	2,3,2	weather
+broad-shouldered	широкоплечий	RARE	2,2,2	batch10
 broadcast	транслировать	RARE	2,1,2	calib-2026-12
 broadsheet	качественная газета (большого формата)	EPIC	3,4,3	calib-2026-12
 broadside	одностраничная прокламация (историч.)	LEGENDARY	4,4,4	calib-2026-12
@@ -1224,6 +1244,7 @@ cardio	кардио; кардиотренировка	RARE	1,2,2	calib-2026-12
 cardio	кардиотренировка	RARE	2,2,2	calib-2026-12
 care	заботиться	UNCOMMON	1,1,1	calib-2026-12
 career	карьера	UNCOMMON	1,1,1	calib-2026-12
+caregiver	тот, кто ухаживает за больным или ребёнком	RARE	2,2,2	batch10
 cargo	груз (судовой / авиационный)	RARE	2,2,2	calib-2026-12
 carnival	карнавал	UNCOMMON	1,1,2	calib-2026-12
 carnivore	плотоядное животное	RARE	2,2,2	batch50
@@ -1354,6 +1375,7 @@ chariot	колесница	EPIC	3,3,3	calib-2026-12
 charity	благотворительность, благотворительный фонд	UNCOMMON	1,1,1	calib-2026-12
 charm	обаяние, шарм	UNCOMMON	2,1,2	calib-2026-12
 charmer	обаятельный человек, очаровашка	RARE	2,2,2	calib-2026-12
+charming	обаятельный	UNCOMMON	1,2,1	batch10
 chart	диаграмма / график	UNCOMMON	1,1,1	calib-2026-12
 chart	диаграмма, график	UNCOMMON	1,1,1	calib-2026-12
 charter	устав/хартия	EPIC	3,3,3	calib-2026-12
@@ -1374,6 +1396,7 @@ checkout funnel	воронка оформления заказа	EPIC	2,3,3	cali
 checkpoint	чекпоинт (контрольная точка)	RARE	2,2,2	calib-2026-12
 checkpoint	чекпоинт, контрольная точка	RARE	2,2,2	calib-2026-12
 cheek	щека	UNCOMMON	1,2,1	calib-2026-12
+cheekbone	скула	RARE	2,2,2	batch10
 cheer	болеть (за кого-то) / подбадривать	UNCOMMON	1,2,1	calib-2026-12
 cheerful	весёлый	UNCOMMON	1,1,1	calib-2026-12
 cheers	будем здоровы! (за столом)	UNCOMMON	1,1,1	calib-2026-12
@@ -1402,6 +1425,7 @@ chiffon	шифон	EPIC	4,3,3	batch50
 chiffonade	шифонад (тонкая лентообразная нарезка)	LEGENDARY	4,4,4	calib-2026-12
 chiffonier	высокий узкий комод с ящиками	LEGENDARY	4,4,4	calib-2026-12
 child	ребёнок	COMMON	0,0,0	calib-2026-12
+childhood	детство	UNCOMMON	1,0,1	batch10
 chili	острый перец чили	UNCOMMON	1,2,1	batch50
 chill	холодок, прохлада	RARE	2,2,2	weather
 chilly	прохладный/холодноватый	UNCOMMON	1,2,1	weather
@@ -1509,6 +1533,7 @@ clawback	принудительный возврат премии	LEGENDARY	4,4,
 clay	глина	RARE	2,2,2	calib-2026-12
 clean	чистый	COMMON	0,0,0	calib-2026-12
 clean sheet	сухой матч вратаря	EPIC	1,3,2	calib-2026-12
+clean-shaven	гладко выбритый	RARE	2,2,2	batch10
 clear	ясный	COMMON	0,0,1	weather
 clearance	распродажа остатков	RARE	2,2,2	calib-2026-12
 cleats	бутсы	RARE	3,3,2	calib-2026-12
@@ -1679,6 +1704,7 @@ complaint	жалоба	UNCOMMON	1,1,1	calib-2026-12
 complaint	жалоба / заявление	UNCOMMON	1,1,1	calib-2026-12
 completionist	комплиционист (проходит всё на 100%)	EPIC	3,3,3	calib-2026-12
 complex	сложный	UNCOMMON	1,1,2	calib-2026-12
+complexion	цвет лица	RARE	2,2,2	batch10
 complexity	сложность	RARE	2,1,2	calib-2026-12
 compliance	соблюдение (требований)	EPIC	3,2,3	calib-2026-12
 complicity	соучастие	EPIC	3,3,3	calib-2026-12
@@ -1740,6 +1766,7 @@ conglomerate	конгломерат	EPIC	3,3,3	calib-2026-12
 congratulate	поздравлять	UNCOMMON	1,1,1	calib-2026-12
 congratulations	поздравляю!	UNCOMMON	1,1,0	calib-2026-12
 conjecture	предположение/гипотеза	EPIC	3,3,3	calib-2026-12
+conjugal	супружеский	LEGENDARY	4,4,3	batch10
 connect	подключать(ся); соединять	UNCOMMON	1,1,1	calib-2026-12
 connection	стыковочный рейс	UNCOMMON	1,1,1	calib-2026-12
 connectivity	подключение; связь	RARE	2,2,2	calib-2026-12
@@ -1984,6 +2011,7 @@ cronyism	кумовство (продвижение друзей)	LEGENDARY	3,4,
 crop	кадрировать; обрезать (кадр)	EPIC	2,3,3	calib-2026-12
 cross over	перейти на другую сторону	UNCOMMON	1,2,1	calib-2026-12
 cross-entropy	кросс-энтропия, перекрёстная энтропия	EPIC	4,3,4	calib-2026-12
+cross-eyed	косоглазый	RARE	2,2,2	batch10
 cross-post	публиковать на нескольких платформах, кросспостить	RARE	2,2,2	calib-2026-12
 cross-sell	предлагать сопутствующий товар	EPIC	2,2,3	calib-2026-12
 CrossFit	кроссфит	RARE	2,2,2	calib-2026-12
@@ -2080,6 +2108,7 @@ cyclone	циклон	RARE	2,2,2	calib-2026-12
 cynicism	кинизм	EPIC	3,3,3	calib-2026-12
 cypherpunk	шифропанк	LEGENDARY	4,4,4	calib-2026-12
 dactyl	дактиль	LEGENDARY	4,4,4	calib-2026-12
+dad	папа	COMMON	0,0,0	batch10
 dado rail	горизонтальный молдинг	LEGENDARY	4,4,4	calib-2026-12
 daemon	фоновый процесс / демон	EPIC	3,4,4	calib-2026-12
 daily	ежедневная газета	UNCOMMON	1,2,2	calib-2026-12
@@ -2093,6 +2122,7 @@ damsel	девица, барышня (поэт.)	LEGENDARY	4,3,3	calib-2026-12
 dance	танец	COMMON	0,0,0	calib-2026-12
 dance	танцевать	COMMON	0,0,0	calib-2026-12
 dancer	танцор, танцовщица	COMMON	0,0,0	calib-2026-12
+dandruff	перхоть	RARE	3,2,2	batch10
 danger	опасность	UNCOMMON	1,0,1	batch50
 dangerous	опасный	COMMON	0,0,0	batch50
 dapper	щеголеватый	EPIC	3,4,3	calib-2026-12
@@ -2392,6 +2422,7 @@ disguise	маскировка / маскарадный наряд	RARE	2,2,2	cal
 dish	блюдо (еда)	UNCOMMON	1,1,1	batch50
 dish rack	сушилка для посуды	RARE	2,2,2	batch50
 disheartened	упавший духом	RARE	3,3,2	calib-2026-12
+disheveled	растрёпанный, взлохмаченный	EPIC	3,3,3	batch10
 dishevelled	растрёпанный, взлохмаченный	EPIC	3,4,3	calib-2026-12
 dishwasher	посудомоечная машина	UNCOMMON	1,1,1	batch50
 disinfect	дезинфицировать	UNCOMMON	2,2,1	calib-2026-12
@@ -2445,6 +2476,7 @@ divestment	продажа активов (дивестиция)	EPIC	3,3,3	calib
 dividend	дивиденд	EPIC	3,3,2	calib-2026-12
 dividend yield	дивидендная доходность	EPIC	3,3,3	calib-2026-12
 divorce	развод	UNCOMMON	1,1,1	calib-2026-12
+divorced	разведённый	UNCOMMON	1,1,1	batch10
 Diwali	Дивали (праздник огней)	RARE	2,3,2	calib-2026-12
 dizziness	головокружение	UNCOMMON	1,2,2	calib-2026-12
 dizzy	чувствующий головокружение	UNCOMMON	1,2,1	calib-2026-12
@@ -2515,7 +2547,7 @@ downstairs	внизу, на нижнем этаже	UNCOMMON	1,1,0	batch50
 downtime	простой (ожидание)	RARE	3,2,2	calib-2026-12
 downtime	свободное время, отдых	RARE	2,2,2	calib-2026-12
 downtown	центр города	UNCOMMON	1,1,1	calib-2026-12
-dowry	приданое	RARE	3,3,2	calib-2026-12
+dowry	приданое	EPIC	3,3,2;3,3,3	calib-2026-12; переоценка batch10
 doxxing	доксинг (слив личных данных)	EPIC	3,3,3	calib-2026-12
 doyen	старейшина профессии (признанный авторитет)	LEGENDARY	4,4,4	calib-2026-12
 dozen	дюжина	UNCOMMON	1,1,1	calib-2026-12
@@ -2538,6 +2570,7 @@ drawer	ящик (стола/шкафа)	UNCOMMON	1,2,1	calib-2026-12
 drawing	рисунок	COMMON	0,1,0	calib-2026-12
 drayage	подвоз контейнеров на короткое расстояние	LEGENDARY	4,4,4	calib-2026-12
 dread	ужас, сильный страх	RARE	2,2,2	calib-2026-12
+dreadlocks	дреды	RARE	3,2,2	batch10
 dream	мечтать	COMMON	0,0,0	calib-2026-12
 dream pop	дрим-поп	RARE	1,2,1	calib-2026-12
 dreamlike	похожий на сон	RARE	2,2,2	calib-2026-12
@@ -2615,6 +2648,7 @@ duty-free	беспошлинный	UNCOMMON	1,1,1	calib-2026-12
 dwell time	время пребывания (в магазине, у товара)	EPIC	3,3,3	calib-2026-12
 dwell upon	зацикливаться на, подолгу размышлять о	EPIC	3,3,3	calib-2026-12
 dwindle	уменьшаться	EPIC	3,3,3	calib-2026-12
+dyed	крашеный (о волосах)	RARE	2,2,1	batch10
 dynamic pricing	динамическое ценообразование	RARE	2,1,2	calib-2026-12
 dynamic programming	динамическое программирование	RARE	3,3,3	calib-2026-12
 dynasty	династия	RARE	2,2,2	calib-2026-12
@@ -2679,6 +2713,7 @@ elaborate	вдаваться в подробности/развивать (мы�
 elaborate on	рассказать подробнее, развить мысль	RARE	2,2,2	calib-2026-12
 elbow	локоть	UNCOMMON	1,2,1	calib-2026-12
 eld	старина, древность (арх./поэт.)	LEGENDARY	4,4,4	calib-2026-12
+elderly	пожилой	UNCOMMON	1,2,1	batch10
 eldest	старший (из детей)	UNCOMMON	1,2,1	calib-2026-12
 election	выборы	UNCOMMON	1,1,1	calib-2026-12
 electorate	электорат	EPIC	3,3,3	calib-2026-12
@@ -2703,6 +2738,7 @@ elocution	искусство речи, дикция	LEGENDARY	4,4,4	calib-2026-1
 eloquence	красноречие	RARE	3,2,3	calib-2026-12
 eloquent	красноречивый	RARE	2,2,2	calib-2026-12
 elucidate	разъяснять	EPIC	3,3,3	calib-2026-12
+emaciated	истощённый	EPIC	3,4,3	batch10
 email	электронное письмо/электронная почта	COMMON	0,0,0	calib-2026-12
 embankment	насыпь	EPIC	3,3,3	calib-2026-12
 embargo	эмбарго	EPIC	3,3,2	calib-2026-12
@@ -2791,6 +2827,7 @@ enemy	враг / противник	UNCOMMON	1,1,1	calib-2026-12
 energetic	энергичный	UNCOMMON	1,1,1	calib-2026-12
 energy	энергия	UNCOMMON	1,0,1	calib-2026-12
 engage	вовлекать/увлекать	RARE	2,2,2	calib-2026-12
+engaged	помолвленный	UNCOMMON	1,2,1	batch10
 engagement	вовлечённость (аудитории)	RARE	2,2,2	calib-2026-12
 engagement	помолвка	UNCOMMON	2,2,1	calib-2026-12
 engagement rate	уровень вовлечённости	RARE	2,2,2	calib-2026-12
@@ -3015,6 +3052,7 @@ eye drops	глазные капли	UNCOMMON	1,1,1	calib-2026-12
 eyebrow	бровь	UNCOMMON	1,1,1	calib-2026-12
 eyelash	ресница	UNCOMMON	2,2,1	calib-2026-12
 eyelid	веко	RARE	2,2,2	calib-2026-12
+eyeliner	подводка для глаз	RARE	2,2,2	batch10
 fable	басня	RARE	2,2,2	calib-2026-12
 fabliau	фаблио	LEGENDARY	4,4,4	calib-2026-12
 fabric	ткань	UNCOMMON	1,1,1	calib-2026-12
@@ -3077,6 +3115,7 @@ fashion	мода	UNCOMMON	1,1,1	calib-2026-12
 fast	быстрый	COMMON	0,0,0	calib-2026-12
 fastidious	дотошный/привередливый	LEGENDARY	4,4,3	calib-2026-12
 fasting	пост (воздержание от пищи)	RARE	2,2,2	calib-2026-12
+fat	толстый	COMMON	0,0,0	batch10
 fatal	смертельный	RARE	2,2,2	calib-2026-12
 fatalism	фатализм	EPIC	3,2,3	calib-2026-12
 fate	судьба	RARE	2,2,2	calib-2026-12
@@ -3136,6 +3175,7 @@ fifty	пятьдесят	COMMON	0,0,0	calib-2026-12
 fig	инжир	RARE	2,2,2	calib-2026-12
 fight	сражаться	UNCOMMON	1,1,1	calib-2026-12
 file	файл	UNCOMMON	1,1,1	calib-2026-12
+filial	сыновний / дочерний	LEGENDARY	4,4,3	batch10
 filiation	филиация / происхождение (юр.)	LEGENDARY	4,4,4	calib-2026-12
 filibuster	обструкция / затяжная речь	LEGENDARY	4,4,3	calib-2026-12
 fill in	заполнять	UNCOMMON	1,1,1	calib-2026-12
@@ -3157,7 +3197,9 @@ fine	в порядке	COMMON	0,0,0	calib-2026-12
 fine	штраф	UNCOMMON	1,2,1	calib-2026-12
 fine-tune	дообучить	RARE	3,2,3	calib-2026-12
 finger	палец (руки)	COMMON	0,0,0	calib-2026-12
+fingernail	ноготь	UNCOMMON	1,2,1	batch10
 fingerprint	цифровой отпечаток браузера	RARE	2,2,2	calib-2026-12
+fingertip	кончик пальца	RARE	2,2,2	batch10
 finial	навершие (шпиля / крыши)	LEGENDARY	4,4,4	calib-2026-12
 finicky	привередливый, разборчивый	EPIC	3,3,3	calib-2026-12
 finish	послевкусие (вина, виски)	EPIC	3,2,3	calib-2026-12
@@ -3172,12 +3214,15 @@ firmament	небесный свод (поэт.)	LEGENDARY	4,4,4	weather
 firmware	прошивка	EPIC	3,3,3	calib-2026-12
 first	первый	COMMON	0,0,0	calib-2026-12
 first aid	первая помощь	UNCOMMON	1,1,1	calib-2026-12
+first name	имя (личное, не фамилия)	COMMON	0,0,0	batch10
+firstborn	первенец	RARE	2,2,2	batch10
 firth	ферт (узкий морской залив)	LEGENDARY	4,4,4	calib-2026-12
 fiscal	фискальный/финансовый	EPIC	3,3,3	calib-2026-12
 fiscal year	финансовый год	EPIC	3,2,3	calib-2026-12
 fish	рыба	COMMON	0,0,0	calib-2026-12
 fish out of water	человек не в своей тарелке	RARE	2,2,2	calib-2026-12
 fissure	трещина	EPIC	3,3,3	calib-2026-12
+fist	кулак	RARE	2,2,2	batch10
 fit	в хорошей форме	UNCOMMON	1,1,1	calib-2026-12
 fitness	физическая форма	UNCOMMON	1,1,1	calib-2026-12
 fitting room	примерочная	UNCOMMON	1,1,1	calib-2026-12
@@ -3187,6 +3232,7 @@ fixation	фиксация / зацикленность	EPIC	3,3,3	calib-2026-12
 fixer	фиксер	EPIC	3,3,3	calib-2026-12
 fixture	матч / игра (по расписанию)	RARE	3,3,2	calib-2026-12
 fjord	фьорд	EPIC	3,3,3	calib-2026-12
+flabby	дряблый	EPIC	3,3,2	batch10
 flag	флаг	UNCOMMON	1,1,1	calib-2026-12
 flame war	флейм, словесная перепалка	RARE	2,2,2	calib-2026-12
 flamenco	фламенко	RARE	3,2,2	calib-2026-12
@@ -3224,6 +3270,7 @@ floor	пол; этаж	COMMON	0,1,0	calib-2026-12
 floor area ratio	коэффициент плотности застройки	RARE	2,2,2	calib-2026-12
 floorboard	половица	RARE	2,2,2	calib-2026-12
 flora	флора (растительный мир)	EPIC	3,2,3	batch50
+florid	багровый (о лице)	LEGENDARY	4,4,4	batch10
 florist	флорист	UNCOMMON	2,2,1	calib-2026-12
 flour	мука	UNCOMMON	1,1,1	calib-2026-12
 flourish	процветать	EPIC	3,3,2	calib-2026-12
@@ -3286,6 +3333,7 @@ footwork	работа ног	RARE	2,2,2	calib-2026-12
 foraging	поиск пищи / собирательство	EPIC	3,3,3	calib-2026-12
 forbid	запрещать	UNCOMMON	1,1,1	calib-2026-12
 force	сила	UNCOMMON	1,1,1	calib-2026-12
+forearm	предплечье	RARE	2,2,2	batch10
 forebear	предок (литер.)	EPIC	4,3,3	calib-2026-12
 forecast	прогноз погоды	UNCOMMON	1,1,1	weather
 forecaster	синоптик	UNCOMMON	2,2,1	weather
@@ -3323,11 +3371,13 @@ forward	нападающий	RARE	1,2,2	calib-2026-12
 fossa	фосса	LEGENDARY	4,4,4	calib-2026-12
 fossil	окаменелость	RARE	2,2,2	calib-2026-12
 fossil fuel	ископаемое топливо	UNCOMMON	1,1,2	calib-2026-12
+foster	брать ребёнка на временное воспитание	RARE	3,2,2	batch10
 foster	развивать/способствовать	RARE	2,2,2	calib-2026-12
 foul	фол / нарушение правил	RARE	2,2,2	calib-2026-12
 found-footage	псевдодокументальный (в стиле «найденной плёнки»)	RARE	2,3,2	calib-2026-12
 foundation	фундамент	RARE	2,2,2	calib-2026-12
 foundationalism	фундационализм	LEGENDARY	4,4,4	calib-2026-12
+foundling	подкидыш	LEGENDARY	4,4,4	batch10
 fountain	фонтан	UNCOMMON	1,1,1	calib-2026-12
 four	четыре	COMMON	0,0,0	calib-2026-12
 fourteen	четырнадцать	COMMON	0,0,0	calib-2026-12
@@ -3340,14 +3390,17 @@ FPS	шутер от первого лица	RARE	2,3,2	calib-2026-12
 fraction	дробь	RARE	2,2,2	calib-2026-12
 fracture	перелом	RARE	2,2,2	calib-2026-12
 fragmented	раздробленный (о среде обитания)	RARE	2,2,3	calib-2026-12
+frail	хрупкий, немощный	RARE	3,2,2	batch10
 frame-dragging	увлечение инерциальных систем отсчёта	EPIC	2,3,3	calib-2026-12
 framework	рамки/основа	RARE	2,2,2	calib-2026-12
 framing	подача, трактовка	RARE	2,2,3	calib-2026-12
 framing effect	эффект фрейминга (подачи информации)	EPIC	3,3,2	calib-2026-12
 franchise	франшиза	RARE	2,2,2	calib-2026-12
+fraternal	братский	EPIC	3,3,3	batch10
+fratricide	братоубийство	LEGENDARY	4,4,4	batch10
 fraught	полный (трудностей)/чреватый/напряжённый	EPIC	3,3,3	calib-2026-12
 frayed	обтрёпанный по краям	EPIC	3,3,3	batch50
-freckle	веснушка	EPIC	3,3,2	calib-2026-12
+freckle	веснушка	RARE	3,3,2;2,2,2	calib-2026-12; переоценка batch10
 freckled	веснушчатый	RARE	2,3,2	calib-2026-12
 free kick	штрафной удар	UNCOMMON	1,1,1	calib-2026-12
 free trade agreement	соглашение о свободной торговле	UNCOMMON	1,1,2	calib-2026-12
@@ -3432,6 +3485,7 @@ gacha	гача	LEGENDARY	4,4,4	calib-2026-12
 gadabout	гуляка, непоседа	LEGENDARY	4,4,4	calib-2026-12
 gaffer	главный осветитель (кино)	LEGENDARY	4,4,4	calib-2026-12
 gagaku	гагаку (церемониальная музыка Японии)	LEGENDARY	4,4,4	calib-2026-12
+gait	походка	EPIC	3,4,3	batch10
 gala	торжественный вечер	RARE	3,3,2	calib-2026-12
 galactic	галактический	RARE	3,2,3	calib-2026-12
 galaxy	галактика	UNCOMMON	2,1,1	calib-2026-12
@@ -3561,6 +3615,7 @@ giraffe	жираф	COMMON	0,1,1	calib-2026-12
 girl	девочка	COMMON	0,0,0	calib-2026-12
 girlfriend	девушка (партнёрша)	COMMON	0,0,0	calib-2026-12
 give	давать	COMMON	0,0,0	calib-2026-12
+give birth	рожать	UNCOMMON	1,1,1	batch10
 give in	уступить, сдаться	UNCOMMON	1,1,1	calib-2026-12
 give over	перестать, прекратить	EPIC	3,3,3	calib-2026-12
 give up	сдаваться, бросать	UNCOMMON	1,1,1	calib-2026-12
@@ -3572,6 +3627,7 @@ glaciology	гляциология	LEGENDARY	4,4,4	calib-2026-12
 glad	рад	COMMON	1,1,0	calib-2026-12
 glade	лесная поляна	EPIC	3,4,3	calib-2026-12
 gladiator	гладиатор	RARE	2,2,2	calib-2026-12
+glamorous	гламурный, шикарный	RARE	2,2,2	batch10
 gland	железа	RARE	2,3,2	calib-2026-12
 glare	пристальный сердитый взгляд	RARE	2,3,2	calib-2026-12
 glass	стакан	COMMON	0,0,0	calib-2026-12
@@ -3609,6 +3665,7 @@ go-to-market	связанный с выводом товара на рынок	E
 goal	гол / ворота	UNCOMMON	1,1,1	calib-2026-12
 goalkeeper	вратарь	UNCOMMON	1,1,1	calib-2026-12
 goat	коза	COMMON	0,1,1	calib-2026-12
+goatee	козлиная бородка	EPIC	3,3,2	batch10
 goblet	кубок, бокал	EPIC	3,3,3	batch50
 godparent	крёстный / крёстная	RARE	2,2,2	calib-2026-12
 golden	золотой	UNCOMMON	1,1,1	calib-2026-12
@@ -3619,12 +3676,14 @@ golf	гольф	UNCOMMON	1,1,1	calib-2026-12
 gondola	гондола	RARE	3,2,2	calib-2026-12
 good	хороший	COMMON	0,0,0	calib-2026-12
 good guy	положительный герой	COMMON	0,1,0	calib-2026-12
+good-looking	симпатичный, приятной внешности	UNCOMMON	1,0,1	batch10
 goodbye	пока / до свидания	COMMON	0,0,0	calib-2026-12
 goods	товары, продукция	UNCOMMON	1,1,1	calib-2026-12
 goodwill	деловая репутация, гудвилл	EPIC	3,3,3	calib-2026-12
 goose	гусь	UNCOMMON	1,1,1	calib-2026-12
 Gordian knot	гордиев узел	RARE	4,3,4	calib-2026-12
 gorge	ущелье	RARE	2,3,2	calib-2026-12
+gorgeous	великолепный, потрясающе красивый	UNCOMMON	1,2,1	batch10
 gorilla	горилла	UNCOMMON	1,2,1	batch50
 gospel	госпел	EPIC	3,3,2	calib-2026-12
 gossamer	паутинка / нечто тончайшее	EPIC	4,4,3	weather
@@ -3634,6 +3693,7 @@ gourmand	любитель вкусно и обильно поесть	LEGENDARY	
 governance	управление/руководство	EPIC	3,2,3	calib-2026-12
 government	правительство	UNCOMMON	1,1,1	calib-2026-12
 gown	вечернее платье	RARE	2,2,2	batch50
+graceful	грациозный	RARE	2,2,2	batch10
 grade	оценка	UNCOMMON	1,1,1	calib-2026-12
 gradient	градиент	EPIC	3,3,3	calib-2026-12
 graduation	выпускной/вручение дипломов	UNCOMMON	1,1,1	calib-2026-12
@@ -3641,8 +3701,12 @@ graffiti	граффити	RARE	2,2,2	calib-2026-12
 graft	прививать (растение)	EPIC	4,3,3	calib-2026-12
 grammar	грамматика	COMMON	0,1,0	calib-2026-12
 grand jury	большое жюри (обвинительное)	RARE	2,3,2	calib-2026-12
+granddaughter	внучка	UNCOMMON	1,1,0	batch10
 grandfather	дедушка	COMMON	0,0,0	calib-2026-12
+grandma	бабуля	COMMON	0,0,0	batch10
 grandmother	бабушка	COMMON	0,0,0	calib-2026-12
+grandpa	дедуля	COMMON	0,0,0	batch10
+grandson	внук	UNCOMMON	1,0,0	batch10; CEFR A2 и пара с granddaughter
 granite	гранит	RARE	3,3,2	calib-2026-12
 granola	гранола	RARE	2,3,2	calib-2026-12
 grape	виноград, виноградина	COMMON	0,1,0	calib-2026-12
@@ -3678,6 +3742,7 @@ griddle	плоская сковорода для жарки	EPIC	3,3,3	batch50
 gridiron	гридирон (поле американского футбола)	LEGENDARY	4,3,4	calib-2026-12
 grievance	жалоба/обида	EPIC	3,3,3	calib-2026-12
 grilled	приготовленный на гриле	UNCOMMON	1,1,1	calib-2026-12
+grimace	гримаса	EPIC	3,3,3	batch10
 grin	широкая улыбка	RARE	2,2,2	calib-2026-12
 grind	гринд (однообразная добыча очков и предметов)	RARE	2,3,2	calib-2026-12
 grindy	гриндовый (тягомотный)	EPIC	3,3,3	calib-2026-12
@@ -3720,6 +3785,7 @@ guilty	виновный	UNCOMMON	1,1,2	calib-2026-12
 guitar	гитара	COMMON	0,0,0	calib-2026-12
 gulf	залив	RARE	2,2,2	calib-2026-12
 gully	промоина	EPIC	3,4,3	calib-2026-12
+gum	десна	RARE	2,2,2	batch10
 gusset	ластовица	LEGENDARY	4,4,4	calib-2026-12
 gust	порыв ветра	EPIC	3,3,2	weather
 gustatory	вкусовой (относящийся к ощущению вкуса)	LEGENDARY	4,4,4	calib-2026-12
@@ -3748,8 +3814,11 @@ hailstorm	буря с градом	RARE	2,3,2	weather
 hair	волосы	COMMON	0,0,0	calib-2026-12
 hair dryer	фен	UNCOMMON	1,2,1	batch50
 hairbrush	щётка для волос	UNCOMMON	1,2,1	batch50
+haircut	стрижка	UNCOMMON	1,1,1	batch10
 hairdresser	парикмахер	UNCOMMON	1,1,1	calib-2026-12
 hairline	линия роста волос	RARE	2,2,2	calib-2026-12
+hairstyle	причёска	UNCOMMON	1,1,1	batch10
+hairy	волосатый	UNCOMMON	1,2,1	batch10
 halcyon	безмятежный, счастливый (о днях; поэт.)	LEGENDARY	4,4,4	calib-2026-12
 half	половина	COMMON	0,0,0	calib-2026-12
 half-price	за полцены	UNCOMMON	1,1,1	batch50
@@ -3906,6 +3975,7 @@ heyday	расцвет, лучшие годы	EPIC	3,3,3	calib-2026-12
 hiatus	длительный перерыв	EPIC	3,3,3	calib-2026-12
 hibernation	спячка	RARE	2,3,2	calib-2026-12
 hiccup	икать	RARE	2,3,2	calib-2026-12
+hideous	безобразный	RARE	2,2,2	batch10
 hierarchy	иерархия	EPIC	3,2,2	calib-2026-12
 hieroglyph	иероглиф	RARE	3,2,2	calib-2026-12
 high-rise	высотное здание	RARE	2,2,2	calib-2026-12
@@ -3922,6 +3992,7 @@ hilltop	вершина холма	UNCOMMON	1,1,1	calib-2026-12
 hindsight bias	ретроспективное искажение	EPIC	3,3,3	calib-2026-12
 hinge	петля (дверная)	EPIC	3,3,2	calib-2026-12
 hinterland	глубинка, отдалённые внутренние земли	LEGENDARY	3,4,3	calib-2026-12
+hip	бедро (сбоку)	UNCOMMON	1,2,1	batch10
 hip-hop	хип-хоп	UNCOMMON	1,1,1	calib-2026-12
 hippo	бегемот, гиппопотам	UNCOMMON	1,2,1	calib-2026-12
 hire	нанимать	UNCOMMON	1,1,1	calib-2026-12
@@ -4099,10 +4170,12 @@ ikat	икат (резервное крашение)	LEGENDARY	4,4,4	calib-2026-1
 IKEA effect	эффект ИКЕА	RARE	2,2,2	calib-2026-12
 ill	больной	UNCOMMON	1,1,1	calib-2026-12
 illegal	незаконный	UNCOMMON	1,1,1	calib-2026-12
+illegitimate	внебрачный	EPIC	3,3,3	batch10
 illuminate	освещать (тему)	EPIC	2,2,3	calib-2026-12
 illusory correlation	иллюзорная корреляция	EPIC	3,3,3	calib-2026-12
 imagery	образность	EPIC	3,3,3	calib-2026-12
 imbibe	пить спиртное, выпивать (книжн.)	LEGENDARY	4,4,4	calib-2026-12
+immaculate	безукоризненно опрятный	EPIC	3,3,2	batch10
 immemorial	незапамятный, бытующий с глубокой древности	LEGENDARY	4,4,4	calib-2026-12
 immerse	погружаться (с головой)/погружать	RARE	2,2,3	calib-2026-12
 immersion	погружение (в мир игры)	RARE	2,2,2	calib-2026-12
@@ -4418,6 +4491,7 @@ journalism	журналистика	UNCOMMON	1,1,2	calib-2026-12
 journalist	журналист	UNCOMMON	1,1,1	calib-2026-12
 journey	путешествие/поездка	UNCOMMON	1,1,1	calib-2026-12
 journeyman	подмастерье (наёмный мастер после ученичества)	LEGENDARY	4,4,3	calib-2026-12
+jowl	отвисшая щека	LEGENDARY	4,4,3	batch10
 joy	радость	UNCOMMON	1,1,1	calib-2026-12
 joystick	джойстик	UNCOMMON	1,2,2	calib-2026-12
 jubilee	юбилей	EPIC	3,3,2	calib-2026-12
@@ -4525,6 +4599,7 @@ klezmer	клезмер	LEGENDARY	4,4,4	calib-2026-12
 knack	сноровка, особое умение	RARE	3,3,2	calib-2026-12
 knead	месить (тесто)	RARE	3,3,2	calib-2026-12
 knee	колено	COMMON	0,1,0	calib-2026-12
+kneecap	коленная чашечка	RARE	2,2,2	batch10
 kneel	стоять на коленях / становиться на колени	RARE	2,2,2	calib-2026-12
 knife	нож	COMMON	0,0,0	calib-2026-12
 knight	рыцарь	UNCOMMON	1,2,1	calib-2026-12
@@ -4595,6 +4670,7 @@ language	язык (речь)	COMMON	0,0,0	set473
 languid	томный, вялый	LEGENDARY	4,4,3	calib-2026-12
 languish in	томиться, чахнуть в	EPIC	3,3,3	calib-2026-12
 languishing	душевный застой, прозябание	EPIC	3,3,3	calib-2026-12
+lanky	долговязый	EPIC	3,3,3	batch10
 lantern	фонарь / фонарик	RARE	2,2,2	calib-2026-12
 lap	круг (на трассе)	RARE	2,2,2	calib-2026-12
 lapel	лацкан	EPIC	3,4,3	calib-2026-12
@@ -4606,6 +4682,7 @@ lascivious	похотливый, сладострастный	LEGENDARY	4,4,3	ca
 lash out	наброситься, сорваться (на кого-то)	RARE	3,3,2	calib-2026-12
 lassitude	вялость, изнеможение	LEGENDARY	4,4,4	calib-2026-12
 last	последний	COMMON	0,0,0	calib-2026-12
+last name	фамилия	COMMON	0,0,0	batch10
 latch	щеколда / задвижка	EPIC	3,3,2	calib-2026-12
 late	поздний / опоздавший	COMMON	0,0,0	calib-2026-12
 latency	задержка	EPIC	3,3,3	calib-2026-12
@@ -4755,6 +4832,7 @@ lintel	перемычка	LEGENDARY	4,4,4	calib-2026-12
 lion	лев	COMMON	0,0,0	calib-2026-12
 lip	губа	UNCOMMON	1,1,1	calib-2026-12
 lips	губы	COMMON	0,1,1	calib-2026-12
+lipstick	помада	UNCOMMON	1,2,1	batch10
 liquid	жидкость	UNCOMMON	1,1,1	calib-2026-12
 liquidate	ликвидировать (компанию)	EPIC	3,3,3	calib-2026-12
 liquidation	ликвидация	EPIC	3,3,3	calib-2026-12
@@ -4908,6 +4986,7 @@ mainstream	мейнстрим, общепринятое	RARE	2,2,2	calib-2026-12
 make	делать	COMMON	0,0,0	calib-2026-12
 make ends meet	сводить концы с концами	RARE	2,3,2	calib-2026-12
 make up	мириться	UNCOMMON	1,2,1	calib-2026-12
+makeup	макияж	UNCOMMON	1,1,1	batch10
 malaise	лёгкое недомогание, хандра	EPIC	4,3,3	calib-2026-12
 malaise	недомогание, хандра	EPIC	3,3,3	calib-2026-12
 malfeasance	должностное преступление	EPIC	4,4,3	calib-2026-12
@@ -4982,6 +5061,8 @@ markup	наценка (надбавка к себестоимости)	EPIC	3,3,
 marmoset	игрунка	LEGENDARY	4,4,4	calib-2026-12
 maroon	бордовый	EPIC	3,3,2	calib-2026-12
 marriage	брак	UNCOMMON	1,1,1	calib-2026-12
+married	женатый / замужняя	COMMON	0,0,0	batch10
+marry	жениться / выходить замуж	UNCOMMON	1,0,1	batch10
 Mars	Марс	UNCOMMON	1,1,1	calib-2026-12
 marsh	болото / болотистая низина	RARE	2,3,2	calib-2026-12
 marsupial	сумчатое	EPIC	3,3,3	calib-2026-12
@@ -5008,6 +5089,7 @@ materialism	материализм	RARE	2,2,3	calib-2026-12
 maternity	материнство	RARE	2,2,2	calib-2026-12
 math	математика	COMMON	0,0,0	calib-2026-12
 matinee	дневной спектакль или сеанс	EPIC	3,3,2	calib-2026-12
+matriarch	мать и глава рода	EPIC	3,3,3	batch10
 matriarchy	матриархат	EPIC	3,3,3	calib-2026-12
 matriculation	зачисление в вуз (с занесением в реестр)	EPIC	3,3,3	calib-2026-12
 matrilineal	матрилинейный (по материнской линии)	LEGENDARY	4,4,4	calib-2026-12
@@ -5143,6 +5225,7 @@ microtransaction	микротранзакция, микроплатёж	RARE	2,2
 microwave	микроволновка	UNCOMMON	1,1,1	calib-2026-12
 Mid-century modern	модернизм середины века, мид-сенчури	RARE	2,2,2	calib-2026-12
 midday	полдень	UNCOMMON	1,1,1	calib-2026-12
+middle-aged	средних лет	UNCOMMON	1,1,1	batch10
 midfielder	полузащитник	UNCOMMON	1,2,1	calib-2026-12
 midnight	полночь	COMMON	0,1,1	calib-2026-12
 midsummer	середина лета	RARE	2,1,2	calib-2026-12
@@ -5248,6 +5331,7 @@ molecular	молекулярный	EPIC	3,2,3	calib-2026-12
 molecule	молекула	RARE	2,2,2	calib-2026-12
 mollified	умиротворённый, утихомиренный	EPIC	4,4,3	calib-2026-12
 mollusk	моллюск	EPIC	3,3,3	batch50
+mom	мама	COMMON	0,0,0	batch10
 moment	момент	COMMON	1,0,1	calib-2026-12
 momentous	судьбоносный/значимый	EPIC	3,3,3	calib-2026-12
 momentum	импульс	RARE	3,2,3	calib-2026-12
@@ -5364,6 +5448,7 @@ musician	музыкант	COMMON	0,0,1	calib-2026-12
 musicology	музыковедение	EPIC	4,3,4	calib-2026-12
 muslin	муслин	LEGENDARY	4,4,4	batch50
 mussel	мидия	EPIC	3,3,2	batch50
+mustache	усы	UNCOMMON	1,2,1	batch10
 mustard	горчица	UNCOMMON	1,2,1	batch50
 mustard seed	горчичное зерно	RARE	2,2,1	calib-2026-12
 mutation	мутация	RARE	2,2,2	calib-2026-12
@@ -5409,6 +5494,7 @@ navigate	ориентироваться/преодолевать	RARE	2,2,2	cali
 navigation	навигация	UNCOMMON	2,1,2	calib-2026-12
 navy	тёмно-синий	UNCOMMON	1,2,1	calib-2026-12
 near	недалеко от / около	COMMON	0,0,0	calib-2026-12
+neat	аккуратный	UNCOMMON	1,2,1	batch10
 nebula	туманность	EPIC	4,3,3	calib-2026-12
 neck	шея	COMMON	0,1,0	calib-2026-12
 necklace	ожерелье / цепочка	UNCOMMON	1,1,1	calib-2026-12
@@ -5469,7 +5555,9 @@ newsletter	рассылка	RARE	2,1,2	calib-2026-12
 newspaper	газета	COMMON	0,0,0	calib-2026-12
 newt	тритон	EPIC	3,3,3	calib-2026-12
 next	следующий	COMMON	0,0,0	calib-2026-12
+next of kin	ближайший родственник	EPIC	3,3,2	batch10
 niche	ниша	EPIC	3,3,3	calib-2026-12
+nickname	прозвище	UNCOMMON	1,1,1	batch10
 niece	племянница	UNCOMMON	1,1,1	calib-2026-12
 night	ночь	COMMON	0,0,0	calib-2026-12
 nightfall	наступление ночи	RARE	2,2,2	calib-2026-12
@@ -5699,6 +5787,7 @@ ornament	орнамент / декор	RARE	2,2,2	calib-2026-12
 orogenesis	орогенез	LEGENDARY	4,4,4	calib-2026-12
 orogeny	горообразование	LEGENDARY	4,4,4	calib-2026-12
 orphan	сирота	UNCOMMON	2,2,1	calib-2026-12
+orphanage	детский дом, приют	RARE	2,2,2	batch10
 orthogonal	ортогональный (независимый, под прямым углом)	LEGENDARY	4,4,4	calib-2026-12
 oscillate	колебаться	EPIC	3,3,3	calib-2026-12
 oscillation	колебание	EPIC	3,3,3	calib-2026-12
@@ -5758,6 +5847,7 @@ oversimplify	чрезмерно упрощать	RARE	2,2,2	calib-2026-12
 overtime	сверхурочная работа	UNCOMMON	1,2,1	calib-2026-12
 overtraining	перетренированность	RARE	1,2,1	calib-2026-12
 overture	увертюра	EPIC	3,3,3	calib-2026-12
+overweight	с лишним весом	UNCOMMON	1,2,1	batch10
 overwhelm	подавлять/захлёстывать	RARE	2,2,2	calib-2026-12
 overwhelmed	перегруженный/захлёстнутый (делами, эмоциями)	RARE	2,2,2	calib-2026-12
 overwhelming	подавляющий/ошеломляющий	RARE	2,2,2	calib-2026-12
@@ -5811,6 +5901,7 @@ palimpsest	палимпсест (слои истории города)	LEGENDARY
 Palladian	палладианский (стиль Палладио)	LEGENDARY	4,4,4	calib-2026-12
 pallet	поддон	EPIC	3,3,3	calib-2026-12
 palliative	паллиативный	EPIC	4,3,3	calib-2026-12
+pallor	мертвенная бледность	LEGENDARY	4,4,3	batch10
 palm	ладонь	UNCOMMON	1,2,1	calib-2026-12
 palpation	пальпация	LEGENDARY	4,4,4	calib-2026-12
 palynology	палинология (изучение пыльцы)	LEGENDARY	4,4,4	calib-2026-12
@@ -6087,6 +6178,7 @@ phobia	фобия	RARE	2,2,2	calib-2026-12
 Phoenician	финикийский	EPIC	4,4,3	calib-2026-12
 phone	телефон	COMMON	0,0,0	calib-2026-12
 photo	фотография	COMMON	0,0,0	calib-2026-12
+photogenic	фотогеничный	RARE	2,2,2	batch10
 photographer	фотограф	COMMON	1,1,0	calib-2026-12
 photon	фотон	EPIC	3,3,3	calib-2026-12
 photosphere	фотосфера	LEGENDARY	4,4,4	calib-2026-12
@@ -6095,8 +6187,10 @@ phrase	фраза	UNCOMMON	1,1,0	calib-2026-12
 phthisis	чахотка (устаревшее: туберкулёз лёгких)	LEGENDARY	4,4,4	calib-2026-12
 physical	физический	UNCOMMON	1,1,1	calib-2026-12
 physics	физика	UNCOMMON	1,1,1	calib-2026-12
+physiognomy	физиономия, черты лица	LEGENDARY	4,4,4	batch10
 physiotherapist	физиотерапевт	RARE	2,2,2	calib-2026-12
 physiotherapy	физиотерапия/лечебная физкультура	RARE	2,2,2	calib-2026-12
+physique	телосложение	RARE	3,2,2	batch10
 phytogeography	фитогеография	LEGENDARY	4,4,4	calib-2026-12
 phytoremediation	фиторемедиация	LEGENDARY	4,4,4	calib-2026-12
 pianist	пианист	UNCOMMON	1,1,1	calib-2026-12
@@ -6128,6 +6222,7 @@ pillar	столб / опора	RARE	2,2,2	calib-2026-12
 pillow	подушка	UNCOMMON	1,1,1	calib-2026-12
 pillowcase	наволочка	RARE	2,2,1	batch50
 pilot	пилотный	RARE	2,2,2	calib-2026-12
+pimple	прыщ	RARE	2,2,2	batch10
 PIN	ПИН-код	UNCOMMON	1,1,1	calib-2026-12
 pine away	чахнуть от тоски, томиться	EPIC	3,4,3	calib-2026-12
 pine for	тосковать по, томиться без	EPIC	3,3,3	calib-2026-12
@@ -6290,6 +6385,7 @@ portfolio diversification	диверсификация портфеля	EPIC	2,2
 porthole	иллюминатор	EPIC	3,3,3	calib-2026-12
 portico	портик	LEGENDARY	4,4,4	calib-2026-12
 portion	порция	RARE	2,2,2	calib-2026-12
+portly	тучный, дородный	LEGENDARY	4,4,3	batch10
 portrait	портрет	UNCOMMON	1,1,1	calib-2026-12
 portrait mode	портретный режим	UNCOMMON	1,1,2	calib-2026-12
 portray	изображать	RARE	2,2,2	calib-2026-12
@@ -6467,6 +6563,7 @@ profit margin	норма прибыли/маржа	RARE	2,2,2	calib-2026-12
 profound	глубокий/значительный	RARE	2,2,2	calib-2026-12
 prog rock	прог-рок (прогрессивный рок)	RARE	3,3,2	calib-2026-12
 progenitor	прародитель / родоначальник	LEGENDARY	4,3,3	calib-2026-12
+progeny	потомство	EPIC	4,3,3	batch10
 prognathism	прогнатизм	LEGENDARY	4,4,4	calib-2026-12
 prognosis	прогноз (исхода болезни)	EPIC	3,3,3	calib-2026-12
 program	передача (ТВ, радио)	UNCOMMON	1,1,1	calib-2026-12
@@ -6496,6 +6593,7 @@ propensity	предрасположенность	EPIC	3,3,3	calib-2026-12
 property tax assessment	оценка имущества для налогообложения	RARE	2,2,3	calib-2026-12
 prophylactic	профилактический	EPIC	4,3,4	calib-2026-12
 proposal	деловое предложение	UNCOMMON	2,1,2	calib-2026-12
+propose	делать предложение (о браке)	RARE	2,2,2	batch10
 proposition	утверждение; высказывание	RARE	2,2,3	calib-2026-12
 proprietary	проприетарный, принадлежащий компании	EPIC	3,3,3	calib-2026-12
 proprioception	проприоцепция (чувство тела)	LEGENDARY	4,4,4	calib-2026-12
@@ -6556,7 +6654,10 @@ publish	публиковать	UNCOMMON	1,1,1	calib-2026-12
 publisher	издатель	UNCOMMON	1,1,1	calib-2026-12
 publishing rights	издательские права на песню	RARE	2,1,2	calib-2026-12
 puddle	лужа	UNCOMMON	1,2,1	calib-2026-12
+pudgy	толстенький	EPIC	3,3,2	batch10
+puffy	припухший	RARE	2,2,2	batch10
 pugilism	пугилизм (старое название бокса)	LEGENDARY	4,4,4	calib-2026-12
+pulchritude	красота (книжн.)	LEGENDARY	4,4,4	batch10
 Pulitzer	Пулитцеровская премия	EPIC	3,3,2	calib-2026-12
 pull	тянуть	COMMON	1,1,0	calib-2026-12
 pull off	провернуть, успешно осуществить	RARE	2,3,2	calib-2026-12
@@ -6572,6 +6673,7 @@ punctual	пунктуальный	UNCOMMON	1,2,2	calib-2026-12
 punctuality	пунктуальность	RARE	2,2,2	calib-2026-12
 punk rock	панк-рок	UNCOMMON	1,1,1	calib-2026-12
 punter	пантер (бьющий по мячу с рук)	EPIC	4,4,2	calib-2026-12
+pupil	зрачок	RARE	2,2,2	batch10
 pupil	ученик	COMMON	1,1,0	calib-2026-12
 puppet	кукла (марионетка)	RARE	2,2,1	calib-2026-12
 puppy	щенок	COMMON	0,1,1	calib-2026-12
@@ -6648,6 +6750,7 @@ race	гонка / забег	UNCOMMON	1,1,1	calib-2026-12
 race condition	состояние гонки	EPIC	3,3,3	calib-2026-12
 racism	расизм	RARE	2,1,2	calib-2026-12
 rack focus	перевод фокуса	EPIC	3,4,3	calib-2026-12
+radiant	сияющий	RARE	3,2,2	batch10
 radiation	излучение/радиация	RARE	2,2,2	calib-2026-12
 radiator	радиатор / батарея	RARE	2,2,2	calib-2026-12
 radical	радикальный	RARE	2,2,2	calib-2026-12
@@ -6670,6 +6773,7 @@ raincoat	плащ-дождевик	UNCOMMON	1,1,1	weather
 raindrops	капли дождя	UNCOMMON	1,1,1	weather
 rainfall	осадки (дождь)	UNCOMMON	1,1,1	weather
 rainy	дождливый	COMMON	0,0,0	weather
+raise	растить (детей)	UNCOMMON	1,2,1	batch10
 raise the bar	поднять планку	RARE	2,2,2	calib-2026-12
 raisin	изюм	RARE	2,2,1	batch50
 rake	грабли	RARE	2,3,2	calib-2026-12
@@ -6774,8 +6878,10 @@ red card	красная карточка	UNCOMMON	0,1,1	calib-2026-12
 red giant	красный гигант	RARE	1,2,2	calib-2026-12
 red herring	ложный след (в сюжете)	RARE	3,3,2	calib-2026-12
 red tape	бюрократическая волокита	RARE	3,3,2	calib-2026-12
+red-haired	рыжеволосый	UNCOMMON	1,1,1	batch10
 redact	вымарывать (секретные данные)	EPIC	4,4,3	calib-2026-12
 Reddit	Реддит	UNCOMMON	2,1,2	calib-2026-12
+redhead	рыжий человек	RARE	2,2,2	batch10
 redline	редактировать с отслеживанием правок	EPIC	3,3,3	calib-2026-12
 redress	возмещение	EPIC	3,3,3	calib-2026-12
 redshift	красное смещение	EPIC	4,3,4	calib-2026-12
@@ -6945,6 +7051,7 @@ retention	удержание (клиентов)	RARE	2,2,3	calib-2026-12
 retention curve	кривая удержания	EPIC	2,3,3	calib-2026-12
 reticella	ретичелла (раннее кружево)	LEGENDARY	4,4,4	calib-2026-12
 retire	выходить на пенсию	UNCOMMON	1,1,1	calib-2026-12
+retired	на пенсии	UNCOMMON	1,1,1	batch10
 retirement party	проводы на пенсию	UNCOMMON	1,1,1	calib-2026-12
 retraction	опровержение, отзыв публикации	EPIC	3,3,3	calib-2026-12
 retrieval	ретривал, поиск документов	RARE	3,2,3	calib-2026-12
@@ -7048,6 +7155,7 @@ romanticism	романтизм	RARE	2,2,3	calib-2026-12
 roof	крыша	UNCOMMON	1,1,1	calib-2026-12
 rooftop	крыша здания	UNCOMMON	1,1,1	calib-2026-12
 room	комната	COMMON	0,0,0	calib-2026-12
+roommate	сосед по комнате / квартире	UNCOMMON	1,1,1	batch10
 rooster	петух	UNCOMMON	1,2,1	calib-2026-12
 root	корень	UNCOMMON	1,1,1	calib-2026-12
 rootkit	руткит (скрытая вредоносная программа)	EPIC	3,3,4	calib-2026-12
@@ -7056,6 +7164,7 @@ rosemary	розмарин	RARE	2,3,1	calib-2026-12
 roster	состав команды	EPIC	3,3,2	calib-2026-12
 rotator cuff	вращательная манжета (плеча)	EPIC	4,4,3	calib-2026-12
 rotogravure	ротогравюра (глубокая печать)	LEGENDARY	4,4,4	calib-2026-12
+rotund	округлый, кругленький	LEGENDARY	4,4,3	batch10
 rotunda	ротонда	EPIC	4,3,3	calib-2026-12
 round	круглый	UNCOMMON	1,1,1	calib-2026-12
 round	раунд	UNCOMMON	1,1,1	calib-2026-12
@@ -7083,6 +7192,8 @@ rude	грубый	UNCOMMON	1,1,1	calib-2026-12
 rueful	виновато-печальный, сокрушённый	LEGENDARY	4,4,3	calib-2026-12
 ruff	раф (плоёный воротник)	LEGENDARY	4,4,4	calib-2026-12
 rug	ковёр / коврик	UNCOMMON	1,2,1	calib-2026-12
+rugged	мужественный, суровый (о внешности)	EPIC	3,3,2	batch10
+rugged	с грубоватыми мужественными чертами	EPIC	3,3,2	batch10
 ruins	руины	UNCOMMON	2,2,1	calib-2026-12
 rule	правило	UNCOMMON	1,1,0	calib-2026-12
 rule	править	UNCOMMON	1,1,1	calib-2026-12
@@ -7430,6 +7541,7 @@ shell	ракушка	UNCOMMON	1,2,1	batch50
 shelter	укрытие, убежище	UNCOMMON	1,1,1	calib-2026-12
 shepherd	пастух	RARE	2,2,2	calib-2026-12
 shift	смена	UNCOMMON	1,1,1	calib-2026-12
+shin	голень	RARE	2,2,2	batch10
 shine	светить, сиять	UNCOMMON	1,1,1	weather
 shinty	шинти (шотландский хоккей на траве)	LEGENDARY	4,4,4	calib-2026-12
 ship	корабль	COMMON	0,1,1	calib-2026-12
@@ -7460,6 +7572,7 @@ shortlist	список финалистов / короткий список	RARE
 shorts	шортсы	UNCOMMON	1,1,1	calib-2026-12
 shot on target	удар в створ ворот	RARE	1,2,2	calib-2026-12
 shoulder	плечо	UNCOMMON	1,1,1	calib-2026-12
+shoulder-length	до плеч (о волосах)	UNCOMMON	1,2,1	batch10
 shout	кричать	UNCOMMON	1,1,1	calib-2026-12
 shoutout	шаутаут, упоминание в эфире	UNCOMMON	2,2,1	calib-2026-12
 shovel	лопата	RARE	2,2,2	batch50
@@ -7553,6 +7666,7 @@ skill	мастерство	UNCOMMON	1,1,1	calib-2026-12
 skill	навык	UNCOMMON	1,1,1	calib-2026-12
 skillet	чугунная сковорода с ручкой	RARE	2,2,3	calib-2026-12
 skim	снимать пену/жир с поверхности	EPIC	3,3,3	calib-2026-12
+skin	кожа	UNCOMMON	1,0,1	batch10
 skin	скин	UNCOMMON	1,2,2	calib-2026-12
 skinny	очень худой	UNCOMMON	1,1,1	calib-2026-12
 skip	скакать / прыгать со скакалкой	UNCOMMON	1,2,1	calib-2026-12
@@ -7567,6 +7681,7 @@ slander	устная клевета	EPIC	3,3,2	calib-2026-12
 slasher	слэшер (хоррор с маньяком)	RARE	3,3,2	calib-2026-12
 slate	кровельный сланец	EPIC	3,3,3	calib-2026-12
 slave	раб	UNCOMMON	1,1,2	calib-2026-12
+sleek	гладкий и блестящий (о волосах)	EPIC	3,3,2	batch10
 sleep	сон	COMMON	0,0,0	calib-2026-12
 sleep	спать	COMMON	0,0,0	calib-2026-12
 sleep hygiene	гигиена сна	RARE	2,2,2	calib-2026-12
@@ -7656,6 +7771,7 @@ solar system	Солнечная система	UNCOMMON	1,1,1	calib-2026-12
 solar wind	солнечный ветер	RARE	1,2,2	calib-2026-12
 soldering iron	паяльник	EPIC	3,3,3	calib-2026-12
 soldier	солдат	UNCOMMON	1,1,1	calib-2026-12
+sole	подошва (стопы)	RARE	2,2,2	batch10
 solecism	речевая ошибка/солецизм	LEGENDARY	4,4,4	calib-2026-12
 solemnity	торжественность	EPIC	4,3,3	calib-2026-12
 solicitor	солиситор / адвокат	EPIC	3,3,3	calib-2026-12
@@ -7768,6 +7884,7 @@ spindle	веретено	LEGENDARY	4,4,4	batch50
 spine	корешок (книги)	RARE	2,2,2	calib-2026-12
 spinner	стрелка (вертушка)	EPIC	3,3,2	calib-2026-12
 spinning	сайклинг	UNCOMMON	1,3,2	calib-2026-12
+spinster	старая дева	EPIC	3,3,3	batch10
 spire	шпиль	EPIC	3,3,3	calib-2026-12
 splurge	потратить много (на удовольствие)	RARE	3,3,2	calib-2026-12
 spoiler	спойлер (раскрытие сюжета)	UNCOMMON	1,1,2	calib-2026-12
@@ -7869,6 +7986,8 @@ stentorian	громогласный/зычный	LEGENDARY	4,4,4	calib-2026-12
 step	ступенька	UNCOMMON	1,1,1	calib-2026-12
 step back	отступить на шаг	UNCOMMON	1,1,1	calib-2026-12
 stepchild	пасынок / падчерица	UNCOMMON	1,2,2	calib-2026-12
+stepfather	отчим	UNCOMMON	1,2,1	batch10
+stepmother	мачеха	UNCOMMON	1,2,1	batch10
 stepparent	отчим / мачеха	UNCOMMON	1,2,2	calib-2026-12
 steppe	степь	EPIC	3,3,3	calib-2026-12
 stereotype	стереотип	RARE	2,2,2	calib-2026-12
@@ -7910,6 +8029,7 @@ stomacher	стомак (нагрудник платья)	LEGENDARY	4,4,4	calib-2
 stomata	устьица	LEGENDARY	4,4,4	calib-2026-12
 stone	камень (материал)	UNCOMMON	1,1,1	batch50
 stoop	крыльцо (амер.)	RARE	3,4,2	calib-2026-12
+stooped	сутулый	EPIC	3,3,3	batch10
 stop	остановка	COMMON	0,1,0	calib-2026-12
 stop by	заехать ненадолго, заглянуть	UNCOMMON	1,2,1	calib-2026-12
 stopover	промежуточная остановка	RARE	2,2,2	calib-2026-12
@@ -7929,6 +8049,7 @@ storybook	книга сказок	UNCOMMON	1,1,1	calib-2026-12
 storyteller	рассказчик	UNCOMMON	1,1,1	calib-2026-12
 stove	плита	UNCOMMON	1,2,1	batch50
 stovetop	варочная поверхность	RARE	2,2,2	batch50
+straight	прямой (о волосах)	UNCOMMON	1,1,1	batch10
 strain	растяжение мышцы	RARE	3,2,2	calib-2026-12
 strainer	ситечко, дуршлаг	EPIC	3,3,2	batch50
 strait	пролив	EPIC	3,3,3	calib-2026-12
@@ -7978,8 +8099,10 @@ studio	студия (звукозаписи)	UNCOMMON	1,1,1	calib-2026-12
 study	изучать	COMMON	0,0,0	calib-2026-12
 stumble	спотыкаться	RARE	2,3,2	calib-2026-12
 stumble upon	наткнуться на, неожиданно обнаружить	EPIC	2,3,2	calib-2026-12
+stunning	сногсшибательный	RARE	2,2,2	batch10
 stunt	трюк	RARE	2,2,2	calib-2026-12
 stupa	ступа (буддийское сооружение)	LEGENDARY	4,4,4	calib-2026-12
+sturdy	крепкий, крепко сложенный	RARE	2,2,2	batch10
 style	стиль	UNCOMMON	1,1,1	calib-2026-12
 stylebook	редакционный справочник стиля	LEGENDARY	3,3,4	calib-2026-12
 stylish	стильный	UNCOMMON	1,1,1	batch50
@@ -8050,6 +8173,7 @@ sunburn	солнечный ожог	UNCOMMON	1,1,1	calib-2026-12
 Sunday	воскресенье	COMMON	0,0,0	calib-2026-12
 sunglasses	солнечные очки	COMMON	1,1,0	calib-2026-12
 sunk cost fallacy	ошибка невозвратных затрат	EPIC	3,3,3	calib-2026-12
+sunken	впалый	EPIC	3,3,3	batch10
 sunlight	солнечный свет	UNCOMMON	1,1,1	weather
 sunny	солнечный	COMMON	0,0,0	weather
 sunrise	восход	UNCOMMON	1,1,1	weather
@@ -8129,6 +8253,7 @@ swing by	заскочить по пути	RARE	2,3,1	calib-2026-12
 swingy	непредсказуемый (с резкими скачками)	EPIC	3,3,2	calib-2026-12
 swipe	смахивать, свайпать	RARE	2,2,1	calib-2026-12
 switch off	выключать, отключать	UNCOMMON	1,1,1	calib-2026-12
+swollen	опухший	RARE	2,2,2	batch10
 sword	меч	UNCOMMON	1,1,1	calib-2026-12
 sword of Damocles	дамоклов меч	EPIC	4,3,3	calib-2026-12
 sworn statement	письменные показания под присягой	RARE	2,2,2	calib-2026-12
@@ -8269,6 +8394,7 @@ technosphere	техносфера	LEGENDARY	3,2,4	calib-2026-12
 tectonic	тектонический	EPIC	3,3,3	calib-2026-12
 tedious	нудный, утомительный	RARE	2,2,2	calib-2026-12
 tedium	скука, однообразие	EPIC	3,3,3	calib-2026-12
+teenage	подростковый	UNCOMMON	1,1,1	batch10
 teenager	подросток	UNCOMMON	0,1,1	calib-2026-12
 teeth	зубы	COMMON	0,1,0	calib-2026-12
 telecommute	работать удалённо (через интернет)	RARE	3,3,2	calib-2026-12
@@ -8355,6 +8481,7 @@ thermos	термос	RARE	2,2,2	calib-2026-12
 thermosphere	термосфера	EPIC	4,3,4	weather
 thermostat	термостат	RARE	2,2,2	calib-2026-12
 thicket	густые заросли / чаща	EPIC	3,3,3	calib-2026-12
+thigh	бедро (верх ноги)	RARE	2,2,2	batch10
 thimble	напёрсток	EPIC	3,3,3	batch50
 thin	тонкий	COMMON	1,1,0	calib-2026-12
 thing	вещь	COMMON	0,0,0	set473
@@ -8379,6 +8506,7 @@ threshold	порог	EPIC	2,2,3	calib-2026-12
 thrift store	магазин подержанных вещей	RARE	2,2,2	batch50
 thrifty	экономный (умеющий растягивать деньги)	RARE	2,3,2	calib-2026-12
 thriller	триллер	UNCOMMON	1,1,1	calib-2026-12
+throat	горло	UNCOMMON	1,1,1	batch10
 throat singing	горловое пение	UNCOMMON	1,2,1	calib-2026-12
 throne	трон	UNCOMMON	2,2,1	calib-2026-12
 throttling	ограничение скорости соединения	EPIC	3,3,3	calib-2026-12
@@ -8474,6 +8602,7 @@ toolbox	ящик для инструментов	UNCOMMON	1,2,1	batch50
 tooth	зуб	COMMON	0,0,0	calib-2026-12
 toothache	зубная боль	UNCOMMON	1,1,1	calib-2026-12
 toothbrush	зубная щётка	UNCOMMON	1,1,1	batch50
+toothless	беззубый	UNCOMMON	1,2,1	batch10
 toothpaste	зубная паста	UNCOMMON	1,1,1	batch50
 top-of-mind	сразу всплывающий в памяти (о бренде)	EPIC	2,3,3	calib-2026-12
 top-up	пополнение (карты, счёта)	UNCOMMON	1,2,1	calib-2026-12
@@ -8489,6 +8618,7 @@ torque	момент силы	EPIC	3,3,3	calib-2026-12
 torque wrench	динамометрический ключ	EPIC	3,3,4	calib-2026-12
 torrent	стремительный поток	EPIC	3,3,3	weather
 torrential	проливной	EPIC	3,3,3	weather
+torso	туловище	RARE	3,2,2	batch10
 tort	деликт / гражданское правонарушение	LEGENDARY	4,4,4	calib-2026-12
 tort law	деликтное право	LEGENDARY	4,4,3	calib-2026-12
 tortoise	сухопутная черепаха	UNCOMMON	1,2,1	calib-2026-12
@@ -8688,6 +8818,7 @@ twice	два раза / дважды	COMMON	0,1,1	calib-2026-12
 twig	веточка	RARE	2,3,2	calib-2026-12
 twilight	сумерки	RARE	2,2,2	calib-2026-12
 twilight years	закат жизни, поздние годы	RARE	2,3,2	calib-2026-12
+twin	близнец	UNCOMMON	1,1,1	batch10
 twist	крутить / поворачивать	UNCOMMON	1,2,1	calib-2026-12
 Twitch	Твич	UNCOMMON	1,2,2	calib-2026-12
 twitch	дёргаться	RARE	2,3,2	calib-2026-12
@@ -8708,6 +8839,7 @@ umami	умами (пятый вкус)	EPIC	3,3,3	calib-2026-12
 umbrella	зонт	COMMON	0,1,0	calib-2026-12
 umpire	арбитр (теннис/бейсбол)	EPIC	2,3,2	calib-2026-12
 unambiguous	однозначный/недвусмысленный	EPIC	2,2,3	calib-2026-12
+unattractive	непривлекательный	UNCOMMON	1,2,1	batch10
 unboxing	анбоксинг (распаковка на видео)	RARE	2,2,2	calib-2026-12
 uncanny	жутковатый, необъяснимо странный	EPIC	3,3,2	calib-2026-12
 uncle	дядя	COMMON	0,0,0	calib-2026-12
@@ -8744,8 +8876,10 @@ unit price	цена за единицу товара	UNCOMMON	1,1,1	calib-2026-1
 unity	единство	RARE	2,2,2	calib-2026-12
 universe	вселенная	UNCOMMON	1,1,1	calib-2026-12
 university	университет	COMMON	0,0,0	calib-2026-12
+unkempt	нечёсаный, запущенный	EPIC	3,3,3	batch10
 unprecedented	беспрецедентный	RARE	3,2,2	calib-2026-12
 unrequited	безответный, неразделённый	EPIC	3,3,3	calib-2026-12
+unshaven	небритый	RARE	2,2,2	batch10
 untamed	дикий, неукрощённый	EPIC	3,2,3	batch50
 unwind	расслабляться, отдыхать	RARE	2,3,2	calib-2026-12
 upbringing	воспитание	RARE	2,2,2	calib-2026-12
@@ -8953,6 +9087,7 @@ wager	поставить на кон (сделать ставку)	RARE	3,3,2	ca
 wages	зарплата (почасовая, понедельная)	RARE	1,2,2	calib-2026-12
 wagonway	вагонетная дорога (предтеча ж/д)	LEGENDARY	4,4,4	calib-2026-12
 wainscoting	дощатая обшивка стен	LEGENDARY	4,4,4	calib-2026-12
+waist	талия	UNCOMMON	1,2,1	batch10
 wait	ждать	COMMON	0,0,0	calib-2026-12
 waiter	официант	COMMON	0,0,0	calib-2026-12
 waitress	официантка	COMMON	1,0,0	batch50
@@ -9014,6 +9149,7 @@ waterspout	водяной смерч	EPIC	3,3,3	weather
 wave	волна (на воде)	UNCOMMON	1,1,1	batch50
 wave	махать рукой	UNCOMMON	1,1,1	calib-2026-12
 wavelength	длина волны	RARE	3,2,2	calib-2026-12
+wavy	волнистый	UNCOMMON	1,2,1	batch10
 waybill	транспортная накладная	EPIC	3,4,4	calib-2026-12
 wayfaring	странствующий (пешком, по дорогам)	LEGENDARY	4,4,4	calib-2026-12
 waypoint	промежуточная точка маршрута	EPIC	3,3,3	calib-2026-12
@@ -9024,6 +9160,7 @@ weapon	оружие	UNCOMMON	1,1,1	calib-2026-12
 wear your heart on your sleeve	не скрывать своих чувств	EPIC	3,3,2	calib-2026-12
 weather	погода	COMMON	0,0,0	weather
 weather the storm	выстоять, пережить бурю	RARE	3,3,2	calib-2026-12
+weathered	обветренный	EPIC	3,3,3	batch10
 weathering	выветривание	EPIC	3,3,3	calib-2026-12
 weaver	ткач	RARE	2,3,2	calib-2026-12
 web	паутина	UNCOMMON	1,2,1	batch50
@@ -9047,6 +9184,8 @@ weight	вес	UNCOMMON	1,1,1	calib-2026-12
 weightless	невесомый	RARE	2,2,2	calib-2026-12
 welfare	благополучие; социальное обеспечение	RARE	2,2,2	calib-2026-12
 well up	наворачиваться (о слезах), подкатывать	EPIC	3,3,2	calib-2026-12
+well-dressed	хорошо одетый	UNCOMMON	1,1,1	batch10
+well-groomed	ухоженный	RARE	3,2,2	batch10
 wellbeing	благополучие (общее самочувствие)	RARE	2,1,2	calib-2026-12
 weltschmerz	мировая скорбь	LEGENDARY	4,4,4	calib-2026-12
 weltschmerz	мировая скорбь (тоска по идеалу)	LEGENDARY	4,4,4	calib-2026-12
@@ -9093,8 +9232,10 @@ wide	широкий	COMMON	0,1,1	calib-2026-12
 wide-angle	широкоугольный объектив	UNCOMMON	1,2,1	calib-2026-12
 widespread	широко распространённый	RARE	2,2,2	calib-2026-12
 widow	вдова	UNCOMMON	2,2,1	calib-2026-12
+widower	вдовец	RARE	2,2,2	batch10
 wife	жена	COMMON	0,0,0	calib-2026-12
 wifi	вай-фай	COMMON	0,0,0	calib-2026-12
+wig	парик	RARE	2,2,2	batch10
 wildebeest	гну	EPIC	4,3,3	batch50
 wilderness	дикая местность/глушь	RARE	2,2,2	calib-2026-12
 wildfire	лесной пожар	RARE	2,2,2	calib-2026-12
@@ -9121,6 +9262,7 @@ wing	крыло здания	RARE	2,2,2	calib-2026-12
 wing of a building	боковой корпус	UNCOMMON	2,1,2	calib-2026-12
 winger	вингер, крайний нападающий	RARE	2,3,2	calib-2026-12
 wink	подмигивание	UNCOMMON	1,2,1	calib-2026-12
+winsome	обаятельный, располагающий	LEGENDARY	4,4,4	batch10
 winter	зима	COMMON	0,0,0	calib-2026-12
 wintry	зимний, морозный	RARE	2,2,2	weather
 wipe	вытирать	UNCOMMON	1,2,1	batch50
@@ -9140,6 +9282,7 @@ withdrawing room	дамская гостиная (куда уходят дамы
 without	без	COMMON	0,0,0	calib-2026-12
 withstand	выдерживать	EPIC	3,2,2	calib-2026-12
 witness	свидетель	RARE	2,2,2	calib-2026-12
+wizened	сморщенный, высохший	LEGENDARY	4,4,4	batch10
 wok	вок (сковорода)	RARE	2,2,2	batch50
 wolf	волк	UNCOMMON	1,1,1	calib-2026-12
 wolverine	росомаха	EPIC	3,3,3	batch50
@@ -9216,6 +9359,8 @@ Yom Kippur	Йом-Киппур (Судный день)	EPIC	2,3,2	calib-2026-12
 yore	былые времена (арх.)	LEGENDARY	4,4,4	calib-2026-12
 young	молодой	COMMON	0,0,0	calib-2026-12
 youngest	младший (из детей)	UNCOMMON	0,1,0	calib-2026-12
+youth	молодость, юность	UNCOMMON	1,2,1	batch10
+youthful	моложавый	RARE	2,2,2	batch10
 zaibatsu	дзайбацу	LEGENDARY	4,4,4	calib-2026-12
 zebra	зебра	UNCOMMON	1,1,1	calib-2026-12
 zeitgeist	дух времени	LEGENDARY	4,4,3	calib-2026-12

@@ -168,7 +168,7 @@ object WordDataEnglishHolidaysL3 {
             exampleNative = "Каждый ноябрь американские семьи собираются на Thanksgiving за жареной индейкой и тыквенным пирогом.",
             pos = "noun", semanticGroup = "holidays_seasonal", fillInBlankExclusions = listOf(37201L, 37202L, 37206L, 37211L, 37213L, 37214L, 37215L),
             fillInBlankDistractors = listOf("New Year's Eve", "Christmas Day", "Halloween", "Valentine's Day", "Independence Day", "Easter Sunday", "May Day", "Good Friday", "Boxing Day", "St Patrick's Day", "Mother's Day", "Father's Day", "April Fools' Day", "Bastille Day", "Palm Sunday", "Labour Day", "Memorial Day"),
-            quizConflicts = listOf(37224L, 37215L)),
+            quizConflicts = listOf(37215L, 37216L, 37224L)),
 
         WordEntity(id = 37213, setId = 372, languagePair = "en-ru", rarity = "RARE",
             original = "New Year's Eve", transliteration = "[nu ˈjɪrz iv]", translation = "канун Нового года",
@@ -202,13 +202,14 @@ object WordDataEnglishHolidaysL3 {
         // ── holidays_milestones (5) — Жизненные вехи и торжества ───────────
 
         WordEntity(id = 37216, setId = 372, languagePair = "en-ru", rarity = "RARE",
-            original = "wedding", transliteration = "[ˈwedɪŋ]", translation = "свадьба",
-            definition = "The day a couple promises to share their lives — with rings, vows and guests.",
-            definitionNative = "День, когда двое обещают делить жизнь — с кольцами, клятвами и гостями.",
-            example = "At the wedding, the bride threw her flowers to the girls behind her.",
-            exampleNative = "На wedding невеста бросила букет девушкам, стоявшим позади.",
-            pos = "noun", semanticGroup = "holidays_milestones", fillInBlankExclusions = listOf(37217L, 37218L, 37219L, 37220L),
-            fillInBlankDistractors = listOf("graduation", "housewarming", "retirement party", "farewell party", "baptism", "reunion", "coronation", "picnic", "concert", "audition", "interview", "trial", "lecture", "exam", "driving test", "yoga class", "book launch")),
+            original = "banquet", transliteration = "[ˈbæŋkwət]", translation = "банкет",
+            definition = "A large formal dinner for many guests, often with speeches.",
+            definitionNative = "Торжественный обед или ужин на много гостей: длинные столы, речи и тосты.",
+            example = "The hotel cooked a five-course banquet for two hundred guests.",
+            exampleNative = "Отель приготовил banquet из пяти блюд на двести гостей.",
+            pos = "noun", semanticGroup = "holidays_milestones",
+            fillInBlankDistractors = listOf("parade", "carol", "costume", "candle", "speech", "disguise", "tournament", "souvenir", "vacation", "playground", "lottery", "fireplace", "garland", "ceremony", "lecture"),
+            quizConflicts = listOf(37212L)),
 
         WordEntity(id = 37217, setId = 372, languagePair = "en-ru", rarity = "RARE",
             original = "commencement", transliteration = "[kəˈmɛnsmənt]", translation = "церемония вручения дипломов",

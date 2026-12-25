@@ -246,7 +246,7 @@ object WordDataEnglishAiMlL4 {
             fillInBlankDistractors = listOf("adversarial", "centralised", "server-side", "lifelong", "bilingual", "adult", "classroom", "vocational", "outdoor", "rote", "emotional", "compulsory", "preschool", "academic", "musical", "blended", "experiential")),
 
         // ── ai_ml_data_governance (2) → expand to 3 ───────────────────────
-        WordEntity(id = 41824, setId = 418, languagePair = "en-ru", rarity = "RARE",
+        WordEntity(id = 41824, setId = 418, languagePair = "en-ru", rarity = "EPIC",
             original = "lineage", transliteration = "[ˈlɪniɪdʒ]", translation = "родословная данных",
             definition = "The full chain of every transformation a dataset went through to reach the model.",
             definitionNative = "Полная цепочка преобразований, которые датасет прошёл на пути к модели.",
