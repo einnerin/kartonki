@@ -519,7 +519,7 @@ object WordDataEnglishBatch11 {
             pos = "verb", semanticGroup = "comm_greeting_response", fillInBlankExclusions = listOf(27605L, 27606L, 27608L, 27609L, 27613L, 27614L),
             fillInBlankDistractors = listOf("shout", "whisper", "talk", "reply", "listen", "apologize", "sing", "beg", "cough", "sleep", "eat", "read", "knock", "breathe", "cry", "swim", "think"),
             quizConflicts = listOf(27605L)),
-        WordEntity(id = 27608, setId = 276, languagePair = "en-ru", rarity = "COMMON",
+        WordEntity(id = 27608, setId = 276, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "nod", transliteration = "[nɑd]", translation = "кивать",
             definition = "To move your head up and down — often to say yes without words.",
             definitionNative = "Качнуть головой сверху вниз — так часто соглашаются молча.",

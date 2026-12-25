@@ -55,7 +55,10 @@ def wr(p, o):
 
 
 def ipa_of(text, wid):
-    i = re.search(rf"\bid = {wid},", text).start()
+    pat = rf"\bid\s*=\s*{wid}\s*,"
+    if not re.search(pat, text):  # слова набора лежат не в том файле, где объявлен сам набор
+        text = next(t for t in (f.read_text(encoding="utf-8") for f in ROOT.glob("WordData*.kt")) if re.search(pat, t))
+    i = re.search(pat, text).start()
     j = text.find("WordEntity(", i)
     m = re.search(r'\btransliteration = "([^"]*)"', text[i:j if j > 0 else None])
     return m and m[1]

@@ -66,7 +66,7 @@ object WordDataEnglishHolidaysL1 {
 
         // ── holidays_basic_birthday (5) ───────────────────────────────────
 
-        WordEntity(id = 37001, setId = 370, languagePair = "en-ru", rarity = "UNCOMMON",
+        WordEntity(id = 37001, setId = 370, languagePair = "en-ru", rarity = "COMMON",
             original = "birthday", transliteration = "[ˈbərθˌdeɪ]", translation = "день рождения",
             definition = "The yearly date when people mark another year of someone's life.",
             definitionNative = "Праздник в честь того, что человек прожил ещё один год.",

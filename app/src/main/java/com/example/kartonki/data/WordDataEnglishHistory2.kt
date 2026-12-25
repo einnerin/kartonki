@@ -229,7 +229,7 @@ object WordDataEnglishHistory2 {
             fillInBlankDistractors = listOf("ring", "necklace", "bracelet", "sword", "belt", "watch", "shoe", "glove", "dress", "coat", "shirt", "skirt", "jacket", "sock", "flag", "shield", "spoon"),
             quizConflicts = listOf(30604L)),
 
-        WordEntity(id = 30619, setId = 306, languagePair = "en-ru", rarity = "UNCOMMON",
+        WordEntity(id = 30619, setId = 306, languagePair = "en-ru", rarity = "COMMON",
             original = "date", transliteration = "[deɪt]", translation = "дата",
             definition = "The exact day, month and year when something happened.",
             definitionNative = "Точный день, месяц и год, когда случилось какое-то событие.",
