@@ -4,7 +4,6 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.kartonki.data.db.dao.DeckDao
-import com.example.kartonki.data.db.entity.ProgressEntity
 import com.example.kartonki.data.preferences.UserPreferencesRepository
 import com.example.kartonki.data.repository.AchievementRepository
 import com.example.kartonki.data.repository.PackRepository

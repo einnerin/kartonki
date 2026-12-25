@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -131,7 +129,7 @@ fun DeckBuilderScreen(
                             Text(s.deckBuilderTitle)
                         }
                         Text(
-                            text = s.deckBuilderSize(uiState.totalCards, DeckBuilderUiState.DECK_MAX_SIZE),
+                            text = s.deckBuilderSize(uiState.totalCards, DeckLevel.DECK_MAX_SIZE),
                             style = MaterialTheme.typography.labelSmall,
                             color = when {
                                 !uiState.isFull -> MaterialTheme.colorScheme.error   // < 21: incomplete

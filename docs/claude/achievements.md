@@ -12,7 +12,7 @@
 3. Добавь `rewardWordOriginal` в `AchievementCards.STARTER_ACHIEVEMENT_REWARDS` (или `EXCLUSIVE_LEGENDARY` для легендарных наград) — иначе слово попадёт в обычные наборы.
 4. Добавь вызов check-функции в нужное место:
    - Регулярные события (`recordStudyDay`, `recordPvpMatch`) → добавь вызов туда.
-   - Разовые события (FIRST_LAUNCH и т.п.) → создай `suspend fun checkXxx()` и вызови из ViewModel.
+   - Разовые события (FIRST_LAUNCH и т.п.) → создай `suspend fun checkXxx()` и вызови из ViewModel. `AchievementTriggersTest` падает, если проверку никто не вызывает.
 5. При изменении схемы БД — увеличь версию Room, добавь миграцию.
 
 ## Частые ошибки

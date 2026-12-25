@@ -15,6 +15,7 @@ import com.example.kartonki.data.db.entity.PvpMatchEntity
 import com.example.kartonki.data.db.entity.StudyStreakEntity
 import com.example.kartonki.data.preferences.UserPreferencesRepository
 import com.example.kartonki.domain.model.AchievementId
+import com.example.kartonki.domain.model.DeckLevel
 import com.example.kartonki.domain.model.AchievementState
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -173,6 +174,7 @@ class AchievementRepository @Inject constructor(
         if (wasSurrender) checkWhiteFlag(lang)
     }
 
+    /** Called when the user adds a card to a deck. */
     suspend fun checkAfterDeckChange() {
         val lang = prefs.getLanguagePair()
         checkCollector(lang)
@@ -233,13 +235,10 @@ class AchievementRepository @Inject constructor(
 
     private suspend fun checkCollector(lang: String) {
         if (isUnlocked(AchievementId.COLLECTOR, lang)) return
-        val decks = deckDao.getDecksOnce()
-        for (deck in decks) {
-            if (deckDao.getOwnedCardCountForDeck(deck.id) >= COLLECTOR_MIN_CARDS) {
-                unlock(AchievementId.COLLECTOR, lang)
-                return
-            }
-        }
+        // Preset decks are full and fully owned from the first launch — only the user's own count.
+        val hasFullDeck = deckDao.getDecksOnce(lang)
+            .any { !it.isPreset && deckDao.getOwnedCardCountForDeck(it.id) >= DeckLevel.DECK_MAX_SIZE }
+        if (hasFullDeck) unlock(AchievementId.COLLECTOR, lang)
     }
 
     private suspend fun checkLegend(lang: String) {
@@ -345,7 +344,6 @@ class AchievementRepository @Inject constructor(
         // targets went up: 100 ≈ 4 sets, 500 ≈ 20 sets.
         const val EXPERT_THRESHOLD       = 100
         const val POLYGLOT_THRESHOLD     = 500
-        const val COLLECTOR_MIN_CARDS    = 20
         const val DEEP_LEARNER_MIN_WORDS = 20
         const val GOLDEN_SHOT_MIN_SCORE  = 50
         const val NIGHT_OWL_HOUR         = 23

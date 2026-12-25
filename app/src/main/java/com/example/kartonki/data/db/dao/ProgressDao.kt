@@ -130,12 +130,6 @@ interface ProgressDao {
     """)
     suspend fun getKnownWordIdsInSet(setId: Long): List<Long>
 
-    @Query("SELECT wordId FROM progress WHERE correctCount >= 10")
-    suspend fun getEarnedWordIds(): List<Long>
-
-    @Query("SELECT COALESCE(SUM(correctCount), 0) FROM progress")
-    suspend fun getTotalCorrectCount(): Long
-
     @Query("""
         SELECT COALESCE(SUM(p.correctCount), 0) FROM progress p
         INNER JOIN words w ON p.wordId = w.id

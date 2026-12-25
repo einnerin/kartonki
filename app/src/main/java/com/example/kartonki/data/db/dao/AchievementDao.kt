@@ -17,12 +17,7 @@ interface AchievementDao {
     @Query("SELECT * FROM achievements WHERE id = :id AND languagePair = :languagePair")
     suspend fun getById(id: String, languagePair: String): AchievementEntity?
 
-    @Query("SELECT COUNT(*) FROM achievements WHERE unlockedAt IS NOT NULL AND languagePair = :languagePair")
-    suspend fun getUnlockedCountForLang(languagePair: String): Int
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(achievement: AchievementEntity)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun upsertAll(achievements: List<AchievementEntity>)
 }

@@ -29,15 +29,9 @@ interface WordSetDao {
     """)
     suspend fun getSetsByLanguage(languagePair: String): List<WordSetEntity>
 
-    @Query("SELECT COUNT(*) FROM word_sets")
-    suspend fun getSetCount(): Int
-
     /** Returns all setIds currently in the DB — used to detect orphan sets after seed updates. */
     @Query("SELECT id FROM word_sets")
     suspend fun getAllSetIds(): List<Long>
-
-    @Query("SELECT COUNT(*) FROM word_sets WHERE languagePair = :languagePair")
-    suspend fun getSetCountByLanguage(languagePair: String): Int
 
     @Query("SELECT * FROM word_sets WHERE id = :id")
     suspend fun getSetById(id: Long): WordSetEntity?
@@ -47,12 +41,6 @@ interface WordSetDao {
 
     @Query("SELECT COUNT(*) FROM words WHERE setId = :setId")
     suspend fun getWordCountInSet(setId: Long): Int
-
-    @Query("SELECT COUNT(*) FROM words WHERE setId >= :fromId AND setId <= :toId")
-    suspend fun getWordCountInRange(fromId: Long, toId: Long): Int
-
-    @Query("SELECT rarity, COUNT(*) as count FROM words WHERE setId = :setId GROUP BY rarity")
-    suspend fun getRarityCountsForSet(setId: Long): List<RarityCount>
 
     /** One query to get word counts for many sets at once. */
     @Query("SELECT setId, COUNT(*) as count FROM words WHERE setId IN (:setIds) GROUP BY setId")

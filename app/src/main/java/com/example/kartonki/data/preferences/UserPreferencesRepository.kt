@@ -131,12 +131,6 @@ class UserPreferencesRepository @Inject constructor(
     fun setTokensBalance(n: Int)  = prefs.edit().putInt(Keys.TOKENS_BALANCE, n.coerceAtLeast(0)).apply()
     fun addTokens(n: Int)         = setTokensBalance(getTokensBalance() + n)
 
-    /** Daily activity count for today (auto-resets across midnight). */
-    fun getDailyActivityCount(): Int {
-        val lastDate = prefs.getString(Keys.LAST_ACTIVITY_DATE, null)
-        return if (lastDate == todayStr()) prefs.getInt(Keys.DAILY_ACTIVITY_COUNT, 0) else 0
-    }
-
     /**
      * Tries to register one more activity toward today's quota.
      * Returns true if it counted (under DAILY_ACTIVITY_LIMIT), false if the daily cap was reached.
@@ -178,7 +172,6 @@ class UserPreferencesRepository @Inject constructor(
     fun setProblemWordsMinEncounters(n: Int) = prefs.edit().putInt(Keys.PROBLEM_WORDS_MIN_ENCOUNTERS, n).apply()
 
     val problemWordsCorrectToLearn: Flow<Int> = prefsFlow().map { it.getInt(Keys.PROBLEM_WORDS_CORRECT_TO_LEARN, 1) }
-    fun setProblemWordsCorrectToLearn(n: Int) = prefs.edit().putInt(Keys.PROBLEM_WORDS_CORRECT_TO_LEARN, n).apply()
 
     /** How many correct answers a word needs before it counts toward set progress bar. Default 1. */
     // Learned-threshold for StudyConstants.isLearned. Clamped to 1..5 (MAX_LEVEL): older

@@ -67,11 +67,6 @@ class PackRepository @Inject constructor(
         }
     }
 
-    fun canAffordPacks(count: Int): Boolean {
-        val cost = count * UserPreferencesRepository.TOKENS_PER_PACK
-        return userPrefs.getTokensBalance() >= cost
-    }
-
     /**
      * Spends [count] × [UserPreferencesRepository.TOKENS_PER_PACK] tokens and opens that many packs.
      * Returns empty result if the user can't afford.

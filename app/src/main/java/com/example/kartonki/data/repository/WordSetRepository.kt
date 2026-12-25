@@ -1,16 +1,12 @@
 package com.example.kartonki.data.repository
 
 import com.example.kartonki.data.db.dao.SetRarityCount
-import com.example.kartonki.data.db.dao.SetWordCount
 import com.example.kartonki.data.db.dao.WordDao
 import com.example.kartonki.data.db.dao.WordSetDao
-import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
-import com.example.kartonki.domain.model.Rarity
 import com.example.kartonki.domain.model.Word
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlin.math.abs
 
 @Singleton
 class WordSetRepository @Inject constructor(
@@ -55,25 +51,4 @@ class WordSetRepository @Inject constructor(
     /** Fetches rarity composition for many sets in one query, grouped by setId. */
     suspend fun getRarityCountsForSets(setIds: List<Long>): Map<Long, List<SetRarityCount>> =
         wordSetDao.getRarityCountsForSets(setIds).groupBy { it.setId }
-
-    /**
-     * Returns the rarity whose [Rarity.points] value is closest to the weighted average
-     * of all words in the set (weight = word count per rarity × rarity points).
-     */
-    suspend fun getRarityForSet(setId: Long): Rarity {
-        val counts = wordSetDao.getRarityCountsForSet(setId)
-        return rarityFromCounts(counts.map { SetRarityCount(setId, it.rarity, it.count) })
-    }
-
-    /** Computes a representative [Rarity] from a list of (rarity, count) pairs for one set. */
-    fun rarityFromCounts(counts: List<SetRarityCount>): Rarity {
-        if (counts.isEmpty()) return Rarity.COMMON
-        val totalWords = counts.sumOf { it.count }
-        val weightedSum = counts.sumOf { rc ->
-            val pts = runCatching { Rarity.valueOf(rc.rarity).points }.getOrDefault(1)
-            pts * rc.count
-        }
-        val avgPoints = weightedSum.toDouble() / totalWords
-        return Rarity.entries.minByOrNull { abs(it.points - avgPoints) } ?: Rarity.COMMON
-    }
 }

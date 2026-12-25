@@ -9,9 +9,6 @@ import com.example.kartonki.data.db.entity.WordEntity
 
 @Dao
 interface WordDao {
-    @Query("SELECT * FROM words WHERE id = :id")
-    suspend fun getWordById(id: Long): WordEntity?
-
     @Query("SELECT * FROM words WHERE id IN (:ids)")
     suspend fun getWordsByIds(ids: List<Long>): List<WordEntity>
 
@@ -81,9 +78,6 @@ interface WordDao {
 
     @Delete
     suspend fun delete(word: WordEntity)
-
-    @Query("SELECT COUNT(*) FROM words WHERE languagePair = :langPair")
-    suspend fun countWordsByLanguage(langPair: String): Int
 
     /**
      * Fetches random words from the same semantic group, excluding already-known IDs.

@@ -19,10 +19,7 @@ data class PackOpeningUiState(
     val revealedIndices: Set<Int> = emptySet(),
     val compensationTokens: Int = 0,
     val purchaseFailed: Boolean = false,
-) {
-    val allRevealed: Boolean get() = cards.isNotEmpty() && revealedIndices.size >= cards.size
-    val revealedCount: Int get() = revealedIndices.size
-}
+)
 
 @HiltViewModel
 class PackOpeningViewModel @Inject constructor(

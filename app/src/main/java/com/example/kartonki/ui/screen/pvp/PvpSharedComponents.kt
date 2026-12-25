@@ -306,38 +306,3 @@ fun MultiplierBadge(multiplier: Int, streak: Int, modifier: Modifier = Modifier)
     }
 }
 
-// ─── Timer bar ────────────────────────────────────────────────────────────────
-
-/**
- * Horizontal progress bar that shows remaining time.
- * Green > 50 %, orange 25–50 %, red < 25 %.
- * Used in both local and online PvP.
- */
-@Composable
-fun PvpTimerBar(
-    timeRemaining: Int,
-    timerDuration: Int = PvpGameLogic.TIMER_DURATION,
-    modifier: Modifier = Modifier,
-) {
-    val fraction = (timeRemaining.toFloat() / timerDuration).coerceIn(0f, 1f)
-    val color = when {
-        fraction > 0.5f  -> Color(0xFF4CAF50)
-        fraction > 0.25f -> Color(0xFFFF9800)
-        else             -> Color(0xFFF44336)
-    }
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(6.dp)
-            .clip(RoundedCornerShape(3.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant),
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth(fraction)
-                .height(6.dp)
-                .clip(RoundedCornerShape(3.dp))
-                .background(color),
-        )
-    }
-}

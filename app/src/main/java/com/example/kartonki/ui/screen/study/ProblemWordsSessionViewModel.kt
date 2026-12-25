@@ -2,7 +2,6 @@ package com.example.kartonki.ui.screen.study
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.kartonki.data.db.entity.ProgressEntity
 import com.example.kartonki.data.preferences.UserPreferencesRepository
 import com.example.kartonki.data.repository.AchievementRepository
 import com.example.kartonki.data.repository.PackRepository

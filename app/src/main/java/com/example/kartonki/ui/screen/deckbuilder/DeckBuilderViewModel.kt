@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.kartonki.data.db.entity.DeckCardCrossRef
 import com.example.kartonki.data.preferences.UserPreferencesRepository
+import com.example.kartonki.data.repository.AchievementRepository
 import com.example.kartonki.data.repository.CollectionRepository
 import com.example.kartonki.data.db.dao.DeckDao
 import com.example.kartonki.domain.model.DeckLevel
@@ -35,7 +36,7 @@ data class DeckBuilderUiState(
     val rarityFilter: Set<Rarity> = emptySet(),
 ) {
     val totalCards: Int get() = deckCards.size
-    val isFull: Boolean get() = totalCards >= DECK_MAX_SIZE
+    val isFull: Boolean get() = totalCards >= DeckLevel.DECK_MAX_SIZE
 
     val deckCardIds: Set<Long> get() = deckCards.map { it.id }.toSet()
 
@@ -47,7 +48,7 @@ data class DeckBuilderUiState(
     }
 
     val isValid: Boolean get() =
-        totalCards == DECK_MAX_SIZE && raritySlots.none { it.isOverLimit }
+        totalCards == DeckLevel.DECK_MAX_SIZE && raritySlots.none { it.isOverLimit }
 
     val filteredDeckCards: List<Word> get() =
         if (rarityFilter.isEmpty()) deckCards else deckCards.filter { it.rarity in rarityFilter }
@@ -60,10 +61,6 @@ data class DeckBuilderUiState(
         val used = deckCards.count { it.rarity == word.rarity }
         return used < DeckLevel.limitsFor(deckLevel).limitFor(word.rarity)
     }
-
-    companion object {
-        const val DECK_MAX_SIZE = 21
-    }
 }
 
 @HiltViewModel
@@ -71,6 +68,7 @@ class DeckBuilderViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val collectionRepository: CollectionRepository,
     private val deckDao: DeckDao,
+    private val achievementRepository: AchievementRepository,
     private val prefs: UserPreferencesRepository,
 ) : ViewModel() {
 
@@ -112,6 +110,7 @@ class DeckBuilderViewModel @Inject constructor(
             if (currentDeckId <= 0L) return@launch
             deckDao.addCardToDeck(DeckCardCrossRef(currentDeckId, word.id))
             refreshCards()
+            achievementRepository.checkAfterDeckChange()
         }
     }
 

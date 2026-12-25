@@ -105,7 +105,7 @@ enum class AchievementId(
     ),
     COLLECTOR(
         title = "Коллекционер",
-        description = "Собрать полную колоду из 20 карточек",
+        description = "Собрать свою колоду из 21 карточки",
         icon = "🎴",
         rewardWords = mapOf(
             "en-ru" to "dedicate",
