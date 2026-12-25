@@ -9,8 +9,12 @@ import com.example.kartonki.data.db.entity.WordEntity
 
 @Dao
 interface WordDao {
+    /** Any number of ids: SQLite before Android 12 fails on more than 999 bind variables. */
+    suspend fun getWordsByIds(ids: List<Long>): List<WordEntity> =
+        ids.chunked(MAX_SQL_VARIABLES).flatMap { getWordsByIdsChunk(it) }
+
     @Query("SELECT * FROM words WHERE id IN (:ids)")
-    suspend fun getWordsByIds(ids: List<Long>): List<WordEntity>
+    suspend fun getWordsByIdsChunk(ids: List<Long>): List<WordEntity>
 
     @Query("SELECT id, senseNote FROM words WHERE senseNote IS NOT NULL AND senseNote != ''")
     suspend fun getSenseNotes(): List<WordSenseNote>
@@ -84,5 +88,8 @@ interface WordDao {
      * Used to expand the distractor pool for quiz questions.
      */
 }
+
+/** Safe size of an `IN (:list)` argument. */
+const val MAX_SQL_VARIABLES = 900
 
 data class WordSenseNote(val id: Long, val senseNote: String)

@@ -5,8 +5,10 @@ import com.example.kartonki.data.db.AppDatabase
 import com.example.kartonki.data.db.dao.WordDao
 import com.example.kartonki.data.db.dao.WordSetDao
 import com.example.kartonki.data.preferences.UserPreferencesRepository
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -38,7 +40,8 @@ class WordLoader @Inject constructor(
         if (loadedInProcess) return
         mutex.withLock {
             if (loadedInProcess) return
-            doLoad()
+            // Callers are ViewModels (main thread); building ~9k words there froze the UI.
+            withContext(Dispatchers.Default) { doLoad() }
             loadedInProcess = true
         }
     }

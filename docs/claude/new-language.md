@@ -30,8 +30,7 @@
    - `topic` заполнен, `level` = 1–5 (обязательно, хук блокирует без них). См. [`word-sets.md`](word-sets.md) и [`rules-index.md#4`](rules-index.md).
 
 2. **Добавь в `WordRegistry`**:
-   - `allSets`: `+ WordDataFrench.sets`
-   - `allWords`: `+ WordDataFrench.words`
+   - отдельный объект `FrenchSeed` со списками `frenchSets` / `frenchWords` (образец — `HebrewSeed`), его добавить в `enabledSets`/`enabledWords` и `allSets`/`allWords`; имя списка слов — в регулярку `parse_registry_order` в `scripts/validate/_parser.py`
    - `allPrebuiltDecks`: `+ WordDataFrench.prebuiltDecks`
    - `languageIdBlocks`: `"fr-ru" to 2001..2999`
 

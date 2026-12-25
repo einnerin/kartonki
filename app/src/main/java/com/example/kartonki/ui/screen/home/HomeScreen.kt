@@ -31,6 +31,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -299,15 +300,14 @@ private fun TokensIndicator(
 
 /** Pulsing gold alpha shared by the «pack ready» chip and badge. */
 @Composable
-private fun rememberPackPulse(): Float {
+private fun rememberPackPulse(): State<Float> {
     val transition = rememberInfiniteTransition(label = "packPulse")
-    val pulse by transition.animateFloat(
+    return transition.animateFloat(
         initialValue = 0.35f,
         targetValue = 0.9f,
         animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
         label = "packPulseAlpha",
     )
-    return pulse
 }
 
 /** Top-left indicator while at least one pack can be bought: bright, pulsing, «🎁 Пак готов!». */
@@ -316,7 +316,7 @@ private fun PackReadyChip(text: String, onClick: () -> Unit, modifier: Modifier 
     val pulse = rememberPackPulse()
     Box(
         modifier = modifier
-            .glowEffect(AccentGold, 12.dp, 20.dp, pulse)
+            .glowEffect(AccentGold, 12.dp, 20.dp) { pulse.value }
             .clip(RoundedCornerShape(20.dp))
             .background(AccentGold)
             .clickable(
@@ -342,7 +342,7 @@ private fun PackReadyBadge(count: Int, modifier: Modifier = Modifier) {
     val pulse = rememberPackPulse()
     Box(
         modifier = modifier
-            .glowEffect(AccentGold, 10.dp, 14.dp, pulse)
+            .glowEffect(AccentGold, 10.dp, 14.dp) { pulse.value }
             .clip(RoundedCornerShape(14.dp))
             .background(Color(0xFFFFE082))
             .border(1.5.dp, Color(0xFF7B3F00), RoundedCornerShape(14.dp))

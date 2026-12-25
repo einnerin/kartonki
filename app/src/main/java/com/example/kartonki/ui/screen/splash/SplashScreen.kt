@@ -24,11 +24,13 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.kartonki.R
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 private val SplashBg = Color(0xFF0D0D1A)
 
-// Geometry of logo.png (1024×1024):
+// Geometry of logo.webp (1024×1024):
 //   - 141 px transparent margin around the squircle artwork
 //   - 1 px almost-white anti-alias halo on the squircle perimeter
 //   - squircle corner radius ~168 px in source space
@@ -46,7 +48,9 @@ fun SplashScreen(onSplashFinished: () -> Unit) {
 
     var bitmap by remember { mutableStateOf<ImageBitmap?>(null) }
     LaunchedEffect(Unit) {
-        val src: Bitmap? = BitmapFactory.decodeResource(context.resources, R.drawable.logo)
+        val src: Bitmap? = withContext(Dispatchers.IO) {
+            BitmapFactory.decodeResource(context.resources, R.drawable.logo)
+        }
         bitmap = src?.let { source ->
             val drop = (source.width * LOGO_INSET_FRACTION).toInt()
             val w = source.width - 2 * drop

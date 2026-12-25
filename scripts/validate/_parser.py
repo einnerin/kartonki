@@ -105,20 +105,12 @@ def parse_blocks(content, entity_name):
 
 def parse_registry_order():
     """
-    Read WordRegistry.kt's `_allWordsRaw` section, return list of WordData*.kt
+    Read WordRegistry.kt's `englishWords` / `hebrewWords` lists, return list of WordData*.kt
     filenames in the order they're concatenated. Used to reproduce Room's
     insertion order for duplicate detection.
-
-    Supports both `get() =` and `by lazy { ... }` syntax.
     """
     text = REGISTRY_FILE.read_text(encoding="utf-8")
-    m = re.search(
-        r'val _allWordsRaw.*?(?:get\(\)\s*=|by\s+lazy\s*\{)(.*?)(?=\n[ \t]*val |\n\})',
-        text, re.DOTALL,
-    )
-    if not m:
-        raise RuntimeError("Could not find `val _allWordsRaw` in WordRegistry.kt")
-    body = m.group(1)
+    body = "".join(re.findall(r'val (?:english|hebrew)Words\b.*?by lazy \{(.*?)\n    \}', text, re.DOTALL))
     seen, order = set(), []
     for obj in re.findall(r'(WordData\w+)\.', body):
         if obj not in seen:

@@ -26,8 +26,12 @@ interface ProgressDao {
     @Query("SELECT * FROM progress")
     suspend fun getAll(): List<ProgressEntity>
 
+    /** Any number of ids, see [MAX_SQL_VARIABLES]. */
+    suspend fun getProgressForWords(wordIds: List<Long>): List<ProgressEntity> =
+        wordIds.chunked(MAX_SQL_VARIABLES).flatMap { getProgressForWordsChunk(it) }
+
     @Query("SELECT * FROM progress WHERE wordId IN (:wordIds)")
-    suspend fun getProgressForWords(wordIds: List<Long>): List<ProgressEntity>
+    suspend fun getProgressForWordsChunk(wordIds: List<Long>): List<ProgressEntity>
 
     /**
      * Returns (setId, level) for every word in the given sets that has a progress row.

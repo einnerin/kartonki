@@ -42,6 +42,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _parser import parse_registry_order  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "app" / "src" / "main" / "java" / "com" / "example" / "kartonki" / "data"
 
@@ -114,37 +117,10 @@ def parse_word_entities(fpath: Path):
         )
 
 
-def parse_word_registry_order():
-    """Return list of WordData* file names in WordRegistry.kt declaration order
-    of `_allWordsRaw`. Matches Room's effective insertion order."""
-    registry_path = DATA_DIR / "WordRegistry.kt"
-    text = registry_path.read_text(encoding="utf-8")
-    # _allWordsRaw block: starts at the declaration, ends at top-level `}` of
-    # the by-lazy block (depth-balanced). Keeps it robust against multi-line
-    # definitions and nested braces in lambdas.
-    start = text.find("private val _allWordsRaw")
-    if start < 0:
-        return []
-    brace_open = text.find("{", start)
-    if brace_open < 0:
-        return []
-    depth = 1
-    j = brace_open + 1
-    while j < len(text) and depth:
-        c = text[j]
-        if c == "{":
-            depth += 1
-        elif c == "}":
-            depth -= 1
-        j += 1
-    block = text[brace_open + 1: j - 1]
-    return re.findall(r"\bWordData\w+\b", block)
-
-
 def build_effective_rarity_map():
     """Returns dict[(lang, original)] -> rarity, last-occurrence wins (Room
     INSERT REPLACE semantics on UNIQUE(original, languagePair))."""
-    order = parse_word_registry_order()
+    order = [f[:-3] for f in parse_registry_order()]
     seen_files = set()
     file_to_path = {}
     for fpath in DATA_DIR.glob("WordData*.kt"):

@@ -20,10 +20,10 @@
 ## ⏸ Иврит (he-ru) скрыт из приложения — с 2026-12-22
 
 Носителя для проверки иврита не нашли, поэтому приложение работает только с парой **ru → en**.
-- Переключатель — `LanguageAvailability.ENABLED_PAIRS` (`app/src/main/java/com/example/kartonki/data/LanguageAvailability.kt`). Сейчас там только `"en-ru"`.
+- Переключатель — `LanguageAvailability.HEBREW_ENABLED` (`app/src/main/java/com/example/kartonki/data/LanguageAvailability.kt`). Сейчас `false`: иврит не попадает ни в память, ни в релизный APK (R8 его вырезает).
 - Данные иврита (`WordDataHebrew*.kt`) **остаются в коде** и по-прежнему проверяются валидаторами и `SeedDataAuditTest` (через `WordRegistry.allWords`). В БД устройства попадают только `WordRegistry.enabled*`.
 - Сохранённый у пользователя `he-ru` при чтении подменяется на `en-ru`; строки иврита в БД удаляются как orphan'ы при следующей загрузке слов.
-- **Вернуть иврит:** добавить `"he-ru"` в `ENABLED_PAIRS` + bump `WordDataVersion`. ID слов детерминированы — прогресс и коллекция пере-привяжутся.
+- **Вернуть иврит:** поставить `HEBREW_ENABLED = true` + bump `WordDataVersion`. ID слов детерминированы — прогресс и коллекция пере-привяжутся.
 - **Не брать he-ru задачи** (огласовка, семантика, новые сеты), пока пользователь не скажет, что иврит возвращается.
 
 ## Технический стек

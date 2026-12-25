@@ -69,7 +69,7 @@ python scripts/validate/rarity/rate.py merge set<ID>            # → запис
 - `fillInBlankDistractors`: 15 вариантов (минимум 12), та же форма и тот же артикль, по смыслу невозможны. **Для EPIC и LEGENDARY не меньше 2/3 вариантов — такие же трудные слова** (не легче ответа больше чем на ступень): иначе ответ угадывается как единственное незнакомое слово. Блокирует `validate_option_difficulty`; подобрать — `batch/options.py`, `batch/prompts/options.md`. **К слову-человеку — другие люди** (не меньше трети, `validate_option_person`), пример должен подходить только ему.
 - `quizConflicts`: все пары набора, где верны были бы оба ответа (синонимы, общее/частное). Щедро.
 
-Зарегистрируй файл в `WordRegistry.kt` (`allSets` и `allWords`), подними `WordDataVersion.CURRENT`.
+Зарегистрируй файл в `WordRegistry.kt` (списки `englishSets` и `englishWords`), подними `WordDataVersion.CURRENT`.
 
 ## 5. Механические проверки
 

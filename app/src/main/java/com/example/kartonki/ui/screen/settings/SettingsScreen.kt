@@ -50,7 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import android.graphics.BitmapFactory
+import com.example.kartonki.util.loadThumbnail
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -213,12 +213,7 @@ fun SettingsScreen(
                     if (isPhotoUri) {
                         var bitmap by remember(state.avatarChoice) { mutableStateOf<ImageBitmap?>(null) }
                         LaunchedEffect(state.avatarChoice) {
-                            try {
-                                val uri = android.net.Uri.parse(state.avatarChoice)
-                                context.contentResolver.openInputStream(uri)?.use { stream ->
-                                    bitmap = BitmapFactory.decodeStream(stream)?.asImageBitmap()
-                                }
-                            } catch (_: Exception) {}
+                            bitmap = loadThumbnail(context, state.avatarChoice)
                         }
                         bitmap?.let {
                             Image(

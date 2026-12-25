@@ -1,6 +1,7 @@
 package com.example.kartonki.data.repository
 
 import com.example.kartonki.data.AchievementCards
+import com.example.kartonki.data.WordLoader
 import com.example.kartonki.data.db.dao.CollectionDao
 import com.example.kartonki.data.db.dao.WordDao
 import com.example.kartonki.data.db.entity.CollectionEntity
@@ -34,6 +35,7 @@ class PackRepository @Inject constructor(
     private val wordDao: WordDao,
     private val collectionDao: CollectionDao,
     private val userPrefs: UserPreferencesRepository,
+    private val wordLoader: WordLoader,
 ) {
     val activityCount: Flow<Int>      = userPrefs.activityCount
     val tokensBalance: Flow<Int>      = userPrefs.tokensBalance
@@ -77,6 +79,7 @@ class PackRepository @Inject constructor(
      */
     suspend fun purchasePacksWithTokens(count: Int): PackResult = tokenMutex.withLock {
         if (count <= 0) return@withLock PackResult(emptyList(), 0)
+        wordLoader.ensureFresh()  // no words in the DB → tokens would be spent on an empty pack
         val cost = count * UserPreferencesRepository.TOKENS_PER_PACK
         val balance = userPrefs.getTokensBalance()
         if (balance < cost) return@withLock PackResult(emptyList(), 0)
