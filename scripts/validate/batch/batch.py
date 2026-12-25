@@ -34,6 +34,8 @@ _out.append(sys.stdout)
 from validate_ipa import exceptions, problems as ipa_problems  # noqa: E402
 _out.append(sys.stdout)
 from validate_option_difficulty import problem as too_easy  # noqa: E402
+_out.append(sys.stdout)
+from validate_option_pos import problems as pos_problems  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 PAIRS = {1: [(0, 1)], 2: [(0, 1), (1, 2)], 3: [(1, 2), (2, 3)], 4: [(2, 3), (3, 4)], 5: [(3, 4)]}
@@ -281,6 +283,9 @@ def text_errors(b, sid):
                 say(f"option already in the sentence: {x}")
         if p := too_easy(b.rows, r, ds):
             say("answer can be guessed by elimination, at least 2/3 of the options must be hard words: " + p.split(": ")[-1])
+        for x, k in pos_problems(o["pos"], ds):
+            if k != "нет в списке":   # незнакомые слова дописывает основная сессия: validate_option_pos.py fetch
+                say(f"option {x} is a {k}, the answer is a {o['pos']}: options must be the same part of speech")
         if len(low) != len(ds) or len(ds) < 14 or w.lower() in low:
             say(f"distractors: need 15 different, got {len(ds)}")
         m = re.search(r"\b(a|an)\s+" + re.escape(w) + r"\b", o["example"], re.I)

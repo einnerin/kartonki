@@ -7,4 +7,5 @@ FAIL=0
 python scripts/validate/validate_fast.py "$@" || FAIL=1
 python scripts/validate/find_real_dupes.py > /tmp/kartonki-dupes.log 2>&1 || { tail -30 /tmp/kartonki-dupes.log; FAIL=1; }
 python scripts/validate/validate_preset_decks.py | tail -5
+python scripts/validate/check_whole_base.py || FAIL=1
 exit $FAIL

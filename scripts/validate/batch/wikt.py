@@ -22,6 +22,8 @@ def get(titles):
         except urllib.error.HTTPError as e:
             if e.code not in(429,503):raise
             time.sleep(max(int(e.headers.get("Retry-After") or 0),20*(k+1)))
+        except (urllib.error.URLError,TimeoutError,ConnectionError):   # обрыв связи — подождать и повторить
+            time.sleep(30*(k+1))
     else:sys.exit("лимит сервера, продолжить позже")
     time.sleep(3);return j
 def clean(t):

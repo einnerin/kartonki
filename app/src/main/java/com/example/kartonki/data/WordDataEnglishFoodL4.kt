@@ -269,7 +269,7 @@ object WordDataEnglishFoodL4 {
             example = "Chefs call it mise en place: everything is chopped and measured before cooking starts.",
             exampleNative = "Повара называют это mise en place: всё нарезано и отмерено до начала готовки.",
             pos = "noun", semanticGroup = "pro_kitchen_basics",
-            fillInBlankDistractors = listOf("amuse-bouche", "prix fixe", "degustation", "laissez-faire", "sous-vide", "terroir", "umami", "charcuterie", "foie gras", "confit", "mouthfeel", "al dente", "a la carte", "last call", "table d'hôte")),
+            fillInBlankDistractors = listOf("amuse-bouche", "prix fixe", "degustation", "laissez-faire", "sous-vide", "terroir", "umami", "charcuterie", "foie gras", "confit", "mouthfeel", "last call", "table d'hôte")),
 
         WordEntity(id = 31923, setId = 319, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "aspic", transliteration = "[ˈæspɪk]", translation = "заливное (мясное желе)",

@@ -50,7 +50,7 @@ def clean(ipa):
     t = re.sub(r"e(?!ɪ)", "ɛ", t)
     parts = re.split(r"( )", t)
     for i, p in enumerate(parts):
-        if len(re.findall(r"aɪ|aʊ|eɪ|oʊ|ɔɪ|[ɑæɛəʌɪiʊuɔɜ]", p)) == 1 and "ˈ" not in p and p not in ("[ə", "ə", "ðə"):
+        if len(re.findall(r"aɪ|aʊ|eɪ|oʊ|ɔɪ|[ɑæɛəʌɪiʊuɔɜ]", p)) == 1 and "ˈ" not in p and p.strip("[]") not in ("ə", "ðə", "əv", "ənd", "ən", "tə", "fər"):
             p = p.replace("ər", "ɜr").replace("ə", "ʌ")      # односложное: sun, bird
         p = re.sub(r"(ˈ[^aeɛiɪoɔuʊəæɑʌɜˈˌ]*)ər", r"\1ɜr", p)
         parts[i] = re.sub(r"(ˈ[^aeɛiɪoɔuʊəæɑʌɜˈˌ]*)ə", r"\1ʌ", p)

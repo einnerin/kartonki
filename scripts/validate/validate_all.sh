@@ -37,6 +37,7 @@ CHECKS=(
   "validate_american_english.sh"
   "validate_ipa.sh"
   "validate_option_difficulty.sh"
+  "validate_option_pos.sh"
   "validate_quiz_reviewed.sh"
 )
 

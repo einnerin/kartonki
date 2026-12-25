@@ -239,7 +239,7 @@ object WordDataEnglishBusiness {
             fillInBlankDistractors = listOf("dish", "drink", "meal", "snack", "dessert", "sauce", "menu", "table", "recipe", "bill", "price", "customer", "seat", "ticket", "game", "toy", "napkin"),
             quizConflicts = listOf(42019L)),
 
-        WordEntity(id = 42017, setId = 420, languagePair = "en-ru", rarity = "COMMON",
+        WordEntity(id = 42017, setId = 420, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "deliver", transliteration = "[dɪˈlɪvər]", translation = "доставлять",
             definition = "To bring something to a person at the right place.",
             definitionNative = "Привозить что-то человеку прямо туда, куда нужно.",

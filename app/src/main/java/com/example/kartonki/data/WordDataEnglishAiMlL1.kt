@@ -136,7 +136,7 @@ object WordDataEnglishAiMlL1 {
             fillInBlankDistractors = listOf("draw", "count", "play", "visit", "drive", "wash", "build", "open", "carry", "cut", "meet", "break", "clean", "paint", "catch", "throw", "fix", "push"),
             quizConflicts = listOf(41510L)),
 
-        WordEntity(id = 41510, setId = 415, languagePair = "en-ru", rarity = "COMMON",
+        WordEntity(id = 41510, setId = 415, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "training", transliteration = "[ˈtreɪnɪŋ]", translation = "обучение, тренировка",
             definition = "The process of teaching a person, an animal or a computer system to do something well.",
             definitionNative = "Занятия, на которых человек, животное или программа осваивают нужные навыки.",

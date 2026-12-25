@@ -15,7 +15,7 @@ def load(name):
     return importlib.import_module(name)
 
 
-A, I, O, Q, R, S = map(load, ("validate_american_english", "validate_ipa", "validate_option_difficulty", "validate_quiz_reviewed", "validate_rarity_registry", "validate_simple_definitions"))
+A, I, O, P, Q, R, S = map(load, ("validate_american_english", "validate_ipa", "validate_option_difficulty", "validate_option_pos", "validate_quiz_reviewed", "validate_rarity_registry", "validate_simple_definitions"))
 import registry as G  # noqa: E402
 import simple_words  # noqa: E402
 
@@ -49,6 +49,9 @@ checks = {
     "трудное слово среди лёгких вариантов — блок": run(O, original="tarn", rarity="LEGENDARY", fillInBlankDistractors=["meadow", "forest", "desert"]) == 1,
     "трудное слово среди трудных — проходит": run(O, original="tarn", rarity="LEGENDARY", fillInBlankDistractors=["scree", "moraine", "desert"]) == 0,
     "лёгкое слово среди лёгких — проходит": run(O, fillInBlankDistractors=["table"]) == 0,
+    "существительные при прилагательном — блок": run(P, original="nuclear", pos="adjective", fillInBlankDistractors=["wooden", "kitchen"]) == 1,
+    "прилагательные и причастия при прилагательном — проходит": run(P, original="nuclear", pos="adjective", fillInBlankDistractors=["wooden", "broken", "boring"]) == 0,
+    "слова нет в списке частей речи — блок": run(P, fillInBlankDistractors=["zzword"]) == 1,
     "без судьи и аудитора — блок": run(Q) == 1,
     "формы": [A.american(x) for x in "colours organising travelled centre promise exercise glamour central surprised".split()]
              == ["colors", "organizing", "traveled", "center", None, None, None, None, None],

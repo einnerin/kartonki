@@ -221,8 +221,8 @@ object WordDataEnglishWeatherL2 {
             example = "The polar bear has thick white fur and hunts seals on the sea ice.",
             exampleNative = "У polar медведя густой белый мех, и он охотится на тюленей на морском льду.",
             pos = "adjective", semanticGroup = "weather_l2_meteo", fillInBlankExclusions = listOf(37615L),
-            fillInBlankDistractors = listOf("tropical", "equatorial", "subtropical", "desert", "brown", "black", "grizzly", "jungle", "forest", "mountain", "toy", "teddy", "savannah", "dancing", "tame", "circus"),
-            quizConflicts = listOf(37625L)),
+            quizConflicts = listOf(37625L),
+            fillInBlankDistractors = listOf("tropical", "equatorial", "subtropical", "desert", "brown", "black", "grizzly", "jungle", "spotted", "toy", "dancing", "tame")),
 
         WordEntity(id = 37621, setId = 376, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "forecaster", transliteration = "[ˈfɔrˌkæstər]", translation = "синоптик",

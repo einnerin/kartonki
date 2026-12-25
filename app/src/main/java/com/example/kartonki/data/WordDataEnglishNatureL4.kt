@@ -271,7 +271,7 @@ object WordDataEnglishNatureL4 {
             example = "The wolf is an extirpated species here, but it still lives up north.",
             exampleNative = "Волк здесь — extirpated вид, но на севере он всё ещё живёт.",
             pos = "adjective", semanticGroup = "eco_damage",
-            fillInBlankDistractors = listOf("oceanic", "inorganic", "alluvial", "embryonic", "anaerobic", "invertebrate", "ungulate", "arthropod", "amphibian", "arachnid", "extremophile", "aquatic", "evergreen", "edible", "ornamental")),
+            fillInBlankDistractors = listOf("oceanic", "inorganic", "alluvial", "embryonic", "anaerobic", "invertebrate", "ungulate", "amphibian", "aquatic", "evergreen", "edible", "ornamental")),
 
         WordEntity(id = 33224, setId = 332, languagePair = "en-ru", rarity = "EPIC",
             original = "degradation", transliteration = "[ˌdɛgrəˈdeɪʃən]", translation = "деградация, ухудшение (почвы, среды)",
