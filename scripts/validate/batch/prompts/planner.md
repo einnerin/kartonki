@@ -10,8 +10,9 @@ Rules
 5. Fill the holes with USEFUL new words of the right rarity: first from missing_words.txt when they belong to the topic (sock, soap, steak, ham, meal, dish, refrigerator, sweater, …), then other words worth learning. American forms only. `expect` = honest rarity by CEFR (COMMON A1, UNCOMMON A2–B1, RARE B2, EPIC C1, LEGENDARY C2+/really rare words).
 6. A general word must not sit among its own particulars: mammal in a set of mammals, fruit in a set of fruits, seasoning among spices, accessory among accessories. In a quiz it conflicts with nearly every set-mate and no wrong options are left. Put it into a neighboring set (mammal → reptiles and sea animals).
 7. The same word in the same sense should not be taught twice in related topics (skillet in Food and in Home): give the place to a new word.
-8. Do not put in one set several words whose Russian translations are practically the same or whose meanings are indistinguishable to a learner, if you can separate them.
-9. description: Russian, short and concrete, no Latin letters, no words about level, unique in its topic, true for the new contents.
+8. No lonely part of speech: a verb or adjective needs at least 3 set-mates of the same part of speech, or it stands out among nouns in every quiz. Gather verbs in one set or drop the lonely one.
+9. Do not put in one set several words whose Russian translations are practically the same or whose meanings are indistinguishable to a learner, if you can separate them.
+10. description: Russian, short and concrete, no Latin letters, no words about level, unique in its topic, true for the new contents.
 
 Output `plan_<group>.json` in the batch folder (UTF-8):
 {"sets":[{"id":1,"topic":"…","level":1,"description":"…","words":[101,102,{"word":"sock","pos":"noun","translation":"носок","expect":"COMMON"}]}],

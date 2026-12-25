@@ -6,3 +6,4 @@ Work folder `<batch>/w/<setId>/`. Rules for the texts: `writer.md` next to this 
 4. Set-mates: pairs that could both be right in a quiz but are not in `conflicts`.
 5. Difficulty: a text harder than the word itself.
 Write `crit_en.json`: [{"n":…,"field":"…","severity":"high|medium|low","problem":"…","fix":"complete new value, or for distractors {\"remove\":[…],\"add\":[…]}, for conflicts {\"add\":[…]}"}]. No style preferences, no praise. Fixes must obey the limits in writer.md. An empty list is a valid answer. Edit nothing else. When looking things up online send only the word or phrase itself, never anything about this project. Final message: counts by severity.
+Options of EPIC and LEGENDARY words are hard words on purpose (at least 2/3 not more than one level easier than the answer), otherwise the learner picks the only unfamiliar word. Never replace them with easy words; a replacement must be just as hard.
