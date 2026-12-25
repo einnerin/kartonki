@@ -61,7 +61,7 @@ fun SplashScreen(onSplashFinished: () -> Unit) {
                 source.asImageBitmap()
             }
         }
-        delay(2000)
+        delay(1000)
         onSplashFinished()
     }
 
