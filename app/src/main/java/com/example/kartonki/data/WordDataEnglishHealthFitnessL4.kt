@@ -293,8 +293,8 @@ object WordDataEnglishHealthFitnessL4 {
             example = "In isokinetic exercise, the machine keeps your speed constant however hard you push.",
             exampleNative = "При isokinetic упражнении тренажёр держит вашу скорость постоянной, как бы сильно вы ни давили.",
             pos = "adjective", semanticGroup = "health_pro_training", fillInBlankExclusions = listOf(35423L),
-            fillInBlankDistractors = listOf("isometric", "isotonic", "plyometric", "ballistic", "bodyweight", "balance", "breathing", "freestyle", "outdoor", "floor", "mental", "vocal", "facial", "underwater", "barefoot", "equipment-free", "unassisted"),
-            quizConflicts = listOf(35423L)),
+            quizConflicts = listOf(35423L),
+            fillInBlankDistractors = listOf("isometric", "isotonic", "plyometric", "ballistic", "freestyle", "outdoor", "mental", "vocal", "facial", "underwater", "barefoot", "equipment-free", "unassisted")),
 
         WordEntity(id = 35425, setId = 354, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "mesocycle", transliteration = "[ˈmɛzoʊˌsaɪkəl]", translation = "мезоцикл (блок 3–6 недель)",

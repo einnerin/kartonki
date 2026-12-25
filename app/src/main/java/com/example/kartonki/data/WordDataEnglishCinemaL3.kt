@@ -230,7 +230,7 @@ object WordDataEnglishCinemaL3 {
             exampleNative = "Этот found-footage хоррор похож на настоящее видео с камеры пропавшего студента.",
             pos = "adjective", semanticGroup = "cinema_l3_genres_advanced", fillInBlankExclusions = listOf(39712L, 39713L, 39714L),
             quizConflicts = listOf(39718L),
-            fillInBlankDistractors = listOf("stop-motion", "hand-drawn", "animated", "star-studded", "musical", "comic-book", "cartoon", "puppet", "fairy-tale", "Victorian", "medieval", "1930s", "glossy", "claymation", "Shakespearean")),
+            fillInBlankDistractors = listOf("stop-motion", "hand-drawn", "animated", "star-studded", "musical", "comic-book", "fairy-tale", "Victorian", "medieval", "glossy", "Shakespearean")),
 
         WordEntity(id = 39718, setId = 397, languagePair = "en-ru", rarity = "RARE",
             original = "body horror", transliteration = "[ˈbɑdi ˈhɔrər]", translation = "боди-хоррор (телесный ужас)",

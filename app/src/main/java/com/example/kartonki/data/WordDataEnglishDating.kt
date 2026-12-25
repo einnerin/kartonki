@@ -1282,7 +1282,7 @@ object WordDataEnglishDating {
             exampleNative = "Он писал ей amorous письма, полные нежных слов и мечтаний о поцелуях.",
             pos = "adjective", semanticGroup = "dating_archaic_states", fillInBlankExclusions = listOf(44918L, 44919L, 44920L, 44921L),
             quizConflicts = listOf(44902L, 44911L, 44918L, 44919L, 44921L),
-            fillInBlankDistractors = listOf("cold", "indifferent", "hostile", "angry", "bitter", "insulting", "threatening", "sarcastic", "rude", "impersonal", "formal", "official", "legal", "scientific", "scholarly", "business")),
+            fillInBlankDistractors = listOf("cold", "indifferent", "hostile", "angry", "bitter", "insulting", "threatening", "sarcastic", "rude", "impersonal", "formal", "official", "legal", "scientific", "scholarly")),
 
         WordEntity(id = 44918, setId = 449, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "lovelorn", transliteration = "[ˈlʌvlɔːrn]", translation = "страдающий от несчастной любви",

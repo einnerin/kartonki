@@ -132,8 +132,8 @@ object WordDataEnglishTravelL5 {
             exampleNative = "Каждую осень itinerant рабочие переходят с фермы на ферму, по несколько недель собирая фрукты.",
             pos = "adjective", semanticGroup = "travel_wanderers",
             fillInBlankExclusions = listOf(33706L, 33707L, 33709L, 33710L),
-            fillInBlankDistractors = listOf("settled", "sedentary", "stationary", "permanent", "housebound", "desk-bound", "railway", "office", "factory", "bedridden", "clerical", "hospital", "shipyard", "library", "laboratory", "steel"),
-            quizConflicts = listOf(33702L, 33706L, 33707L, 33709L, 33710L)),
+            quizConflicts = listOf(33702L, 33706L, 33707L, 33709L, 33710L),
+            fillInBlankDistractors = listOf("settled", "sedentary", "stationary", "permanent", "housebound", "desk-bound", "bedridden", "clerical", "steel", "indoor")),
 
         WordEntity(id = 33709, setId = 337, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "vagabond", transliteration = "[ˈvæɡəbɒnd]", translation = "бродяга",

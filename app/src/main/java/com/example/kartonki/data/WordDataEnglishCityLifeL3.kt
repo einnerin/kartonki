@@ -194,8 +194,8 @@ object WordDataEnglishCityLifeL3 {
             exampleNative = "Благодаря приёму walk-in в поликлинике можно попасть к врачу, не записываясь заранее.",
             pos = "adjective", semanticGroup = "city_clinic",
             fillInBlankExclusions = listOf(36712L, 36714L),
-            fillInBlankDistractors = listOf("delivery", "courier", "postal", "banking", "parking", "laundry", "repair", "removal", "catering", "breakdown", "dry-cleaning", "car-hire", "babysitting", "pet-sitting", "window-cleaning", "gardening", "dating", "wedding"),
-            quizConflicts = listOf(36712L, 36711L)),
+            quizConflicts = listOf(36712L, 36711L),
+            fillInBlankDistractors = listOf("postal", "musical", "religious", "military", "automotive", "agricultural", "culinary", "floral", "architectural", "botanical", "secretarial")),
 
         WordEntity(id = 36714, setId = 367, languagePair = "en-ru", rarity = "EPIC",
             original = "referral letter", transliteration = "[rɪˈfɜrəl ˈlɛtər]", translation = "направление к специалисту",

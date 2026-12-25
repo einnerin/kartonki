@@ -223,8 +223,8 @@ object WordDataEnglishWeatherL3 {
             example = "The flames spread fast and began to engulf the whole building.",
             exampleNative = "Пламя быстро распространялось и начало engulf всё здание.",
             pos = "verb", semanticGroup = "weather_l3_processes", fillInBlankExclusions = listOf(37717L, 37718L, 37719L),
-            fillInBlankDistractors = listOf("flood", "freeze", "soak", "drench", "chill", "cool", "moisten", "decorate", "polish", "repair", "rent", "measure", "rebuild", "admire", "clean", "protect", "visit"),
-            quizConflicts = listOf(37719L)),
+            quizConflicts = listOf(37719L),
+            fillInBlankDistractors = listOf("freeze", "soak", "drench", "chill", "cool", "moisten", "decorate", "polish", "repair", "rent", "measure", "rebuild", "admire", "clean", "protect", "visit")),
 
         WordEntity(id = 37721, setId = 377, languagePair = "en-ru", rarity = "EPIC",
             original = "torrential", transliteration = "[tɔˈrɛnʃəl]", translation = "проливной",

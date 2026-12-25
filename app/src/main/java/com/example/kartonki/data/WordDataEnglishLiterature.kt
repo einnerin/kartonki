@@ -973,7 +973,7 @@ object WordDataEnglishLiterature {
             pos = "adjective", semanticGroup = "literature_l4_poetic_modes",
             fillInBlankExclusions = listOf(43310L, 43312L, 43313L, 43314L),
             quizConflicts = listOf(43310L),
-            fillInBlankDistractors = listOf("Gothic", "nautical", "tropical", "suburban", "medical", "military", "metropolitan", "polar", "lunar", "volcanic", "legal", "commercial", "courtroom", "corporate", "subterranean", "Martian")),
+            fillInBlankDistractors = listOf("Gothic", "nautical", "tropical", "suburban", "medical", "military", "metropolitan", "polar", "lunar", "volcanic", "legal", "commercial", "corporate", "subterranean", "Martian")),
         WordEntity(id = 43312, setId = 433, languagePair = "en-ru", rarity = "EPIC",
             original = "epistolary", transliteration = "[ɪˈpɪstələri]", translation = "эпистолярный",
             definition = "Told through letters that the characters write, not by an ordinary narrator.",

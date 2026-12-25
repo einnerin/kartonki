@@ -283,8 +283,8 @@ object WordDataEnglishEmotionsL1 {
             example = "Don't talk to Dad before his morning coffee — he's always in a bad mood.",
             exampleNative = "Не разговаривай с папой до утреннего кофе — он всегда в плохом mood.",
             pos = "noun", semanticGroup = "emotions_basic_express", fillInBlankExclusions = listOf(36023L, 36024L),
-            fillInBlankDistractors = listOf("feeling", "emotion", "smile", "thought", "memory", "heart", "tear", "wish", "hope", "idea", "habit", "voice", "joke", "smell", "opinion", "face", "lesson", "secret", "character"),
-            quizConflicts = listOf(36002L, 36021L, 36023L)),
+            quizConflicts = listOf(36002L, 36021L, 36023L),
+            fillInBlankDistractors = listOf("smile", "thought", "memory", "heart", "tear", "wish", "hope", "idea", "habit", "voice", "joke", "smell", "opinion", "face", "lesson", "secret", "character")),
 
         WordEntity(id = 36023, setId = 360, languagePair = "en-ru", rarity = "COMMON",
             original = "heart", transliteration = "[hɑrt]", translation = "сердце",

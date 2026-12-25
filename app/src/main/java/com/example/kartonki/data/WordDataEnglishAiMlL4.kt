@@ -243,7 +243,7 @@ object WordDataEnglishAiMlL4 {
             example = "With federated learning, phones help train a shared model, but your photos never leave your phone.",
             exampleNative = "При federated обучении телефоны помогают тренировать общую модель, но ваши фото никогда не покидают телефон.",
             pos = "adjective", semanticGroup = "ai_ml_deployment",
-            fillInBlankDistractors = listOf("adversarial", "centralised", "server-side", "lifelong", "bilingual", "adult", "classroom", "vocational", "outdoor", "rote", "emotional", "compulsory", "preschool", "academic", "musical", "blended", "experiential")),
+            fillInBlankDistractors = listOf("adversarial", "centralised", "server-side", "lifelong", "bilingual", "adult", "vocational", "outdoor", "rote", "emotional", "compulsory", "preschool", "academic", "musical", "blended", "experiential")),
 
         // ── ai_ml_data_governance (2) → expand to 3 ───────────────────────
         WordEntity(id = 41824, setId = 418, languagePair = "en-ru", rarity = "EPIC",

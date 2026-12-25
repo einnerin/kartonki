@@ -166,8 +166,8 @@ object WordDataEnglishScienceL1 {
             exampleNative = "Возьми линейку, чтобы measure длину стола.",
             pos = "verb", semanticGroup = "science_action",
             fillInBlankExclusions = listOf(32412L, 32413L, 32414L, 32415L),
-            fillInBlankDistractors = listOf("weigh", "mix", "pour", "solve", "invent", "heat", "shake", "boil", "clean", "wash", "push", "burn", "throw", "teach", "sing", "melt", "feed", "borrow"),
-            quizConflicts = listOf(32414L, 32415L)),
+            quizConflicts = listOf(32414L, 32415L),
+            fillInBlankDistractors = listOf("mix", "pour", "solve", "invent", "heat", "shake", "boil", "clean", "wash", "push", "burn", "throw", "teach", "sing", "melt", "feed", "borrow")),
 
         WordEntity(id = 32412, setId = 324, languagePair = "en-ru", rarity = "COMMON",
             original = "discover", transliteration = "[dɪˈskəvər]", translation = "обнаруживать, открывать",

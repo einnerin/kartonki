@@ -102,7 +102,7 @@ object WordDataEnglishSportsL4 {
             transliteration = "[pɜr ɡeɪm]",
             pos = "adjective", semanticGroup = "sports_statistics",
             quizConflicts = listOf(31512L, 31508L, 31509L, 31510L),
-            fillInBlankDistractors = listOf("per-minute", "per-lap", "per-kilometre", "hourly", "monthly", "annual", "yearly", "national", "regional", "European", "global", "household", "industry", "per-page", "suburban")),
+            fillInBlankDistractors = listOf("per-minute", "per-lap", "per-kilometre", "hourly", "monthly", "annual", "yearly", "regional", "global", "household", "per-page", "suburban")),
 
         WordEntity(id = 31508, setId = 315, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "efficiency rating", translation = "рейтинг эффективности",

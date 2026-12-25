@@ -934,8 +934,8 @@ object WordDataEnglishBusiness {
             example = "The court used antitrust law to stop the two giants from merging into one.",
             exampleNative = "Суд применил antitrust закон, чтобы не дать двум гигантам слиться в одного.",
             pos = "adjective", semanticGroup = "business_market_structure",
-            fillInBlankDistractors = listOf("copyright", "bankruptcy", "maritime", "criminal", "libel", "tenancy", "immigration", "inheritance", "traffic", "divorce", "asylum", "wildlife", "adoption", "marriage", "military", "family", "noise"),
-            quizConflicts = listOf(42306L, 42307L)),
+            quizConflicts = listOf(42306L, 42307L),
+            fillInBlankDistractors = listOf("maritime", "criminal", "military", "marital", "parental", "medical", "agricultural", "environmental", "religious", "postal", "electoral")),
 
         WordEntity(id = 42309, setId = 423, languagePair = "en-ru", rarity = "EPIC",
             original = "trade secret", transliteration = "[treɪd ˈsiːkrɪt]", translation = "коммерческая тайна",
@@ -1078,7 +1078,7 @@ object WordDataEnglishBusiness {
             example = "After years in the factory, he found a white-collar job behind a desk.",
             exampleNative = "После многих лет на заводе он нашёл white-collar работу за письменным столом.",
             pos = "adjective", semanticGroup = "business_governance",
-            fillInBlankDistractors = listOf("blue-collar", "manual", "physical", "delivery", "cleaning", "driving", "farming", "gardening", "babysitting", "plumbing", "dishwashing", "roofing", "lifeguard", "firefighting", "window-cleaning")),
+            fillInBlankDistractors = listOf("blue-collar", "manual", "physical", "dangerous", "nautical", "culinary", "theatrical", "botanical", "muddy", "rural", "rhythmic")),
 
         // ── business_ethics (3) ───────────────────────────────────────────
 

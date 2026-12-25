@@ -154,7 +154,7 @@ object WordDataEnglishBatch6 {
             example = "The old monochrome photo shows her wedding dress only in shades of grey.",
             exampleNative = "На старом monochrome фото её свадебное платье видно только в оттенках серого.",
             rarity = "UNCOMMON", setId = 259, languagePair = "en-ru", pos = "adjective", semanticGroup = "photography_aesthetics",
-            fillInBlankDistractors = listOf("colour", "colourful", "multicoloured", "vivid", "bright", "golden", "purple", "pink", "orange", "turquoise", "rainbow", "satellite", "microscopic", "neon", "yellow", "scarlet", "violet", "fluorescent")),
+            fillInBlankDistractors = listOf("colour", "colourful", "multicoloured", "vivid", "bright", "golden", "purple", "pink", "orange", "turquoise", "microscopic", "neon", "yellow", "scarlet", "violet", "fluorescent")),
 
                 WordEntity(id = 25916, original = "viewfinder", transliteration = "[ˈvjuːˌfaɪndər]", translation = "видоискатель", rarity = "UNCOMMON", setId = 259, languagePair = "en-ru", pos = "noun", semanticGroup = "photography_gear",
             definition = "The tiny eyepiece you look through to frame your photo.",

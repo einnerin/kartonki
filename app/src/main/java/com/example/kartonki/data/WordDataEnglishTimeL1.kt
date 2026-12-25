@@ -267,7 +267,7 @@ object WordDataEnglishTimeL1 {
             exampleNative = "До школы я usually хожу пешком, но сегодня еду на автобусе.",
             pos = "adverb", semanticGroup = "time_l1_freq", fillInBlankExclusions = listOf(38519L, 38522L),
             quizConflicts = listOf(38523L),
-            fillInBlankDistractors = listOf("soon", "later", "already", "recently", "lately", "suddenly", "nearly", "almost", "exactly", "extremely", "completely", "monthly", "yearly", "yesterday", "badly")),
+            fillInBlankDistractors = listOf("soon", "later", "already", "recently", "lately", "suddenly", "nearly", "almost", "exactly", "completely", "badly")),
 
         WordEntity(id = 38522, setId = 385, languagePair = "en-ru", rarity = "COMMON",
             original = "rarely", transliteration = "[ˈrɛrli]", translation = "редко",
@@ -286,7 +286,7 @@ object WordDataEnglishTimeL1 {
             exampleNative = "У меня regular уроки фортепиано — каждый понедельник и четверг в пять.",
             pos = "adjective", semanticGroup = "time_l1_freq", fillInBlankExclusions = listOf(38520L, 38524L, 38525L),
             quizConflicts = listOf(38521L, 38524L, 38525L),
-            fillInBlankDistractors = listOf("rare", "monthly", "yearly", "annual", "occasional", "daily", "nightly", "weekend", "midday", "recent", "past", "previous", "random", "unplanned", "seasonal", "ancient")),
+            fillInBlankDistractors = listOf("rare", "monthly", "yearly", "occasional", "recent", "past", "previous", "random", "unplanned", "ancient")),
 
         WordEntity(id = 38524, setId = 385, languagePair = "en-ru", rarity = "COMMON",
             original = "monthly", transliteration = "[ˈmənθli]", translation = "ежемесячный",
@@ -295,8 +295,8 @@ object WordDataEnglishTimeL1 {
             example = "This monthly magazine comes out twelve times a year.",
             exampleNative = "Этот monthly журнал выходит двенадцать раз в год.",
             pos = "adjective", semanticGroup = "time_l1_freq", fillInBlankExclusions = listOf(38523L, 38525L),
-            fillInBlankDistractors = listOf("yearly", "annual", "daily", "weekly", "fortnightly", "hourly", "nightly", "seasonal", "one-off", "weekend", "Sunday", "Saturday", "Monday", "Christmas", "summer", "winter", "final"),
-            quizConflicts = listOf(38523L, 38525L)),
+            quizConflicts = listOf(38523L, 38525L),
+            fillInBlankDistractors = listOf("yearly", "annual", "daily", "weekly", "fortnightly", "hourly", "nightly", "seasonal", "one-off", "final")),
 
         WordEntity(id = 38525, setId = 385, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "yearly", transliteration = "[ˈjɪrli]", translation = "ежегодный",
@@ -305,7 +305,7 @@ object WordDataEnglishTimeL1 {
             example = "The village holds its yearly festival every August, just before the harvest.",
             exampleNative = "Деревня устраивает свой yearly фестиваль каждый август, прямо перед сбором урожая.",
             pos = "adjective", semanticGroup = "time_l1_freq", fillInBlankExclusions = listOf(38520L, 38523L, 38524L),
-            fillInBlankDistractors = listOf("monthly", "daily", "weekly", "hourly", "nightly", "fortnightly", "one-off", "recent", "previous", "spring", "winter", "Christmas", "Easter", "Halloween", "December", "January", "midwinter"),
-            quizConflicts = listOf(38523L, 38524L)),
+            quizConflicts = listOf(38523L, 38524L),
+            fillInBlankDistractors = listOf("monthly", "daily", "weekly", "hourly", "nightly", "fortnightly", "one-off", "recent", "previous")),
     )
 }
