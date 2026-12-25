@@ -30,7 +30,7 @@ object WordDataEnglishEverydayBasics {
             exampleNative = "Только один person знает ответ — наш учитель.",
             pos = "noun", semanticGroup = "everyday_basic_people",
             quizConflicts = listOf(47302L, 47303L, 47304L, 47305L, 47306L),
-            fillInBlankDistractors = listOf("cat", "horse", "dog", "fish", "table", "window", "flower", "spoon", "cloud", "river", "kitchen", "lamp", "tree", "car", "door")),
+            fillInBlankDistractors = listOf("baby", "child", "boy", "newborn", "student", "pupil", "toddler", "twin", "teenager", "grandson", "son", "cat", "horse", "dog", "fish")),
 
         WordEntity(id = 47302, setId = 473, languagePair = "en-ru", rarity = "COMMON",
             original = "kid", transliteration = "[kɪd]", translation = "ребёнок",

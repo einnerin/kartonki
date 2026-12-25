@@ -32,3 +32,4 @@ Known pitfalls (found by editors in earlier sets; check each one)
 - Do not put a garment, animal or dish into a place, era or on a wearer that contradicts its definition.
 - Check every pair of set-mates once: could the definition of one describe the other?
 Options must be the same part of speech as the headword: for an adjective give adjectives, not nouns used before a noun (nuclear: not kitchen, golf). The app also uses them for translation and definition questions, so an option must not be a synonym either.
+For a person word (boss, tourist, cheapskate) at least 8 of the 15 options must be other PEOPLE; among desks and puppies the answer is obvious. Write the example so that only this person fits, do not swap people for things.

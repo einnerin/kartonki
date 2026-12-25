@@ -152,7 +152,7 @@ object WordDataEnglishBatch17 {
             exampleNative = "На углу жонглировал street performer, и люди бросали монеты ему в шляпу.",
             pos = "noun", semanticGroup = "city_people",
             quizConflicts = listOf(29923L),
-            fillInBlankDistractors = listOf("police horse", "garden gnome", "park bench", "flower pot", "street sign", "trash can", "newborn baby", "guide dog", "fire hydrant", "parking meter", "delivery truck", "traffic light", "stray dog", "shopping cart", "vending machine")),
+            fillInBlankDistractors = listOf("security guard", "crossing guard", "flight attendant", "tax inspector", "real estate agent", "sales clerk", "bank manager", "police officer", "dental assistant", "court reporter", "tour guide", "construction worker", "truck driver", "garbage collector", "driving instructor")),
 
         WordEntity(id = 29914, setId = 299, languagePair = "en-ru", rarity = "RARE",
             original = "underpass", transliteration = "[ˈʌndərˌpæs]", translation = "подземный переход",
@@ -248,11 +248,11 @@ object WordDataEnglishBatch17 {
             original = "passerby", transliteration = "[ˌpæsərˈbaɪ]", translation = "прохожий",
             definition = "A person who happens to be walking near you on the street.",
             definitionNative = "Незнакомый человек, который просто идёт мимо по улице.",
-            example = "I asked a passerby on the street how to get to the station.",
-            exampleNative = "Я спросил на улице у passerby, как добраться до вокзала.",
+            example = "I didn't know the man who helped me; he was just a passerby on the street.",
+            exampleNative = "Я не знал человека, который мне помог, — это был просто passerby на улице.",
             pos = "noun", semanticGroup = "city_people",
             quizConflicts = listOf(29913L),
-            fillInBlankDistractors = listOf("hamster", "newborn", "mannequin", "scarecrow", "snowman", "pigeon", "squirrel", "goldfish", "puppy", "parrot", "kitten", "hedgehog", "skeleton", "seagull", "lobster")),
+            fillInBlankDistractors = listOf("colleague", "roommate", "relative", "classmate", "grandfather", "husband", "stepbrother", "cousin", "teammate", "boyfriend", "landlord", "coworker", "grandson", "boss", "stepfather")),
 
         WordEntity(id = 29924, setId = 299, languagePair = "en-ru", rarity = "RARE",
             original = "waterfront", transliteration = "[ˈwɔtərˌfrʌnt]", translation = "набережная",

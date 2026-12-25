@@ -106,6 +106,7 @@ bash scripts/validate/tests/run_tests.sh
 | `validate_ipa` | транскрипция не нашего стиля, без ударения или с неамериканским произношением (словарь CMU; исключения — `ipa/exceptions.tsv`) |
 | `validate_option_difficulty` | у EPIC/LEGENDARY меньше 2/3 вариантов для вставки сопоставимы по трудности: ответ угадывается методом исключения |
 | `validate_option_pos` | среди вариантов для вставки есть слово другой части речи (список — `pos/words.tsv`, исключения — `pos/exceptions.tsv`; «нет в списке» → `validate_option_pos.py fetch <id>`) |
+| `validate_option_person` | у слова-человека (boss, tourist) меньше трети вариантов для вставки — люди: ответ виден по смыслу (незнакомых ему людей дописать в `pos/people.txt`) |
 | `validate_quiz_reviewed` | набор без аудитора и слепого судьи или изменённый после них |
 
 Список старых наборов только сокращается (`check_legacy_shrinks.py` в pre-commit); убранный из него набор обязан пройти строгие проверки в том же коммите. Тесты: `python scripts/validate/tests/test_strict_gate.py`.

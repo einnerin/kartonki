@@ -201,10 +201,10 @@ object WordDataEnglishShoppingL1L2L3 {
             original = "customer", transliteration = "[ˈkʌstəmər]", translation = "покупатель, клиент",
             definition = "A person who comes to a shop or café and pays for something.",
             definitionNative = "Тот, кому кассир улыбается и говорит: «Спасибо, приходите ещё!»",
-            example = "The bakery gives every tenth customer a free cookie.",
-            exampleNative = "Каждому десятому customer пекарня дарит бесплатное печенье.",
+            example = "In this store, the customer is always right, even when he wants his money back.",
+            exampleNative = "В этом магазине customer всегда прав, даже когда требует вернуть деньги.",
             pos = "noun", semanticGroup = "shop_buying",
-            fillInBlankDistractors = listOf("oven", "loaf", "spoon", "shelf", "truck", "chair", "window", "plate", "apron", "sink", "door", "cake", "menu", "napkin", "fridge")),
+            fillInBlankDistractors = listOf("cashier", "baker", "butcher", "barber", "manager", "cleaner", "security guard", "thief", "waiter", "cook", "driver", "mailman", "plumber", "painter", "electrician")),
 
         // ── shopping_offers (5) ───────────────────────────────────────────
 
