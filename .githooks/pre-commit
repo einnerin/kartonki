@@ -170,6 +170,11 @@ Whitelist: {isFillInBlankSafe}. Любое другое поле → комми�
 $(tail -40 /tmp/kartonki-global.log | sed 's/^/    /')
 Полный отчёт: python scripts/validate/find_real_dupes.py")
   fi
+  # Готовые наборы могут сломаться и без правки: ссылка на удалённое слово, новая оценка редкости варианта.
+  if ! python scripts/validate/check_whole_base.py > /tmp/kartonki-base.log 2>&1; then
+    ERRORS+=("check_whole_base.py — нарушена целостность базы:
+$(tail -40 /tmp/kartonki-base.log | sed 's/^/    /')")
+  fi
 
   # 2b. Per-setId: только реально изменённые setIds (определяются скриптом).
   # Пропускается при METADATA_ONLY_ACTIVE=1 — коммит не меняет содержимое слов,
@@ -185,7 +190,7 @@ $(tail -40 /tmp/kartonki-global.log | sed 's/^/    /')
     if [ -n "$ALL_SETIDS" ]; then
       SETID_COUNT=$(echo "$ALL_SETIDS" | wc -l)
       echo -e "    Валидация ${SETID_COUNT} реально изменённых setIds (validate_fast, in-process)"
-      # validate_fast.py = те же проверки что validate_all.sh, но в ОДНОМ
+      # validate_fast.py — все проверки (список CHECKS) в ОДНОМ
       # процессе с разовым парсингом корпуса. На Windows ~40x быстрее цикла bash
       # (раньше ~35с/сет → 2ч на 200 сетов). Семантика pass/fail идентична.
       if ! python scripts/validate/validate_fast.py $ALL_SETIDS > /tmp/kartonki-fast.log 2>&1; then

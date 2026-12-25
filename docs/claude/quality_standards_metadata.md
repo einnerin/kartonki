@@ -47,7 +47,7 @@ diffPos = разные pos (запасной пул)
 
 **Запрещённые короткие формы:** `adj`, `adv`, `interj`, `pron`. Причина: `QuizBuilder.pickDistractors` использует strict equality (`it.pos == word.pos`), и слово с `pos="adj"` не матчится со словом `pos="adjective"` даже при одинаковой semanticGroup — tier1 разваливается.
 
-**Статус нормализации (2026-04-23):** всё чисто — 0 слов с короткими формами. Последняя партия (6 `interj` + 2 `pron` в `WordDataHebrewEveryday.kt`) выпилена sed-заменой. Валидатор `validate_pos_values.sh` блокирует регрессии.
+**Статус нормализации (2026-04-23):** всё чисто — 0 слов с короткими формами. Последняя партия (6 `interj` + 2 `pron` в `WordDataHebrewEveryday.kt`) выпилена sed-заменой. Валидатор `validate_pos_values.py` блокирует регрессии.
 
 **Как выбрать pos для неоднозначного слова:**
 - Словарная форма (`original`) в словаре даётся как глагол (*to swim*) → `verb`; как существительное (*swimming* «плавание») → `noun`.
@@ -169,8 +169,8 @@ grep -hoE 'semanticGroup = "[^"]+"' app/src/main/java/com/example/kartonki/data/
 - [ ] В наборе нет групп из 1 слова (валидатор заблокирует; 9+ слов — WARN, не блокирует)
 - [ ] Для каждой группы можно представить квиз с «опасными близнецами»
 - [ ] Префикс согласован с существующей конвенцией (grep проверен)
-- [ ] Валидатор `scripts/validate/validate_pos_values.sh <setId>` проходит
-- [ ] Валидатор `scripts/validate/validate_group_sizes.sh <setId>` проходит
+- [ ] Валидатор `scripts/validate/validate_pos_values.py <setId>` проходит
+- [ ] Валидатор `scripts/validate/validate_group_sizes.py <setId>` проходит
 
 ## Инфраструктура
 
@@ -181,6 +181,6 @@ grep -hoE 'semanticGroup = "[^"]+"' app/src/main/java/com/example/kartonki/data/
 | `text-author` (`.claude/agents/`) | pos/semanticGroup вне мандата, но обязан использовать общую конвенцию |
 
 Валидаторы в `scripts/validate/` (реализация — часть системы гарантий качества):
-- `validate_pos_values.sh` — pos только из допустимого множества
-- `validate_group_sizes.sh` — размеры групп в допустимых диапазонах
+- `validate_pos_values.py` — pos только из допустимого множества
+- `validate_group_sizes.py` — размеры групп в допустимых диапазонах
 - `validate_all.sh` — запускает все проверки агрегированно

@@ -26,7 +26,6 @@ from pathlib import Path
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 # Whitelisted metadata markers (with their attaching separators). Emitted by:
-#   - scripts/validate/mark_ambiguous_blanks.py: isFillInBlankSafe=false
 #   - scripts/validate/generate_fill_in_blank_exclusions.py:
 #       --apply             → adds fillInBlankExclusions = listOf(<ids>)
 #       --flip-safety-flag  → removes isFillInBlankSafe = false

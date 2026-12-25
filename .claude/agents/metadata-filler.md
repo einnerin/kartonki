@@ -97,8 +97,8 @@ Edit **по одной записи за раз**. Уникальный поис
 ## Финальная валидация
 
 ```bash
-bash scripts/validate/validate_group_sizes.sh <setId>
-bash scripts/validate/validate_pos_values.sh <setId>
+python scripts/validate/validate_group_sizes.py <setId>
+python scripts/validate/validate_pos_values.py <setId>
 ```
 
 **Правило:** агент НЕ возвращает отчёт, пока оба не вернут 0. Каждый валидатор сам пишет fix-инструкции в выводе — читай и следуй.
@@ -130,8 +130,8 @@ bash scripts/validate/validate_pos_values.sh <setId>
   - "verb": Y
   - ...
 
-validate_group_sizes.sh: ✅ passed
-validate_pos_values.sh: ✅ passed
+validate_group_sizes.py: ✅ passed
+validate_pos_values.py: ✅ passed
 
 Отклонения от правил / компромиссы:
   - (если group из 2 слов оставлена, объяснить почему)

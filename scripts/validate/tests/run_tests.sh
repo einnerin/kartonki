@@ -72,7 +72,7 @@ check_result() {
   local set_id="$2"
   local expected="$3"  # 0 = should pass, 1 = should fail
   local label="$4"
-  bash "$HERE/${validator}.sh" "$set_id" > /dev/null 2>&1
+  python "$HERE/${validator}.py" "$set_id" > /dev/null 2>&1
   local actual=$?
   if [ "$actual" = "$expected" ]; then
     PASS=$((PASS + 1))

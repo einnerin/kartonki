@@ -12,7 +12,7 @@
 |---|---------|------------|-----------|-------------------|
 | 1 | **Стандарты качества** | Фиксируют правила: живой стиль, лимиты длин, опасные близнецы | `docs/claude/quality_standards_*.md` | Читаются людьми и агентами перед работой |
 | 2 | **Skills читают стандарты** | `/add-words` шаг 0: чтение 3 стандартов обязательно | `.claude/skills/add-words/SKILL.md` | При запуске skill'а |
-| 3 | **Валидационные скрипты** | 26 проверок в `validate_all.sh` (2 advisory: group_sizes, no_cognates), из них 6 строгих — см. ниже + scan-only audit | `scripts/validate/` | По запросу (ручной/CI/hook) |
+| 3 | **Валидационные скрипты** | Проверки из списка `CHECKS` в `validate_fast.py` (`validate_all.sh` — он же с полным выводом) (2 advisory: group_sizes, no_cognates), из них 6 строгих — см. ниже + scan-only audit | `scripts/validate/` | По запросу (ручной/CI/hook) |
 | 4 | **Skill+агенты обязаны валидацию** | Блокирующее правило: `validate_all.sh` до возврата 0 | SKILL.md шаг 7, text-author/metadata-filler | Перед возвратом отчёта агентом |
 | 5 | **Pre-commit hook** | Локальная защита: `.py` в корне, worktrees, submodule, WordData-валидация, bump `WordDataVersion.CURRENT` при любом изменении данных | `.githooks/pre-commit` | Перед каждым `git commit` |
 | 6 | **CI — blocking PR workflow** | Валидация только изменённых setIds. Красный = блокирует мерж | `.github/workflows/validate-words-pr.yml` | На push/PR к main при изменении WordData |
@@ -38,12 +38,12 @@ bash scripts/validate/validate_all.sh 262
 ```bash
 bash scripts/validate/audit_all_files.sh
 ```
-Проходит по всем setIds во всех файлах. Медленно (~15 мин). Показывает пофайловый пас/фейл.
+Проходит по всем setIds во всех файлах. ~10 мин. Показывает нарушения по наборам. Целостность английской базы за секунды — `check_whole_base.py` (он же в pre-commit).
 
 **Только один валидатор:**
 ```bash
-bash scripts/validate/validate_fields_filled.sh 262
-bash scripts/validate/validate_group_sizes.sh 262
+python scripts/validate/validate_fields_filled.py 262
+python scripts/validate/validate_group_sizes.py 262
 # ... и т.п.
 ```
 
@@ -59,17 +59,16 @@ bash scripts/validate/tests/run_tests.sh
 |--------------------|----------|
 | 1 (стандарт устарел) | Обновить `docs/claude/quality_standards_*.md`, сверить с валидаторами |
 | 2 (агент не знает стандарта) | Дополнить SKILL.md/agent-spec, добавить явное чтение стандарта |
-| 3 (валидатор сам сломан) | Прогнать `scripts/validate/tests/run_tests.sh`, починить до 14/14 |
+| 3 (валидатор сам сломан) | Прогнать `scripts/validate/tests/run_tests.sh`, починить |
 | 4 (агент не прогнал валидацию) | Посмотреть его последний отчёт, прогнать вручную, исправить |
 | 5 (pre-commit блокирует) | **Не использовать `--no-verify`.** Прочитать отчёт хука, исправить, повторить |
 | 6 (CI PR упал) | Прогнать локально `validate_all.sh <setId>` на изменённых, исправить, force-push-free push |
-| 7 (health пестрит техдолгом) | Это ожидаемо при legacy — см. `docs/claude/polishing_plan.md` раздел «Техдолг» |
+| 7 (health пестрит техдолгом) | Ожидаемо: старые наборы доводятся партиями, см. `scripts/validate/batch/README.md` |
 
-## Как расширить систему — новая проверка за 3 шага
+## Как расширить систему — новая проверка за 2 шага
 
-1. **Python-модуль:** `scripts/validate/validate_<check>.py` — читает `from _parser import ...`, возвращает exit 0/1.
-2. **Bash-обёртка:** `scripts/validate/validate_<check>.sh` — 4 строки.
-3. **Добавить в `validate_all.sh`:** одна строка в массив `CHECKS`.
+1. **Python-модуль:** `scripts/validate/validate_<check>.py` — читает `from _parser import ...`, функция `validate(set_id)` возвращает 0/1.
+2. **Строка в `CHECKS`** в `validate_fast.py` — единственный список; хук, CI и `validate_all.sh` берут его.
 
 Дополнительно: добавить проверку в `bad_fixture.kt` (нарушение) и в `run_tests.sh` (ожидание что validator вернёт 1). **Все контуры** (SKILL.md шаг 7, агенты, pre-commit, CI) автоматически начнут прогонять новую проверку — изменения в них не нужны, потому что все они вызывают `validate_all.sh` как чёрный ящик.
 
@@ -91,7 +90,6 @@ bash scripts/validate/tests/run_tests.sh
 - [Стандарт определений](quality_standards_definitions.md)
 - [Стандарт примеров](quality_standards_examples.md)
 - [Стандарт метаданных](quality_standards_metadata.md)
-- [План полировки + техдолг](polishing_plan.md)
 - [Skill /add-words](../../.claude/skills/add-words/SKILL.md)
 
 ## Строгие проверки новых наборов (2026-12-25)

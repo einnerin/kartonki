@@ -4,6 +4,7 @@
 
 Каждый набор: 25 слов, номера setId*100+1…25, 1–2 смежные редкости (у строгих — подходящие уровню), заголовок ровно один.
 Каждая ссылка (quizConflicts, fillInBlankExclusions) ведёт на существующее слово; конфликты — внутри набора и взаимны.
+Трудность вариантов готовых наборов: новая оценка редкости в registry.tsv может испортить вариант в давно готовом наборе.
 Usage: python scripts/validate/check_whole_base.py
 """
 import sys
@@ -14,13 +15,14 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE / "rarity")]
 import registry as G  # noqa: E402
 from _parser import ROOT, parse_sets, parse_words  # noqa: E402
+from validate_option_difficulty import problem  # noqa: E402  (stdout уже в utf-8)
 
-sys.stdout.reconfigure(encoding="utf-8")
 PAIRS = {1: [(0, 1)], 2: [(0, 1), (1, 2)], 3: [(1, 2), (2, 3)], 4: [(2, 3), (3, 4)], 5: [(3, 4)]}
 
 
 def main():
     sets, words, by_set, err = Counter(), {}, defaultdict(list), []
+    rows = G.load()
     level = {}
     for f in sorted(ROOT.glob("WordDataEnglish*.kt")):
         for s in parse_sets(f):
@@ -43,6 +45,8 @@ def main():
         if G.is_strict(s) and not any(r <= set(p) for p in PAIRS[level[s]]):
             err.append(f"набор {s}: редкости {sorted(r)} не для уровня {level[s]}")
         for w in ws:
+            if G.is_strict(s) and (p := problem(rows, w["rarity"], w.get("fillInBlankDistractors") or [])):
+                err.append(f'{w["id"]} {w["original"]}: {p}')
             for c in w.get("quizConflicts") or []:
                 if c // 100 != s or c not in words:
                     err.append(f'{w["id"]} {w["original"]}: конфликт с {c} не из своего набора')

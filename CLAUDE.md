@@ -58,7 +58,6 @@
 | **Аналитика (работает, скелет для расширения)** | [`docs/claude/analytics-plan.md`](docs/claude/analytics-plan.md) — схема событий и архитектура |
 | Переработка he-ru наборов (⏸ на паузе, см. выше) | [`docs/claude/he-ru-restructure-plan.md`](docs/claude/he-ru-restructure-plan.md) |
 | **FILL_IN_BLANK exclusions (активная задача)** | [`docs/claude/fill-in-blank-pipeline.md`](docs/claude/fill-in-blank-pipeline.md) — защита квиза от неоднозначных дистракторов, pipeline LLM + safety net |
-| **Рефакторинг существующих наборов** | [`docs/claude/rework-plan.md`](docs/claude/rework-plan.md) — там прогресс старых задач |
 | **Добавить / изменить набор слов** | skill [`add-words`](.claude/skills/add-words/SKILL.md) — порядок целиком; правила — [`docs/claude/word-sets.md`](docs/claude/word-sets.md) |
 | **Довести партию старых наборов до стандарта** | [`scripts/validate/batch/README.md`](scripts/validate/batch/README.md) — порядок, сценарии агентов, уроки |
 | Редкость слов | [`scripts/validate/rarity/README.md`](scripts/validate/rarity/README.md) — единый список, оценка новых слов |
@@ -81,6 +80,12 @@
 ```bash
 # Полный набор проверок для одного setId
 bash scripts/validate/validate_all.sh 9
+
+# Только нарушения, несколько наборов сразу; --all — вся база (~10 мин)
+python scripts/validate/validate_fast.py 9 21
+
+# Целостность всей английской базы (секунды)
+python scripts/validate/check_whole_base.py
 
 # Агрегированная проверка всей базы (ID-коллизии, дубли тем, разброс редкости и т.д.)
 python scripts/validate/find_real_dupes.py

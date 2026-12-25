@@ -230,7 +230,7 @@ def load_set_words(set_id: int) -> list[dict]:
 
 
 # ── Byte-preserving injection into WordData*.kt ──────────────────────────────
-# Adapted from mark_ambiguous_blanks.py: walks each WordEntity block, tracks
+# Walks each WordEntity block, tracks
 # paren depth while skipping string literals, injects the new field just before
 # the matching closing ')'. CRLF / LF preserved by working in bytes.
 

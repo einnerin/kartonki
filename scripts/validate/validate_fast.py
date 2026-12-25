@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Fast in-process runner for the per-setId validators.
+"""Все проверки набора одним процессом: база разбирается один раз. Список CHECKS — единственный;
+новая проверка = файл validate_<имя>.py с функцией validate(set_id) + строка в CHECKS.
 
-Replaces the pre-commit hook's `for sid; do bash validate_all.sh $sid` loop,
-which spawned ~20*N python processes each re-parsing the whole corpus (~35s/set
-on Windows). Here the corpus is parsed ONCE (parse_words mtime-cache) and every
-validator runs in-process for every setId. Identical pass/fail semantics.
-
-Usage: validate_fast.py <setId> [setId ...]
-Exit 0 if all pass, 1 if any setId has a blocking failure.
-"""
+  validate_fast.py <setId>…          кратко: только нарушения
+  validate_fast.py --full <setId>…   вывод каждой проверки, вместе с предупреждениями
+  validate_fast.py --all             вся база, итог по наборам (аудит)
+Exit 0 — всё пройдено, 1 — есть блокирующее нарушение."""
 import sys, io, os, importlib, contextlib
 sys.path.insert(0, "scripts/validate")
 
@@ -22,7 +19,6 @@ def _fresh_real_stdout():
     return io.TextIOWrapper(io.FileIO(1, "w", closefd=False), encoding="utf-8",
                             errors="replace", line_buffering=True)
 
-# Same checks as validate_all.sh, in the same order.
 CHECKS = [
     "validate_fields_filled", "validate_pos_values", "validate_group_sizes",
     "validate_text_lengths", "validate_rarity_spread", "validate_no_duplicates",
@@ -51,7 +47,7 @@ for name in CHECKS:
 sys.stdout = _fresh_real_stdout()
 
 
-def run(setids):
+def run(setids, full=False):
     fails = {}
     for sid in setids:
         for name, mod in mods:
@@ -64,27 +60,36 @@ def run(setids):
             except Exception as e:
                 rc = 1
                 buf.write(f"{name}: исключение: {e}")
+            if full:
+                print(f"── {name} ──\n{buf.getvalue().strip()}")
             if rc not in (0, None):
                 fails.setdefault(sid, []).append((name, buf.getvalue().strip()))
     return fails
 
 
-if __name__ == "__main__":
+def main(argv):
+    full, everything = "--full" in argv, "--all" in argv
     try:
-        sids = [int(a) for a in sys.argv[1:]]
+        sids = [int(a) for a in argv if a not in ("--full", "--all")]
     except ValueError:
-        print("Usage: validate_fast.py <setId> [setId ...]", file=sys.stderr)
-        sys.exit(2)
+        sys.exit(__doc__)
+    if everything:
+        from _parser import ROOT, parse_words
+        sids = sorted({w["setId"] for f in ROOT.glob("WordData*.kt") for w in parse_words(f) if w["setId"]})
     if not sids:
-        sys.exit(0)
-    fails = run(sids)
+        return 0
+    fails = run(sids, full)
     if not fails:
         print(f"✅ validate_fast: все {len(mods)} проверки пройдены для {len(sids)} setId")
-        sys.exit(0)
+        return 0
     for sid in sorted(fails):
         print(f"❌ setId={sid}: блокирующие нарушения:")
         for name, out in fails[sid]:
-            first = out.splitlines()[0] if out else ""
-            print(f"    ▸ {name}: {first}")
-            print(f"      детали: bash scripts/validate/{name}.sh {sid}")
-    sys.exit(1)
+            print(f"    ▸ {name}: {out.splitlines()[0] if out else ''}")
+            print(f"      детали: python scripts/validate/{name}.py {sid}")
+    print(f"Результат: {len(sids) - len(fails)}/{len(sids)} setId прошли, {len(fails)} с нарушениями")
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

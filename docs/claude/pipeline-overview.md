@@ -39,14 +39,15 @@
 
 | Уровень | Что | Запуск |
 |---|---|---|
-| Per-setId (18 hard-блок + 2 advisory) | Полный набор проверок одного сета | `bash scripts/validate/validate_all.sh <setId>` |
+| Набор | Все проверки (список `CHECKS` в `validate_fast.py`) | `validate_all.sh <setId>` — полный вывод; `validate_fast.py <setId>…` — только нарушения |
+| Вся английская база за секунды | Счёт слов, ссылки, конфликты, трудность вариантов | `python scripts/validate/check_whole_base.py` (pre-commit) |
 | Глобальные | ID-коллизии, дубли тем, разброс редкости, name/topic | `python scripts/validate/find_real_dupes.py` (pre-commit hook) |
 | Preset DeckSeed | Orphans / wrong rarity / level-limit overflow | `python scripts/validate/validate_preset_decks.py` (pre-commit hook) |
 | FILL_IN_BLANK pipeline | hash-based staleness detection | `python scripts/validate/generate_fill_in_blank_exclusions.py --set-id N --apply` |
 | Scan-only (не блокирует) | `validate_original_in_examplenative` — exampleNative якорится к слову | Ручной батч-аудит |
-| Full-base audit | Прогон всех valid_all.sh по всем setIds | `bash scripts/validate/audit_all_files.sh` (~15 мин) |
+| Аудит всей базы | Все проверки по всем наборам | `bash scripts/validate/audit_all_files.sh` (~10 мин) |
 
-**24 валидатора внутри validate_all.sh** (2 advisory: `validate_group_sizes`, `validate_no_cognates`; 4 строгих для новых наборов — [`quality_gates.md`](quality_gates.md)) перечислены в самом скрипте. Регрессия валидаторов через fixture: `scripts/validate/tests/run_tests.sh` (36 проверок).
+Регрессия самих проверок: `scripts/validate/tests/run_tests.sh` и `tests/test_strict_gate.py`.
 
 ### Защита — 7 уровней
 
@@ -61,27 +62,14 @@
 ### Новый сет (через skill)
 
 ```
-/add-words "хочу сет по теме X"
-  ↓
-1. Skill читает 3 стандарта качества
-  ↓
-2. Skill выбирает свободные ID (формула id = setId × 100 + позиция)
-  ↓
-3. Skill вызывает text-author для каждого setId (5 уровней = 5 субагентов)
-  ↓
-4. text-author читает 2 стандарта, пишет 4 текст-поля × 25 слов
-  ↓
-5. Skill вызывает metadata-filler — добавляет pos/semanticGroup
-  ↓
-6. Skill прогоняет FILL_IN_BLANK pipeline (LLM-augmented для нюансов)
-  ↓
-7. validate_all.sh × 5 setIds → 20 проверок зелёные
-  ↓
-8. WordDataVersion bump + регистрация в WordRegistry
-  ↓
-9. git add → pre-commit hook (find_real_dupes + validate_all + preset_decks
-   + bump check) → commit → push
+1. Слова → слепая оценка редкости тремя оценщиками → registry.tsv
+2. Тексты, части речи, варианты для вставки (агент-писатель)
+3. Аудитор → правки → слепой судья заданий
+4. quiz_review/check.sh <setId> — все проверки
+5. quiz_review/finish.sh "<setId>" "тема" — отметка, сборка, тесты, коммит, push
 ```
+
+Старые наборы партиями — [`scripts/validate/batch/README.md`](../../scripts/validate/batch/README.md).
 
 ### Правка existing `example`
 
@@ -115,10 +103,10 @@ git commit → pre-commit hook → push
 Когда находится новый класс багов через ручной обход / тестер:
 
 ```
-1. Написать regex/scan-only валидатор (.py + .sh)
+1. Написать валидатор validate_<имя>.py
 2. Прогнать по всей базе → собрать список violations
 3. Запустить subagent (text/example/definition-polisher) пачкой по нарушениям
-4. Подключить валидатор в validate_all.sh (если FP-rate приемлем)
+4. Добавить в CHECKS в validate_fast.py (если FP-rate приемлем)
    ИЛИ оставить scan-only (если есть legitimate edge cases)
 5. Memory: записать класс багов как закрытый
 ```
@@ -142,7 +130,7 @@ git commit → pre-commit hook → push
 | Новый язык (fr-ru, ar-ru) | [`new-language.md`](new-language.md) |
 | Запустить один валидатор | `bash scripts/validate/validate_<name>.sh <setId>` |
 | Запустить все проверки | `bash scripts/validate/validate_all.sh <setId>` |
-| Полный аудит базы | `bash scripts/validate/audit_all_files.sh` (~15 мин) |
+| Полный аудит базы | `bash scripts/validate/audit_all_files.sh` (~10 мин) |
 | Структура файла данных | `app/src/main/java/com/example/kartonki/data/WordData*.kt` |
 
 ## Принципы pipeline'а (важно при добавлении нового)

@@ -3,7 +3,7 @@
 Android-приложение для изучения иностранных слов с механикой ККИ.
 
 - **PvE** — интервальное повторение (карточки с SRS-прогрессией)
-- **PvP** — pass-and-play на одном устройстве, матчи на колодах до 20 карт
+- **PvP** — pass-and-play на одном устройстве, матчи на колодах до 21 карты
 - **Ранги** — COMMON (серый) · UNCOMMON · RARE · EPIC · LEGENDARY, привязка к CEFR A1–C2+
 
 Технически: Kotlin 2.2.10, Jetpack Compose + Material 3, Room, Hilt, MVVM + Clean Architecture, API 36 / minSdk 24.
@@ -42,7 +42,7 @@ bash scripts/validate/audit_all_files.sh
 |--------|------|
 | Общий контекст, правила работы с git | [`CLAUDE.md`](CLAUDE.md) |
 | Система гарантий качества | [`docs/claude/quality_gates.md`](docs/claude/quality_gates.md) |
-| Активный план полировки + техдолг | [`docs/claude/polishing_plan.md`](docs/claude/polishing_plan.md) |
+| Доводка старых наборов до стандарта | [`scripts/validate/batch/README.md`](scripts/validate/batch/README.md) |
 | Стандарты качества текстов | [`docs/claude/quality_standards_*.md`](docs/claude/) |
 | Добавление/изменение набора слов | [`docs/claude/word-sets.md`](docs/claude/word-sets.md) |
 | Архитектура, фазы, зависимости | [`docs/claude/architecture.md`](docs/claude/architecture.md) |
@@ -56,10 +56,10 @@ app/                                    Android app (Kotlin)
 │  ├─ domain/                            Word, QuizBuilder
 │  └─ ui/                                Compose screens + ViewModels
 scripts/                                Tooling
-├─ validate/                            7 валидаторов + парсер + фикстуры
+├─ validate/                            Проверки данных + парсер + фикстуры
 │  ├─ _parser.py                        Общий парсер Kotlin-DSL
-│  ├─ validate_*.sh / validate_*.py     Обёртки + логика (архитектура Y)
-│  ├─ validate_all.sh                   Агрегатор
+│  ├─ validate_*.py                     По одной проверке в файле
+│  ├─ validate_fast.py                  Список всех проверок и запуск (validate_all.sh — с полным выводом)
 │  ├─ audit_all_files.sh                Полный аудит базы
 │  ├─ find_real_dupes.py                Глобальные проверки (дубли, word-count)
 │  └─ tests/                            Фикстуры + run_tests.sh

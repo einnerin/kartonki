@@ -49,7 +49,7 @@ jobs:
             echo "This is informational, not blocking."
             echo "See artifact 'audit-report' for details."
           else
-            echo "✅ All sets pass all 7 validators."
+            echo "✅ All sets pass all validators."
           fi
           echo ""
           echo "Investigate locally: bash scripts/validate/audit_all_files.sh"
