@@ -3,34 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Психология (level 1, основы / A1).
- *
- * Set 334: «Психология: основы» — базовая лексика про чувства, настроение
- * и мысли для повседневных разговоров (COMMON / UNCOMMON, преобладает COMMON).
- *
- * Дополняет уже существующие сеты темы «Психология» в en-ru:
- *   - Set 28, 35, 36 (WordDataEnglish.kt)         — L2 базовые эмоции/рост/отношения.
- *   - Set 45, 52, 53, 54 (WordDataEnglish.kt)     — L3 поведение/черты/процессы/риски.
- *   - Set 64, 71 (WordDataEnglish.kt)             — L4 опыт и ценности.
- *   - Set 81 (WordDataEnglish.kt)                 — L5 описание ума и характера.
- *   - Set 215 (WordDataEnglishExpanded.kt)        — L2 терминология психологии.
- *
- * Слова из этого сета не пересекаются ни с одним из 11 уже существующих
- * en-ru сетов темы «Психология» (проверено grep по `original = "..."`).
- * Cross-topic дубли с set 2 (verbs), 6 (adjectives), 12 (health), 236 (politics),
- * 266/267 (everyday life), 276 (greetings) — допустимы по политике проекта:
- * одно слово в разных темах не запрещено.
- *
- * SemanticGroups (5 × 5):
- *   psychology_emotions_positive  — happy, joy, hope, peace, calm
- *   psychology_emotions_negative  — sad, fear, hate, tired, cry
- *   psychology_processes          — think, dream, remember, forget, feel
- *   psychology_concepts           — mind, heart, soul, mood, smile
- *   psychology_actions            — laugh, want, need, like, love
- *
- * Word IDs: 33401..33425 (setId × 100 + position).
- */
 object WordDataEnglishPsychologyL1 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -42,9 +14,6 @@ object WordDataEnglishPsychologyL1 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── psychology_emotions_positive (5) ──────────────────────────────
-
         WordEntity(id = 33401, setId = 334, languagePair = "en-ru", rarity = "COMMON",
             original = "happy", transliteration = "[ˈhæpi]", translation = "счастливый",
             definition = "Feeling good inside — like when you eat your favourite cake.",
@@ -94,8 +63,6 @@ object WordDataEnglishPsychologyL1 {
             pos = "adjective", semanticGroup = "psychology_emotions_positive", fillInBlankExclusions = listOf(33401L, 33406L),
             fillInBlankDistractors = listOf("angry", "afraid", "sad", "scared", "nervous", "upset", "worried", "unhappy", "lonely", "hungry", "tired", "ill", "rude", "dirty", "wet", "cold", "thirsty", "late"),
             quizConflicts = listOf(33401L, 33419L, 33404L)),
-
-        // ── psychology_emotions_negative (5) ──────────────────────────────
 
         WordEntity(id = 33406, setId = 334, languagePair = "en-ru", rarity = "COMMON",
             original = "sad", transliteration = "[sæd]", translation = "грустный",
@@ -147,8 +114,6 @@ object WordDataEnglishPsychologyL1 {
             fillInBlankDistractors = listOf("laugh", "smile", "sing", "dance", "clap", "jump", "run", "read", "write", "swim", "draw", "count", "study", "drive", "paint", "shop", "whistle", "ski"),
             quizConflicts = listOf(33406L)),
 
-        // ── psychology_processes (5) ──────────────────────────────────────
-
         WordEntity(id = 33411, setId = 334, languagePair = "en-ru", rarity = "COMMON",
             original = "think", transliteration = "[θɪŋk]", translation = "думать",
             definition = "To use your head to find an answer, an idea or a plan.",
@@ -199,8 +164,6 @@ object WordDataEnglishPsychologyL1 {
             fillInBlankDistractors = listOf("smell", "taste", "drink", "know", "understand", "believe", "follow", "count", "eat", "wear", "buy", "read", "cook", "cut", "sell", "drive", "wash", "teach"),
             quizConflicts = listOf(33411L, 33417L, 33418L, 33419L, 33402L, 33407L)),
 
-        // ── psychology_concepts (5) ───────────────────────────────────────
-
         WordEntity(id = 33416, setId = 334, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "mind", transliteration = "[maɪnd]", translation = "разум",
             definition = "The part of you that thinks and remembers — where ideas live.",
@@ -250,8 +213,6 @@ object WordDataEnglishPsychologyL1 {
             pos = "verb", semanticGroup = "psychology_concepts", fillInBlankExclusions = listOf(33410L, 33421L),
             fillInBlankDistractors = listOf("cry", "shout", "yawn", "sneeze", "cough", "argue", "fight", "sleep", "eat", "read", "cook", "drive", "study", "write", "shop", "climb", "swim", "travel"),
             quizConflicts = listOf(33401L, 33402L, 33421L)),
-
-        // ── psychology_actions (5) ────────────────────────────────────────
 
         WordEntity(id = 33421, setId = 334, languagePair = "en-ru", rarity = "COMMON",
             original = "laugh", transliteration = "[læf]", translation = "смеяться",

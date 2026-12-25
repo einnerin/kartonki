@@ -3,53 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Фразовые глаголы (L5, EPIC+LEGENDARY).
- *
- * Set 414: «Фразовые глаголы» — уровень носителя.
- *          Phrasal verbs уровня C2: архаичные, литературные, юридические,
- *          формальные регистры, эмоционально-возвышенная речь.
- *          Финальная ступень линейки L1 (410) – L2 (411) – L3 (412) – L4 (413).
- *          На этом уровне фразовые глаголы практически не встречаются
- *          в повседневной речи — они живут в поэзии, классической прозе,
- *          юридических документах и высоком стиле: abide by (= соблюдать
- *          закон), hark back (= восходить, отсылать к прошлому),
- *          languish in (= томиться в).
- *
- * Phrasal verbs остаются отдельным классом от:
- *   • обычных verbs (run, eat, sleep — одно слово)
- *   • idioms (kill two birds with one stone — образное выражение)
- *
- * Распределение редкости: 8 EPIC + 17 LEGENDARY.
- * EPIC — фразовые глаголы C1, формальные но всё ещё встречаемые в
- * академических текстах (adhere to, wind down, expound upon, embark upon,
- * elaborate on, marvel at, happen upon, stumble upon). LEGENDARY — C2+:
- * архаичная и литературная лексика (abide by, hark back, hew down,
- * wend along, give over, betake yourself, accede to, abound in,
- * infringe upon, divest of, pine for, mourn over, languish in, exult in,
- * prevail upon, light upon, dwell upon).
- *
- * ⚠️ Коллизии при подготовке (проверено grep'ом по `original = "..."`):
- *   все 25 phrasal verbs L5 свободны — пересечений с L1 (410), L2 (411),
- *   L3 (412), L4 (413) и прочими тематическими наборами не обнаружено.
- *   Близкие синонимы happen upon / stumble upon / light upon оставлены
- *   все три как канонические литературные phrasal verbs (chance upon
- *   уехал в L4); они различаются регистром: happen upon — нейтрально-
- *   литературное, stumble upon — частотный книжный, light upon —
- *   высокая поэзия.
- *
- * SemanticGroups (5 × 5):
- *   phrasal_l5_archaic_literary — abide by, hark back, hew down, wend along, give over
- *   phrasal_l5_formal_register  — adhere to, abound in, infringe upon, accede to, betake yourself
- *   phrasal_l5_legal_business   — wind down, divest of, expound upon, embark upon, elaborate on
- *   phrasal_l5_emotional_high   — pine for, mourn over, languish in, exult in, marvel at
- *   phrasal_l5_obscure          — happen upon, stumble upon, light upon, prevail upon, dwell upon
- *
- * Word IDs: setId × 100 + position (41401..41425).
- *
- * Все слова — pos = "phrase". fillInBlankExclusions пустые — заполнятся
- * через FILL_IN_BLANK pipeline централизованно после wave.
- */
 object WordDataEnglishPhrasalVerbsL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -65,13 +18,6 @@ object WordDataEnglishPhrasalVerbsL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 414 — Фразовые глаголы: уровень носителя (L5, EPIC+LEGENDARY)   ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── phrasal_l5_archaic_literary (5) ────────────────────────────────
-
         WordEntity(id = 41401, setId = 414, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "abide by", transliteration = "[əˈbaɪd baɪ]", translation = "соблюдать, подчиняться",
             definition = "To accept and act according to a rule, law or decision, even reluctantly.",
@@ -121,8 +67,6 @@ object WordDataEnglishPhrasalVerbsL5 {
             quizConflicts = listOf(41409L, 41411L, 41412L),
             fillInBlankDistractors = listOf("look forward to", "think about", "insist on", "succeed in", "believe in", "dream of", "approve of", "boast of", "object to", "pay for", "benefit from", "concentrate on", "plan on", "long for", "look into")),
 
-        // ── phrasal_l5_formal_register (5) ─────────────────────────────────
-
         WordEntity(id = 41406, setId = 414, languagePair = "en-ru", rarity = "EPIC",
             original = "adhere to", transliteration = "[ədˈhɪr tu]", translation = "придерживаться, неуклонно соблюдать",
             definition = "To behave according to a rule, agreement or belief without changing it.",
@@ -170,8 +114,6 @@ object WordDataEnglishPhrasalVerbsL5 {
             pos = "phrase", semanticGroup = "phrasal_l5_formal_register", fillInBlankExclusions = listOf(41406L, 41407L, 41408L, 41409L),
             fillInBlankDistractors = listOf("introduce yourself", "compare yourself", "devote yourself", "reconcile yourself", "explain yourself", "apply yourself", "adapt yourself", "sell yourself", "prove yourself", "endear yourself", "express yourself", "justify yourself", "liken yourself", "address yourself", "repeat yourself", "forgive yourself", "defend yourself"),
             quizConflicts = listOf(41404L, 41414L)),
-
-        // ── phrasal_l5_legal_business (5) ──────────────────────────────────
 
         WordEntity(id = 41411, setId = 414, languagePair = "en-ru", rarity = "EPIC",
             original = "wind down", transliteration = "[waɪnd daʊn]", translation = "сворачивать, постепенно закрывать",
@@ -223,8 +165,6 @@ object WordDataEnglishPhrasalVerbsL5 {
             fillInBlankDistractors = listOf("count on", "insist on", "step on", "live on", "depend on", "operate on", "spy on", "bet on", "tread on", "rely on", "try on", "switch on", "knock on", "feed on", "pick on", "run into", "look after", "take after"),
             quizConflicts = listOf(41402L, 41413L, 41425L)),
 
-        // ── phrasal_l5_emotional_high (5) ──────────────────────────────────
-
         WordEntity(id = 41416, setId = 414, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "pine for", transliteration = "[paɪn fɔr]", translation = "тосковать по, томиться без",
             definition = "To miss someone or something deeply and to long for their return or presence.",
@@ -274,8 +214,6 @@ object WordDataEnglishPhrasalVerbsL5 {
             pos = "phrase", semanticGroup = "phrasal_l5_emotional_high", fillInBlankExclusions = listOf(41413L, 41415L, 41416L, 41417L, 41418L, 41419L, 41421L, 41422L, 41423L, 41425L),
             fillInBlankDistractors = listOf("shout at", "wave at", "aim at", "hint at", "jump at", "snap at", "bark at", "wink at", "excel at", "run out of", "suffer from", "compete with", "listen to", "argue with", "apologise to", "grow out of", "wait for"),
             quizConflicts = listOf(41419L)),
-
-        // ── phrasal_l5_obscure (5) ─────────────────────────────────────────
 
         WordEntity(id = 41421, setId = 414, languagePair = "en-ru", rarity = "EPIC",
             original = "happen upon", transliteration = "[ˈhæpən əˈpɑn]", translation = "случайно встретить, натолкнуться на",

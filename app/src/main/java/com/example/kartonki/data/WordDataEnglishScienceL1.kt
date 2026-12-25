@@ -3,35 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Наука (level 1).
- *
- * Set 324: «Наука» — основы для повседневных разговоров о школьных
- * предметах, простых опытах и устройстве мира (L1 / COMMON+UNCOMMON).
- *
- * Дополняет уже существующие сеты темы «Наука»:
- *   - Set 37  (WordDataEnglish.kt)         — L2 (базовая научная лексика).
- *   - Set 55  (WordDataEnglish.kt)         — L3 (продвинутая лексика).
- *   - Set 70, 72, 73, 74 (WordDataEnglish.kt) — L4 (управление, процессы, термины).
- *   - Set 216 (WordDataEnglishExpanded.kt) — L3 (космос и небесные тела).
- *   - Set 218 (WordDataEnglishExpanded.kt) — L3 (числа и фигуры).
- *   - Set 219 (WordDataEnglishExpanded.kt) — L2 (химия — базовые понятия).
- *   - Set 248 (WordDataEnglishExpanded.kt) — L4 (химия — углублённая).
- *
- * Слова setId=324 не пересекаются ни с одним из этих наборов (проверено grep
- * по setId=37/55/70/72/73/74/216/218/219/248).
- *
- * Распределение редкости: 20 COMMON + 5 UNCOMMON — два смежных уровня шкалы (A1+A2).
- *
- * SemanticGroups (5 × 5):
- *   science_lab        — lab, microscope, magnet, beaker, tube
- *   science_world      — world, space, earth, nature, universe
- *   science_action     — measure, discover, mix, check, compare
- *   science_concept    — fact, idea, problem, model, force
- *   science_thing      — shape, machine, robot, scientist, chart
- *
- * Word IDs: 32401..32425 (setId × 100 + position).
- */
 object WordDataEnglishScienceL1 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -44,9 +15,6 @@ object WordDataEnglishScienceL1 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── science_lab (5) ───────────────────────────────────────────────
-
         WordEntity(id = 32401, setId = 324, languagePair = "en-ru", rarity = "COMMON",
             original = "lab", transliteration = "[læb]", translation = "лаборатория",
             definition = "A room with tools where people do science experiments.",
@@ -98,8 +66,6 @@ object WordDataEnglishScienceL1 {
             fillInBlankExclusions = listOf(32401L, 32402L, 32403L, 32404L),
             fillInBlankDistractors = listOf("lens", "thermometer", "magnet", "microscope", "prism", "battery", "ruler", "mirror", "window", "marble", "screen", "shelf", "lamp", "button", "bead", "door", "clock"),
             quizConflicts = listOf(32404L)),
-
-        // ── science_world (5) ─────────────────────────────────────────────
 
         WordEntity(id = 32406, setId = 324, languagePair = "en-ru", rarity = "COMMON",
             original = "world", transliteration = "[wərld]", translation = "мир",
@@ -156,8 +122,6 @@ object WordDataEnglishScienceL1 {
             fillInBlankDistractors = listOf("atmosphere", "earth", "moon", "sun", "ocean", "continent", "desert", "forest", "country", "jungle", "city", "museum", "laboratory", "cloud", "island", "river", "village"),
             quizConflicts = listOf(32408L, 32409L, 32406L, 32407L)),
 
-        // ── science_action (5) ────────────────────────────────────────────
-
         WordEntity(id = 32411, setId = 324, languagePair = "en-ru", rarity = "COMMON",
             original = "measure", transliteration = "[ˈmɛʒər]", translation = "измерять",
             definition = "To find out how big, long or heavy something is.",
@@ -212,8 +176,6 @@ object WordDataEnglishScienceL1 {
             fillInBlankDistractors = listOf("mix", "weigh", "solve", "invent", "pour", "boil", "tear", "burn", "hide", "lose", "sell", "close", "forget", "wash", "fold", "throw", "borrow"),
             quizConflicts = listOf(32411L, 32414L)),
 
-        // ── science_concept (5) ───────────────────────────────────────────
-
         WordEntity(id = 32416, setId = 324, languagePair = "en-ru", rarity = "COMMON",
             original = "fact", transliteration = "[fækt]", translation = "факт",
             definition = "Something that is really true — not a guess or a story.",
@@ -266,8 +228,6 @@ object WordDataEnglishScienceL1 {
             pos = "noun", semanticGroup = "science_concept",
             fillInBlankExclusions = listOf(32416L, 32417L, 32418L, 32419L),
             fillInBlankDistractors = listOf("shape", "temperature", "size", "sound", "light", "colour", "smell", "idea", "picture", "name", "song", "fact", "price", "taste", "story", "photo")),
-
-        // ── science_thing (5) ─────────────────────────────────────────────
 
         WordEntity(id = 32421, setId = 324, languagePair = "en-ru", rarity = "COMMON",
             original = "shape", transliteration = "[ʃeɪp]", translation = "форма",

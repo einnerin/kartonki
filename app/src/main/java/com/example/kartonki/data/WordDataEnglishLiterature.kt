@@ -3,36 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary: Литература и книги, levels 1-5 (5 sets, 125 words).
- *
- * Тема покрывает книги как объекты, чтение и письмо в быту, жанры и формы,
- * литературные приёмы, поэтику и литературоведение — без пересечений с
- * темами «Журналистика» (новости, газеты), «Культура и искусство» (общее
- * искусство, базовые литературные термины setId 224/225 — narrator, plot,
- * metaphor и т.д. уже там), «Кино и сериалы» (denouement, antihero, foil,
- * subtext), «Образование» (textbook, notebook, essay) и «Лингвистика»
- * (rhetoric, metaphor). Все «очевидные» слова вроде book, novel, chapter,
- * narrator, plot, irony, metaphor, satire — они уже живут под другими
- * темами и каждое проверено grep'ом.
- *
- * Sets 430..434:
- *   430 — L1 (COMMON+UNCOMMON): книги дома — типы книг, мебель и
- *         элементы переплёта, базовые действия читателя, дневник.
- *   431 — L2 (UNCOMMON+RARE): жанры (mystery, memoir, dystopia,
- *         gothic, cyberpunk), короткие поэтические формы (sonnet,
- *         haiku, limerick), издательский аппарат и редакторы.
- *   432 — L3 (RARE+EPIC): сюжетные приёмы, типы персонажей (sleuth,
- *         sidekick, confidant), литературные приёмы (allusion,
- *         imagery, soliloquy), фанфикшн.
- *   433 — L4 (EPIC+LEGENDARY): метрика и стопа (spondee, iamb),
- *         поэтические формы (villanelle, idyll, fabliau), мрачные
- *         формы (dirge, threnody, jeremiad), магнум-опусы и
- *         метаприёмы.
- *   434 — L5 (LEGENDARY): академическое литературоведение —
- *         синтаксические фигуры, фигуры повтора, нарратология,
- *         теория критики, классические формы и метапонятия.
- */
 object WordDataEnglishLiterature {
 
     val sets: List<WordSetEntity> = listOf(
@@ -69,12 +39,6 @@ object WordDataEnglishLiterature {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 430 — L1 (COMMON+UNCOMMON): книги дома                       ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── literature_l1_storybooks (4) ──────────────────────────────────
         WordEntity(id = 43001, setId = 430, languagePair = "en-ru", rarity = "COMMON",
             original = "tale", transliteration = "[teɪl]", translation = "сказка, история",
             definition = "A story, often with magic and adventures, that people love to tell children.",
@@ -116,7 +80,6 @@ object WordDataEnglishLiterature {
             fillInBlankDistractors = listOf("paperback", "hardcover", "bookcase", "bookshelf", "bookmark", "notebook", "library", "bookshop", "postcard", "envelope", "photo album", "typewriter", "keyboard", "printer", "pencil case", "desk lamp", "stamp"),
             quizConflicts = listOf(43011L, 43010L, 43003L)),
 
-        // ── literature_l1_furniture (4) ───────────────────────────────────
         WordEntity(id = 43005, setId = 430, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "bookshelf", transliteration = "[ˈbʊkʃelf]", translation = "книжная полка",
             definition = "A flat board on a wall where you keep volumes side by side.",
@@ -157,7 +120,6 @@ object WordDataEnglishLiterature {
             quizConflicts = listOf(43011L, 43002L, 43010L),
             fillInBlankDistractors = listOf("dictionary", "novel", "newspaper", "encyclopaedia", "cookbook", "thriller", "phone book", "timetable", "contract", "biography", "atlas", "passport", "grammar book", "memoir", "guidebook", "travel guide")),
 
-        // ── literature_l1_book_anatomy (5) ────────────────────────────────
         WordEntity(id = 43009, setId = 430, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "spine", transliteration = "[spaɪn]", translation = "корешок (книги)",
             definition = "The narrow side of a volume that shows the title when stored upright.",
@@ -208,7 +170,6 @@ object WordDataEnglishLiterature {
             quizConflicts = listOf(43012L),
             fillInBlankDistractors = listOf("blurb", "plot", "glossary", "foreword", "paragraph", "dedication", "index", "chapter", "handwriting", "paperback", "diary", "biography", "translation", "audiobook", "preface", "footnotes")),
 
-        // ── literature_l1_reader_actions (5) ──────────────────────────────
         WordEntity(id = 43014, setId = 430, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "reread", transliteration = "[riːˈriːd]", translation = "перечитывать",
             definition = "To go through the same text again — for fun or to understand something better.",
@@ -259,7 +220,6 @@ object WordDataEnglishLiterature {
             fillInBlankExclusions = listOf(43014L, 43015L, 43016L, 43017L),
             fillInBlankDistractors = listOf("print", "translate", "copy", "scan", "reread", "rewrite", "illustrate", "publish", "recite", "count", "spell", "sign", "borrow", "dictate", "record", "type", "pronounce")),
 
-        // ── literature_l1_writing_basics (4) ──────────────────────────────
         WordEntity(id = 43019, setId = 430, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "handwriting", transliteration = "[ˈhændraɪtɪŋ]", translation = "почерк",
             definition = "The way a person forms letters when using a pen — looped, neat or messy.",
@@ -299,7 +259,6 @@ object WordDataEnglishLiterature {
             fillInBlankDistractors = listOf("dictionary", "textbook", "newspaper", "magazine", "storybook", "calendar", "paragraph", "handwriting", "bookshelf", "library", "pencil", "homework", "bookcase", "pen", "map", "bag", "lamp", "page"),
             quizConflicts = listOf(43021L)),
 
-        // ── literature_l1_extras (3) ──────────────────────────────────────
         WordEntity(id = 43023, setId = 430, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "printed", transliteration = "[ˈprɪntɪd]", translation = "печатный",
             definition = "Made on a machine that puts ink on paper — the opposite of hand-written.",
@@ -329,11 +288,6 @@ object WordDataEnglishLiterature {
             fillInBlankExclusions = listOf(43023L, 43024L),
             fillInBlankDistractors = listOf("storyteller", "chatterbox", "gossip", "show-off", "troublemaker", "shopaholic", "daredevil", "coward", "gambler", "cook", "singer", "clown", "tomboy", "gardener", "party animal", "chess player", "athlete")),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 431 — L2 (UNCOMMON+RARE): жанры, формы, аппарат              ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── literature_l2_genres_modern (5) ───────────────────────────────
         WordEntity(id = 43101, setId = 431, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "mystery", transliteration = "[ˈmɪstəri]", translation = "детектив, тайна",
             definition = "A story built around a hidden crime that the reader tries to solve along with the hero.",
@@ -384,7 +338,6 @@ object WordDataEnglishLiterature {
             fillInBlankDistractors = listOf("sonnet", "haiku", "limerick", "memoir", "fairy tale", "love story", "biography", "foreword", "cookbook", "glossary", "dictionary", "travel guide", "textbook", "blurb", "phone book", "encyclopaedia", "recipe", "postcard"),
             quizConflicts = listOf(43101L)),
 
-        // ── literature_l2_genres_aesthetic (3) ────────────────────────────
         WordEntity(id = 43106, setId = 431, languagePair = "en-ru", rarity = "RARE",
             original = "gothic", transliteration = "[ˈɡɒθɪk]", translation = "готический",
             definition = "Dark and scary, set in old castles full of ghosts and secrets.",
@@ -416,7 +369,6 @@ object WordDataEnglishLiterature {
             fillInBlankDistractors = listOf("steampunk", "romance", "folklore", "poetry", "mythology", "gothic fiction", "fairy tales", "medieval literature", "haiku", "ballet", "comedy", "opera", "journalism", "gardening", "chess", "children's books", "tragedy", "lullabies"),
             quizConflicts = listOf(43107L, 43103L)),
 
-        // ── literature_l2_short_poems (4) ─────────────────────────────────
         WordEntity(id = 43109, setId = 431, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "sonnet", transliteration = "[ˈsɒnɪt]", translation = "сонет",
             definition = "A poem of exactly fourteen lines, often about love or beauty, made famous by Shakespeare.",
@@ -458,7 +410,6 @@ object WordDataEnglishLiterature {
             fillInBlankDistractors = listOf("foreword", "glossary", "volume", "tome", "trilogy", "blurb", "dedication", "paragraph", "picture", "letter", "song", "cartoon", "film", "poster", "dance", "photograph", "postcard", "drawing"),
             quizConflicts = listOf(43111L)),
 
-        // ── literature_l2_book_apparatus (5) ──────────────────────────────
         WordEntity(id = 43113, setId = 431, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "glossary", transliteration = "[ˈɡlɒsəri]", translation = "глоссарий, словарь терминов",
             definition = "A short list at the back of a book that explains tricky words used inside.",
@@ -508,7 +459,6 @@ object WordDataEnglishLiterature {
             quizConflicts = listOf(43116L),
             fillInBlankDistractors = listOf("glossary", "index", "title", "spine", "dust jacket", "plot", "trilogy", "sonnet", "barcode", "limerick", "bookmark", "dictionary", "utopia", "encyclopaedia", "haiku", "cookbook")),
 
-        // ── literature_l2_editing_roles (3) ───────────────────────────────
         WordEntity(id = 43118, setId = 431, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "copywriter", transliteration = "[ˈkɒpiraɪtər]", translation = "копирайтер",
             definition = "A person who thinks up short catchy texts for ads, websites and packets.",
@@ -539,7 +489,6 @@ object WordDataEnglishLiterature {
             fillInBlankExclusions = listOf(43118L, 43119L),
             fillInBlankDistractors = listOf("ghostwriter", "photographer", "bookseller", "storyteller", "narrator", "poet", "painter", "receptionist", "cleaner", "driver", "cook", "plumber", "security guard", "courier", "model", "tailor", "carpenter", "nurse")),
 
-        // ── literature_l2_volume_format (5) ───────────────────────────────
         WordEntity(id = 43121, setId = 431, languagePair = "en-ru", rarity = "RARE",
             original = "tome", transliteration = "[toʊm]", translation = "фолиант, толстый том",
             definition = "A very thick, heavy book, usually serious, that takes ages to finish.",
@@ -591,11 +540,6 @@ object WordDataEnglishLiterature {
             fillInBlankDistractors = listOf("proofreading", "copywriting", "criticism", "advertising", "censorship", "punctuation", "revision", "gossip", "homework", "cleaning", "training", "shopping", "exercise", "payment", "practice", "gardening", "copying"),
             quizConflicts = listOf(43124L)),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 432 — L3 (RARE+EPIC): сюжет, персонажи, приёмы               ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── literature_l3_plot_devices (4) ────────────────────────────────
         WordEntity(id = 43201, setId = 432, languagePair = "en-ru", rarity = "RARE",
             original = "foreshadow", transliteration = "[ˈfɔːrʃædoʊ]", translation = "предвещать, предвосхищать",
             definition = "To drop a small clue early on that hints at something big later in the story.",
@@ -637,7 +581,6 @@ object WordDataEnglishLiterature {
             fillInBlankDistractors = listOf("sequel", "villain", "sidekick", "metaphor", "monologue", "bestseller", "disguise", "rhyme", "stanza", "compliment", "promise", "shortcut", "souvenir", "ceremony", "landmark", "blessing"),
             quizConflicts = listOf(43202L)),
 
-        // ── literature_l3_characters (5) ──────────────────────────────────
         WordEntity(id = 43205, setId = 432, languagePair = "en-ru", rarity = "RARE",
             original = "sleuth", transliteration = "[sluːθ]", translation = "сыщик",
             definition = "Someone who follows clues and solves the crime, often before the police do.",
@@ -689,7 +632,6 @@ object WordDataEnglishLiterature {
             fillInBlankDistractors = listOf("sidekick", "confidant", "mentor", "ally", "protector", "narrator", "guardian", "admirer", "godfather", "teacher", "classmate", "cousin", "roommate", "uncle", "neighbour", "friend"),
             quizConflicts = listOf(43208L)),
 
-        // ── literature_l3_devices (5) ─────────────────────────────────────
         WordEntity(id = 43210, setId = 432, languagePair = "en-ru", rarity = "EPIC",
             original = "personification", transliteration = "[pərˌsɒnɪfɪˈkeɪʃən]", translation = "олицетворение",
             definition = "A figure of speech that gives human feelings or actions to a thing or animal.",
@@ -741,7 +683,6 @@ object WordDataEnglishLiterature {
             fillInBlankDistractors = listOf("punctuation", "spelling", "grammar", "handwriting", "plagiarism", "sarcasm", "suspense", "pronunciation", "copyright", "censorship", "popularity", "salary", "modesty", "laziness", "stage fright", "signature", "loneliness"),
             quizConflicts = listOf(43210L, 43211L, 43212L)),
 
-        // ── literature_l3_speech_forms (4) ────────────────────────────────
         WordEntity(id = 43215, setId = 432, languagePair = "en-ru", rarity = "EPIC",
             original = "soliloquy", transliteration = "[səˈlɪləkwi]", translation = "монолог наедине с собой",
             definition = "A long stage speech a character gives alone to share private thoughts with us.",
@@ -783,7 +724,6 @@ object WordDataEnglishLiterature {
             fillInBlankDistractors = listOf("dancing", "fencing", "juggling", "piano", "guitar", "painting", "swimming", "driving", "knitting", "yoga", "cookery", "karate", "riding", "maths", "chess", "pottery", "sewing"),
             quizConflicts = listOf(43216L, 43217L, 43215L)),
 
-        // ── literature_l3_meta_concepts (4) ───────────────────────────────
         WordEntity(id = 43219, setId = 432, languagePair = "en-ru", rarity = "EPIC",
             original = "chronotope", transliteration = "[ˈkrɒnətoʊp]", translation = "хронотоп",
             definition = "The way time and place are tied together to give a fictional world its flavour.",
@@ -824,7 +764,6 @@ object WordDataEnglishLiterature {
             fillInBlankExclusions = listOf(43219L, 43220L, 43221L),
             fillInBlankDistractors = listOf("film buff", "music lover", "wine lover", "animal lover", "gourmet", "technophobe", "minimalist", "daredevil", "athlete", "vegetarian", "pacifist", "gardener", "comedian", "chocoholic", "optimist", "sailor", "stargazer")),
 
-        // ── literature_l3_modern_fiction (3) ──────────────────────────────
         WordEntity(id = 43223, setId = 432, languagePair = "en-ru", rarity = "RARE",
             original = "novelisation", transliteration = "[ˌnɒvəlaɪˈzeɪʃən]", translation = "новеллизация",
             definition = "A book version written from a film or game so fans can re-experience the story.",
@@ -855,11 +794,6 @@ object WordDataEnglishLiterature {
             fillInBlankExclusions = listOf(43223L, 43224L),
             fillInBlankDistractors = listOf("prose", "free verse", "blank verse", "suspense", "narration", "personification", "foreshadowing", "journalism", "punctuation", "spelling", "scenery", "jewellery", "etiquette", "software", "medicine", "homework")),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 433 — L4 (EPIC+LEGENDARY): метрика, формы, метаприёмы        ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── literature_l4_meter_feet (5) ──────────────────────────────────
         WordEntity(id = 43301, setId = 433, languagePair = "en-ru", rarity = "EPIC",
             original = "scansion", transliteration = "[ˈskænʃən]", translation = "скандирование, разбор метра",
             definition = "The careful study of a poem's rhythm — marking each strong and weak beat.",
@@ -911,7 +845,6 @@ object WordDataEnglishLiterature {
             fillInBlankDistractors = listOf("spondee", "dactyl", "trochee", "pentameter", "hexameter", "stanza", "couplet", "quatrain", "limerick", "sonnet", "haiku", "refrain", "ballad", "villanelle", "metaphor", "simile", "soliloquy"),
             quizConflicts = listOf(43304L, 43306L, 43302L, 43303L)),
 
-        // ── literature_l4_verse_styles (4) ────────────────────────────────
         WordEntity(id = 43306, setId = 433, languagePair = "en-ru", rarity = "EPIC",
             original = "pentameter", transliteration = "[penˈtæmɪtər]", translation = "пентаметр",
             definition = "A poetic line built of five repeating feet — the spine of much classic English verse.",
@@ -953,7 +886,6 @@ object WordDataEnglishLiterature {
             fillInBlankDistractors = listOf("sonnet", "haiku", "limerick", "couplet", "quatrain", "tercet", "proverb", "riddle", "trilogy", "headline", "slogan", "telegram", "postcard", "motto", "tongue twister", "nickname"),
             quizConflicts = listOf(43314L)),
 
-        // ── literature_l4_poetic_modes (5) ────────────────────────────────
         WordEntity(id = 43310, setId = 433, languagePair = "en-ru", rarity = "EPIC",
             original = "idyll", transliteration = "[ˈaɪdəl]", translation = "идиллия",
             definition = "A short happy poem about peaceful country life — sheep, shepherds and quiet brooks.",
@@ -1004,7 +936,6 @@ object WordDataEnglishLiterature {
             fillInBlankDistractors = listOf("dirge", "lament", "requiem", "threnody", "funeral march", "eulogy", "jeremiad", "soliloquy", "sermon", "essay", "fable", "proverb", "monologue", "manifesto", "epitaph", "biography"),
             quizConflicts = listOf(43309L, 43310L, 43313L, 43315L, 43316L)),
 
-        // ── literature_l4_solemn_forms (5) ────────────────────────────────
         WordEntity(id = 43315, setId = 433, languagePair = "en-ru", rarity = "EPIC",
             original = "dirge", transliteration = "[dɜːrdʒ]", translation = "погребальная песнь",
             definition = "A slow sad song for the dead, sung at a funeral.",
@@ -1056,7 +987,6 @@ object WordDataEnglishLiterature {
             quizConflicts = listOf(43315L, 43316L, 43317L, 43318L),
             fillInBlankDistractors = listOf("encomium", "idyll", "villanelle", "limerick", "roundelay", "compliment", "fairy tale", "lullaby", "blessing", "thank-you note", "celebration", "recipe", "invitation", "serenade", "advertisement")),
 
-        // ── literature_l4_grand_works (3) ─────────────────────────────────
         WordEntity(id = 43320, setId = 433, languagePair = "en-ru", rarity = "EPIC",
             original = "magnum opus", transliteration = "[ˌmæɡnəmˈoʊpəs]", translation = "главный труд жизни",
             definition = "The single greatest thing an artist ever produced — the peak of a whole career.",
@@ -1087,7 +1017,6 @@ object WordDataEnglishLiterature {
             fillInBlankExclusions = listOf(43320L, 43321L),
             fillInBlankDistractors = listOf("cliffhanger", "prologue", "flashback", "metaphor", "soliloquy", "footnote", "epigraph", "monologue", "sonnet", "rhyme", "villanelle", "preface", "stanza", "simile", "haiku", "dirge", "subtitle")),
 
-        // ── literature_l4_meta_devices (3) ────────────────────────────────
         WordEntity(id = 43323, setId = 433, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "mise en abyme", transliteration = "[ˌmiːzɒnaˈbiːm]", translation = "мизанабим",
             definition = "A story or picture tucked inside itself, like a mirror reflecting endlessly in another mirror.",
@@ -1119,11 +1048,6 @@ object WordDataEnglishLiterature {
             fillInBlankDistractors = listOf("epistolary", "pastoral", "historical", "autobiographical", "Gothic", "biographical", "romantic", "realistic", "illustrated", "bilingual", "abridged", "anonymous", "documentary", "unfinished", "patriotic", "medieval", "geographical"),
             quizConflicts = listOf(43323L, 43324L)),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 434 — L5 (LEGENDARY): академическая поэтика                  ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── literature_l5_syntax_figures (5) ──────────────────────────────
         WordEntity(id = 43401, setId = 434, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "hypotaxis", transliteration = "[ˌhaɪpəˈtæksɪs]", translation = "гипотаксис",
             definition = "A weaving of clauses where each idea hangs on the one before — the lattice of formal prose.",
@@ -1175,7 +1099,6 @@ object WordDataEnglishLiterature {
             quizConflicts = listOf(43410L, 43421L),
             fillInBlankDistractors = listOf("anaphora", "epistrophe", "anadiplosis", "metonymy", "litotes", "hyperbole", "alliteration", "onomatopoeia", "metaphor", "personification", "euphemism", "irony", "rhyme", "allegory", "assonance", "tautology")),
 
-        // ── literature_l5_repetition_figures (5) ──────────────────────────
         WordEntity(id = 43406, setId = 434, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "anadiplosis", transliteration = "[ˌænədɪˈploʊsɪs]", translation = "анадиплосис",
             definition = "Picking up the last word of a clause to start the next — a chain of echoes.",
@@ -1226,7 +1149,6 @@ object WordDataEnglishLiterature {
             fillInBlankDistractors = listOf("syllepsis", "epistrophe", "anadiplosis", "asyndeton", "polysyndeton", "hypotaxis", "apophasis", "litotes", "personification", "metaphor", "irony", "alliteration", "satire", "allegory", "onomatopoeia", "rhyme", "understatement"),
             quizConflicts = listOf(43405L)),
 
-        // ── literature_l5_narrative_theory (5) ────────────────────────────
         WordEntity(id = 43411, setId = 434, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "defamiliarisation", transliteration = "[diːfəˌmɪliəraɪˈzeɪʃən]", translation = "остранение",
             definition = "Showing a known thing in a strange new light so the reader truly sees it again.",
@@ -1273,7 +1195,6 @@ object WordDataEnglishLiterature {
             fillInBlankExclusions = listOf(43411L, 43412L, 43413L, 43414L),
             fillInBlankDistractors = listOf("heteroglossia", "analepsis", "foreshadowing", "asyndeton", "polysyndeton", "epistrophe", "anadiplosis", "alliteration", "rhyme", "onomatopoeia", "plagiarism", "punctuation", "hyperbole", "spelling", "translation", "proofreading", "satire")),
 
-        // ── literature_l5_critical_terms (3) ──────────────────────────────
         WordEntity(id = 43416, setId = 434, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "poststructuralism", transliteration = "[ˌpoʊststrʌktʃərəlɪzəm]", translation = "постструктурализм",
             definition = "A late twentieth-century school that doubts every fixed meaning behind a literary sign.",
@@ -1302,7 +1223,6 @@ object WordDataEnglishLiterature {
             fillInBlankExclusions = listOf(43416L, 43417L),
             fillInBlankDistractors = listOf("critical", "scathing", "hostile", "impartial", "balanced", "unbiased", "objective", "damning", "neutral", "harsh", "sceptical", "anonymous", "fragmentary", "illegible", "bilingual", "tragic", "unfinished")),
 
-        // ── literature_l5_classical_devices (3) ───────────────────────────
         WordEntity(id = 43419, setId = 434, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "kenning", transliteration = "[ˈkenɪŋ]", translation = "кеннинг",
             definition = "A poetic two-word riddle from Old Norse or Old English verse — like “whale-road” for the sea.",
@@ -1332,7 +1252,6 @@ object WordDataEnglishLiterature {
             quizConflicts = listOf(43405L),
             fillInBlankDistractors = listOf("epistrophe", "anaphora", "asyndeton", "polysyndeton", "hypotaxis", "tmesis", "apophasis", "anadiplosis", "onomatopoeia", "alliteration", "litotes", "euphemism", "sarcasm", "satire", "rhyme", "analepsis")),
 
-        // ── literature_l5_meta_concepts (4) ───────────────────────────────
         WordEntity(id = 43422, setId = 434, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "mock-epic", transliteration = "[mɒkˈepɪk]", translation = "ироикомическая поэма",
             definition = "A poem that tells a tiny silly story in a grand heroic voice — pure deadpan parody.",

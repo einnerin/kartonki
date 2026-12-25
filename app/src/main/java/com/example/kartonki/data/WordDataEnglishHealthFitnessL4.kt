@@ -3,42 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — «Здоровье и фитнес» (level 4, профессиональный).
- *
- * Set 354: «Здоровье и фитнес» — углублённая лексика спортивной медицины,
- * нутрициологии, ментального здоровья, биомеханики и продвинутых
- * тренировочных методик (L4 / EPIC+LEGENDARY).
- *
- * Распределение редкости: 13 EPIC + 12 LEGENDARY — два смежных уровня шкалы.
- *
- * Дополняет уже существующие сеты темы «Здоровье и фитнес»:
- *   - Set 345 (L1, COMMON+UNCOMMON) — основы: run, walk, gym, sleep, vitamin, diet…
- *   - Set 346 (L2, UNCOMMON+RARE)   — упражнения и снаряды: squat, treadmill, protein…
- *   - Set 347 (L3, RARE+EPIC)       — методики и наука: hypertrophy, periodization,
- *                                     proprioception, kinesiology, biomechanics…
- *
- * Слова setId=354 не пересекаются ни с одним из перечисленных сетов
- * (проверено grep по всей директории data/) и ни с Medicine L4/L5 (322/323).
- *
- * SemanticGroups (5 × 5):
- *   health_pro_sportsmed   — tendinitis, meniscus, concussion, whiplash, rotator-cuff
- *   health_pro_nutrition   — micronutrient, ketogenic, glycemic, polyphenol, antioxidant
- *   health_pro_mental      — burnout, wellbeing, ruminate, dissociation, neuroplasticity
- *   health_pro_biomech     — kinematics, pronation, supination, fascia, cartilage
- *   health_pro_training    — taper, supercompensation, eccentric, isokinetic, mesocycle
- *
- * Word IDs: 35401..35425 (setId × 100 + position).
- *
- * isFillInBlankSafe=false на всех 25 словах: в L4 преобладают узкоспециальные
- * термины с пересекающимися полями (tendinitis/meniscus/cartilage внутри
- * sportsmed; eccentric/isokinetic/taper внутри training), и контекст example
- * часто допускает соседнюю терминологию. Pipeline FILL_IN_BLANK exclusions
- * заполнит точечно после фиксации набора (Phase A → Phase B).
- *
- * fillInBlankExclusions проставит pipeline (см. fill-in-blank-pipeline.md).
- * Регистрация в WordRegistry / bump WordDataVersion — централизованно.
- */
 object WordDataEnglishHealthFitnessL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -51,9 +15,6 @@ object WordDataEnglishHealthFitnessL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── health_pro_sportsmed (5) ──────────────────────────────────────────
-
         WordEntity(id = 35401, setId = 354, languagePair = "en-ru", rarity = "EPIC",
             original = "tendinitis", transliteration = "[ˌtɛndəˈnaɪtɪs]", translation = "тендинит (воспаление сухожилия)",
             definition = "Painful swelling of the tissue joining muscle to bone, often from overuse.",
@@ -103,8 +64,6 @@ object WordDataEnglishHealthFitnessL4 {
             pos = "noun", semanticGroup = "fitness_anatomy",
             quizConflicts = listOf(35402L, 35406L),
             fillInBlankDistractors = listOf("eardrum", "eyelid", "nostril", "spleen", "bladder", "intestine", "esophagus", "windpipe", "colon", "gallbladder", "hamstring", "retina", "cornea", "earlobe", "Achilles tendon")),
-
-        // ── health_pro_nutrition (5) ──────────────────────────────────────────
 
         WordEntity(id = 35406, setId = 354, languagePair = "en-ru", rarity = "EPIC",
             original = "cartilage", transliteration = "[ˈkɑrtəlɪʤ]", translation = "хрящ",
@@ -156,8 +115,6 @@ object WordDataEnglishHealthFitnessL4 {
             quizConflicts = listOf(35408L, 35409L, 35411L),
             fillInBlankDistractors = listOf("emaciated", "unconscious", "infected", "inert", "atrophied", "idle", "indignant", "irritated", "exasperated", "agonizing", "exhausted", "inflamed", "anemic", "overheated", "intoxicated")),
 
-        // ── health_pro_mental (5) ─────────────────────────────────────────────
-
         WordEntity(id = 35411, setId = 354, languagePair = "en-ru", rarity = "EPIC",
             original = "ketogenic", transliteration = "[ˌkitoʊˈʤɛnɪk]", translation = "кетогенный (о диете)",
             definition = "Very low in carbs and high in fat, so the body burns fat for energy.",
@@ -208,8 +165,6 @@ object WordDataEnglishHealthFitnessL4 {
             quizConflicts = listOf(35416L),
             fillInBlankDistractors = listOf("meteorology", "archaeology", "jurisprudence", "cryptography", "botany", "astronomy", "semantics", "rhetoric", "cartography", "algebra", "metaphysics", "theology", "pharmacology", "dentistry", "linguistics")),
 
-        // ── health_pro_biomech (5) ────────────────────────────────────────────
-
         WordEntity(id = 35416, setId = 354, languagePair = "en-ru", rarity = "EPIC",
             original = "biomechanics", transliteration = "[ˌbaɪoʊməˈkænɪks]", translation = "биомеханика",
             definition = "The study of forces acting on the body as it walks, runs, or jumps.",
@@ -259,8 +214,6 @@ object WordDataEnglishHealthFitnessL4 {
             pos = "noun", semanticGroup = "fitness_nutrition",
             quizConflicts = listOf(35418L, 35419L),
             fillInBlankDistractors = listOf("sweetener", "preservative", "stimulant", "sedative", "pesticide", "parasite", "placebo", "solvent", "detergent", "microbe", "gemstone", "macronutrient", "carbohydrate", "laxative", "painkiller")),
-
-        // ── health_pro_training (5) ───────────────────────────────────────────
 
         WordEntity(id = 35421, setId = 354, languagePair = "en-ru", rarity = "RARE",
             original = "mobility", transliteration = "[moʊˈbɪləti]", translation = "подвижность (суставов)",

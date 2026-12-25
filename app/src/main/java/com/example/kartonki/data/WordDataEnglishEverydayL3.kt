@@ -3,31 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Повседневная жизнь (level 3, углублённый).
- *
- * Set 327: «Повседневная жизнь: углублённый» — B2-лексика быта:
- * бытовые глаголы с эмоциональным оттенком, тонкие описания состояний,
- * носительские concept'ы и разговорные дескрипторы.
- *
- * Распределение редкости: 7 UNCOMMON + 18 RARE — два смежных уровня шкалы (B1→B2).
- *
- * Дополняет уже существующие сеты темы «Повседневная жизнь»:
- *   - Set 25  (WordDataEnglish.kt)         — L2 UNCOMMON (привычки, расписание).
- *   - Set 256 (WordDataEnglishBatch5.kt)   — L2 COMMON/UNCOMMON (распорядок дня).
- *   - Set 265 (WordDataEnglishBatch8.kt)   — L1 COMMON/UNCOMMON (месяцы, сезоны, погода).
- *
- * Слова setId=327 не пересекаются ни с одним из этих наборов (проверено grep).
- *
- * SemanticGroups (5 × 5):
- *   everyday_actions       — linger, dawdle, fidget, slouch, fumble
- *   everyday_emotions      — grumpy, nostalgic, restless, sheepish, smug
- *   everyday_descriptions  — tedious, dreary, mundane, sluggish, cosy
- *   everyday_concepts      — leftover, knack, hassle, quirk, hunch
- *   everyday_movement      — mingle, hover, browse, stroll, tinker
- *
- * Word IDs: 32701..32725 (setId × 100 + position).
- */
 object WordDataEnglishEverydayL3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -39,9 +14,6 @@ object WordDataEnglishEverydayL3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── everyday_actions (5) ─────────────────────────────────────────
-
         WordEntity(id = 32701, setId = 327, languagePair = "en-ru", rarity = "RARE",
             original = "linger", transliteration = "[ˈlɪŋgər]", translation = "задерживаться, медлить",
             definition = "To stay somewhere longer than you need to because you don't want to leave.",
@@ -91,8 +63,6 @@ object WordDataEnglishEverydayL3 {
             pos = "verb", semanticGroup = "daily_company",
             quizConflicts = listOf(32701L, 32708L, 32725L),
             fillInBlankDistractors = listOf("quarrel", "clash", "wrestle", "collide", "interfere", "struggle", "cope", "tamper", "coincide", "haggle", "elope", "overlap", "bargain", "disagree", "comply")),
-
-        // ── everyday_emotions (5) ────────────────────────────────────────
 
         WordEntity(id = 32706, setId = 327, languagePair = "en-ru", rarity = "RARE",
             original = "hover", transliteration = "[ˈhʌvər]", translation = "стоять над душой, топтаться рядом",
@@ -144,8 +114,6 @@ object WordDataEnglishEverydayL3 {
             quizConflicts = listOf(32709L, 32713L, 32715L),
             fillInBlankDistractors = listOf("competitive", "hostile", "greedy", "punctual", "hungry", "scientific", "political", "businesslike", "suspicious", "practical", "nervous", "ruthless", "panicky", "furious", "thrifty")),
 
-        // ── everyday_descriptions (5) ────────────────────────────────────
-
         WordEntity(id = 32711, setId = 327, languagePair = "en-ru", rarity = "RARE",
             original = "smug", transliteration = "[smʌg]", translation = "самодовольный",
             definition = "Too pleased with yourself in a way that annoys other people.",
@@ -196,8 +164,6 @@ object WordDataEnglishEverydayL3 {
             quizConflicts = listOf(32709L, 32710L, 32712L, 32713L, 32722L),
             fillInBlankDistractors = listOf("energetic", "lively", "alert", "refreshed", "nimble", "active", "eager", "athletic", "enthusiastic", "speedy", "motivated", "youthful", "agile", "healthy", "swift")),
 
-        // ── everyday_concepts (5) ────────────────────────────────────────
-
         WordEntity(id = 32716, setId = 327, languagePair = "en-ru", rarity = "EPIC",
             original = "sheepish", transliteration = "[ˈʃipɪʃ]", translation = "сконфуженный, смущённый",
             definition = "Looking embarrassed because you have done something silly or wrong.",
@@ -246,8 +212,6 @@ object WordDataEnglishEverydayL3 {
             exampleNative = "Я не могу это доказать, но у меня hunch, что он лжёт.",
             pos = "noun", semanticGroup = "daily_traits",
             fillInBlankDistractors = listOf("quirk", "knack", "talent", "habit", "hobby", "tradition", "receipt", "diploma", "recipe", "nickname", "contract", "license", "prescription", "headache", "passport")),
-
-        // ── everyday_movement (5) ────────────────────────────────────────
 
         WordEntity(id = 32721, setId = 327, languagePair = "en-ru", rarity = "EPIC",
             original = "nag", transliteration = "[næg]", translation = "пилить (придирками), донимать",

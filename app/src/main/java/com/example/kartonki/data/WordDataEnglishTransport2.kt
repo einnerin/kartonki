@@ -3,25 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Transport, Level 4 (Professional).
- * Set 309 — aviation, maritime and rail professional terminology.
- *
- * Rarity strategy: RARE + EPIC (adjacent CEFR levels B2-C1), per rule 3
- * «разброс редкости в наборе ≤ 2 смежных уровня». Level 4 (профессиональный)
- * matches law set 297's RARE+EPIC model. The brief requested
- * «все 5 уровней» but that conflicts with validate_rarity_spread
- * (hard rule) — picked the closest canonical L4 distribution that passes.
- *
- * SemanticGroups (5 × 5 = optimum 3-8):
- *   transport_aviation              — fuselage, hangar, cockpit, avionics, aileron
- *   transport_maritime              — keel, bulkhead, starboard, rudder, helm
- *   transport_rail_professional     — pantograph, caboose, gauge, bogie, siding
- *   transport_logistics_professional — demurrage, stevedore, manifest, laytime, bunker
- *   transport_infrastructure        — viaduct, culvert, embankment, abutment, turnout
- *
- * Word IDs: 30901..30925 (setId × 100 + position).
- */
 object WordDataEnglishTransport2 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -37,8 +18,6 @@ object WordDataEnglishTransport2 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── Авиация ────────────────────────────────────────────────────────
         WordEntity(id = 30901, setId = 309, languagePair = "en-ru", rarity = "EPIC",
             original = "consignment", transliteration = "[kənˈsaɪnmənt]", translation = "партия (товара)",
             definition = "A batch of goods sent to one buyer at one time.",
@@ -85,7 +64,6 @@ object WordDataEnglishTransport2 {
             quizConflicts = listOf(30901L, 30902L, 30906L, 30923L),
             fillInBlankDistractors = listOf("irrigation", "embroidery", "reforestation", "evaporation", "hibernation", "germination", "pollination", "choreography", "genealogy", "gastronomy", "refraction", "landscaping", "bookkeeping", "beekeeping", "desalination")),
 
-        // ── Морские термины ────────────────────────────────────────────────
         WordEntity(id = 30906, setId = 309, languagePair = "en-ru", rarity = "EPIC",
             original = "containerization", transliteration = "[kənˌteɪnərəˈzeɪʃən]", translation = "контейнеризация",
             definition = "The worldwide shift to moving goods in steel boxes built to standard sizes.",
@@ -131,7 +109,6 @@ object WordDataEnglishTransport2 {
             quizConflicts = listOf(30911L, 30912L, 30913L, 30914L),
             fillInBlankDistractors = listOf("runway", "helipad", "gangway", "minaret", "pedestal", "trampoline", "podium", "lifeboat", "raft", "parapet", "catwalk", "staircase", "veranda", "mezzanine", "windowsill")),
 
-        // ── Железнодорожные термины ────────────────────────────────────────
         WordEntity(id = 30911, setId = 309, languagePair = "en-ru", rarity = "EPIC",
             original = "gauge", transliteration = "[geɪʤ]", translation = "ширина колеи",
             definition = "The distance between the two rails of a train track.",
@@ -178,7 +155,6 @@ object WordDataEnglishTransport2 {
             quizConflicts = listOf(30913L, 30914L, 30916L),
             fillInBlankDistractors = listOf("parapet", "pedestal", "minaret", "banister", "gable", "guardrail", "obelisk", "gazebo", "plaque", "buttress", "balcony", "sarcophagus", "turret", "doorstep", "tombstone")),
 
-        // ── Логистика (профессиональная) ───────────────────────────────────
         WordEntity(id = 30916, setId = 309, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "abutment", transliteration = "[əˈbʌtmənt]", translation = "береговая опора (моста)",
             definition = "The heavy support at the very end of a bridge, where it meets the land.",
@@ -222,7 +198,6 @@ object WordDataEnglishTransport2 {
             quizConflicts = listOf(30925L),
             fillInBlankDistractors = listOf("altimeter", "upholstery", "stowaway", "porthole", "epaulet", "tapestry", "awning", "turnstile", "banister", "mast", "bowsprit", "parachute", "headset", "windshield", "antenna")),
 
-        // ── Инженерные сооружения ──────────────────────────────────────────
         WordEntity(id = 30921, setId = 309, languagePair = "en-ru", rarity = "EPIC",
             original = "taxiway", transliteration = "[ˈtæksiˌweɪ]", translation = "рулёжная дорожка",
             definition = "An airport road where planes roll slowly before takeoff or after landing.",

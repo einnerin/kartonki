@@ -18,8 +18,6 @@ object WordDataEnglishBatch10 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── Set 271: Кухонная посуда ──────────────────────────────────────
         WordEntity(id = 27101, setId = 271, languagePair = "en-ru", rarity = "COMMON",
             original = "plate", transliteration = "[pleɪt]", translation = "тарелка",
             definition = "A flat round dish you eat your dinner from.",
@@ -244,7 +242,6 @@ object WordDataEnglishBatch10 {
             quizConflicts = listOf(27101L, 27102L, 27103L, 27107L, 27108L, 27109L, 27110L, 27111L, 27117L, 27119L, 27121L, 27123L, 27124L),
             fillInBlankDistractors = listOf("fork", "spoon", "straw", "chair", "hat", "ruler", "window", "lamp", "comb", "card", "pipe", "pen", "hanger", "clock", "button")),
 
-        // ── Set 272: Животные — питомцы и ферма ──────────────────────────
         WordEntity(id = 27201, setId = 272, languagePair = "en-ru", rarity = "COMMON",
             original = "lion", transliteration = "[ˈlaɪən]", translation = "лев",
             definition = "A big wild cat with thick golden hair around its head and a very loud voice.",
@@ -468,7 +465,6 @@ object WordDataEnglishBatch10 {
             quizConflicts = listOf(27211L, 27223L),
             fillInBlankDistractors = listOf("lizard", "frog", "pig", "monkey", "rabbit", "kitten", "mouse", "hen", "goat", "squirrel", "hamster", "fox", "puppy", "cat", "hedgehog")),
 
-        // ── Set 273: Еда — завтрак и снэки ───────────────────────────────
         WordEntity(id = 27301, setId = 273, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "pancake", transliteration = "[ˈpænˌkeɪk]", translation = "блин, панкейк",
             definition = "A flat round breakfast food fried on both sides, often served in a stack.",

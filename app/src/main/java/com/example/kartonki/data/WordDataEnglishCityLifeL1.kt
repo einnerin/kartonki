@@ -3,34 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Городская жизнь и услуги (level 1, базовый).
- *
- * Set 365: «Городская жизнь и услуги: основы» — самая простая бытовая лексика
- * для ориентации в городе и обращения за услугами (A1, COMMON-доминантный сет).
- *
- * Распределение редкости: 13 COMMON + 12 UNCOMMON — два смежных уровня шкалы.
- *
- * Тема «Городская жизнь и услуги» новая для en-ru — same-topic дублей быть не может.
- * Кросс-топиковые пересечения с темами «Транспорт» (set 19), «Финансы» (343)
- * и «Шоппинг» (348-350) проверены и устранены: заведомо «городские» термины
- * (clerk, complaint, opening hours, business card, appointment, enter) выбраны
- * вместо receipt/queue/cashier/return из шоппинга.
- *
- * SemanticGroups (5 × 5):
- *   city_basic_places   — bank, post office, pharmacy, supermarket, library
- *   city_basic_streets  — street, sidewalk, traffic light, bus stop, crosswalk
- *   city_basic_services — clerk, complaint, opening hours, business card, appointment
- *   city_basic_navigate — address, sign, map, direction, corner
- *   city_basic_actions  — pay, ask, wait, find, enter
- *
- * Word IDs: 36501..36525 (setId × 100 + position).
- *
- * isFillInBlankSafe = false для всех слов: набор полностью бытовой,
- * пропуск часто получается слишком общим («I went to the ___»);
- * квалифицировать через runtime-pipeline FILL_IN_BLANK exclusions
- * можно после фиксации содержимого набора.
- */
 object WordDataEnglishCityLifeL1 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -42,13 +14,6 @@ object WordDataEnglishCityLifeL1 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ═══════════════════════════════════════════════════════════════════
-        // Set 365 — L1, COMMON + UNCOMMON
-        // ═══════════════════════════════════════════════════════════════════
-
-        // ── city_basic_places (5) ─────────────────────────────────────────
-
         WordEntity(id = 36501, setId = 365, languagePair = "en-ru", rarity = "COMMON",
             original = "pay", transliteration = "[peɪ]", translation = "платить",
             definition = "To give money in exchange for a thing or a service.",
@@ -95,8 +60,6 @@ object WordDataEnglishCityLifeL1 {
             exampleNative = "Посетители enter в замок через главные ворота.",
             pos = "verb", semanticGroup = "city_places",
             fillInBlankDistractors = listOf("guard", "clean", "rent", "buy", "own", "build", "paint", "sell", "draw", "describe", "heat", "measure", "fear", "decorate", "cook")),
-
-        // ── city_basic_streets (5) ────────────────────────────────────────
 
         WordEntity(id = 36506, setId = 365, languagePair = "en-ru", rarity = "COMMON",
             original = "opening hours", transliteration = "[ˈoʊpənɪŋ ˈaʊrz]", translation = "часы работы",
@@ -148,8 +111,6 @@ object WordDataEnglishCityLifeL1 {
             quizConflicts = listOf(36506L),
             fillInBlankDistractors = listOf("haircut", "driving lesson", "piano lesson", "business trip", "taxi ride", "flight", "vacation", "hotel room", "train ticket", "concert", "camping trip", "party", "city tour", "movie ticket", "tennis match")),
 
-        // ── city_basic_services (5) ───────────────────────────────────────
-
         WordEntity(id = 36511, setId = 365, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "application form", transliteration = "[ˌæpləˈkeɪʃən ˌfɔrm]", translation = "анкета, бланк заявления",
             definition = "An official paper with questions for people who want a job or a permit.",
@@ -198,8 +159,6 @@ object WordDataEnglishCityLifeL1 {
             exampleNative = "Этот бланк нужно fill out чёрной ручкой.",
             pos = "verb", semanticGroup = "city_offices",
             fillInBlankDistractors = listOf("throw away", "eat up", "turn off", "wake up", "take off", "put on", "give up", "look after", "plug in", "warm up", "burn down", "pay back", "call back", "get on", "try on")),
-
-        // ── city_basic_navigate (5) ───────────────────────────────────────
 
         WordEntity(id = 36516, setId = 365, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "envelope", transliteration = "[ˈɛnvəˌloʊp]", translation = "конверт",
@@ -250,8 +209,6 @@ object WordDataEnglishCityLifeL1 {
             pos = "noun", semanticGroup = "city_people",
             quizConflicts = listOf(36508L),
             fillInBlankDistractors = listOf("doctor", "teacher", "waiter", "baker", "nurse", "singer", "farmer", "cook", "student", "painter", "dancer", "writer", "hairdresser", "football player", "librarian")),
-
-        // ── city_basic_actions (5) ────────────────────────────────────────
 
         WordEntity(id = 36521, setId = 365, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "wheelchair", transliteration = "[ˈwilˌʧɛr]", translation = "инвалидная коляска",

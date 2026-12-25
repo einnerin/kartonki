@@ -3,16 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * Batch 6 — verified no duplicates against all prior en-ru sets.
- * Sets 259–261 (en-ru block: 1..999)
- *
- *   259 — Фотография          (A2/B1)
- *   260 — Деловая переписка   (B1/B2)
- *   261 — Кемпинг и походы    (A2/B1)
- *
- * Word IDs: setId × 100 + position (1–25).
- */
 object WordDataEnglishBatch6 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -22,9 +12,6 @@ object WordDataEnglishBatch6 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── Set 259: Фотография ──────────────────────────────────────────────
-
         WordEntity(id = 25901, original = "aperture", transliteration = "[ˈæpətʃər]", translation = "диафрагма",
             definition = "The hole in a camera lens that lets light reach the sensor.",
             definitionNative = "Отверстие в объективе камеры, через которое на сенсор проходит свет.",
@@ -232,8 +219,6 @@ object WordDataEnglishBatch6 {
             exampleNative = "Используй portrait mode, чтобы лицо Анны было чётким, а всё позади неё размылось.", fillInBlankExclusions = listOf(25901L, 25904L, 25912L, 25920L, 25921L),
             fillInBlankDistractors = listOf("panorama mode", "landscape mode", "sports mode", "slow motion", "time-lapse", "dark mode", "flight mode", "silent mode", "sleep mode", "safe mode", "reading mode", "energy-saving mode", "incognito mode", "demo mode", "autoplay", "Bluetooth"),
             quizConflicts = listOf(25904L)),
-
-        // ── Set 260: Деловая переписка ───────────────────────────────────────
 
         WordEntity(id = 26001, setId = 260, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "subject line", transliteration = "[ˈsʌbʤɪkt laɪn]", translation = "тема письма",
@@ -483,8 +468,6 @@ object WordDataEnglishBatch6 {
             pos = "noun", semanticGroup = "work_tools",
             quizConflicts = listOf(26004L, 26008L, 26010L, 26012L, 26015L, 26017L, 26021L, 26022L),
             fillInBlankDistractors = listOf("tunnel", "divorce", "hotel", "forest", "red light", "storm", "window", "market", "hallway", "park", "village", "fence", "crowd", "curtain", "field")),
-
-        // ── Set 261: Кемпинг и походы ────────────────────────────────────────
 
         WordEntity(id = 26101, setId = 261, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "tent", transliteration = "[tɛnt]", translation = "палатка",

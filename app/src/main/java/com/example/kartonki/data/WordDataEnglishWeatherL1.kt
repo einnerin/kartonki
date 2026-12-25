@@ -3,14 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Погода и климат, set 375 (level 2, COMMON+UNCOMMON).
- * Содержание: солнце, снег, осадки и грозы.
- *
- * Тема целиком: 21 (L1) · 375 (L2) · 376, 377 (L3) · 378 (L4) · 379, 226 (L5).
- * Наборы 21 и 226 перенесены из «Природа и экология»; слова распределены по темам
- * после калибровки редкости 2026-12-24 (редкость = сложность самого слова).
- */
 object WordDataEnglishWeatherL1 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -26,11 +18,6 @@ object WordDataEnglishWeatherL1 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 375 — Погода и климат (L2, COMMON+UNCOMMON)                  ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
         WordEntity(id = 37501, setId = 375, languagePair = "en-ru", rarity = "COMMON",
             original = "sunshine", transliteration = "[ˈsʌnˌʃaɪn]", translation = "солнце, солнечная погода",
             definition = "Bright warm light coming from the sky on a clear day.",
@@ -38,7 +25,7 @@ object WordDataEnglishWeatherL1 {
             example = "The cat is sleeping in the warm sunshine by the window.",
             exampleNative = "Кот спит у окна на тёплом sunshine.",
             pos = "noun", semanticGroup = "weather_l1_sun",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37502L, 37503L, 37504L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("fog", "snow", "ice", "frost", "hail", "thunder", "lightning", "rain", "wind", "storm", "moonlight", "rainbow", "smoke", "mud", "puddle", "river", "sky", "ceiling"),
             quizConflicts = listOf(37502L, 37503L, 37505L, 37509L, 37511L, 37516L)),
 
@@ -49,7 +36,7 @@ object WordDataEnglishWeatherL1 {
             example = "Open the curtains and let some sunlight into this dark room.",
             exampleNative = "Раздвинь шторы и впусти в эту тёмную комнату немного sunlight.",
             pos = "noun", semanticGroup = "weather_l1_sun",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37501L, 37503L, 37504L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("thunder", "rain", "snow", "darkness", "fog", "frost", "hail", "ice", "smoke", "sand", "gas", "noise", "mud", "dust", "lightning", "gravity", "shade"),
             quizConflicts = listOf(37501L, 37503L, 37509L, 37516L)),
 
@@ -60,7 +47,7 @@ object WordDataEnglishWeatherL1 {
             example = "The sky gets light at sunrise, and a new day begins.",
             exampleNative = "Небо светлеет на sunrise, и начинается новый день.",
             pos = "noun", semanticGroup = "weather_l1_sun",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37501L, 37502L, 37504L, 37521L, 37522L, 37524L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("sunset", "dusk", "midnight", "night", "noon", "midday", "lunchtime", "teatime", "dinnertime", "bedtime", "playtime", "supper", "school", "work", "home", "university"),
             quizConflicts = listOf(37501L, 37502L)),
 
@@ -71,7 +58,7 @@ object WordDataEnglishWeatherL1 {
             example = "The evening sky turned orange and pink at sunset.",
             exampleNative = "Вечернее небо на sunset стало оранжевым и розовым.",
             pos = "noun", semanticGroup = "weather_l1_sun",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37501L, 37502L, 37503L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("sunrise", "dawn", "daybreak", "noon", "midday", "midnight", "lunchtime", "lunch", "breakfast", "playtime", "school", "work", "home", "university", "weekends", "parties", "church")),
 
         WordEntity(id = 37505, setId = 375, languagePair = "en-ru", rarity = "COMMON",
@@ -81,7 +68,7 @@ object WordDataEnglishWeatherL1 {
             example = "The sky is clear today — there are no clouds at all.",
             exampleNative = "Небо сегодня clear — нет ни одного облака.",
             pos = "adjective", semanticGroup = "weather_l1_sun",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37510L, 37514L, 37519L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("cloudy", "gray", "stormy", "rainy", "snowy", "foggy", "misty", "wet", "heavy", "low", "dirty", "thick", "busy", "noisy", "crowded", "narrow", "soft", "rough"),
             quizConflicts = listOf(37501L)),
 
@@ -92,7 +79,7 @@ object WordDataEnglishWeatherL1 {
             example = "Look, a white snowflake is melting on my glove!",
             exampleNative = "Смотри, у меня на перчатке тает белая snowflake!",
             pos = "noun", semanticGroup = "weather_l1_winter",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37507L, 37508L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("raindrop", "rainbow", "cloud", "puddle", "storm", "star", "moon", "feather", "leaf", "petal", "butterfly", "moth", "button", "ribbon", "pebble", "badge", "thread"),
             quizConflicts = listOf(37507L, 37522L)),
 
@@ -103,7 +90,7 @@ object WordDataEnglishWeatherL1 {
             example = "The heavy snowfall covered the village in white overnight.",
             exampleNative = "Сильный snowfall за ночь укрыл деревню белым покрывалом.",
             pos = "noun", semanticGroup = "weather_l1_winter",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37506L, 37508L, 37522L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("rainfall", "downpour", "thunderstorm", "hurricane", "gale", "thunder", "lightning", "flood", "heatwave", "drought", "sunshine", "sunlight", "breeze", "rainbow", "earthquake", "heat", "tide", "traffic"),
             quizConflicts = listOf(37506L, 37522L, 37523L)),
 
@@ -114,7 +101,7 @@ object WordDataEnglishWeatherL1 {
             example = "The kids built a snowman with a carrot for a nose.",
             exampleNative = "Дети слепили snowman с морковкой вместо носа.",
             pos = "noun", semanticGroup = "weather_l1_winter",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37506L, 37507L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("sandcastle", "snowball", "snowdrift", "castle", "tower", "treehouse", "house", "hut", "tent", "boat", "raft", "bridge", "wall", "fence", "bonfire", "kite", "nest", "garage")),
 
         WordEntity(id = 37509, original = "sun", transliteration = "[sʌn]", translation = "солнце", rarity = "COMMON", setId = 375, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_l1_sun",
@@ -130,13 +117,13 @@ object WordDataEnglishWeatherL1 {
             example = "Don't slip — the steps are very icy this morning!",
             exampleNative = "Не поскользнись — ступеньки сегодня утром очень icy!",
             pos = "adjective", semanticGroup = "weather_l1_winter",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37514L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("dry", "warm", "hot", "sunny", "cloudy", "rainy", "stormy", "clean", "soft", "flat", "wide", "low", "quiet", "loud", "empty", "safe", "modern", "comfortable"),
             quizConflicts = listOf(37514L, 37518L)),
 
-        WordEntity(id = 37511, original = "heat", transliteration = "[hit]", translation = "жара / тепло", rarity = "COMMON", setId = 375, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_l1_temp_feel",
+        WordEntity(id = 37511, original = "heat", transliteration = "[hit]", translation = "жара", rarity = "COMMON", setId = 375, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_l1_temp_feel",
             definition = "Very high temperature, as on a summer day or near a fire.", example = "Our ice cream melted in seconds in the summer heat.",
-            definitionNative = "Очень высокая температура — как в летний полдень или у костра.", exampleNative = "Наше мороженое растаяло за секунды на летней heat.", fillInBlankExclusions = listOf(37512L),
+            definitionNative = "Очень высокая температура — как в летний полдень или у костра.", exampleNative = "Наше мороженое растаяло за секунды на летней heat.",
             quizConflicts = listOf(37501L, 37509L),
             fillInBlankDistractors = listOf("snow", "frost", "fog", "hail", "thunder", "mist", "drizzle", "cold", "lightning", "shade", "darkness", "moonlight", "shadow", "silence")),
 
@@ -163,7 +150,7 @@ object WordDataEnglishWeatherL1 {
             example = "On frosty mornings Dad scrapes ice off the car windows.",
             exampleNative = "В frosty утро папа соскребает лёд со стёкол машины.",
             pos = "adjective", semanticGroup = "weather_l1_temp_feel",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37505L, 37510L, 37519L, 37520L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("warm", "hot", "mild", "muggy", "scorching", "boiling", "sweltering", "humid", "sticky", "stuffy", "tropical", "balmy", "sultry", "sizzling", "summery", "baking"),
             quizConflicts = listOf(37510L, 37518L)),
 
@@ -180,7 +167,7 @@ object WordDataEnglishWeatherL1 {
             example = "In summer the stars shine above our tent all night.",
             exampleNative = "Летом звёзды всю ночь shine над нашей палаткой.",
             pos = "verb", semanticGroup = "weather_l1_actions",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37517L, 37518L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("melt", "freeze", "rain", "snow", "blow", "drip", "ring", "sing", "run", "sleep", "drink", "jump", "cook", "swim", "shout", "walk", "laugh"),
             quizConflicts = listOf(37501L, 37502L, 37509L)),
 
@@ -191,7 +178,7 @@ object WordDataEnglishWeatherL1 {
             example = "Ice cream will melt quickly in the hot sun.",
             exampleNative = "На жарком солнце мороженое будет быстро melt.",
             pos = "verb", semanticGroup = "weather_l1_actions",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37516L, 37518L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("freeze", "harden", "shine", "snow", "rain", "blow", "grow", "fly", "swim", "sing", "walk", "jump", "sleep", "laugh", "smile", "dance", "bark", "cough")),
 
         WordEntity(id = 37518, setId = 375, languagePair = "en-ru", rarity = "UNCOMMON",
@@ -201,7 +188,7 @@ object WordDataEnglishWeatherL1 {
             example = "In winter, lakes freeze and people skate on them.",
             exampleNative = "Зимой озёра freeze, и люди катаются по ним на коньках.",
             pos = "verb", semanticGroup = "weather_l1_actions",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37516L, 37517L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("melt", "boil", "shine", "rain", "snow", "blow", "burn", "fall", "fly", "swim", "run", "jump", "sing", "dance", "ring", "cook", "shout"),
             quizConflicts = listOf(37510L, 37514L)),
 
@@ -212,7 +199,7 @@ object WordDataEnglishWeatherL1 {
             example = "It's so windy today that my hat flew away!",
             exampleNative = "Сегодня так windy, что у меня улетела шляпа!",
             pos = "adjective", semanticGroup = "weather_l1_actions",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37510L, 37514L, 37520L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("sunny", "cloudy", "foggy", "frosty", "snowy", "muggy", "clear", "calm", "mild", "warm", "hot", "dry", "quiet", "dark", "late", "early", "boring", "easy"),
             quizConflicts = listOf(37522L, 37524L)),
 
@@ -223,7 +210,7 @@ object WordDataEnglishWeatherL1 {
             example = "Take your umbrella — it's going to be a rainy day.",
             exampleNative = "Возьми зонт — день будет rainy.",
             pos = "adjective", semanticGroup = "weather_l1_actions",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37510L, 37514L, 37519L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("sunny", "dry", "clear", "warm", "frosty", "windy", "foggy", "crisp", "mild", "bright", "lovely", "lucky", "quiet", "busy", "lazy", "perfect", "boring", "special"),
             quizConflicts = listOf(37513L, 37521L, 37523L)),
 
@@ -234,7 +221,7 @@ object WordDataEnglishWeatherL1 {
             example = "The thunderstorm began with a bright flash of lightning and a loud boom.",
             exampleNative = "С яркой вспышки молнии и громкого раската грома началась thunderstorm.",
             pos = "noun", semanticGroup = "weather_l1_storms",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37522L, 37523L, 37524L, 37525L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("snowfall", "drizzle", "breeze", "fog", "mist", "frost", "drought", "heatwave", "flood", "thaw", "chill", "sunshine", "sunrise", "sunset", "rainbow", "lesson", "breakfast", "interview"),
             quizConflicts = listOf(37513L, 37520L, 37522L, 37523L, 37524L)),
 
@@ -245,7 +232,7 @@ object WordDataEnglishWeatherL1 {
             example = "Huge white drifts covered the cars after the snowstorm.",
             exampleNative = "После snowstorm машины накрыло огромными белыми сугробами.",
             pos = "noun", semanticGroup = "weather_l1_storms",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37507L, 37521L, 37523L, 37524L, 37525L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("thunderstorm", "rainstorm", "hurricane", "downpour", "drizzle", "shower", "flood", "heatwave", "drought", "rainbow", "sunset", "sunrise", "earthquake", "wedding", "picnic", "parade", "football match"),
             quizConflicts = listOf(37506L, 37507L, 37519L, 37521L, 37523L, 37524L)),
 
@@ -256,7 +243,7 @@ object WordDataEnglishWeatherL1 {
             example = "The river flooded after a week of heavy rainfall.",
             exampleNative = "Река вышла из берегов после недели обильных rainfall.",
             pos = "noun", semanticGroup = "weather_l1_storms",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37507L, 37521L, 37522L, 37524L, 37525L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("sunshine", "sunlight", "heat", "frost", "fog", "mist", "drought", "wind", "lightning", "smoke", "dust", "darkness", "traffic", "training", "homework", "housework", "work"),
             quizConflicts = listOf(37507L, 37512L, 37513L, 37520L, 37521L, 37522L)),
 
@@ -267,7 +254,7 @@ object WordDataEnglishWeatherL1 {
             example = "The hurricane tore the roofs off houses along the coast.",
             exampleNative = "На побережье hurricane сорвал с домов крыши.",
             pos = "noun", semanticGroup = "weather_l1_storms",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37521L, 37522L, 37523L, 37525L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("breeze", "drizzle", "fog", "mist", "frost", "snowfall", "sunshine", "rainbow", "shower", "rain", "thunder", "cloud", "heat", "chill", "thaw", "sunrise", "sunset", "snowflake"),
             quizConflicts = listOf(37519L, 37521L, 37522L)),
 
@@ -278,7 +265,7 @@ object WordDataEnglishWeatherL1 {
             example = "It's pouring — put on your raincoat and rubber boots.",
             exampleNative = "Льёт как из ведра — надень raincoat и резиновые сапоги.",
             pos = "noun", semanticGroup = "weather_l1_storms",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37521L, 37522L, 37523L, 37524L),
+            isFillInBlankSafe = true,
             fillInBlankDistractors = listOf("swimsuit", "bikini", "sunglasses", "pajamas", "nightdress", "sandals", "slippers", "shorts", "T-shirt", "shirt", "dress", "apron", "tie", "belt", "watch", "necklace", "ring", "earrings")),
     )
 }

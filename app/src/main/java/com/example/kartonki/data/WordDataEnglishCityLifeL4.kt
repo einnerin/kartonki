@@ -3,41 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Городская жизнь и услуги (level 4, профессиональный).
- *
- * Set 368: «Городская жизнь и услуги» — профессиональная лексика
- * (бюрократия, городское планирование, civic services, базовое право,
- * муниципальная инфраструктура).
- *
- * Распределение редкости: 13 EPIC + 12 LEGENDARY — два смежных уровня шкалы.
- *
- * Тема намеренно отделена от темы «Город» (sets 287–291): здесь — административный,
- * процедурный и сервисный слой городской жизни (бумаги, слушания, ордера на пандус),
- * а не пространственная морфология.
- *
- * Слова setId=368 не пересекаются ни с одним из существующих сетов «Город» (288–291),
- * «Право» (220–221) или «Политика» (236–237, 330–331) — проверено grep.
- *
- * SemanticGroups (5 × 5):
- *   city_bureaucracy        — application form, processing time, supporting documents,
- *                             eligibility criteria, expiration date
- *   city_planning           — floor area ratio, master plan, urban renewal,
- *                             mixed-use development, density bonus
- *   city_civic_services     — civic duty, voter registration, town hall meeting,
- *                             public hearing, freedom of information
- *   city_legal_basics       — power of attorney, notarized copy, sworn statement,
- *                             legal standing, statute of limitations
- *   city_infrastructure     — public works, water main, fiber rollout,
- *                             accessibility ramp, road resurfacing
- *
- * Word IDs: 36801..36825 (setId × 100 + position).
- *
- * Все 25 слов помечены isFillInBlankSafe = false: примеры из бюрократическо-
- * административной лексики неизбежно содержат generic-конструкции типа
- * «You must submit a ___» / «Please bring a ___», где в пропуск встаёт
- * любой из соседей. fillInBlankExclusions заполняется pipeline-ом после фиксации.
- */
 object WordDataEnglishCityLifeL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -53,9 +18,6 @@ object WordDataEnglishCityLifeL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── city_bureaucracy (5) ──────────────────────────────────────────
-
         WordEntity(id = 36801, setId = 368, languagePair = "en-ru", rarity = "EPIC",
             original = "eligibility criteria", transliteration = "[ˌɛlɪʤəˈbɪləti kraɪˈtɪriə]", translation = "критерии соответствия требованиям",
             definition = "The list of rules a person must meet to qualify for a benefit.",
@@ -106,8 +68,6 @@ object WordDataEnglishCityLifeL4 {
             quizConflicts = listOf(36802L, 36806L, 36809L, 36820L, 36824L, 36825L),
             fillInBlankDistractors = listOf("running water", "phone signal", "pocket money", "body armor", "facial hair", "travel insurance", "table manners", "artistic flair", "medical training", "loose change", "hearing loss", "fashion sense", "peripheral vision", "stage presence", "musical talent")),
 
-        // ── city_planning (5) ─────────────────────────────────────────────
-
         WordEntity(id = 36806, setId = 368, languagePair = "en-ru", rarity = "EPIC",
             original = "statute of limitations", transliteration = "[ˈstæʧut əv ˌlɪməˈteɪʃənz]", translation = "срок исковой давности",
             definition = "The legal deadline after which a case can no longer be brought to court.",
@@ -156,8 +116,6 @@ object WordDataEnglishCityLifeL4 {
             pos = "noun", semanticGroup = "civic_home_and_family",
             quizConflicts = listOf(36825L),
             fillInBlankDistractors = listOf("public transit", "wine production", "heavy traffic", "real estate", "middle management", "road construction", "early retirement", "foreign currency", "fine print", "interior design", "heavy machinery", "science fiction", "retail banking", "debt collection", "home insurance")),
-
-        // ── city_civic_services (5) ───────────────────────────────────────
 
         WordEntity(id = 36811, setId = 368, languagePair = "en-ru", rarity = "RARE",
             original = "property tax", transliteration = "[ˈprɑpərti ˌtæks]", translation = "налог на недвижимость",
@@ -209,8 +167,6 @@ object WordDataEnglishCityLifeL4 {
             quizConflicts = listOf(36818L, 36822L),
             fillInBlankDistractors = listOf("professional athlete", "ballet dancer", "pastry chef", "street musician", "wedding planner", "stunt double", "flight attendant", "movie director", "stand-up comedian", "fashion model", "pop singer", "deep-sea diver", "circus clown", "lion tamer", "ski instructor")),
 
-        // ── city_legal_basics (5) ─────────────────────────────────────────
-
         WordEntity(id = 36816, setId = 368, languagePair = "en-ru", rarity = "RARE",
             original = "certified mail", transliteration = "[ˈsɜrtəˌfaɪd ˈmeɪl]", translation = "заказное письмо",
             definition = "Letters that the person receiving them must sign for, as proof of delivery.",
@@ -259,8 +215,6 @@ object WordDataEnglishCityLifeL4 {
             pos = "noun", semanticGroup = "civic_money",
             quizConflicts = listOf(36801L, 36805L, 36806L, 36814L, 36819L, 36821L, 36824L, 36825L),
             fillInBlankDistractors = listOf("inheritance", "ovation", "autograph", "avalanche", "appetizer", "aquarium", "orchard", "echo", "anthem", "antidote", "epilogue", "estuary", "obituary", "embargo", "alibi")),
-
-        // ── city_infrastructure (5) ───────────────────────────────────────
 
         WordEntity(id = 36821, setId = 368, languagePair = "en-ru", rarity = "EPIC",
             original = "reimbursement", transliteration = "[ˌriɪmˈbɜrsmənt]", translation = "возмещение расходов",

@@ -3,41 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Внешность и тело (L1, COMMON+UNCOMMON).
- *
- * Set 380: «Внешность и тело» — основы.
- *          Базовые черты лица, волосы и причёска, телосложение,
- *          отметины на коже и редко-используемые части тела.
- *
- * Тематический фокус — описание ВНЕШНОСТИ человека, а не части тела
- * как таковые. Базовые части (head/face/eye/nose/hand/leg…) уже
- * закрыты в set 3 «Медицина / Части тела» — здесь повтора нет.
- * Базовые прилагательные (tall/young/old/beautiful) живут в
- * set 6 «Лингвистика / Базовые прилагательные» — повтора нет.
- *
- * Cross-topic совпадения (тема «Внешность» vs другие — допустимо):
- *   - lips, teeth, palm, ankle, toe → части тела, не пересекающиеся с set 3
- *     (set 3 даёт lip ед.ч., tooth ед.ч., finger, foot, heel — но не их «соседей»).
- *   - mole — нет дублей в базе.
- *   - freckle/wrinkle/dimple/sunburn — кожа/метки, не пересекаются.
- *   - blonde/curly/bald/beard/ponytail — волосы и причёска, FREE.
- *   - slim/plump/skinny/muscular/slender — телосложение, FREE.
- *
- * Распределение редкости: 18 COMMON + 7 UNCOMMON — два смежных уровня A1/A2.
- *
- * SemanticGroups (5 × 5):
- *   appearance_face_features  — cheek, chin, forehead, eyebrow, eyelash
- *   appearance_hair           — blonde, curly, bald, beard, ponytail
- *   appearance_skin_marks     — freckle, wrinkle, mole, dimple, sunburn
- *   appearance_build          — slim, plump, skinny, muscular, slender
- *   appearance_body_parts     — lips, teeth, palm, ankle, toe
- *
- * Word IDs: setId × 100 + position (38001..38025).
- *
- * isFillInBlankSafe = true; fillInBlankExclusions пустые
- * (заполнятся через FILL_IN_BLANK pipeline).
- */
 object WordDataEnglishAppearanceL1 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -53,13 +18,6 @@ object WordDataEnglishAppearanceL1 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 380 — Внешность и тело: основы (L1, COMMON+UNCOMMON)         ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── appearance_face_features (5) ──────────────────────────────────
-
         WordEntity(id = 38001, setId = 380, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "cheek", transliteration = "[ʧik]", translation = "щека",
             definition = "The soft side of the face, between the nose and the ear.",
@@ -109,8 +67,6 @@ object WordDataEnglishAppearanceL1 {
             pos = "noun", semanticGroup = "looks_face",
             quizConflicts = listOf(38004L),
             fillInBlankDistractors = listOf("elbow", "tongue", "shoulder", "cheek", "chin", "wrist", "lip", "nose", "ear", "neck", "shoelace", "sweater", "drawer", "wheel", "doorbell")),
-
-        // ── appearance_hair (5) ───────────────────────────────────────────
 
         WordEntity(id = 38006, setId = 380, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "beard", transliteration = "[bɪrd]", translation = "борода",
@@ -162,8 +118,6 @@ object WordDataEnglishAppearanceL1 {
             quizConflicts = listOf(38009L),
             fillInBlankDistractors = listOf("haircut", "freckle", "beard", "eyelash", "ponytail", "braid", "sweater", "ticket", "wrinkle", "massage", "pillow", "headache", "sunburn", "password", "cough")),
 
-        // ── appearance_skin_marks (5) ─────────────────────────────────────
-
         WordEntity(id = 38011, setId = 380, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "ankle", transliteration = "[ˈæŋkəl]", translation = "лодыжка",
             definition = "The part of the body where the foot joins the leg.",
@@ -214,8 +168,6 @@ object WordDataEnglishAppearanceL1 {
             quizConflicts = listOf(38016L, 38017L, 38024L),
             fillInBlankDistractors = listOf("tall", "thirsty", "short", "married", "hungry", "strong", "deaf", "asleep", "slim", "barefoot", "shy", "lost", "rich", "fat")),
 
-        // ── appearance_build (5) ──────────────────────────────────────────
-
         WordEntity(id = 38016, setId = 380, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "curly", transliteration = "[ˈkɜrli]", translation = "кудрявый",
             definition = "Growing in small rings or waves.",
@@ -265,8 +217,6 @@ object WordDataEnglishAppearanceL1 {
             pos = "noun", semanticGroup = "looks_body",
             quizConflicts = listOf(38002L, 38003L),
             fillInBlankDistractors = listOf("ankle", "elbow", "knee", "toe", "thumb", "wrist", "heel", "shoulder", "hip", "finger", "foot", "waist", "palm", "leg", "hand")),
-
-        // ── appearance_body_parts (5) ─────────────────────────────────────
 
         WordEntity(id = 38021, setId = 380, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "skin", transliteration = "[skɪn]", translation = "кожа",

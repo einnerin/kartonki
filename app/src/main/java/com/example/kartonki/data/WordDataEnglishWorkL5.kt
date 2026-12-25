@@ -3,34 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Работа и карьера (level 5, носитель языка).
- *
- * Set 339: «Работа и карьера: носитель языка» — высокая лексика трудовых
- * отношений: организационная теория, корпоративная архаика, идиоматика (C2+).
- *
- * Распределение редкости: 20 LEGENDARY + 5 EPIC — два смежных уровня шкалы,
- * с преобладанием LEGENDARY.
- *
- * Дополняет уже существующие сеты темы «Работа и карьера»:
- *   - Set 280 (WordDataEnglishBatch12.kt) — L1 распространённые профессии.
- *   - Set 203 (WordDataEnglishExpanded.kt) — L2 профессии и специальности.
- *   - Set 255 (WordDataEnglishBatch4.kt)   — L2 поиск работы и интервью.
- *   - Set 243 (WordDataEnglishExpanded.kt) — L4 редкие специализированные профессии.
- *   - Set 69  (WordDataEnglish.kt)         — L4 управление и организация.
- *   - Set 338 (параллельный L3)            — B2 onboard/KPI/peer/stakeholder и т. д.
- *
- * Слова setId=339 не пересекаются ни с одним из этих наборов (проверено grep).
- *
- * SemanticGroups (5 × 5):
- *   work_org_theory          — meritocracy, cronyism, sinecure, oligarchy, plutocracy
- *   work_archaic_roles       — apprentice, journeyman, indenture, guildsman, factotum
- *   work_corporate_speak     — synergy, monetize, scalable, kaizen, groupthink
- *   work_career_concepts     — tenure, attrition, sabbatical, stipend, retainer
- *   work_idioms_concepts     — amanuensis, magnate, tycoon, doyen, emolument
- *
- * Word IDs: 33901..33925 (setId × 100 + position).
- */
 object WordDataEnglishWorkL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -42,9 +14,6 @@ object WordDataEnglishWorkL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── work_org_theory (5) ───────────────────────────────────────────
-
         WordEntity(id = 33901, setId = 339, languagePair = "en-ru", rarity = "EPIC",
             original = "meritocracy", transliteration = "[ˌmɛrɪˈtɑkrəsi]", translation = "меритократия (власть достойных)",
             definition = "A system where people rise through talent and hard work, not birth or wealth.",
@@ -94,8 +63,6 @@ object WordDataEnglishWorkL5 {
             pos = "noun", semanticGroup = "work_status",
             quizConflicts = listOf(33917L),
             fillInBlankDistractors = listOf("castaway", "ledger", "prospectus", "coroner", "foreclosure", "stowaway", "moratorium", "depreciation", "embargo", "tribunal", "eviction", "umpire", "pallbearer", "recession", "soprano")),
-
-        // ── work_archaic_roles (5) ────────────────────────────────────────
 
         WordEntity(id = 33906, setId = 339, languagePair = "en-ru", rarity = "EPIC",
             original = "retainer", transliteration = "[rɪˈteɪnər]", translation = "предварительный гонорар (юристу, консультанту)",
@@ -147,8 +114,6 @@ object WordDataEnglishWorkL5 {
             quizConflicts = listOf(33902L, 33914L, 33918L, 33921L, 33922L, 33924L),
             fillInBlankDistractors = listOf("soliloquy", "crusade", "pilgrimage", "moratorium", "rebuke", "prerequisite", "crescendo", "quorum", "referendum", "gauntlet", "tribunal", "subsidiary", "limerick", "cenotaph", "treadmill")),
 
-        // ── work_corporate_speak (5) ──────────────────────────────────────
-
         WordEntity(id = 33911, setId = 339, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "journeyman", transliteration = "[ˈʤɜrnimən]", translation = "подмастерье (обученный работник)",
             definition = "A trained craftsman who works for wages but has not yet become a master.",
@@ -199,8 +164,6 @@ object WordDataEnglishWorkL5 {
             quizConflicts = listOf(33904L, 33906L, 33908L, 33914L, 33918L),
             fillInBlankDistractors = listOf("rebuke", "eviction", "grievance", "deficit", "embargo", "surcharge", "reprimand", "subpoena", "blemish", "conundrum", "hiatus", "hematoma", "lesion", "fiasco", "levy")),
 
-        // ── work_career_concepts (5) ──────────────────────────────────────
-
         WordEntity(id = 33916, setId = 339, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "amanuensis", transliteration = "[əˌmænjuˈɛnsɪs]", translation = "личный секретарь-переписчик",
             definition = "An assistant who writes down what an author or scholar says aloud.",
@@ -249,8 +212,6 @@ object WordDataEnglishWorkL5 {
             exampleNative = "Actuary страховой компании рассчитал риск аварий среди молодых водителей.",
             pos = "noun", semanticGroup = "work_assistant",
             fillInBlankDistractors = listOf("bellhop", "sommelier", "chambermaid", "stevedore", "seamstress", "locksmith", "coachman", "masseur", "lexicographer", "hotelier", "soprano", "sculptor", "upholsterer", "florist", "choirmaster")),
-
-        // ── work_idioms_concepts (5) ──────────────────────────────────────
 
         WordEntity(id = 33921, setId = 339, languagePair = "en-ru", rarity = "EPIC",
             original = "vocation", transliteration = "[voʊˈkeɪʃən]", translation = "призвание",

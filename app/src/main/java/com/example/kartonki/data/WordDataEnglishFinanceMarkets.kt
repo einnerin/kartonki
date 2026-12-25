@@ -3,50 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — set 468.
- * Финансы: рынки капитала и инвестиции (L4 / RARE + EPIC).
- *
- * Расширение темы «Финансы». Дополняет существующие сеты:
- *   - 24, 46, 61, 214 (общая бизнес/финансовая лексика).
- *   - 251        — банковская розничная лексика.
- *   - 343 (L1)   — деньги, монеты, простые операции.
- *   - 344 (L5)   — продвинутая академическая финтерминология.
- *
- * Подтема — финансовые рынки, ценные бумаги и инвестиции:
- *   инструменты (treasury bond, ETF, futures contract, commodity),
- *   события и действия (IPO, short selling, margin call),
- *   участники (broker, trader, regulator, market maker),
- *   метрики (P/E ratio, beta, dividend yield, spread),
- *   стратегии (asset allocation, portfolio diversification, risk premium).
- *
- * НЕ банковская розничная лексика (251), НЕ общая бизнес-лексика (24, 46),
- * НЕ продвинутые финансовые феномены (344: liquidity, volatility, swap...).
- *
- * Пять семантических групп:
- *   finance_markets_instruments  — treasury bond, mutual fund, ETF,
- *                                  futures contract, commodity, securities,
- *                                  call option, put option
- *   finance_markets_events       — IPO, short selling, speculation,
- *                                  margin call, prospectus
- *   finance_markets_participants — broker, trader, regulator, market maker
- *   finance_markets_metrics      — spread, dividend yield, P/E ratio,
- *                                  beta, market capitalization
- *   finance_markets_strategy     — asset allocation,
- *                                  portfolio diversification, risk premium
- *
- * Исключены из набора кандидатов (уже есть в других сетах):
- *   - stock, bond, share, equity, debenture (24, 46, 36, FinanceL5);
- *   - derivative, warrant, swap, tranche, hedge fund, bear market,
- *     bull market, liquidity, volatility, solvency, drawdown,
- *     contango, backwardation, bullion, recapitalization,
- *     underwrite, underwriter, moral hazard, fungibility (FinanceL5, 243);
- *   - leverage, valuation, hedging, capital gain, futures,
- *     portfolio, yield, arbitrage, dividend (46, 61, 214);
- *   - hedge, speculate (47 — communication verbs).
- *
- * Word IDs: 46801..46825 (setId × 100 + position).
- */
 object WordDataEnglishFinanceMarkets {
 
     val sets = listOf(
@@ -62,8 +18,6 @@ object WordDataEnglishFinanceMarkets {
     )
 
     val words = listOf(
-
-        // ── finance_markets_instruments (инструменты рынка) ──────────────────
         WordEntity(
             id = 46801, original = "treasury bond", transliteration = "[ˈtrɛʒəri bɑːnd]", translation = "казначейская облигация",
             definition = "A long-term debt note issued by the government to finance public spending — paid back with interest.",
@@ -145,7 +99,6 @@ object WordDataEnglishFinanceMarkets {
             fillInBlankDistractors = listOf("treasury bond", "margin call", "mutual fund", "dividend yield", "prospectus", "risk premium", "savings account", "balance sheet", "bank loan", "tax return", "credit check", "credit card", "pay slip", "mortgage", "pension", "pay rise", "travel card", "phone bill"),
             quizConflicts = listOf(46810L, 46804L, 46806L, 46807L)),
 
-        // ── finance_markets_events (события и действия на рынке) ─────────────
         WordEntity(
             id = 46809, original = "IPO", transliteration = "[ˌaɪ piː ˈoʊ]", translation = "первичное размещение акций",
             definition = "The first time a private company sells its shares on a stock exchange.",
@@ -196,7 +149,6 @@ object WordDataEnglishFinanceMarkets {
             fillInBlankDistractors = listOf("diversification", "taxation", "regulation", "bankruptcy", "inflation", "insurance", "insolvency", "budgeting", "charity", "accountancy", "sponsorship", "advertising", "production", "philanthropy", "recession", "retirement", "recruitment", "manufacturing"),
             quizConflicts = listOf(46810L, 46815L)),
 
-        // ── finance_markets_participants (участники рынка) ───────────────────
         WordEntity(
             id = 46814, original = "broker", transliteration = "[ˈbroʊkər]", translation = "брокер",
             definition = "A licensed middleman who places orders to buy or sell securities on behalf of a client.",
@@ -237,7 +189,6 @@ object WordDataEnglishFinanceMarkets {
             quizConflicts = listOf(46814L, 46815L),
             fillInBlankDistractors = listOf("shareholder", "regulator", "treasury bond", "loan officer", "tax inspector", "debt collector", "bank cashier", "payroll clerk", "company secretary", "chief accountant", "credit agency", "cash machine", "personnel manager", "security guard", "press officer", "bank robber", "project manager", "trade union")),
 
-        // ── finance_markets_metrics (метрики и аналитика) ────────────────────
         WordEntity(
             id = 46818, original = "spread", transliteration = "[sprɛd]", translation = "спред",
             definition = "The gap between the highest price buyers offer and the lowest price sellers ask for.",
@@ -288,7 +239,6 @@ object WordDataEnglishFinanceMarkets {
             fillInBlankDistractors = listOf("dividend yield", "P/E ratio", "profit margin", "credit rating", "annual turnover", "net profit", "debt level", "trading volume", "tax bill", "wage bill", "market share", "head office", "founding date", "staff turnover", "production cost", "carbon footprint", "advertising budget", "cash flow"),
             quizConflicts = listOf(46820L)),
 
-        // ── finance_markets_strategy (стратегия портфеля) ────────────────────
         WordEntity(
             id = 46823, original = "asset allocation", transliteration = "[ˈæsɛt ˌæləˈkeɪʃən]", translation = "распределение активов",
             definition = "Splitting your money between shares, bonds and cash to match the level of risk you can stomach.",

@@ -13,10 +13,6 @@ object WordDataEnglishClothingL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── Set 314: Архаика и этнография одежды (EPIC / LEGENDARY) ──────
-
-        // Группа archaic_western_fashion — архаичные одежды Запада
         WordEntity(id = 31401, setId = 314, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "crinoline", transliteration = "[ˈkrɪnəlɪn]", translation = "кринолин",
             definition = "A stiff underskirt with hoops that gives a long skirt a bell shape.",
@@ -81,7 +77,6 @@ object WordDataEnglishClothingL5 {
             quizConflicts = listOf(31404L),
             fillInBlankDistractors = listOf("hem", "hemline", "pleat", "bustle", "selvage", "gusset", "peplum", "tassel", "petticoat", "crinoline", "applique", "smocking", "lining", "train", "pocket")),
 
-        // Группа ethnographic_garments — этнографические одежды мира
         WordEntity(id = 31408, setId = 314, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "trousseau", transliteration = "[ˈtrusoʊ]", translation = "приданое (одежда и бельё невесты)",
             definition = "The clothes, sheets, and towels a bride collects before her wedding.",
@@ -145,7 +140,6 @@ object WordDataEnglishClothingL5 {
             quizConflicts = listOf(31413L),
             fillInBlankDistractors = listOf("turban", "garter", "brooch", "lapel", "locket", "stocking", "buckle", "pendant", "cameo", "cuff", "ruff", "gauntlet", "belt", "glove", "sock")),
 
-        // Группа lace_and_embroidery — кружево и вышивка
         WordEntity(id = 31415, setId = 314, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "epaulet", transliteration = "[ˌɛpəˈlɛt]", translation = "эполет",
             definition = "A decorative shoulder piece on a military uniform, often gold with a fringe.",
@@ -199,7 +193,6 @@ object WordDataEnglishClothingL5 {
             quizConflicts = listOf(31424L, 31425L),
             fillInBlankDistractors = listOf("doublet", "tailcoat", "mantua", "epaulet", "cassock", "jabot", "wimple", "dashiki", "bodice", "paletot", "vest", "glove", "hat", "collar", "parka")),
 
-        // Группа weaving_dyeing_tools — инструменты ткачества и крашения
         WordEntity(id = 31421, setId = 314, languagePair = "en-ru", rarity = "EPIC",
             original = "corset", transliteration = "[ˈkɔrsət]", translation = "корсет",
             definition = "A stiff, tight undergarment with laces that makes the waist look smaller.",

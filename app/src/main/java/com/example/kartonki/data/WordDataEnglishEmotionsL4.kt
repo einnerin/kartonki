@@ -3,44 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Эмоции и чувства (level 4, профессиональный).
- *
- * Set 363: «Эмоции и чувства» — профессиональный (L4, EPIC + LEGENDARY):
- *          эмпатия, регуляция эмоций, эмоциональный интеллект,
- *          сложные/когнитивные эмоции, теория привязанности.
- *
- * Слова не повторяются с Emotions L1L2L3 (360, 361, 362) и с Psychology
- * (28, 35, 36, 45, 64, 71, 81). Уже занятые в Psychology:
- *   empathy → cognitive empathy
- *   compassion → compassion fatigue
- *   humility → mindfulness
- *   equanimity → перенесено в L5
- *
- * Распределение редкости: 13 EPIC + 12 LEGENDARY (спред 1, на границе L4-L5).
- *
- * SemanticGroups (5 × 5):
- *   emotions_empathy           — cognitive empathy, compassion fatigue, mirror neuron,
- *                                perspective taking, attunement
- *   emotions_regulation        — emotion regulation, suppression, reappraisal,
- *                                mindfulness, self-soothing
- *   emotions_intelligence      — emotional intelligence, self-awareness, social cue,
- *                                interpersonal radar, emotional bandwidth
- *   emotions_complex_concepts  — ambivalence, cognitive dissonance, existential dread,
- *                                euphoria, melancholy
- *   emotions_attachment        — attachment style, secure attachment, anxious attachment,
- *                                avoidant attachment, codependence
- *
- * Word IDs: setId × 100 + position (36301..36325).
- *
- * isFillInBlankSafe = false — большинство слов многословные термины
- * (cognitive empathy, compassion fatigue, attachment style и т.д.). В FILL_IN_BLANK
- * пропуск создаётся механической заменой и для таких терминов протекает
- * либо неоднозначен. Для одиночных слов (suppression, reappraisal, mindfulness,
- * ambivalence, euphoria, melancholy, codependence) флаг тоже сохранён false для
- * единообразия — pipeline позже подберёт exclusions и при необходимости
- * флипнет флаг в Phase 3.
- */
 object WordDataEnglishEmotionsL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -52,13 +14,6 @@ object WordDataEnglishEmotionsL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 363 — Эмоции и чувства: профессиональный (L4, EPIC+LEG)     ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── emotions_empathy (5) ──────────────────────────────────────────
-
         WordEntity(id = 36301, setId = 363, languagePair = "en-ru", rarity = "EPIC",
             original = "cognitive empathy", transliteration = "[ˈkɑɡnətɪv ˈɛmpəθi]",
             translation = "когнитивная эмпатия",
@@ -113,8 +68,6 @@ object WordDataEnglishEmotionsL4 {
             pos = "noun", semanticGroup = "emotions_empathy", fillInBlankExclusions = listOf(36301L, 36302L, 36303L, 36304L),
             fillInBlankDistractors = listOf("indifference", "hostility", "coldness", "aversion", "inattention", "antagonism", "intolerance", "resistance", "cruelty", "rudeness", "allergy", "resemblance", "obedience", "harshness", "opposition", "submission", "disloyalty"),
             quizConflicts = listOf(36322L, 36301L, 36303L, 36304L, 36311L, 36314L)),
-
-        // ── emotions_regulation (5) ───────────────────────────────────────
 
         WordEntity(id = 36306, setId = 363, languagePair = "en-ru", rarity = "EPIC",
             original = "emotion regulation", transliteration = "[ɪˈmoʊʃən ˌrɛɡjəˈleɪʃən]",
@@ -171,8 +124,6 @@ object WordDataEnglishEmotionsL4 {
             fillInBlankDistractors = listOf("self-harm", "self-pity", "self-criticism", "self-sacrifice", "self-promotion", "self-defence", "perfectionism", "jealousy", "rebellion", "revenge", "bribery", "blackmail", "bullying", "vanity", "sabotage", "eavesdropping", "procrastination", "rivalry"),
             quizConflicts = listOf(36306L, 36307L, 36308L, 36309L)),
 
-        // ── emotions_intelligence (5) ─────────────────────────────────────
-
         WordEntity(id = 36311, setId = 363, languagePair = "en-ru", rarity = "EPIC",
             original = "emotional intelligence", transliteration = "[ɪˈmoʊʃənəl ɪnˈtɛlədʒəns]",
             translation = "эмоциональный интеллект",
@@ -228,8 +179,6 @@ object WordDataEnglishEmotionsL4 {
             fillInBlankDistractors = listOf("stage fright", "peer pressure", "sibling rivalry", "body language", "eye contact", "job security", "sex appeal", "fashion sense", "travel insurance", "floor space", "musical talent", "return ticket", "dress code", "muscle strength", "pocket money", "blood pressure", "natural light", "background music"),
             quizConflicts = listOf(36302L)),
 
-        // ── emotions_complex_concepts (5) ─────────────────────────────────
-
         WordEntity(id = 36316, setId = 363, languagePair = "en-ru", rarity = "EPIC",
             original = "equivocation", transliteration = "[ɪˌkwɪvəˈkeɪʃən]",
             translation = "уклончивость, увиливание",
@@ -281,8 +230,6 @@ object WordDataEnglishEmotionsL4 {
             pos = "noun", semanticGroup = "emotions_complex_concepts", fillInBlankExclusions = listOf(36316L, 36317L, 36318L, 36319L),
             fillInBlankDistractors = listOf("euphoria", "triumph", "hilarity", "contempt", "hatred", "jealousy", "hysteria", "suspicion", "greed", "panic", "fury", "rage", "arrogance", "vanity", "hunger", "cruelty", "mischief"),
             quizConflicts = listOf(36318L)),
-
-        // ── emotions_attachment (5) ───────────────────────────────────────
 
         WordEntity(id = 36321, setId = 363, languagePair = "en-ru", rarity = "EPIC",
             original = "attachment style", transliteration = "[əˈtætʃmənt staɪl]",

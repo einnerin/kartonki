@@ -3,50 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Внешность и тело (L5, носитель / литературный).
- *
- * Set 384: «Внешность и тело» — литературные эпитеты и поэтика.
- *          Архаичные и возвышенные слова, какие встречаются в худ.прозе,
- *          поэзии и старых описаниях персонажей: мина и облик, оттенки
- *          кожи поэтической манерой, силуэты, осанки и «состояния».
- *
- * Чем L5 отличается от L1-L4:
- *   - L1 (380): базовые части лица/тела, причёска, телосложение (A1-A2).
- *   - L2 (381): мимика, типы причёсок, отметины (A2-B1).
- *   - L3 (382): тонкая анатомия, типы фигуры, стиль, кожа (B2-C1).
- *   - L4 (383): зарезервирован — продвинутая лексика B2-C1 без архаики.
- *   - L5 (384): литературные эпитеты — mien, countenance, alabaster,
- *               saturnine, willowy, debonair, hoary, comely и т.п. C2+.
- *
- * Cross-set анти-дубли (проверено grep'ом):
- *   - L1: cheek, chin, forehead, eyebrow, eyelash, blonde, curly, bald,
- *         beard, ponytail, freckle, wrinkle, mole, dimple, sunburn, slim,
- *         plump, skinny, muscular, slender, lips, teeth, palm, ankle, toe.
- *   - L2: bun, braid, fringe, sideburns, stubble, grin, smirk, scowl,
- *         glare, wink, burly, stocky, chubby, scrawny, brawny, whisker,
- *         nape, blush, cleft, gap, tattoo, piercing, crease, birthmark, wart.
- *   - L3: hairline, lobe, eyelid, nostril, brow, collarbone, knuckle,
- *         temple, jaw, biceps, hourglass, athletic, petite, wiry,
- *         curvaceous, freckled, acne, tanned, olive, ruddy, groomed,
- *         dishevelled, polished, scruffy, dapper.
- *   - В L5 повтора нет (grep по `original` чистый по всем 25).
- *   - ALL_EXCLUSIVE (achievement words) — пересечений нет.
- *
- * Распределение редкости: 18 LEGENDARY + 7 EPIC — два смежных уровня C1/C2+.
- *
- * SemanticGroups (5 × 5):
- *   appearance_literary_face       — mien, countenance, visage, aquiline, hawk-nosed
- *   appearance_literary_skin       — alabaster, sallow, hoary, wan, swarthy
- *   appearance_literary_figure     — statuesque, willowy, lissome, voluptuous, gangly
- *   appearance_literary_demeanour  — saturnine, jaunty, demure, debonair, raffish
- *   appearance_literary_state      — comely, ravishing, gaunt, haggard, callow
- *
- * Word IDs: setId × 100 + position (38401..38425).
- *
- * isFillInBlankSafe / fillInBlankExclusions — не задаём, defaults
- * сработают, FILL_IN_BLANK pipeline зальёт сам.
- */
 object WordDataEnglishAppearanceL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -62,13 +18,6 @@ object WordDataEnglishAppearanceL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 384 — Внешность и тело: литературное (L5, EPIC+LEGENDARY)   ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── appearance_literary_face (5) ──────────────────────────────────
-
         WordEntity(id = 38401, setId = 384, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "mien", transliteration = "[min]", translation = "облик, манера держаться",
             definition = "A person's look and bearing, which hint at their mood or character.",
@@ -117,8 +66,6 @@ object WordDataEnglishAppearanceL5 {
             pos = "adjective", semanticGroup = "looks_skin",
             quizConflicts = listOf(38407L, 38408L, 38421L, 38422L, 38425L),
             fillInBlankDistractors = listOf("ruddy", "maroon", "incandescent", "magnanimous", "succulent", "melodious", "opulent", "voracious", "sarcastic", "ravishing", "immaculate", "crimson", "scarlet", "radiant", "flawless")),
-
-        // ── appearance_literary_skin (5) ──────────────────────────────────
 
         WordEntity(id = 38406, setId = 384, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "hoary", transliteration = "[ˈhɔri]", translation = "седой, убелённый сединами",
@@ -170,8 +117,6 @@ object WordDataEnglishAppearanceL5 {
             quizConflicts = listOf(38407L, 38412L, 38417L, 38421L),
             fillInBlankDistractors = listOf("exuberant", "bubbly", "euphoric", "jaunty", "ebullient", "elated", "rapturous", "winsome", "sanguine", "agreeable", "jovial", "jolly", "genial", "amiable", "upbeat")),
 
-        // ── appearance_literary_figure (5) ────────────────────────────────
-
         WordEntity(id = 38411, setId = 384, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "debonair", transliteration = "[ˌdɛbəˈnɛr]", translation = "галантный, обходительный",
             definition = "Of a man: well-dressed, charming and confident, with fine manners.",
@@ -221,8 +166,6 @@ object WordDataEnglishAppearanceL5 {
             pos = "adjective", semanticGroup = "looks_hair",
             quizConflicts = listOf(38406L, 38408L, 38421L),
             fillInBlankDistractors = listOf("cherubic", "verbose", "emaciated", "loquacious", "magnanimous", "parsimonious", "conscientious", "sarcastic", "sedentary", "altruistic", "candid", "hairless", "beardless", "bald", "punctual")),
-
-        // ── appearance_literary_demeanour (5) ─────────────────────────────
 
         WordEntity(id = 38416, setId = 384, languagePair = "en-ru", rarity = "EPIC",
             original = "jaunty", transliteration = "[ˈʤɔnti]", translation = "бойкий, лихой",
@@ -274,8 +217,6 @@ object WordDataEnglishAppearanceL5 {
             quizConflicts = listOf(38404L, 38409L, 38411L, 38413L, 38417L, 38419L),
             fillInBlankDistractors = listOf("petite", "stocky", "stooped", "hunched", "squat", "scrawny", "ungainly", "puny", "gangly", "dumpy", "scruffy", "stunted", "disheveled", "unkempt", "diminutive")),
 
-        // ── appearance_literary_state (5) ─────────────────────────────────
-
         WordEntity(id = 38421, setId = 384, languagePair = "en-ru", rarity = "EPIC",
             original = "gaunt", transliteration = "[gɔnt]", translation = "измождённый, исхудалый",
             definition = "Very thin and bony from hunger, illness or suffering.",
@@ -294,7 +235,7 @@ object WordDataEnglishAppearanceL5 {
             exampleNative = "Её внезапная pallor нас напугала: с лица сошла вся краска.",
             pos = "noun", semanticGroup = "looks_skin",
             quizConflicts = listOf(38404L, 38405L, 38407L, 38421L),
-            fillInBlankDistractors = listOf("euphoria", "exuberance", "virtuosity", "versatility", "vitality", "snobbery", "ingenuity", "magnanimity", "philanthropy", "simplicity", "blush", "suntan", "eloquence", "jubilation", "obesity")),
+            fillInBlankDistractors = listOf("euphoria", "exuberance", "virtuosity", "versatility", "vitality", "snobbery", "ingenuity", "magnanimity", "philanthropy", "simplicity", "blush", "eloquence", "jubilation")),
 
         WordEntity(id = 38423, setId = 384, languagePair = "en-ru", rarity = "EPIC",
             original = "gait", transliteration = "[geɪt]", translation = "походка",

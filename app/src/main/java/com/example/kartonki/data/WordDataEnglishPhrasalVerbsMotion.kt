@@ -3,51 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Фразовые глаголы (Motion, UNCOMMON+RARE).
- *
- * Set 451: «Фразовые глаголы» — расширение темы (level 2). Это шестой
- *          сет в линейке Phrasal Verbs (продолжение L1=410, L2=411,
- *          L3=412, L4=413, L5=414). Узкий фокус — phrasal verbs
- *          движения: уход/прибытие, перемещение на транспорте,
- *          краткие визиты, ориентация в пространстве, темп и скорость.
- *
- * В отличие от L1-L5 (которые покрывают разные функциональные темы —
- * рутина, бизнес, эмоции, литературный регистр), этот сет полностью
- * посвящён физическому перемещению в пространстве.
- *
- * Phrasal verbs остаются отдельным классом от:
- *   • обычных verbs (run, walk, drive — одно слово)
- *   • idioms (kill two birds with one stone — образное выражение)
- *
- * Распределение редкости: 13 UNCOMMON (A2-B1) + 12 RARE (B2). Самые
- * частотные базовые движения (set off, come over, turn around, take off,
- * get off, run away, walk off, pull over, drive around, pass through,
- * stop by, drop in, cross over) — UNCOMMON. Менее частотные или с
- * метафорическим оттенком (head back, slip out, pop in, swing by,
- * double back, back away, step back, wander off, breeze past, plough
- * through, rush out, stroll along) — RARE.
- *
- * ⚠️ Коллизии при подготовке (проверено grep'ом по `original = "..."`):
- *   все 25 phrasal verbs Motion свободны — пересечений с L1 (410),
- *   L2 (411), L3 (412), L4 (413), L5 (414) и прочими сетами не
- *   обнаружено. Изначально рассматривались "go away", "come back",
- *   "drop by", "get on", "go through" — все заняты в L1-L3, потому
- *   заменены на семантически близкие свободные ("set off", "head
- *   back", "drop in"/"pop in", "get off", "pass through").
- *
- * SemanticGroups (5 × 5):
- *   phrasal_motion_arrival_departure — set off, head back, run away, walk off, slip out
- *   phrasal_motion_vehicles          — pull over, drive around, pass through, take off, get off
- *   phrasal_motion_visit             — pop in, swing by, stop by, come over, drop in
- *   phrasal_motion_orientation       — turn around, double back, cross over, back away, step back
- *   phrasal_motion_speed_pace        — wander off, breeze past, plough through, rush out, stroll along
- *
- * Word IDs: setId × 100 + position (45101..45125).
- *
- * Все слова — pos = "phrase". fillInBlankExclusions заполнятся через
- * FILL_IN_BLANK pipeline после черновика.
- */
 object WordDataEnglishPhrasalVerbsMotion {
 
     val sets: List<WordSetEntity> = listOf(
@@ -63,13 +18,6 @@ object WordDataEnglishPhrasalVerbsMotion {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 451 — Фразовые глаголы: движение (UNCOMMON+RARE)                ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── phrasal_motion_arrival_departure (5) ───────────────────────────
-
         WordEntity(id = 45101, setId = 451, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "set off", transliteration = "[sɛt ɔf]", translation = "отправиться в путь",
             definition = "To start a journey or trip towards a planned destination.",
@@ -120,8 +68,6 @@ object WordDataEnglishPhrasalVerbsMotion {
             quizConflicts = listOf(45121L, 45124L, 45103L, 45104L, 45110L),
             fillInBlankDistractors = listOf("shout out", "speak up", "fall over", "pull over", "show off", "break down", "throw up", "check in", "move in", "grow up", "give up", "dress up", "cheer up", "warm up", "sign up")),
 
-        // ── phrasal_motion_vehicles (5) ────────────────────────────────────
-
         WordEntity(id = 45106, setId = 451, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "pull over", transliteration = "[pʊl ˈoʊvər]", translation = "съехать на обочину",
             definition = "To move a vehicle to the side of the road and stop there.",
@@ -170,8 +116,6 @@ object WordDataEnglishPhrasalVerbsMotion {
             pos = "phrase", semanticGroup = "phrasal_motion_vehicles", fillInBlankExclusions = listOf(45106L, 45107L, 45108L, 45109L, 45112L, 45113L, 45116L),
             quizConflicts = listOf(45105L, 45124L),
             fillInBlankDistractors = listOf("take off", "call off", "knock down", "break into", "turn down", "look after", "look up", "fill in", "hand in", "plug in", "try on", "put on", "write down", "cut down", "throw away", "hang up", "bring up")),
-
-        // ── phrasal_motion_visit (5) ───────────────────────────────────────
 
         WordEntity(id = 45111, setId = 451, languagePair = "en-ru", rarity = "RARE",
             original = "pop in", transliteration = "[pɑp ɪn]", translation = "забежать на минутку",
@@ -223,8 +167,6 @@ object WordDataEnglishPhrasalVerbsMotion {
             fillInBlankDistractors = listOf("run away", "back away", "double back", "cross over", "pull over", "get off", "slow down", "fall over", "break down", "give up", "grow up", "throw up", "line up", "dress up", "calm down", "pass out", "log out", "show off"),
             quizConflicts = listOf(45112L, 45113L, 45114L, 45111L)),
 
-        // ── phrasal_motion_orientation (5) ─────────────────────────────────
-
         WordEntity(id = 45116, setId = 451, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "turn around", transliteration = "[tɜrn əˈraʊnd]", translation = "развернуться, обернуться",
             definition = "To move your body or a vehicle so that you face the opposite direction.",
@@ -274,8 +216,6 @@ object WordDataEnglishPhrasalVerbsMotion {
             pos = "phrase", semanticGroup = "phrasal_motion_orientation", fillInBlankExclusions = listOf(45116L, 45117L, 45118L, 45119L),
             quizConflicts = listOf(45102L, 45119L),
             fillInBlankDistractors = listOf("run away", "set off", "get off", "pull over", "fall over", "calm down", "check in", "log out", "eat out", "wake up", "hang up", "grow up", "give up", "speak up", "dress up", "sign up", "throw up")),
-
-        // ── phrasal_motion_speed_pace (5) ──────────────────────────────────
 
         WordEntity(id = 45121, setId = 451, languagePair = "en-ru", rarity = "RARE",
             original = "wander off", transliteration = "[ˈwɑndər ɔf]", translation = "забрести куда-то",

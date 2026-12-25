@@ -3,37 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Время и календарь (L3, RARE+EPIC).
- *
- * Set 387: «Время и календарь» — углублённый.
- *          Хронология, специальные единицы, научные временные термины,
- *          формальные/книжные ориентиры B2-C1.
- *
- * Тема «Время и календарь» — продолжение L1 (set 385) и L2 (set 386).
- * Все 25 слов этого сета не пересекаются с уже существующими английскими
- * словами в базе (проверено grep'ом по `original = "..."`). Обойдены, в
- * частности: lifetime, duration, millennium, epoch, chronology (это L2),
- * также perennial, equinox, solstice, lull, intermission, epilogue,
- * continuity, succession, transient, transitory, recurrent, ephemeral,
- * imminent, forthcoming, interim, interregnum, prolonged, intervene,
- * inception, sequel — все они уже есть в других наборах.
- *
- * Распределение редкости: 18 RARE + 7 EPIC — два смежных уровня (B2 + C1).
- *
- * SemanticGroups (5 × 5):
- *   time_l3_temporal_concepts — simultaneity, chronological, timeline, sequential, consecutive
- *   time_l3_calendar_archaic  — biennial, leap year, centennial, antiquated, antediluvian
- *   time_l3_phases_advanced   — interlude, prelude, hiatus, respite, cessation
- *   time_l3_relative_complex  — concurrently, retroactively, prematurely, sporadically, intermittently
- *   time_l3_units_specialized — millisecond, nanosecond, eon, aeon, picosecond
- *
- * Word IDs: setId × 100 + position (38701..38725).
- *
- * fillInBlankExclusions / isFillInBlankSafe — не выставлены здесь (defaults в
- * WordEntity). FILL_IN_BLANK pipeline инжектит их централизованно после wave;
- * если поставить их заранее, pipeline пропустит запись (известный баг).
- */
 object WordDataEnglishTimeL3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -49,13 +18,6 @@ object WordDataEnglishTimeL3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 387 — Время и календарь: углублённый (L3, RARE+EPIC)         ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── time_l3_temporal_concepts (5) ─────────────────────────────────
-
         WordEntity(id = 38701, setId = 387, languagePair = "en-ru", rarity = "EPIC",
             original = "simultaneity", transliteration = "[ˌsaɪməltəˈneɪəti]", translation = "одновременность",
             definition = "When two or more events happen in the very same instant.",
@@ -106,8 +68,6 @@ object WordDataEnglishTimeL3 {
             fillInBlankDistractors = listOf("alternate", "scattered", "random", "isolated", "sporadic", "simultaneous", "annual", "biennial", "upcoming", "future", "premature", "sunny", "dry", "cloudless", "missing", "imaginary", "antiquated", "cheerful"),
             quizConflicts = listOf(38704L, 38702L)),
 
-        // ── time_l3_calendar_archaic (5) ──────────────────────────────────
-
         WordEntity(id = 38706, setId = 387, languagePair = "en-ru", rarity = "RARE",
             original = "biennial", transliteration = "[baɪˈɛniəl]", translation = "проводимый раз в два года",
             definition = "Happening once every two years — like an art show held only in even years.",
@@ -154,8 +114,6 @@ object WordDataEnglishTimeL3 {
             pos = "adjective", semanticGroup = "time_l3_calendar_archaic", fillInBlankExclusions = listOf(38706L, 38709L),
             fillInBlankDistractors = listOf("modern", "progressive", "liberal", "futuristic", "innovative", "up-to-date", "forward-thinking", "trendy", "fresh", "revolutionary", "open-minded", "tolerant", "enlightened", "feminist", "scientific", "musical", "seasonal", "biennial"),
             quizConflicts = listOf(38709L)),
-
-        // ── time_l3_phases_advanced (5) ───────────────────────────────────
 
         WordEntity(id = 38711, setId = 387, languagePair = "en-ru", rarity = "RARE",
             original = "interlude", transliteration = "[ˈɪntərˌlud]", translation = "интерлюдия, краткое затишье",
@@ -207,8 +165,6 @@ object WordDataEnglishTimeL3 {
             fillInBlankDistractors = listOf("continuation", "resumption", "renewal", "repetition", "escalation", "intensification", "acceleration", "expansion", "timeline", "chronology", "schedule", "victory", "celebration", "explanation", "understanding", "selection", "collection"),
             quizConflicts = listOf(38713L, 38714L)),
 
-        // ── time_l3_relative_complex (5) ──────────────────────────────────
-
         WordEntity(id = 38716, setId = 387, languagePair = "en-ru", rarity = "RARE",
             original = "concurrently", transliteration = "[kənˈkərəntli]", translation = "одновременно (с чем-то)",
             definition = "At the same time as something else — both running side by side.",
@@ -256,8 +212,6 @@ object WordDataEnglishTimeL3 {
             pos = "adverb", semanticGroup = "time_l3_relative_complex", fillInBlankExclusions = listOf(38716L, 38717L, 38718L, 38719L),
             fillInBlankDistractors = listOf("constantly", "continuously", "non-stop", "steadily", "endlessly", "incessantly", "ceaselessly", "relentlessly", "uninterruptedly", "permanently", "consecutively", "without a break", "without pause", "annually", "biennially", "prematurely", "retroactively"),
             quizConflicts = listOf(38713L, 38719L)),
-
-        // ── time_l3_units_specialized (5) ─────────────────────────────────
 
         WordEntity(id = 38721, setId = 387, languagePair = "en-ru", rarity = "RARE",
             original = "millisecond", transliteration = "[ˈmɪləˌsɛkənd]", translation = "миллисекунда",

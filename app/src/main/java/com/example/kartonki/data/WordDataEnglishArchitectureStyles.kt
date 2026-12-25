@@ -3,14 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Архитектура: стили и направления.
- * Set 452 (L3, RARE+EPIC) — расширение темы «Архитектура» (наряду с 211, 292–295).
- * Фокус: архитектурные стили и движения, не повторяющиеся со старыми сетами
- * (там были Gothic, Baroque, Renaissance, Neoclassical, Victorian, Romanesque,
- * Byzantine, Palladian, Rococo, brutalism, modernism, postmodernism, minimalism,
- * Art Deco, vernacular, Corinthian, Doric, Ionic).
- */
 object WordDataEnglishArchitectureStyles {
 
     val sets = listOf(
@@ -23,7 +15,6 @@ object WordDataEnglishArchitectureStyles {
     )
 
     val words = listOf(
-        // ── Английские/европейские исторические стили (RARE) ─────────────
         WordEntity(id = 45201, setId = 452, languagePair = "en-ru", rarity = "RARE",
             original = "Tudor", transliteration = "[ˈtuːdər]", translation = "тюдоровский",
             definition = "About English houses with dark wooden beams across white walls and steep roofs.",
@@ -79,7 +70,6 @@ object WordDataEnglishArchitectureStyles {
             fillInBlankDistractors = listOf("Greek Revival", "Neoclassicism", "Baroque", "Rococo", "Mannerism", "Art Nouveau", "Art Deco", "Streamline Moderne", "Brutalism", "Bauhaus", "Constructivism", "Functionalism", "Futurism", "High-Tech", "Deconstructivism", "Minimalism", "Cubism", "Postmodernism"),
             quizConflicts = listOf(45225L, 45205L)),
 
-        // ── Модернистские движения (RARE) ────────────────────────────────
         WordEntity(id = 45207, setId = 452, languagePair = "en-ru", rarity = "RARE",
             original = "Art Nouveau", transliteration = "[ˌɑːrt nuːˈvoʊ]", translation = "ар-нуво, модерн",
             definition = "A style around 1900 with curving plant-like lines, ironwork and stained glass.",
@@ -152,7 +142,6 @@ object WordDataEnglishArchitectureStyles {
             pos = "noun", semanticGroup = "arch_styles_revival", fillInBlankExclusions = listOf(45205L, 45206L, 45216L, 45219L, 45220L, 45225L),
             fillInBlankDistractors = listOf("Neoclassicism", "Romanticism", "Realism", "Impressionism", "Symbolism", "Art Nouveau", "Art Deco", "Neo-Gothic", "Greek Revival", "Cubism", "Futurism", "Constructivism", "Functionalism", "Surrealism", "Dadaism", "Bauhaus", "Pop Art", "Minimalism")),
 
-        // ── Узкие движения и направления (EPIC) ──────────────────────────
         WordEntity(id = 45215, setId = 452, languagePair = "en-ru", rarity = "EPIC",
             original = "Deconstructivism", transliteration = "[diːkənˈstrʌktɪvɪzəm]", translation = "деконструктивизм",
             definition = "A late twentieth-century movement of broken shapes and walls leaning at sharp angles.",

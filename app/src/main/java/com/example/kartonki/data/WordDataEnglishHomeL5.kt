@@ -3,32 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Дом и быт (level 5, носитель языка).
- *
- * Set 318: «Дом и быт: носитель языка» — утончённый и литературный лексикон
- * бытовой жизни: атмосфера старого дома, антиквариат, домашние традиции,
- * прислуга и предметы дореволюционного интерьера (C1-C2+).
- *
- * Распределение редкости: 18 LEGENDARY + 7 EPIC — два смежных уровня шкалы.
- *
- * Дополняет уже существующие сеты темы «Дом и быт»:
- *   - Set 13, 16  (WordDataEnglish.kt)            — L1 COMMON.
- *   - Set 200, 201, 204, 208, 240, 241, 244, 246  (WordDataEnglishExpanded.kt)
- *     — L1-L4 COMMON/UNCOMMON/RARE/EPIC.
- *   - Set 270, 271 (WordDataEnglishBatch9/10.kt)  — L1 COMMON.
- *
- * Слова setId=318 не пересекаются ни с одним из этих наборов (проверено grep).
- *
- * SemanticGroups (5 × 5):
- *   home_furnishings    — settle, valance, antimacassar, ottoman, chiffonier
- *   home_rooms          — scullery, larder, parlour, withdrawing room, vestibule
- *   home_architecture   — panelling, sconce, mantelpiece, escutcheon, anteroom
- *   home_servants       — chatelaine, scullion, chambermaid, butler, footman
- *   home_atmosphere     — samovar, decanter, tureen, chinoiserie, hearthside
- *
- * Word IDs: 31801..31825 (setId × 100 + position).
- */
 object WordDataEnglishHomeL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -41,9 +15,6 @@ object WordDataEnglishHomeL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── home_furnishings (5) ───────────────────────────────────────────
-
         WordEntity(id = 31801, setId = 318, languagePair = "en-ru", rarity = "EPIC",
             original = "upholstery", transliteration = "[əˈpoʊlstəri]", translation = "обивка (мебели)",
             definition = "Cloth and padding fixed onto the frame of a chair or sofa.",
@@ -92,8 +63,6 @@ object WordDataEnglishHomeL5 {
             pos = "noun", semanticGroup = "manor_rooms",
             quizConflicts = listOf(31806L),
             fillInBlankDistractors = listOf("nave", "apse", "transept", "topiary", "rotunda", "gazebo", "portico", "culvert", "necropolis", "colonnade", "turret", "armoire", "belfry", "dormer", "copse")),
-
-        // ── home_rooms (5) ─────────────────────────────────────────────────
 
         WordEntity(id = 31806, setId = 318, languagePair = "en-ru", rarity = "EPIC",
             original = "larder", transliteration = "[ˈlɑrdər]", translation = "кладовая (для продуктов)",
@@ -144,8 +113,6 @@ object WordDataEnglishHomeL5 {
             pos = "noun", semanticGroup = "manor_decor",
             fillInBlankDistractors = listOf("rivet", "hinge", "finial", "tureen", "candelabra", "sconce", "thimble", "samovar", "goblet", "ladle", "trowel", "spindle", "anvil", "bobbin", "funnel")),
 
-        // ── home_architecture (5) ──────────────────────────────────────────
-
         WordEntity(id = 31811, setId = 318, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "anteroom", transliteration = "[ˈæntiˌrum]", translation = "приёмная, передняя",
             definition = "A small waiting area that leads into a larger, more important hall.",
@@ -195,8 +162,6 @@ object WordDataEnglishHomeL5 {
             quizConflicts = listOf(31804L),
             fillInBlankDistractors = listOf("balustrade", "banister", "mantelpiece", "trestle", "lintel", "rafter", "easel", "loom", "ottoman", "spindle", "joist", "lathe", "headboard", "stool", "cradle")),
 
-        // ── home_servants (5) ──────────────────────────────────────────────
-
         WordEntity(id = 31816, setId = 318, languagePair = "en-ru", rarity = "EPIC",
             original = "trinket", transliteration = "[ˈtrɪŋkət]", translation = "безделушка",
             definition = "A small, pretty object or piece of jewelry of little value.",
@@ -244,8 +209,6 @@ object WordDataEnglishHomeL5 {
             pos = "noun", semanticGroup = "manor_architecture",
             quizConflicts = listOf(31801L),
             fillInBlankDistractors = listOf("masonry", "stucco", "millinery", "earthenware", "kindling", "mulch", "embroidery", "grout", "burlap", "loam", "bunting", "taffeta", "roofing", "bedding", "cutlery")),
-
-        // ── home_atmosphere (5) ────────────────────────────────────────────
 
         WordEntity(id = 31821, setId = 318, languagePair = "en-ru", rarity = "EPIC",
             original = "vaulted", transliteration = "[ˈvɔltɪd]", translation = "сводчатый",

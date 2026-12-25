@@ -3,10 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — batch 14.
- * Sets 288–291: Город L2–L5 (дополнение L1 из set 277).
- */
 object WordDataEnglishBatch14 {
 
     val sets = listOf(
@@ -29,7 +25,6 @@ object WordDataEnglishBatch14 {
     )
 
     val words = listOf(
-        // ── Set 288 — Город: продвинутый (L2: COMMON + UNCOMMON) ─────────
         WordEntity(id = 28801, setId = 288, languagePair = "en-ru", rarity = "COMMON",
             original = "street", transliteration = "[strit]", translation = "улица",
             definition = "A road in a town with houses or stores on both sides.",
@@ -256,7 +251,6 @@ object WordDataEnglishBatch14 {
             quizConflicts = listOf(28801L, 28803L, 28804L, 28808L, 28810L, 28813L, 28815L, 28820L),
             fillInBlankDistractors = listOf("washing machine", "coffee maker", "fire escape", "dining room", "swimming pool", "phone book", "cash register", "kitchen sink", "guest room", "alarm clock", "ski lift", "hair dryer", "sewing machine", "credit card", "diving board")),
 
-        // ── Set 289 — Город: углублённый (L3: UNCOMMON + RARE) ────────────
         WordEntity(id = 28901, setId = 289, languagePair = "en-ru", rarity = "RARE",
             original = "municipality", transliteration = "[mjuˌnɪsəˈpæləti]", translation = "муниципалитет",
             definition = "A town or area that has its own local government.",
@@ -483,7 +477,6 @@ object WordDataEnglishBatch14 {
             quizConflicts = listOf(28902L, 28903L),
             fillInBlankDistractors = listOf("lullaby", "discount", "coupon", "trophy", "recipe", "bonus", "picnic", "refund", "souvenir", "haircut", "compliment", "postcard", "massage", "joke", "nickname")),
 
-        // ── Set 290 — Город: профессиональный (L4: RARE + EPIC) ──────────
         WordEntity(id = 29001, setId = 290, languagePair = "en-ru", rarity = "EPIC",
             original = "zoning", transliteration = "[ˈzoʊnɪŋ]", translation = "зонирование (города)",
             definition = "City rules that say which areas are for homes, shops or factories.",
@@ -708,7 +701,6 @@ object WordDataEnglishBatch14 {
             quizConflicts = listOf(29006L, 29007L),
             fillInBlankDistractors = listOf("premiere", "decoration", "anniversary", "inspection", "celebration", "popularity", "illumination", "purchase", "audition", "ventilation", "reputation", "nomination", "sponsorship", "imitation", "admiration")),
 
-        // ── Set 291 — Город: носитель языка (L5: EPIC + LEGENDARY) ───────
         WordEntity(id = 29101, setId = 291, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "conurbation", transliteration = "[ˌkɑnərˈbeɪʃən]", translation = "конурбация, агломерация",
             definition = "Several towns that have grown until they join into one huge built-up area.",

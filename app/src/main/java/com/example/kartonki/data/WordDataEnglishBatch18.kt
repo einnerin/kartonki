@@ -3,16 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — batch 18.
- * Тема: Настольные игры (en-ru) — полная серия из 5 уровней.
- *
- * Set 300: Настольные игры: основы (L1, COMMON+UNCOMMON) — объекты, действия, концепции.
- * Set 301: Настольные игры: продвинутые (L2, UNCOMMON+RARE) — карты, структура, роли, исходы.
- * Set 302: Настольные игры: углублённые (L3, RARE+EPIC) — механики, дизайн, опыт.
- * Set 303: Настольные игры: профессиональные (L4, EPIC+LEGENDARY) — индустрия, мета, сообщество.
- * Set 304: Настольные игры: носители языка (L5, LEGENDARY) — сленг геймеров и оценки.
- */
 object WordDataEnglishBatch18 {
 
     val sets = listOf(
@@ -39,10 +29,6 @@ object WordDataEnglishBatch18 {
     )
 
     val words = listOf(
-
-        // ── Set 300 — Настольные игры: основы (COMMON + UNCOMMON) ───────────────
-
-        // COMMON — boardgame_concepts (абстрактные: игра, игрок, ход, счёт, правило, команда, очко)
         WordEntity(id = 30001, original = "game", transliteration = "[ɡeɪm]", translation = "игра", rarity = "COMMON", setId = 300, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_concepts",
             definition = "An activity with rules where people play for fun or to win.",
             example = "Hide-and-seek is my little brother's favourite game.",
@@ -90,7 +76,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("player", "rule", "board", "prize", "medal", "trophy", "coach", "referee", "ball", "whistle", "ticket", "stadium", "shirt", "judge", "fan", "flag"),
             quizConflicts = listOf(30004L)),
 
-        // COMMON — boardgame_objects (физические: доска, кубики, карты, фишки)
         WordEntity(id = 30008, original = "board", transliteration = "[bɔrd]", translation = "доска (игровая)", rarity = "COMMON", setId = 300, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_objects",
             definition = "A flat surface with squares or spaces where you place pieces.",
             example = "A chess board has sixty-four squares.",
@@ -127,7 +112,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("knight", "king", "rook", "bishop", "card", "dice", "board", "tile", "domino", "score", "point", "rule", "team", "game", "coin", "ball"),
             quizConflicts = listOf(30011L)),
 
-        // COMMON — boardgame_verbs (действия: win, lose, roll, move, pass, quit)
         WordEntity(id = 30013, original = "win", transliteration = "[wɪn]", translation = "выигрывать", rarity = "COMMON", setId = 300, languagePair = "en-ru", pos = "verb", semanticGroup = "boardgame_verbs",
             definition = "To finish first — to get more points or reach the goal first.",
             example = "I trained every day to win a gold medal.",
@@ -170,7 +154,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("win", "roll", "score", "trade", "shuffle", "begin", "count", "agree", "climb", "ride", "drive", "swim", "paint", "cook", "fly", "grow"),
             quizConflicts = listOf(30017L, 30014L, 30015L)),
 
-        // COMMON — boardgame_classic (классические игры — пара)
         WordEntity(id = 30019, original = "chess", transliteration = "[ʧɛs]", translation = "шахматы", rarity = "COMMON", setId = 300, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_classic",
             definition = "An old game for two, with black and white pieces on a checked board.",
             example = "In chess, you must protect your king.",
@@ -186,7 +169,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("dominoes", "bingo", "darts", "cards", "football", "tennis", "golf", "hockey", "basketball", "volleyball", "boxing", "swimming", "skiing", "maths", "music", "hide-and-seek"),
             quizConflicts = listOf(30001L, 30019L)),
 
-        // UNCOMMON — boardgame_verbs (продвинутые действия: draw, trade)
         WordEntity(id = 30021, original = "draw", transliteration = "[drɔ]", translation = "тянуть (карту)", rarity = "UNCOMMON", setId = 300, languagePair = "en-ru", pos = "verb", semanticGroup = "boardgame_verbs",
             definition = "To take a card from the top of a pile without looking.",
             example = "On your turn, draw one card from the top of the deck.",
@@ -200,7 +182,6 @@ object WordDataEnglishBatch18 {
             exampleNative = "Я trade две свои синие карты на твою красную.", fillInBlankExclusions = listOf(30013L, 30014L, 30015L, 30016L, 30017L, 30018L, 30021L),
             fillInBlankDistractors = listOf("draw", "win", "lose", "roll", "shuffle", "quit", "hide", "borrow", "count", "forget", "break", "read", "print", "paint", "wash", "eat")),
 
-        // UNCOMMON — boardgame_objects (специфические объекты: tile, domino, spinner)
         WordEntity(id = 30023, original = "tile", transliteration = "[taɪl]", translation = "плитка (игровая)", rarity = "UNCOMMON", setId = 300, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_objects",
             definition = "A small flat square or rectangle you place on the board.",
             example = "Each wooden tile in this word game has one letter on it.",
@@ -222,9 +203,6 @@ object WordDataEnglishBatch18 {
             exampleNative = "Щёлкни по spinner и посмотри, на какой цвет она укажет.", fillInBlankExclusions = listOf(30008L, 30009L, 30010L, 30011L, 30012L, 30023L, 30024L),
             fillInBlankDistractors = listOf("dice", "card", "board", "pawn", "tile", "domino", "deck", "timer", "coin", "ball", "ticket", "box", "chair", "key", "whistle", "bell", "cup")),
 
-        // ── Set 301 — Настольные игры: продвинутые (UNCOMMON + RARE) ────────────
-
-        // UNCOMMON — boardgame_cards (колода и действия с картами)
         WordEntity(id = 30101, original = "deck", transliteration = "[dɛk]", translation = "колода карт", rarity = "UNCOMMON", setId = 301, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_cards",
             definition = "A full stack of playing cards before you start a game.",
             example = "I dropped the deck, and all fifty-two cards flew across the floor.",
@@ -261,7 +239,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("shuffle", "discard", "hide", "trade", "lose", "steal", "sell", "buy", "borrow", "forget", "burn", "tear", "sign", "print", "paint", "polish", "wash"),
             quizConflicts = listOf(30104L)),
 
-        // UNCOMMON — boardgame_structure (структура партии)
         WordEntity(id = 30106, original = "round", transliteration = "[raʊnd]", translation = "раунд", rarity = "UNCOMMON", setId = 301, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_structure",
             definition = "One full circle of the table — everyone has played once.",
             example = "After each round, we write down everyone's points.",
@@ -298,7 +275,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("rule", "deck", "board", "score", "strategy", "skill", "victory", "defeat", "match", "partner", "opponent", "player", "host", "prize", "corner", "colour", "guest"),
             quizConflicts = listOf(30106L, 30108L, 30109L)),
 
-        // UNCOMMON — boardgame_roles (роли игроков)
         WordEntity(id = 30111, original = "opponent", transliteration = "[əˈpoʊnənt]", translation = "противник", rarity = "UNCOMMON", setId = 301, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_roles",
             definition = "The person on the other side — the one trying to beat you.",
             example = "In chess, you play against only one opponent.",
@@ -332,7 +308,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("opponent", "beginner", "loser", "viewer", "audience", "prize", "score", "round", "stage", "strategy", "victory", "timer", "trophy", "title", "camera", "studio", "microphone"),
             quizConflicts = listOf(30114L)),
 
-        // UNCOMMON — boardgame_outcomes (результаты партии)
         WordEntity(id = 30116, original = "victory", transliteration = "[ˈvɪktəri]", translation = "победа", rarity = "UNCOMMON", setId = 301, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_outcomes",
             definition = "The moment you come first and beat everyone else.",
             example = "Fans ran into the streets to celebrate their team's victory.",
@@ -369,7 +344,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("skill", "defeat", "strategy", "practice", "advice", "homework", "danger", "revenge", "silence", "noise", "news", "music", "weather", "traffic", "food", "furniture"),
             quizConflicts = listOf(30116L)),
 
-        // RARE — boardgame_tactics (тактические действия и понятия)
         WordEntity(id = 30121, original = "strategy", transliteration = "[ˈstrætəʤi]", translation = "стратегия", rarity = "RARE", setId = 301, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_tactics",
             definition = "A long-term plan to reach the goal before anyone else.",
             example = "Our strategy is simple: save money early, then buy everything in the last round.",
@@ -405,9 +379,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("bluff", "cheat", "bid", "shuffle", "score", "celebrate", "begin", "train", "travel", "climb", "whistle", "sing", "dance", "sleep", "cook", "swim", "paint"),
             quizConflicts = listOf(30117L)),
 
-        // ── Set 302 — Настольные игры: углублённые (RARE + EPIC) ────────────────
-
-        // RARE — boardgame_mechanics (механики игры)
         WordEntity(id = 30201, original = "draft", transliteration = "[dræft]", translation = "драфт (выбор карт по очереди)", rarity = "RARE", setId = 302, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_mechanics",
             definition = "A way to build a deck: each player takes one card and passes the rest on.",
             example = "We built our decks in a draft, each picking one card and passing the rest.",
@@ -444,7 +415,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("opponent", "rulebook", "campaign", "scenario", "expansion", "deck", "miniature", "timer", "trophy", "tutorial", "referee", "shuffle", "dungeon", "narrator", "queue", "trainer", "deadline"),
             quizConflicts = listOf(30209L, 30204L)),
 
-        // RARE — boardgame_structure3 (структурные элементы кампании)
         WordEntity(id = 30206, original = "expansion", transliteration = "[ɪkˈspænʃən]", translation = "дополнение", rarity = "RARE", setId = 302, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_structure3",
             definition = "An extra box with new content for a game you already own.",
             example = "You need the base game first, because this expansion only adds new characters.",
@@ -480,7 +450,6 @@ object WordDataEnglishBatch18 {
             exampleNative = "Игра была слишком лёгкой, поэтому мы подняли difficulty до экспертной.", fillInBlankExclusions = listOf(30206L, 30207L, 30208L, 30209L, 30218L, 30219L, 30221L),
             fillInBlankDistractors = listOf("payout", "penalty", "scoreboard", "trophy", "volume", "price", "fee", "budget", "temperature", "salary", "deposit", "rent", "fare", "tax", "flag", "curtain", "alarm", "ceiling")),
 
-        // RARE + EPIC — boardgame_design (термины дизайна игры)
         WordEntity(id = 30211, original = "component", transliteration = "[kəmˈpoʊnənt]", translation = "компонент (часть комплекта)", rarity = "RARE", setId = 302, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_design",
             definition = "One physical item from the box — a card, a die, a miniature.",
             example = "Check that every component is in the box: the board, the dice and the cards.",
@@ -517,7 +486,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("shuffle", "wager", "penalty", "payout", "downtime", "trophy", "timer", "discount", "refund", "souvenir", "receipt", "auction", "applause", "wedding", "anthem", "postcard", "passport", "timetable"),
             quizConflicts = listOf(30217L)),
 
-        // RARE + EPIC — boardgame_experience (что игрок чувствует)
         WordEntity(id = 30216, original = "downtime", transliteration = "[ˈdaʊnˌtaɪm]", translation = "простой (ожидание)", rarity = "RARE", setId = 302, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_experience",
             definition = "Minutes you wait while other players think — boring, usually.",
             example = "With six players there is too much downtime: you wait twenty minutes for your turn.",
@@ -554,7 +522,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("difficulty", "downtime", "penalty", "payout", "expansion", "modifier", "wager", "shuffle", "scoreboard", "deadline", "budget", "hunger", "fatigue", "ignorance", "popularity", "warranty", "salary"),
             quizConflicts = listOf(30208L, 30213L, 30214L)),
 
-        // RARE + EPIC — boardgame_actions3 (продвинутые действия)
         WordEntity(id = 30221, original = "wager", transliteration = "[ˈweɪʤər]", translation = "поставить на кон (сделать ставку)", rarity = "RARE", setId = 302, languagePair = "en-ru", pos = "verb", semanticGroup = "boardgame_actions3",
             definition = "To risk your points on the outcome of a single event.",
             example = "Sure of victory, he decided to wager all his coins on one card.",
@@ -591,9 +558,6 @@ object WordDataEnglishBatch18 {
             quizConflicts = listOf(30224L, 30201L, 30217L),
             fillInBlankDistractors = listOf("duel", "victory", "trophy", "stalemate", "scoreboard", "rulebook", "tutorial", "bribe", "detour", "nap", "compliment", "souvenir", "lap", "deposit", "selfie", "vow")),
 
-        // ── Set 303 — Настольные игры: профессиональные (EPIC + LEGENDARY) ───────
-
-        // EPIC — boardgame_design4 (термины разработки)
         WordEntity(id = 30301, original = "prototype", transliteration = "[ˈproʊtəˌtaɪp]", translation = "прототип (игры)", rarity = "EPIC", setId = 303, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_design4",
             definition = "An early rough version a designer builds to test ideas.",
             example = "Before printing the real game, she made a rough prototype out of paper and buttons.",
@@ -630,7 +594,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("publisher", "retailer", "streamer", "convention", "opponent", "strategy", "instrument", "season", "sport", "holiday", "cuisine", "dessert", "ingredient", "fabric", "colour", "currency", "planet", "vehicle", "vegetable"),
             quizConflicts = listOf(30303L)),
 
-        // EPIC — boardgame_industry (настольная индустрия)
         WordEntity(id = 30306, original = "publisher", transliteration = "[ˈpʌblɪʃər]", translation = "издатель", rarity = "EPIC", setId = 303, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_industry",
             definition = "A company that turns a prototype into a real boxed product.",
             example = "Her game has a publisher now: the company will print and sell thousands of copies.",
@@ -667,7 +630,6 @@ object WordDataEnglishBatch18 {
             quizConflicts = listOf(30306L),
             fillInBlankDistractors = listOf("criticise", "boycott", "ban", "reject", "cancel", "inspect", "rename", "shuffle", "memorise", "ignore", "forget", "hack", "steal", "mock", "destroy", "hide", "bury")),
 
-        // EPIC — boardgame_community (сообщество хоббистов)
         WordEntity(id = 30311, original = "hobbyist", transliteration = "[ˈhɑbiɪst]", translation = "хоббист (энтузиаст)", rarity = "EPIC", setId = 303, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_community",
             definition = "Someone for whom games are a serious pastime, not just a casual one.",
             example = "For her, painting miniatures is not a job; she is a passionate hobbyist.",
@@ -704,7 +666,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("retailer", "referee", "librarian", "accountant", "cashier", "waiter", "plumber", "surgeon", "butcher", "lifeguard", "firefighter", "gardener", "janitor", "tailor", "shepherd", "burglar", "pickpocket"),
             quizConflicts = listOf(30325L)),
 
-        // EPIC + LEGENDARY — boardgame_meta (мета-игра и анализ)
         WordEntity(id = 30316, original = "meta", transliteration = "[ˈmɛtə]", translation = "мета (текущий топ)", rarity = "EPIC", setId = 303, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_meta",
             definition = "The strategies that work best right now, so most strong players use them.",
             example = "Fast decks dominate the current meta, so slow strategies rarely win.",
@@ -741,7 +702,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("downtime", "censorship", "piracy", "delay", "shortage", "fairness", "simplicity", "generosity", "stagnation", "secrecy", "bureaucracy", "gossip", "silence", "boredom", "nostalgia", "cowardice", "weather"),
             quizConflicts = listOf(30316L, 30319L)),
 
-        // EPIC + LEGENDARY — boardgame_player_types (архетипы игроков)
         WordEntity(id = 30321, original = "collector", transliteration = "[kəˈlɛktər]", translation = "коллекционер (игр)", rarity = "EPIC", setId = 303, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_player_types",
             definition = "Someone who buys every title and expansion, even unplayed ones.",
             example = "A true collector will pay a fortune for a rare first edition.",
@@ -778,9 +738,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("completionist", "collector", "roleplayer", "storyteller", "narrator", "beginner", "novice", "spectator", "referee", "hobbyist", "publisher", "retailer", "critic", "screenwriter", "translator", "librarian", "tourist", "landlord"),
             quizConflicts = listOf(30322L, 30323L, 30324L, 30315L)),
 
-        // ── Set 304 — Настольные игры: носители языка (LEGENDARY сленг) ─────────
-
-        // LEGENDARY — boardgame_slang_types (архетипы и типы коробок)
         WordEntity(id = 30401, original = "meeple", transliteration = "[ˈmipəl]", translation = "мипл (человечек-фишка)", rarity = "LEGENDARY", setId = 304, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_slang_types",
             definition = "A small wooden figure shaped like a human — the hobby mascot.",
             example = "The wooden meeple is shaped like a tiny person with its arms stretched out.",
@@ -816,7 +773,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("rulebook", "scoreboard", "meeple", "filler", "playmat", "booster pack", "starter deck", "scorepad", "card sleeve", "dice tower", "spinner", "prototype", "hourglass", "leaflet", "spin-off", "sequel", "dartboard"),
             quizConflicts = listOf(30415L)),
 
-        // LEGENDARY — boardgame_slang_descriptors (оценочные прилагательные)
         WordEntity(id = 30406, original = "fiddly", transliteration = "[ˈfɪdli]", translation = "муторный (много мелкой возни)", rarity = "LEGENDARY", setId = 304, languagePair = "en-ru", pos = "adjective", semanticGroup = "boardgame_slang_descriptors",
             definition = "Full of tiny steps and small tokens that slow everything down.",
             example = "Moving hundreds of tiny tokens every turn is really fiddly.",
@@ -853,7 +809,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("immersive", "cinematic", "atmospheric", "lifelike", "realistic", "epic", "salty", "suspenseful", "heartfelt", "authentic", "poetic", "evocative", "romantic", "soulful", "spooky", "nostalgic", "lyrical"),
             quizConflicts = listOf(30421L, 30414L, 30407L)),
 
-        // LEGENDARY — boardgame_slang_reactions (эмоциональные оценки)
         WordEntity(id = 30411, original = "salty", transliteration = "[ˈsɔlti]", translation = "обиженный (после проигрыша)", rarity = "LEGENDARY", setId = 304, languagePair = "en-ru", pos = "adjective", semanticGroup = "boardgame_slang_reactions",
             definition = "Upset and grumpy after a loss, often loudly so.",
             example = "He's so salty about losing that he won't even speak to the winner.",
@@ -890,7 +845,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("streamlined", "minimalist", "concise", "compact", "swingy", "salty", "solved", "hosed", "slim", "pocket-sized", "succinct", "snappy", "lightweight", "wordless", "sparse", "blank", "terse"),
             quizConflicts = listOf(30409L, 30405L, 30406L, 30407L)),
 
-        // LEGENDARY — boardgame_slang_actions (специализированные действия)
         WordEntity(id = 30416, original = "whiff", transliteration = "[wɪf]", translation = "промазать (ничего не получить)", rarity = "LEGENDARY", setId = 304, languagePair = "en-ru", pos = "verb", semanticGroup = "boardgame_slang_actions",
             definition = "To spend an action and end up with nothing for it.",
             example = "If you roll a one, you whiff: your sword misses and hits only air.",
@@ -925,7 +879,6 @@ object WordDataEnglishBatch18 {
             fillInBlankDistractors = listOf("kingmaker", "filler", "stalemate", "checkmate", "bluff", "rulebook", "meeple", "strategy", "handshake", "apology", "nap", "daydream", "silence", "whisper", "compliment", "yawn", "forfeit"),
             quizConflicts = listOf(30411L)),
 
-        // LEGENDARY — boardgame_slang_flavor (жанры и «атмосфера» на сленге)
         WordEntity(id = 30421, original = "euro", transliteration = "[ˈjʊroʊ]", translation = "еврогейм (игра немецкой школы)", rarity = "LEGENDARY", setId = 304, languagePair = "en-ru", pos = "noun", semanticGroup = "boardgame_slang_flavor",
             definition = "A dry strategy game in the German style — numbers over story.",
             example = "It's a typical euro: you farm wheat, count points and hardly ever need luck.",

@@ -3,10 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — batch 13.
- * Sets 284–287: Семья L2–L5 (дополнение L1 из WordDataEnglish.kt set 8).
- */
 object WordDataEnglishBatch13 {
 
     val sets = listOf(
@@ -29,8 +25,6 @@ object WordDataEnglishBatch13 {
     )
 
     val words = listOf(
-
-        // ── Set 284 — Семья: продвинутый (L2: COMMON + UNCOMMON) ─────────
         WordEntity(id = 28401, setId = 284, languagePair = "en-ru", rarity = "COMMON",
             original = "couple", transliteration = "[ˈkʌpəl]", translation = "пара (влюблённых или супругов)",
             definition = "Two people who are dating or married to each other.",
@@ -256,7 +250,6 @@ object WordDataEnglishBatch13 {
             pos = "adjective", semanticGroup = "family_ages",
             fillInBlankDistractors = listOf("employed", "hardworking", "polite", "punctual", "curious", "talkative", "bilingual", "handsome", "generous", "cheerful", "left-handed", "blond", "honest", "patient", "musical")),
 
-        // ── Set 285 — Семья: углублённый (L3: UNCOMMON + RARE) ───────────
         WordEntity(id = 28501, setId = 285, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "engagement", transliteration = "[ɛnˈgeɪʤmənt]", translation = "помолвка",
             definition = "A couple's promise to become husband and wife, often with a ring.",
@@ -482,7 +475,6 @@ object WordDataEnglishBatch13 {
             quizConflicts = listOf(28514L, 28523L),
             fillInBlankDistractors = listOf("retire", "vote", "sneeze", "graduate", "surrender", "divorce", "ski", "snore", "complain", "kneel", "resign", "whistle", "faint", "blush", "emigrate")),
 
-        // ── Set 286 — Семья: профессиональный (L4: RARE + EPIC) ──────────
         WordEntity(id = 28601, setId = 286, languagePair = "en-ru", rarity = "EPIC",
             original = "dowry", transliteration = "[ˈdaʊri]", translation = "приданое",
             definition = "Money or goods a bride brings to her husband from her own parents.",
@@ -705,7 +697,6 @@ object WordDataEnglishBatch13 {
             quizConflicts = listOf(28602L, 28609L, 28616L),
             fillInBlankDistractors = listOf("ceasefire", "armistice", "lawsuit", "wager", "duel", "treaty", "embargo", "hostility", "handshake", "feint", "friction", "partition", "collision", "truce", "transaction")),
 
-        // ── Set 287 — Семья: носитель языка (L5: EPIC + LEGENDARY) ───────
         WordEntity(id = 28701, setId = 287, languagePair = "en-ru", rarity = "EPIC",
             original = "genealogy", transliteration = "[ˌʤiniˈɑləʤi]", translation = "генеалогия",
             definition = "The study of who your family came from, going back many centuries.",

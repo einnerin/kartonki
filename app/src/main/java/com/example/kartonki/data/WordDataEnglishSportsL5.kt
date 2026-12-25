@@ -3,14 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English sports vocabulary — level 5 (LEGENDARY, носители языка).
- * Set 316 (en-ru). Specialized slang, rare disciplines, falconry/archery arcana,
- * chess and fencing terms — vocabulary that even fluent speakers rarely meet.
- * Word IDs follow formula setId*100+pos → 31601..31625.
- *
- * Не пересекается с set 17, 210, 253, 278, 308, 315 — в темe «Спорт».
- */
 object WordDataEnglishSportsL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -24,10 +16,6 @@ object WordDataEnglishSportsL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── Set 316: Спорт — носители языка (LEGENDARY) ─────────────────────
-
-        // LEGENDARY — sports_curling_terms (термины кёрлинга)
         WordEntity(id = 31601, setId = 316, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "hog line", translation = "хог-лайн (черта в кёрлинге)",
             definition = "A mark across the ice that a curling stone must fully pass to stay in play.",
@@ -84,7 +72,6 @@ object WordDataEnglishSportsL5 {
             fillInBlankDistractors = listOf("slap shot", "tackle", "free kick", "goal kick", "corner kick", "putt", "backhand", "forehand", "serve", "volley", "lob", "header", "dunk", "jab", "uppercut", "throw-in", "spike", "punch"),
             quizConflicts = listOf(31601L)),
 
-        // LEGENDARY — sports_falconry_archery (соколиная охота и стрельба из лука)
         WordEntity(id = 31606, setId = 316, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "nock", translation = "накладывать стрелу на тетиву",
             definition = "To set the back end of an arrow onto the bowstring before a shot.",
@@ -140,7 +127,6 @@ object WordDataEnglishSportsL5 {
             fillInBlankDistractors = listOf("helmet", "saddle", "quiver", "breastplate", "visor", "boot", "shin guard", "belt", "whip", "apron", "vest", "scarf", "cap", "corset", "bridle", "sandal", "holster", "stirrup", "collar"),
             quizConflicts = listOf(31608L, 31609L)),
 
-        // LEGENDARY — sports_obscure_disciplines (редкие виды спорта)
         WordEntity(id = 31611, setId = 316, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "polocrosse", translation = "полокросс (поло + лакросс)",
             definition = "A team sport on horseback where riders catch and throw a ball with netted sticks.",
@@ -197,7 +183,6 @@ object WordDataEnglishSportsL5 {
             fillInBlankDistractors = listOf("rugby", "handball", "basketball", "volleyball", "water polo", "kabaddi", "tennis", "badminton", "wrestling", "fencing", "boxing", "archery", "darts", "judo", "sumo", "rowing", "chess", "karate", "table tennis", "surfing"),
             quizConflicts = listOf(31611L, 31613L)),
 
-        // LEGENDARY — sports_old_slang (старинный английский спортивный сленг)
         WordEntity(id = 31616, setId = 316, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "southpaw", translation = "саутпо (левша-боксёр)",
             definition = "A boxer who stands with the right foot forward and punches hardest with the left.",
@@ -254,7 +239,6 @@ object WordDataEnglishSportsL5 {
             fillInBlankDistractors = listOf("fencer", "archer", "punter", "footballer", "sprinter", "goalkeeper", "quarterback", "golfer", "jockey", "swimmer", "rower", "cyclist", "chess player", "pitcher", "diver", "skater", "racing driver", "tennis player"),
             quizConflicts = listOf(31616L, 31619L)),
 
-        // LEGENDARY — sports_chess_fencing_arcana (шахматы и фехтование, специализация)
         WordEntity(id = 31621, setId = 316, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "zugzwang", translation = "цугцванг (вынужденный ход во вред себе)",
             definition = "A chess position where any move you make worsens your own situation.",

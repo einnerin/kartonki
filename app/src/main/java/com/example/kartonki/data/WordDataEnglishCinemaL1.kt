@@ -3,44 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Кино и сериалы (L1, COMMON+UNCOMMON).
- *
- * Set 395: «Кино и сериалы» — основы.
- *          Базовая лексика A1-A2 о фильмах, сериалах, жанрах и просмотре.
- *          Слова, которые встречаются на афишах кинотеатра, в меню стриминга
- *          и в обычных разговорах «что вчера посмотрел».
- *
- * Тема пересекается с тремя уже существующими наборами: set 23 «Искусство»
- * (где живут scene, character, director, plot, composer, critic, stage), set 33
- * «Развлечения и досуг» (где живут review, editor, documentary, episode,
- * streaming) и set 206 «Cinema» в WordDataEnglishExpanded (film, actor, cinema,
- * blockbuster, comedy, sequel, premiere, screenplay, trailer, preview, subtitles,
- * cliffhanger, seat, cast, credits, box office). А также set 351-353
- * «Развлечения» (drama, thriller, sitcom, prequel, soundtrack, finale, fandom,
- * binge-watch, spoiler, antihero) и культурные/праздничные сеты (movie, cartoon).
- * Поэтому все 25 слов этого сета не пересекаются с существующими английскими
- * словами в базе (проверено grep'ом по `original = "..."`). Пришлось обойти
- * базовые лексемы (movie, film, actor, theater, ticket, screen, watch, scene,
- * episode, drama, comedy, thriller, action, hero, director, plot, character)
- * и взять смежные понятия того же уровня — flick, movie theater, watchlist,
- * horror, fantasy, western, actress, villain, series, rating, opener, dubbed,
- * remake и т.д.
- *
- * Распределение редкости: 18 COMMON + 7 UNCOMMON — два смежных уровня (A1 + A2).
- *
- * SemanticGroups (5 × 5):
- *   cinema_l1_basic     — flick, TV, movie night, movie theater, watchlist
- *   cinema_l1_genres    — horror, romance, fantasy, sci-fi, western
- *   cinema_l1_people    — actress, villain, good guy, fan, filmmaker
- *   cinema_l1_watching  — series, rating, recommend, opener, ending
- *   cinema_l1_streaming — remote, audio, dubbed, reboot, remake
- *
- * Word IDs: setId × 100 + position (39501..39525).
- *
- * isFillInBlankSafe = false на всех словах. fillInBlankExclusions пустые —
- * заполнятся через FILL_IN_BLANK pipeline централизованно после wave.
- */
 object WordDataEnglishCinemaL1 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -56,13 +18,6 @@ object WordDataEnglishCinemaL1 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 395 — Кино и сериалы: основы (L1, COMMON+UNCOMMON)           ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── cinema_l1_basic (5) ───────────────────────────────────────────
-
         WordEntity(id = 39501, setId = 395, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "flick", transliteration = "[flɪk]", translation = "киношка, фильм (разг.)",
             definition = "An informal word for a film, often used for something fun and light.",
@@ -111,8 +66,6 @@ object WordDataEnglishCinemaL1 {
             exampleNative = "Я добавил новую драму в свой watchlist, чтобы не забыть её посмотреть.",
             pos = "noun", semanticGroup = "cinema_l1_basic", fillInBlankExclusions = listOf(39501L, 39502L, 39503L, 39504L),
             fillInBlankDistractors = listOf("password", "inbox", "remote", "keyboard", "popcorn", "soundtrack", "ringtone", "wallet", "lunchbox", "microphone", "username", "webcam", "autograph", "costume", "headset", "credit card", "trailer")),
-
-        // ── cinema_l1_genres (5) ──────────────────────────────────────────
 
         WordEntity(id = 39506, setId = 395, languagePair = "en-ru", rarity = "COMMON",
             original = "horror", transliteration = "[ˈhɔrər]", translation = "ужасы",
@@ -164,8 +117,6 @@ object WordDataEnglishCinemaL1 {
             quizConflicts = listOf(39501L),
             fillInBlankDistractors = listOf("war film", "recipe", "spy film", "hospital drama", "cookery show", "weather forecast", "pirate film", "vampire film", "space film", "zombie film", "football match", "disaster film", "quiz show", "fashion show", "tennis match", "talent show")),
 
-        // ── cinema_l1_people (5) ──────────────────────────────────────────
-
         WordEntity(id = 39511, setId = 395, languagePair = "en-ru", rarity = "COMMON",
             original = "actress", transliteration = "[ˈæktrəs]", translation = "актриса",
             definition = "A woman whose job is to play characters in films or on stage.",
@@ -213,8 +164,6 @@ object WordDataEnglishCinemaL1 {
             fillInBlankDistractors = listOf("critic", "cleaner", "spectator", "ticket seller", "waiter", "costume designer", "hairdresser", "stuntman", "pianist", "librarian", "bodyguard", "dentist", "viewer", "cashier", "make-up artist", "translator", "taxi driver"),
             quizConflicts = listOf(39511L)),
 
-        // ── cinema_l1_watching (5) ────────────────────────────────────────
-
         WordEntity(id = 39516, setId = 395, languagePair = "en-ru", rarity = "COMMON",
             original = "series", transliteration = "[ˈsɪriz]", translation = "сериал",
             definition = "A show with many parts that tell one long story over time.",
@@ -260,8 +209,6 @@ object WordDataEnglishCinemaL1 {
             exampleNative = "В последней сцене они женятся: какая счастливая ending!",
             pos = "noun", semanticGroup = "cinema_l1_watching", fillInBlankExclusions = listOf(39501L, 39506L, 39507L, 39508L, 39509L, 39510L, 39511L, 39512L, 39513L, 39515L, 39516L, 39517L, 39519L, 39524L, 39525L),
             fillInBlankDistractors = listOf("birthday", "villain", "trailer", "poster", "screen", "rating", "script", "childhood", "soundtrack", "costume", "sequel", "channel", "ticket", "camera", "microphone")),
-
-        // ── cinema_l1_streaming (5) ───────────────────────────────────────
 
         WordEntity(id = 39521, setId = 395, languagePair = "en-ru", rarity = "COMMON",
             original = "remote", transliteration = "[rɪˈmoʊt]", translation = "пульт",

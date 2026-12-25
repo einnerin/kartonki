@@ -3,37 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Еда и кулинария (level 4, профессиональный).
- *
- * Set 319: «Еда и кулинария: профессиональный» — кухонная терминология
- * шеф-поваров: техники, разделка, инструменты, концепты вкуса и подача.
- *
- * Распределение редкости: 10 RARE + 15 EPIC — два смежных уровня шкалы.
- *   RARE  (10): sear, infuse, fillet, mince, cleaver, sieve, skillet,
- *               drizzle, sprinkle, skim
- *   EPIC  (15): clarify, temper, parboil, dredge, debone, spatchcock,
- *               mandoline, ramekin, aspic, doneness, consommé, roux,
- *               velouté, dollop, decant
- *
- * Дополняет уже существующие сеты темы «Еда и кулинария»:
- *   - Set 207 (WordDataEnglishExpanded.kt) — L3 готовка/кухня (RARE).
- *   - Set 230 (WordDataEnglishExpanded.kt) — L2 специи и приправы (COMMON/UNCOMMON).
- *   - Set 231 (WordDataEnglishExpanded.kt) — L4 шеф-лексика (RARE/EPIC).
- *   - Set 262 (WordDataEnglishBatch7.kt)   — L1-L2 фрукты (COMMON/UNCOMMON).
- *
- * Слова setId=319 не пересекаются ни с одним из этих наборов (проверено grep
- * по полю original; однокоренные внутри темы тоже отсеяны).
- *
- * SemanticGroups (5 × 5):
- *   food_techniques  — sear, infuse, clarify, temper, parboil
- *   food_cuts        — fillet, mince, dredge, debone, spatchcock
- *   food_tools       — cleaver, sieve, skillet, mandoline, ramekin
- *   food_concepts    — aspic, doneness, consommé, roux, velouté
- *   food_finishing   — drizzle, sprinkle, skim, dollop, decant
- *
- * Word IDs: 31901..31925 (setId × 100 + position).
- */
 object WordDataEnglishFoodL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -46,9 +15,6 @@ object WordDataEnglishFoodL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── food_techniques (5) ───────────────────────────────────────────
-
         WordEntity(id = 31901, setId = 319, languagePair = "en-ru", rarity = "EPIC",
             original = "temper", transliteration = "[ˈtɛmpər]", translation = "темперировать (шоколад)",
             definition = "To melt and cool chocolate in careful steps so it hardens glossy and crisp.",
@@ -99,8 +65,6 @@ object WordDataEnglishFoodL4 {
             quizConflicts = listOf(31906L),
             fillInBlankDistractors = listOf("ladle", "sieve", "colander", "corkscrew", "spatula", "whisk", "peeler", "strainer", "ramekin", "decanter", "goblet", "funnel", "rasp", "tureen", "griddle")),
 
-        // ── food_cuts (5) ─────────────────────────────────────────────────
-
         WordEntity(id = 31906, setId = 319, languagePair = "en-ru", rarity = "EPIC",
             original = "mandoline", transliteration = "[ˌmændəˈlɪn]", translation = "мандолина (овощерезка)",
             definition = "A flat tool with a fixed blade for slicing vegetables very thinly.",
@@ -147,8 +111,6 @@ object WordDataEnglishFoodL4 {
             exampleNative = "Она положила на свой кусок пирога щедрую dollop взбитых сливок.",
             pos = "noun", semanticGroup = "pro_kitchen_basics",
             fillInBlankDistractors = listOf("clove", "kernel", "fillet", "peppercorn", "rind", "sprout", "stem", "flock", "gust", "twig", "volley", "stalk", "loaf", "lentil", "branch")),
-
-        // ── food_tools (5) ────────────────────────────────────────────────
 
         WordEntity(id = 31911, setId = 319, languagePair = "en-ru", rarity = "EPIC",
             original = "reduction", transliteration = "[rɪˈdʌkʃən]", translation = "уваренный соус, редукция",
@@ -197,8 +159,6 @@ object WordDataEnglishFoodL4 {
             exampleNative = "Добавь яичный желток, чтобы emulsify масло и уксус в однородный майонез.",
             pos = "verb", semanticGroup = "pro_kitchen_techniques",
             fillInBlankDistractors = listOf("braise", "sear", "parboil", "debone", "julienne", "dredge", "baste", "decant", "skim", "truss", "blanch", "imbibe", "grate", "pickle", "poach")),
-
-        // ── food_concepts (5) ─────────────────────────────────────────────
 
         WordEntity(id = 31916, setId = 319, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "julienne", transliteration = "[ˌʤuliˈɛn]", translation = "нарезать соломкой",
@@ -249,8 +209,6 @@ object WordDataEnglishFoodL4 {
             pos = "noun", semanticGroup = "pro_kitchen_dishes",
             quizConflicts = listOf(31912L, 31918L, 31923L),
             fillInBlankDistractors = listOf("tartare", "consommé", "roux", "coulis", "relish", "brine", "mirepoix", "brunoise", "chiffonade", "reduction", "crouton", "broth", "carpaccio", "salad", "risotto")),
-
-        // ── food_finishing (5) ────────────────────────────────────────────
 
         WordEntity(id = 31921, setId = 319, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "mirepoix", transliteration = "[mɪrˈpwɑ]", translation = "мирпуа (овощная основа)",

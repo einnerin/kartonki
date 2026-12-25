@@ -3,36 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Праздники и традиции (L2, UNCOMMON+RARE).
- *
- * Set 371: «Праздники и традиции» — продвинутый базовый.
- *          Украшения, поздравительные открытки, ритуалы и церемонии,
- *          подготовка мероприятия, праздничная еда.
- *
- * Слова не пересекаются с темами «Развлечения и досуг» (en-ru: 351, 352, 353)
- * и «Еда и кулинария» (en-ru: 10, 11, 12). Параллельно создаётся L1 (set 370,
- * topic = "Праздники и традиции"); из этого набора слова сюда не дублируются.
- *
- * Cross-topic совпадения с «Культура и искусство» (set 202: invitation,
- * anniversary, banner, centrepiece; set 242: garland, ceremony, ritual)
- * допустимы — это разные темы и semanticGroup-префиксы (`celebrations`
- * vs. `holidays_*`).
- *
- * Распределение редкости: 13 UNCOMMON + 12 RARE.
- *
- * SemanticGroups (5 × 5):
- *   holidays_decoration   — decoration, garland, banner, fairy lights, centerpiece
- *   holidays_cards        — greeting card, postcard, e-card, signature, message
- *   holidays_ceremony     — ceremony, ritual, vow, anniversary, milestone
- *   holidays_preparation  — guest list, invitation, RSVP, venue, catering
- *   holidays_festive_food — feast, holiday meal, dessert, leftovers, potluck
- *
- * Word IDs: setId × 100 + position (37101..37125).
- *
- * isFillInBlankSafe = false на всех словах (требование ТЗ).
- * fillInBlankExclusions пустые — заполнятся через FILL_IN_BLANK pipeline.
- */
 object WordDataEnglishHolidaysL2 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -48,13 +18,6 @@ object WordDataEnglishHolidaysL2 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 371 — Праздники и традиции: продвинутый (L2, UNCOMMON+RARE)  ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── holidays_decoration (5) ───────────────────────────────────────
-
         WordEntity(id = 37101, setId = 371, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "decoration", transliteration = "[ˌdɛkəˈreɪʃən]", translation = "украшение (для праздника)",
             definition = "A pretty thing you put up to make a place look festive.",
@@ -104,8 +67,6 @@ object WordDataEnglishHolidaysL2 {
             pos = "noun", semanticGroup = "holidays_decoration", fillInBlankExclusions = listOf(37101L, 37102L, 37103L, 37104L),
             quizConflicts = listOf(37101L, 37102L),
             fillInBlankDistractors = listOf("banner", "postcard", "tablecloth", "napkin", "dessert", "breakfast", "bride", "guest", "melody", "costume", "host", "dress", "sandwich", "soup", "recipe", "journey")),
-
-        // ── holidays_cards (5) ────────────────────────────────────────────
 
         WordEntity(id = 37106, setId = 371, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "greeting card", transliteration = "[ˈgritɪŋ kɑrd]", translation = "поздравительная открытка",
@@ -157,8 +118,6 @@ object WordDataEnglishHolidaysL2 {
             fillInBlankDistractors = listOf("postcard", "banner", "menu", "diary", "guidebook", "magazine", "novel", "essay", "contract", "dictionary", "newspaper", "textbook", "timetable", "biography", "report", "bill", "catalogue", "lecture"),
             quizConflicts = listOf(37106L, 37107L, 37108L, 37109L, 37117L, 37118L)),
 
-        // ── holidays_ceremony (5) ─────────────────────────────────────────
-
         WordEntity(id = 37111, setId = 371, languagePair = "en-ru", rarity = "RARE",
             original = "ceremony", transliteration = "[ˈsɛrəˌmoʊni]", translation = "церемония",
             definition = "A formal event with set steps that marks something important.",
@@ -209,8 +168,6 @@ object WordDataEnglishHolidaysL2 {
             fillInBlankDistractors = listOf("venue", "invitation", "signature", "guest", "message", "vow", "speech", "document", "meeting", "letter", "ingredient", "politician", "phone call", "contract", "password", "building", "interview", "customer", "address"),
             quizConflicts = listOf(37114L, 37111L)),
 
-        // ── holidays_preparation (5) ──────────────────────────────────────
-
         WordEntity(id = 37116, setId = 371, languagePair = "en-ru", rarity = "RARE",
             original = "guest list", transliteration = "[gɛst lɪst]", translation = "список приглашённых",
             definition = "The names of all the people you plan to invite to your event.",
@@ -259,8 +216,6 @@ object WordDataEnglishHolidaysL2 {
             pos = "noun", semanticGroup = "holidays_preparation", fillInBlankExclusions = listOf(37111L, 37116L, 37117L, 37118L, 37119L, 37121L, 37122L),
             fillInBlankDistractors = listOf("photography", "make-up", "hairdressing", "printing", "sewing", "babysitting", "ironing", "laundry", "gardening", "driving", "painting", "accounting", "homework", "translation", "research", "knitting", "plumbing", "tailoring"),
             quizConflicts = listOf(37121L, 37122L, 37125L)),
-
-        // ── holidays_festive_food (5) ─────────────────────────────────────
 
         WordEntity(id = 37121, setId = 371, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "feast", transliteration = "[fist]", translation = "пир / обильное застолье",

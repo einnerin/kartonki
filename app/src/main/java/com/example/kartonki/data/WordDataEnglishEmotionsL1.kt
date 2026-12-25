@@ -3,46 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Эмоции и чувства (level 1, основы / A1-A2).
- *
- * Set 360: «Эмоции и чувства» — базовые эмоции, простые состояния и физические
- * проявления для повседневных разговоров (COMMON / UNCOMMON, 13 + 12).
- *
- * Тема «Эмоции и чувства» — отдельная от «Психологии» (бытовая лексика
- * чувств, не научные термины). Чтобы сохранить уникальность относительно
- * существующих psychology-сетов (28, 35, 36, 45, 64, 71, 81), слова из
- * set 28 («Психология: Чувства и эмоции») заменены на бытовые синонимы:
- *   - excited → cheerful         - bored → fine
- *   - proud → pleased            - surprised → amazed
- *   - angry → mad                - nervous → shocked
- *   - scared → afraid            - worried → annoyed
- *
- * Также избегаем пересечений с set 361 (Эмоции и чувства L2):
- * eager, shy, upset уже взяты там — поэтому в L1 заменены на
- * cheerful, fine, annoyed соответственно.
- *
- * Cross-topic дубли допустимы по политике проекта (см. word-sets.md):
- *   - happy/joy/sad/tired/calm/smile/laugh/cry/feel/mood/heart встречаются
- *     в Psychology L1 (set 334), но это другая тема — не запрет.
- *   - tired также в set 12 (Медицина), heart в HealthFitnessL1L2L3 — разные темы.
- *   - afraid в set 266 (Повседневная жизнь) — разные темы.
- *   - fine как существительное «штраф» в set 220 (Право) — другая часть речи и тема.
- *
- * Распределение редкости: 13 COMMON + 12 UNCOMMON — два смежных уровня (A1+A2).
- *
- * SemanticGroups (5 × 5):
- *   emotions_basic_positive  — happy, joy, glad, cheerful, pleased
- *   emotions_basic_negative  — sad, mad, afraid, annoyed, tired
- *   emotions_basic_states    — calm, fine, amazed, confused, shocked
- *   emotions_basic_actions   — smile, laugh, cry, frown, sigh
- *   emotions_basic_express   — feel, mood, heart, tear, hug
- *
- * Все слова имеют isFillInBlankSafe = false по запросу — точечные
- * exclusions подберёт LLM-pipeline после фиксации сета.
- *
- * Word IDs: 36001..36025 (setId × 100 + position).
- */
 object WordDataEnglishEmotionsL1 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -55,9 +15,6 @@ object WordDataEnglishEmotionsL1 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── emotions_basic_positive (5) ───────────────────────────────────
-
         WordEntity(id = 36001, setId = 360, languagePair = "en-ru", rarity = "COMMON",
             original = "happy", transliteration = "[ˈhæpi]", translation = "счастливый",
             definition = "Feeling good inside — like when you eat your favourite cake.",
@@ -107,8 +64,6 @@ object WordDataEnglishEmotionsL1 {
             pos = "adjective", semanticGroup = "emotions_basic_positive", fillInBlankExclusions = listOf(36001L, 36003L, 36004L, 36006L, 36009L, 36013L, 36014L, 36015L),
             fillInBlankDistractors = listOf("angry", "annoyed", "disappointed", "unhappy", "upset", "bored", "furious", "cross", "frustrated", "disgusted", "irritated", "impatient", "dissatisfied", "unimpressed", "strict"),
             quizConflicts = listOf(36001L, 36002L, 36003L, 36004L, 36012L, 36013L)),
-
-        // ── emotions_basic_negative (5) ───────────────────────────────────
 
         WordEntity(id = 36006, setId = 360, languagePair = "en-ru", rarity = "COMMON",
             original = "sad", transliteration = "[sæd]", translation = "грустный",
@@ -160,8 +115,6 @@ object WordDataEnglishEmotionsL1 {
             fillInBlankDistractors = listOf("happy", "glad", "excited", "angry", "proud", "cheerful", "afraid", "surprised", "jealous", "hungry", "thirsty", "funny", "lucky", "brave", "polite", "friendly", "busy", "famous", "rich"),
             quizConflicts = listOf(36006L)),
 
-        // ── emotions_basic_states (5) ─────────────────────────────────────
-
         WordEntity(id = 36011, setId = 360, languagePair = "en-ru", rarity = "COMMON",
             original = "calm", transliteration = "[kɑm]", translation = "спокойный",
             definition = "Not worried or upset — breathing slowly, speaking softly.",
@@ -212,8 +165,6 @@ object WordDataEnglishEmotionsL1 {
             fillInBlankDistractors = listOf("bored", "amused", "pleased", "delighted", "excited", "thrilled", "relaxed", "impressed", "inspired", "entertained", "charmed", "encouraged", "tempted", "flattered", "satisfied", "reassured", "comforted", "attracted"),
             quizConflicts = listOf(36008L, 36013L, 36014L, 36007L)),
 
-        // ── emotions_basic_actions (5) ────────────────────────────────────
-
         WordEntity(id = 36016, setId = 360, languagePair = "en-ru", rarity = "COMMON",
             original = "smile", transliteration = "[smaɪl]", translation = "улыбаться",
             definition = "To turn up the corners of your mouth to show good feelings.",
@@ -263,8 +214,6 @@ object WordDataEnglishEmotionsL1 {
             pos = "verb", semanticGroup = "emotions_basic_actions", fillInBlankExclusions = listOf(36016L, 36017L, 36018L, 36019L),
             fillInBlankDistractors = listOf("smile", "giggle", "cheer", "scream", "shout", "whisper", "nod", "sing", "whistle", "clap", "wave", "joke", "chat", "argue", "sneeze", "jump", "dance"),
             quizConflicts = listOf(36018L, 36019L)),
-
-        // ── emotions_basic_express (5) ────────────────────────────────────
 
         WordEntity(id = 36021, setId = 360, languagePair = "en-ru", rarity = "COMMON",
             original = "feel", transliteration = "[fil]", translation = "чувствовать",

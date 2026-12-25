@@ -3,30 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Финансы (level 1, базовый/детский).
- *
- * Set 343: «Финансы: основы» — самая простая денежная лексика
- * для бытовых ситуаций (A1, COMMON-доминантный сет).
- *
- * Распределение редкости: 13 COMMON + 12 UNCOMMON — два смежных уровня шкалы.
- *
- * Дополняет уже существующие сеты темы «Финансы»:
- *   - Set 251 (WordDataEnglishBatch3.kt)    — L2 банковская повседневная лексика.
- *   - Set 214 (WordDataEnglishExpanded.kt)  — L3 бизнес и экономика.
- *   - Set 61  (WordDataEnglish.kt)          — L4 деловая лексика.
- *
- * Слова setId=343 не пересекаются ни с одним из этих наборов (проверено grep).
- *
- * SemanticGroups (5 × 5):
- *   finance_money_types  — coin, banknote, dollar, ruble, cent
- *   finance_actions      — save, lend, owe, donate, inherit
- *   finance_concepts     — credit, payment, wealth, rich, poor
- *   finance_people       — banker, teller, cashier, buyer, seller
- *   finance_everyday     — credit card, piggy bank, gift card, exchange rate, purchase
- *
- * Word IDs: 34301..34325 (setId × 100 + position).
- */
 object WordDataEnglishFinanceL1 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -38,9 +14,6 @@ object WordDataEnglishFinanceL1 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── finance_money_types (5) ───────────────────────────────────────
-
         WordEntity(id = 34301, setId = 343, languagePair = "en-ru", rarity = "COMMON",
             original = "coin", transliteration = "[kɔɪn]", translation = "монета",
             definition = "A small round piece of metal used as money in shops.",
@@ -96,8 +69,6 @@ object WordDataEnglishFinanceL1 {
             fillInBlankDistractors = listOf("euro", "pound", "ruble", "yen", "franc", "peso", "yuan", "rupee", "lira", "crown", "banknote", "metre", "kilo", "hour", "minute", "litre", "week"),
             quizConflicts = listOf(34304L, 34301L, 34303L)),
 
-        // ── finance_actions (5) ───────────────────────────────────────────
-
         WordEntity(id = 34306, setId = 343, languagePair = "en-ru", rarity = "COMMON",
             original = "save", transliteration = "[seɪv]", translation = "копить, откладывать (деньги)",
             definition = "To put money aside instead of spending it now.",
@@ -150,8 +121,6 @@ object WordDataEnglishFinanceL1 {
             pos = "verb", semanticGroup = "finance_actions",
             fillInBlankExclusions = listOf(34306L, 34307L, 34308L, 34309L),
             fillInBlankDistractors = listOf("borrow", "lend", "rent", "owe", "spend", "forget", "invent", "paint", "repair", "cook", "order", "weigh", "deliver", "hire", "print", "decorate", "photograph", "count")),
-
-        // ── finance_concepts (5) ──────────────────────────────────────────
 
         WordEntity(id = 34311, setId = 343, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "credit", transliteration = "[ˈkrɛdɪt]", translation = "кредит",
@@ -207,8 +176,6 @@ object WordDataEnglishFinanceL1 {
             fillInBlankExclusions = listOf(34311L, 34312L, 34313L, 34314L),
             fillInBlankDistractors = listOf("rich", "lucky", "famous", "happy", "strong", "healthy", "noisy", "tired", "busy", "funny", "polite", "clever", "tall", "angry", "quiet", "friendly", "beautiful", "proud")),
 
-        // ── finance_people (5) ────────────────────────────────────────────
-
         WordEntity(id = 34316, setId = 343, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "banker", transliteration = "[ˈbæŋkər]", translation = "банкир",
             definition = "Someone with a top job in a business that keeps and lends money.",
@@ -262,8 +229,6 @@ object WordDataEnglishFinanceL1 {
             fillInBlankExclusions = listOf(34316L, 34317L, 34318L, 34319L),
             quizConflicts = listOf(34317L, 34318L),
             fillInBlankDistractors = listOf("buyer", "customer", "thief", "guest", "waiter", "doctor", "dentist", "pilot", "pupil", "nurse", "postman", "cook", "singer", "actor", "driver", "gardener", "baby", "lifeguard", "barber")),
-
-        // ── finance_everyday (5) ──────────────────────────────────────────
 
         WordEntity(id = 34321, setId = 343, languagePair = "en-ru", rarity = "COMMON",
             original = "credit card", transliteration = "[ˈkrɛdɪt kɑrd]", translation = "кредитная карта",

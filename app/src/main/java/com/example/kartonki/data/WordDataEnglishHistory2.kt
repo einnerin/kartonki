@@ -3,17 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — История (level 1).
- *
- * Set 306: «История» — основы: эпохи, короли, войны, даты (L1 / COMMON+UNCOMMON).
- *
- * Дополняет уже существующие сеты этой темы:
- *   - Set 31  (WordDataEnglish.kt)          — L2 UNCOMMON (ancient, century, empire…).
- *   - Set 217 (WordDataEnglishExpanded.kt)  — L2-L3 UNCOMMON/RARE (crusade, reformation…).
- *
- * Слова этого сета не пересекаются ни с setId=31, ни с setId=217.
- */
 object WordDataEnglishHistory2 {
 
     val sets = listOf(
@@ -26,9 +15,6 @@ object WordDataEnglishHistory2 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── history_rulers (5) ────────────────────────────────────────────
-
         WordEntity(id = 30601, setId = 306, languagePair = "en-ru", rarity = "COMMON",
             original = "king", transliteration = "[kɪŋ]", translation = "король",
             definition = "The male ruler of a country, usually born into a royal family.",
@@ -84,8 +70,6 @@ object WordDataEnglishHistory2 {
             fillInBlankDistractors = listOf("peasant", "servant", "slave", "beggar", "merchant", "soldier", "monk", "priest", "farmer", "sailor", "blacksmith", "shepherd", "baker", "tailor", "butcher", "carpenter", "thief"),
             quizConflicts = listOf(30601L, 30602L, 30603L, 30606L)),
 
-        // ── history_warriors (5) ──────────────────────────────────────────
-
         WordEntity(id = 30606, setId = 306, languagePair = "en-ru", rarity = "COMMON",
             original = "knight", transliteration = "[naɪt]", translation = "рыцарь",
             definition = "A mounted warrior of the Middle Ages wearing heavy metal armour.",
@@ -139,8 +123,6 @@ object WordDataEnglishHistory2 {
             fillInBlankExclusions = listOf(30606L, 30607L, 30608L, 30609L),
             fillInBlankDistractors = listOf("king", "slave", "priest", "pupil", "tourist", "passenger", "waiter", "farmer", "baker", "nurse", "dentist", "gardener", "lawyer", "painter", "singer", "postman", "teacher"),
             quizConflicts = listOf(30608L, 30609L, 30606L)),
-
-        // ── history_events (5) ────────────────────────────────────────────
 
         WordEntity(id = 30611, setId = 306, languagePair = "en-ru", rarity = "COMMON",
             original = "win", transliteration = "[wɪn]", translation = "побеждать / выигрывать",
@@ -196,8 +178,6 @@ object WordDataEnglishHistory2 {
             fillInBlankDistractors = listOf("victory", "success", "medal", "prize", "trophy", "reward", "celebration", "goal", "flag", "birthday", "gift", "holiday", "party", "song", "uniform"),
             quizConflicts = listOf(30611L, 30614L)),
 
-        // ── history_artifacts (5) ─────────────────────────────────────────
-
         WordEntity(id = 30616, setId = 306, languagePair = "en-ru", rarity = "COMMON",
             original = "castle", transliteration = "[ˈkæsəl]", translation = "замок",
             definition = "A strong stone building from the past, with high walls and towers.",
@@ -249,8 +229,6 @@ object WordDataEnglishHistory2 {
             fillInBlankExclusions = listOf(30616L, 30617L, 30618L, 30619L),
             fillInBlankDistractors = listOf("future", "present", "evening", "morning", "afternoon", "lesson", "kitchen", "bathroom", "fridge", "oven", "sea", "sky", "rain", "box", "bag", "bottle", "pocket"),
             quizConflicts = listOf(30621L)),
-
-        // ── history_society (5) ───────────────────────────────────────────
 
         WordEntity(id = 30621, setId = 306, languagePair = "en-ru", rarity = "COMMON",
             original = "old", transliteration = "[oʊld]", translation = "старый / древний",

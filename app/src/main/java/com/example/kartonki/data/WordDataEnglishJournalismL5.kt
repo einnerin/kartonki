@@ -3,29 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Journalism (set 311, level 5).
- *
- * Set 311: Журналистика: язык носителя (L5) — архаичная и редкая терминология
- * медиа-индустрии. Старые типографские профессии и техники (linotype,
- * compositor, rotogravure, halftone, galley proof, pressman, stereotype plate),
- * анатомия материала на профессиональном жаргоне (standfirst, nutgraf, kicker,
- * strapline, deck, slug), забытые амплуа (muckraker, leader writer, hack),
- * исторические форматы и издания (broadsheet, broadside, gazette, penny
- * dreadful, samizdat) и исторические понятия пресс-индустрии (nameplate,
- * colophon, fourth estate, yellow journalism).
- *
- * Распределение редкости: 5 EPIC + 20 LEGENDARY — два смежных уровня по
- * шкале валидатора (требование validate_rarity_spread).
- *
- * Соседи по теме «Журналистика» (en-ru):
- *  - Set 305 — COMMON / UNCOMMON (L1, основы): news, story, interview, ...
- *  - Set 33  — UNCOMMON (L2): commentary, headline, editor, ...
- *  - Set 51  — RARE (L3): broadcast, media, bias, censorship, ...
- *  - Set 310 — EPIC / LEGENDARY (L4, профессиональный): subedit, lede,
- *              defamation, op-ed, stringer, byline, dateline, masthead, ...
- * Слова из этих наборов не дублируются здесь (проверено grep'ом по setId).
- */
 object WordDataEnglishJournalismL5 {
 
     val sets = listOf(
@@ -41,10 +18,6 @@ object WordDataEnglishJournalismL5 {
     )
 
     val words = listOf(
-
-        // ── Set 311 — Журналистика: язык носителя (L5) ─────────────────────────
-
-        // LEGENDARY — press_archaic_production (типографские техники и профессии)
         WordEntity(
             id = 31101, original = "linotype", transliteration = "[ˈlaɪnəˌtaɪp]",
             translation = "линотип (наборная машина)",
@@ -130,7 +103,6 @@ object WordDataEnglishJournalismL5 {
             fillInBlankDistractors = listOf("columnist", "reporter", "critic", "cartoonist", "photographer", "interviewer", "newsreader", "stringer", "paperboy", "novelist", "subscriber", "librarian", "translator", "poet", "bookseller", "postman", "receptionist"),
             quizConflicts = listOf(31103L)),
 
-        // LEGENDARY — press_archaic_content_parts (профессиональный жаргон редакции)
         WordEntity(
             id = 31108, original = "standfirst", transliteration = "[ˈstændˌfɜrst]",
             translation = "вводный абзац (брит.)",
@@ -202,7 +174,6 @@ object WordDataEnglishJournalismL5 {
             fillInBlankDistractors = listOf("byline", "dateline", "masthead", "circulation", "deadline", "footnote", "layout", "colophon", "barcode", "author", "price", "crossword", "font", "horoscope", "publisher", "index", "margin", "typeface"),
             quizConflicts = listOf(31112L, 31122L, 31110L, 31111L)),
 
-        // LEGENDARY — press_archaic_people (забытые амплуа репортёров)
         WordEntity(
             id = 31114, original = "muckraker", transliteration = "[ˈmʌkˌreɪkər]",
             translation = "разгребатель грязи (журналист-разоблачитель)",
@@ -237,7 +208,6 @@ object WordDataEnglishJournalismL5 {
             fillInBlankDistractors = listOf("snob", "coward", "bully", "miser", "traitor", "gambler", "recluse", "perfectionist", "thief", "spy", "glutton", "tyrant", "drunk", "beggar", "prude", "hermit", "burglar", "hypochondriac"),
             quizConflicts = listOf(31114L, 31115L)),
 
-        // EPIC/LEGENDARY — press_archaic_outlets (исторические форматы и издания)
         WordEntity(
             id = 31117, original = "broadsheet", transliteration = "[ˈbrɔdˌʃit]",
             translation = "качественная газета (большого формата)",
@@ -298,7 +268,6 @@ object WordDataEnglishJournalismL5 {
             fillInBlankDistractors = listOf("advertising", "journalism", "junk mail", "shorthand", "sheet music", "fan mail", "stationery", "homework", "merchandise", "small change", "wallpaper", "currency", "embroidery", "paperwork", "packaging", "punctuation", "wrapping paper"),
             quizConflicts = listOf(31120L, 31118L)),
 
-        // EPIC/LEGENDARY — press_archaic_concepts (исторические понятия пресс-индустрии)
         WordEntity(
             id = 31122, original = "nameplate", transliteration = "[ˈneɪmˌpleɪt]",
             translation = "логотип издания",

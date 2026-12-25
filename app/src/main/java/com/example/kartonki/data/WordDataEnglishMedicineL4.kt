@@ -3,36 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Медицина (level 4, профессиональный).
- *
- * Set 322: «Медицина» — клиническая терминология, как звучит на врачебной
- * пятиминутке: диагностические методы, патология, клинические признаки,
- * неотложные состояния и фармакологические понятия (L4 / RARE+EPIC).
- *
- * Распределение редкости: 15 EPIC + 10 RARE — два смежных уровня шкалы,
- * EPIC преобладает (узкоспециальная клиническая лексика).
- *
- * Дополняет уже существующие сеты темы «Медицина»:
- *   - Set 282 (WordDataEnglishBatch12.kt)   — L1 COMMON/UNCOMMON, ощущения и тело
- *                                             (sneeze, dizzy, sore, faint, twitch).
- *   - Set 254 (WordDataEnglishBatch4.kt)    — L2 COMMON/UNCOMMON, первая помощь
- *                                             (first aid, stretcher, plaster, CPR).
- *   - Set 212 (WordDataEnglishExpanded.kt)  — L3 UNCOMMON/RARE, общая медицина
- *                                             (diagnosis, abscess, fracture, tumour).
- *
- * Слова setId=322 не пересекаются ни с одним из перечисленных сетов
- * (проверено grep по всей директории data/).
- *
- * SemanticGroups (5 × 5):
- *   medicine_diagnosis        — anamnesis, auscultation, palpation, biopsy, prognosis
- *   medicine_pathology        — pathology, etiology, lesion, neoplasm, atrophy
- *   medicine_symptoms         — syncope, dyspnea, edema, effusion, hypoxia
- *   medicine_pathophysiology  — sepsis, ischemia, embolism, hematoma, malignant
- *   medicine_clinical         — anaesthesia, palliative, prophylactic, contraindication, comorbidity
- *
- * Word IDs: 32201..32225 (setId × 100 + position).
- */
 object WordDataEnglishMedicineL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -44,9 +14,6 @@ object WordDataEnglishMedicineL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── medicine_diagnosis (5) ────────────────────────────────────────
-
         WordEntity(id = 32201, setId = 322, languagePair = "en-ru", rarity = "EPIC",
             original = "hypertension", transliteration = "[ˌhaɪpərˈtɛnʃən]", translation = "гипертония, повышенное давление",
             definition = "Blood pressure that stays too high for a long time.",
@@ -95,8 +62,6 @@ object WordDataEnglishMedicineL4 {
             pos = "noun", semanticGroup = "clinical_tissue",
             quizConflicts = listOf(32206L, 32207L, 32210L, 32211L, 32214L, 32215L, 32216L),
             fillInBlankDistractors = listOf("kneecap", "biceps", "splint", "tendon", "pancreas", "larynx", "epidemic", "antidote", "syringe", "stethoscope", "placebo", "phobia", "dosage", "vaccine", "eyelash")),
-
-        // ── medicine_pathology (5) ────────────────────────────────────────
 
         WordEntity(id = 32206, setId = 322, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "neoplasm", transliteration = "[ˈniəˌplæzəm]", translation = "новообразование",
@@ -148,8 +113,6 @@ object WordDataEnglishMedicineL4 {
             quizConflicts = listOf(32205L, 32209L, 32211L, 32212L, 32215L, 32216L),
             fillInBlankDistractors = listOf("laryngitis", "claustrophobia", "diphtheria", "dyspepsia", "cholera", "leprosy", "smallpox", "delirium", "euphoria", "scurvy", "typhoid", "dandruff", "insomnia", "amnesia", "deafness")),
 
-        // ── medicine_symptoms (5) ─────────────────────────────────────────
-
         WordEntity(id = 32211, setId = 322, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "effusion", transliteration = "[ɪˈfjuʒən]", translation = "выпот",
             definition = "An abnormal pool of fluid inside a body cavity, such as around the lungs.",
@@ -200,8 +163,6 @@ object WordDataEnglishMedicineL4 {
             fillInBlankDistractors = listOf("wart", "squint", "hernia", "splint", "suture", "tendon", "incision", "larynx", "duodenum", "pelvis", "phobia", "concussion", "migraine", "stammer", "freckle"),
             quizConflicts = listOf(32201L, 32205L, 32209L, 32210L, 32211L, 32213L, 32214L, 32216L)),
 
-        // ── medicine_pathophysiology (5) ──────────────────────────────────
-
         WordEntity(id = 32216, setId = 322, languagePair = "en-ru", rarity = "EPIC",
             original = "hematoma", transliteration = "[ˌhiməˈtoʊmə]", translation = "гематома",
             definition = "A swollen pool of clotted blood under the skin or inside the body.",
@@ -251,8 +212,6 @@ object WordDataEnglishMedicineL4 {
             pos = "noun", semanticGroup = "clinical_assessment",
             quizConflicts = listOf(32221L),
             fillInBlankDistractors = listOf("tribute", "prelude", "witness", "sequel", "preface", "monument", "rival", "counterpart", "subscription", "testimony", "dedication", "predecessor", "beneficiary", "successor", "stimulus")),
-
-        // ── medicine_clinical (5) ─────────────────────────────────────────
 
         WordEntity(id = 32221, setId = 322, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "comorbidity", transliteration = "[ˌkoʊmɔrˈbɪdəti]", translation = "сопутствующее заболевание",

@@ -3,42 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — set 465.
- * Наука: физика — механика, энергия, электричество, оптика, термодинамика
- * (L3 / UNCOMMON + RARE).
- *
- * Расширение темы «Наука». Дополняет:
- *   - 37   (L2) — базовая научная лексика.
- *   - 55   (L3) — продвинутая научная лексика.
- *   - 70-74 (L4) — закономерности, процессы, продвинутые термины.
- *   - 216  (L3) — космос и небесные тела.
- *   - 218  (L3) — числа, фигуры, математика.
- *   - 219  (L2) — химия базовая.
- *   - 248  (L4) — химия углублённая.
- *   - 324  (L1) — наука для начинающих.
- *   - 325  (L5) — методология и философия науки.
- *
- * Подтема — физика B1-B2: понятия из учебника и научпопа.
- * Пять семантических групп:
- *   science_physics_mechanics    — acceleration, momentum, inertia, friction, torque
- *   science_physics_energy       — kinetic energy, potential energy, efficiency, mass, pressure
- *   science_physics_electricity  — voltage, current, resistance, circuit, magnetism
- *   science_physics_optics_waves — photon, refraction, reflection, lens, oscillation
- *   science_physics_thermo       — conduction, viscosity, buoyancy, equilibrium, insulator
- *
- * Исключены дубли (21 слово):
- *   - velocity, gravity, electron, charge, wavelength, frequency, spectrum,
- *     temperature, entropy, radiation — setId 1/2 (WordDataEnglish.kt, общая лексика).
- *   - weight, density, power, conductor, heat, vacuum — WordDataEnglishExpanded.kt.
- *   - energy — setId 1 + HealthFitness.
- *   - force — setId 324 (ScienceL1).
- *   - wave — Batch11.
- *   - convection — WeatherL4.
- *   - work — setId 22 (значение «работа = место»).
- *
- * Word IDs: 46501..46525 (setId × 100 + position).
- */
 object WordDataEnglishSciencePhysics {
 
     val sets = listOf(
@@ -54,8 +18,6 @@ object WordDataEnglishSciencePhysics {
     )
 
     val words = listOf(
-
-        // ── science_physics_mechanics (механика и силы) ───────────────────────
         WordEntity(
             id = 46501, original = "acceleration", transliteration = "[ækˌseləˈreɪʃən]", translation = "ускорение",
             definition = "The rate at which velocity changes as something speeds up, slows down or turns.",
@@ -107,7 +69,6 @@ object WordDataEnglishSciencePhysics {
             fillInBlankDistractors = listOf("friction", "inertia", "voltage", "current", "viscosity", "buoyancy", "magnetism", "gravity", "refraction", "reflection", "conduction", "equilibrium", "resistance", "radiation", "humidity", "insulation", "heat"),
             quizConflicts = listOf(46504L, 46510L, 46502L)),
 
-        // ── science_physics_energy (энергия, масса, давление) ─────────────────
         WordEntity(
             id = 46506, original = "kinetic energy", transliteration = "[kɪˈnetɪk ˈenərdʒi]", translation = "кинетическая энергия",
             definition = "The ability to do work that a body has because it is moving.",
@@ -158,7 +119,6 @@ object WordDataEnglishSciencePhysics {
             fillInBlankDistractors = listOf("temperature", "viscosity", "buoyancy", "friction", "density", "inertia", "torque", "acceleration", "voltage", "reflection", "refraction", "efficiency", "conduction", "magnetism", "oscillation", "colour", "vapour"),
             quizConflicts = listOf(46505L, 46523L, 46511L)),
 
-        // ── science_physics_electricity (электричество и магнетизм) ───────────
         WordEntity(
             id = 46511, original = "voltage", transliteration = "[ˈvoʊltɪdʒ]", translation = "напряжение",
             definition = "The difference in potential between two points of a circuit that drives charges along a wire.",
@@ -209,7 +169,6 @@ object WordDataEnglishSciencePhysics {
             semanticGroup = "science_physics_electricity", fillInBlankExclusions = listOf(46511L, 46512L, 46513L, 46514L),
             fillInBlankDistractors = listOf("gravity", "friction", "inertia", "pressure", "conduction", "radiation", "momentum", "voltage", "refraction", "reflection", "viscosity", "buoyancy", "acceleration", "equilibrium", "evaporation", "oscillation", "humidity")),
 
-        // ── science_physics_optics_waves (оптика и волны) ─────────────────────
         WordEntity(
             id = 46516, original = "photon", transliteration = "[ˈfoʊtɑːn]", translation = "фотон",
             definition = "The smallest possible packet of light or any other electromagnetic radiation.",
@@ -259,7 +218,6 @@ object WordDataEnglishSciencePhysics {
             semanticGroup = "science_physics_optics_waves", fillInBlankExclusions = listOf(46516L, 46517L, 46518L, 46519L),
             fillInBlankDistractors = listOf("reflection", "refraction", "collision", "acceleration", "voltage", "charge", "photon", "explosion", "lens", "insulator", "battery", "shadow", "length", "weight", "colour", "spring", "shape")),
 
-        // ── science_physics_thermo (термодинамика и состояния вещества) ───────
         WordEntity(
             id = 46521, original = "conduction", transliteration = "[kənˈdʌkʃən]", translation = "теплопроводность",
             definition = "The movement of heat through a material as its particles pass energy to their neighbours.",

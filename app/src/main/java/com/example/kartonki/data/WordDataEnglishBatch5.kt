@@ -3,16 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * Batch 5 — varied difficulty levels.
- * Sets 256–258 (en-ru block: 1..999)
- *
- *   256 — Распорядок дня            (A1)      — beginner
- *   257 — Соцсети и контент          (B1/B2)   — intermediate
- *   258 — Философия и этика          (C1/C2)   — advanced
- *
- * Word IDs: setId × 100 + position (1–25).
- */
 object WordDataEnglishBatch5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -22,9 +12,6 @@ object WordDataEnglishBatch5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── Set 256: Распорядок дня (A1) ─────────────────────────────────────
-
         WordEntity(id = 25601, setId = 256, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "alarm", transliteration = "[əˈlɑrm]", translation = "будильник",
             definition = "It makes a loud sound at a set time so that you don't sleep too long.",
@@ -270,8 +257,6 @@ object WordDataEnglishBatch5 {
             pos = "adjective", semanticGroup = "daily_descriptions",
             fillInBlankDistractors = listOf("empty", "angry", "married", "tall", "hungry", "afraid", "sick", "busy", "young", "thirsty", "tired", "alive", "lonely", "asleep", "funny")),
 
-        // ── Set 257: Соцсети и контент (B1/B2) ──────────────────────────────
-
         WordEntity(id = 25701, original = "repost", transliteration = "[ˌriːˈpoʊst]", translation = "репостить; публиковать повторно",
             definition = "To share what someone else wrote on social media, via your own page.",
             definitionNative = "Вывесить чужую запись у себя на странице — пусть увидят друзья.",
@@ -482,8 +467,6 @@ object WordDataEnglishBatch5 {
             exampleNative = "Этот фильм о горах — branded content: его оплатила обувная компания, чтобы улучшить свой имидж.", fillInBlankExclusions = listOf(25713L, 25714L, 25717L, 25721L),
             fillInBlankDistractors = listOf("breaking news", "user feedback", "computer software", "customer service", "spam", "personal data", "online banking", "weather data", "classical music", "junk food", "heavy metal", "sheet music", "small talk", "hand luggage", "stolen property", "office equipment", "public transport", "lost property"),
             quizConflicts = listOf(25721L, 25714L, 25717L)),
-
-        // ── Set 258: Философия и этика (C1/C2) ──────────────────────────────
 
         WordEntity(id = 25801, original = "ethics", transliteration = "[ˈeθɪks]", translation = "этика",
             definition = "The study of what is right and wrong in how people act.",

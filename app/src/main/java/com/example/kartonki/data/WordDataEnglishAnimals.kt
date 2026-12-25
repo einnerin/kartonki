@@ -3,40 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary: Животные, levels 1-5 (5 sets, 125 words).
- *
- * Тема покрывает зоологию более широко, чем «домашние и дикие животные»
- * сетов 1 и 272 (тема «Природа и экология»). Новая тема «Животные» —
- * это вторая ступень: малыши и менее очевидные звери для L1, более
- * редкие виды и таксономия для L4-L5.
- *
- * Cross-topic справка (что уже есть и не дублируется):
- *   • set 1 (Природа и экология) — dog, cat, cow, horse, bird, fish, pig,
- *     sheep, mouse, rabbit, duck, lion, elephant, monkey, bear, frog, snake,
- *     insect, spider, tiger, wolf, deer, whale, parrot, butterfly.
- *   • set 272 (Природа и экология / питомцы и ферма) — kitten, puppy, hamster,
- *     goldfish, turtle, goat, goose, hen, rooster, donkey, lamb, chick, fox,
- *     squirrel, swan, dolphin, shark, crab, calf, budgie, canary, lizard,
- *     hedgehog, bat, peacock.
- *   • set 9 (Еда и кулинария) — chicken (как мясо).
- *
- * Sets 435..439:
- *   435 — L1 (COMMON+UNCOMMON): малыши животных, обитатели зоопарка,
- *         африканская саванна, базовые птицы и морские.
- *   436 — L2 (UNCOMMON+RARE): дикие млекопитающие, хищные птицы и врановые,
- *         рогатые копытные, рептилии и амфибии.
- *   437 — L3 (RARE+EPIC): большие кошки, редкие морские, необычные
- *         млекопитающие, экзотические птицы, змеи и членистоногие.
- *   438 — L4 (EPIC+LEGENDARY): малоизвестные звери, австралийская фауна,
- *         африканские эндемики, приматы, экзотические морские.
- *   439 — L5 (LEGENDARY): научная таксономия — типы, отряды и классы
- *         животного мира.
- *
- * Семейство префиксов `animal_*` совпадает с set 272. Варианты ответа в заданиях
- * берутся только из своего набора (QuizBuilder.canDistract), вставка слова —
- * из белого списка `fillInBlankDistractors`.
- */
 object WordDataEnglishAnimals {
 
     val sets: List<WordSetEntity> = listOf(
@@ -73,12 +39,6 @@ object WordDataEnglishAnimals {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 435 — L1 (COMMON+UNCOMMON): малыши, зоопарк, саванна, птицы ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── animal_young (5) ──────────────────────────────────────────────
         WordEntity(id = 43501, setId = 435, languagePair = "en-ru", rarity = "COMMON",
             original = "fish", transliteration = "[fɪʃ]", translation = "рыба",
             definition = "An animal that breathes under water and swims with its tail; people often eat it.",
@@ -125,7 +85,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43501L, 43502L, 43503L, 43504L, 43506L, 43507L, 43508L),
             fillInBlankDistractors = listOf("crab", "lobster", "jellyfish", "starfish", "snail", "hamster", "goat", "hen", "squirrel", "parrot", "mouse", "lizard", "seahorse", "worm", "spider")),
 
-        // ── animal_zoo_iconic (5) ─────────────────────────────────────────
         WordEntity(id = 43506, setId = 435, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "shark", transliteration = "[ʃɑrk]", translation = "акула",
             definition = "A large sea hunter with rows of sharp teeth and a tall fin on its back.",
@@ -172,7 +131,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43501L, 43509L),
             fillInBlankDistractors = listOf("shrimp", "lobster", "starfish", "seahorse", "oyster", "turtle", "salmon", "seagull", "penguin", "crocodile", "frog", "duck", "goldfish", "dolphin", "snail")),
 
-        // ── animal_safari (5) ─────────────────────────────────────────────
         WordEntity(id = 43511, setId = 435, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "crab", transliteration = "[kræb]", translation = "краб",
             definition = "A sea animal with a hard shell and two big claws in front.",
@@ -217,7 +175,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43501L),
             fillInBlankDistractors = listOf("lizard", "frog", "hamster", "goldfish", "mouse", "rabbit", "kitten", "duck", "squirrel", "spider", "puppy", "parrot", "snake", "penguin", "goat")),
 
-        // ── animal_birds_common (5) ───────────────────────────────────────
         WordEntity(id = 43516, setId = 435, languagePair = "en-ru", rarity = "COMMON",
             original = "frog", transliteration = "[frɑg]", translation = "лягушка",
             definition = "A small, often green animal with wet skin that jumps high and lives near ponds.",
@@ -262,7 +219,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43519L, 43521L, 43523L),
             fillInBlankDistractors = listOf("beetle", "spider", "bird", "frog", "snake", "mouse", "fish", "parrot", "duck", "rabbit", "cat", "dog", "horse", "snail", "worm")),
 
-        // ── animal_marine_basic (5) ───────────────────────────────────────
         WordEntity(id = 43521, setId = 435, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "bee", transliteration = "[bi]", translation = "пчела",
             definition = "A yellow-and-black insect that makes honey and may sting you.",
@@ -309,11 +265,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43519L, 43522L, 43524L),
             fillInBlankDistractors = listOf("bee", "beetle", "butterfly", "mouse", "bird", "frog", "snake", "worm", "snail", "cat", "parrot", "lizard", "crab", "turtle", "puppy")),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 436 — L2 (UNCOMMON+RARE): дикие, хищные, рогатые, рептилии  ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── animal_wild_mammals (5) ───────────────────────────────────────
         WordEntity(id = 43601, setId = 436, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "wing", transliteration = "[wɪŋ]", translation = "крыло",
             definition = "One of the two body parts that a bird moves up and down to fly.",
@@ -356,7 +307,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43606L, 43610L),
             fillInBlankDistractors = listOf("kitten", "puppy", "lamb", "calf", "piglet", "foal", "hamster", "rabbit", "squirrel", "hedgehog", "mouse", "cub", "goat", "donkey", "bunny")),
 
-        // ── animal_birds_perched (5) ──────────────────────────────────────
         WordEntity(id = 43606, setId = 436, languagePair = "en-ru", rarity = "RARE",
             original = "duckling", transliteration = "[ˈdʌklɪŋ]", translation = "утёнок",
             definition = "A fluffy baby bird that swims after its mother and learns to quack.",
@@ -403,7 +353,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43605L, 43607L, 43611L, 43612L, 43622L),
             fillInBlankDistractors = listOf("eagle", "penguin", "goose", "swan", "turkey", "peacock", "flamingo", "stork", "pelican", "ostrich", "vulture", "horse", "cow", "camel", "crocodile")),
 
-        // ── animal_birds_corvids (4) ──────────────────────────────────────
         WordEntity(id = 43611, setId = 436, languagePair = "en-ru", rarity = "RARE",
             original = "robin", transliteration = "[ˈrɑbən]", translation = "малиновка, зарянка",
             definition = "A small songbird with a bright orange-red chest and a brown back.",
@@ -439,7 +388,6 @@ object WordDataEnglishAnimals {
             pos = "noun", semanticGroup = "bird_small",
             fillInBlankDistractors = listOf("owl", "eagle", "pigeon", "duckling", "gecko", "mouse", "woodpecker", "frog", "squirrel", "vulture", "penguin", "snail", "hedgehog", "crab", "chick")),
 
-        // ── animal_horned (5) ─────────────────────────────────────────────
         WordEntity(id = 43615, setId = 436, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "owl", transliteration = "[aʊl]", translation = "сова",
             definition = "A night bird with big round eyes that hunts mice in the dark.",
@@ -486,7 +434,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43608L, 43609L, 43616L, 43617L, 43618L),
             fillInBlankDistractors = listOf("woodpecker", "hummingbird", "parrot", "swan", "duck", "sparrow", "pigeon", "penguin", "flamingo", "peacock", "robin", "ostrich", "chicken", "lizard", "canary")),
 
-        // ── animal_reptiles_amphibians (6) ────────────────────────────────
         WordEntity(id = 43620, setId = 436, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "swan", transliteration = "[swɑn]", translation = "лебедь",
             definition = "A big white water bird with a long curved neck.",
@@ -539,11 +486,6 @@ object WordDataEnglishAnimals {
             pos = "noun", semanticGroup = "bird_exotic",
             fillInBlankDistractors = listOf("swan", "goose", "hen", "duck", "pigeon", "owl", "crow", "eagle", "seagull", "penguin", "canary", "sparrow", "squirrel", "lizard", "rabbit")),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 437 — L3 (RARE+EPIC): кошки, моря, необычные, птицы, змеи   ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── animal_big_cats (5) ───────────────────────────────────────────
         WordEntity(id = 43701, setId = 437, languagePair = "en-ru", rarity = "RARE",
             original = "otter", transliteration = "[ˈɑtər]", translation = "выдра",
             definition = "A playful river animal with sleek brown fur that dives for fish.",
@@ -590,7 +532,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43702L, 43703L, 43704L),
             fillInBlankDistractors = listOf("duckling", "lamb", "kitten", "chick", "calf", "gosling", "tadpole", "pony", "rabbit", "chicken", "rooster", "hen", "goat", "donkey", "owl")),
 
-        // ── animal_marine_rare (5) ────────────────────────────────────────
         WordEntity(id = 43706, setId = 437, languagePair = "en-ru", rarity = "RARE",
             original = "cheetah", transliteration = "[ˈʧitə]", translation = "гепард",
             definition = "A slim spotted cat from Africa, the fastest runner on land.",
@@ -637,7 +578,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43706L, 43707L, 43708L, 43709L),
             fillInBlankDistractors = listOf("iguana", "manatee", "python", "stingray", "salamander", "narwhal", "cobra", "gecko", "toad", "pelican", "tarantula", "lobster", "scorpion", "mantis", "armadillo")),
 
-        // ── animal_unusual_mammals (5) ────────────────────────────────────
         WordEntity(id = 43711, setId = 437, languagePair = "en-ru", rarity = "RARE",
             original = "deer", transliteration = "[dɪr]", translation = "олень",
             definition = "A slim, shy forest animal; the male has antlers.",
@@ -684,7 +624,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43712L, 43714L, 43716L),
             fillInBlankDistractors = listOf("horse", "wolf", "eagle", "rabbit", "snake", "lion", "ostrich", "gorilla", "donkey", "pig", "tiger", "turkey", "coyote", "fox", "zebra")),
 
-        // ── animal_birds_majestic (5) ─────────────────────────────────────
         WordEntity(id = 43716, setId = 437, languagePair = "en-ru", rarity = "RARE",
             original = "ram", transliteration = "[ræm]", translation = "баран",
             definition = "A male sheep with thick curled horns.",
@@ -730,7 +669,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43722L),
             fillInBlankDistractors = listOf("stingray", "pelican", "antelope", "bison", "moose", "peacock", "lobster", "okapi", "tapir", "seagull", "ibex", "aardvark", "anglerfish", "manatee", "vulture")),
 
-        // ── animal_snakes_arthropods (5) ──────────────────────────────────
         WordEntity(id = 43721, setId = 437, languagePair = "en-ru", rarity = "RARE",
             original = "armadillo", transliteration = "[ˌɑrməˈdɪloʊ]", translation = "броненосец (животное)",
             definition = "A small American animal covered with hard bony plates.",
@@ -776,11 +714,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43722L),
             fillInBlankDistractors = listOf("tiger", "panda", "bear", "lion", "kangaroo", "parrot", "squirrel", "koala", "fox", "snake", "elephant", "camel", "zebra", "frog", "goat")),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 438 — L4 (EPIC+LEGENDARY): малоизвестные, Австралия, приматы║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── animal_rare_mammals (5) ───────────────────────────────────────
         WordEntity(id = 43801, setId = 438, languagePair = "en-ru", rarity = "RARE",
             original = "walrus", transliteration = "[ˈwɔlrəs]", translation = "морж",
             definition = "A huge Arctic sea mammal with two long tusks and a thick wrinkled body.",
@@ -827,7 +760,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43806L),
             fillInBlankDistractors = listOf("dolphin", "crab", "jellyfish", "seal", "penguin", "lobster", "salmon", "turtle", "starfish", "whale", "seahorse", "shrimp", "eel", "tuna", "otter")),
 
-        // ── animal_australian (5) ─────────────────────────────────────────
         WordEntity(id = 43806, setId = 438, languagePair = "en-ru", rarity = "EPIC",
             original = "cuttlefish", transliteration = "[ˈkʌtəlˌfɪʃ]", translation = "каракатица",
             definition = "A flat-bodied relative of the squid that changes color in seconds.",
@@ -874,7 +806,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43809L, 43811L),
             fillInBlankDistractors = listOf("scorpion", "tarantula", "crocodile", "eagle", "wolf", "tiger", "bear", "vulture", "wasp", "spider", "leopard", "shark", "owl", "dog", "rat")),
 
-        // ── animal_african (5) ────────────────────────────────────────────
         WordEntity(id = 43811, setId = 438, languagePair = "en-ru", rarity = "RARE",
             original = "python", transliteration = "[ˈpaɪθɑn]", translation = "питон",
             definition = "A huge non-venomous snake that squeezes its prey to death before swallowing it.",
@@ -921,7 +852,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43809L, 43814L, 43816L, 43817L),
             fillInBlankDistractors = listOf("marsupial", "primate", "crustacean", "arachnid", "mollusk", "ruminant", "ungulate", "arthropod", "invertebrate", "cetacean", "pachyderm", "mammal", "rodent", "insect", "bird")),
 
-        // ── animal_primates (5) ───────────────────────────────────────────
         WordEntity(id = 43816, setId = 438, languagePair = "en-ru", rarity = "EPIC",
             original = "salamander", transliteration = "[ˈsæləˌmændər]", translation = "саламандра",
             definition = "A lizard-shaped animal with smooth, damp skin that hides under wet leaves.",
@@ -968,7 +898,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43823L),
             fillInBlankDistractors = listOf("caterpillar", "termite", "ladybug", "bumblebee", "cockroach", "hummingbird", "woodpecker", "sparrow", "python", "cobra", "slug", "moth", "raven", "stingray", "butterfly")),
 
-        // ── animal_marine_exotic (5) ──────────────────────────────────────
         WordEntity(id = 43821, setId = 438, languagePair = "en-ru", rarity = "RARE",
             original = "beetle", transliteration = "[ˈbitəl]", translation = "жук",
             definition = "An insect with hard, shiny wing covers that protect its back.",
@@ -1014,11 +943,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43822L),
             fillInBlankDistractors = listOf("sparrow", "crow", "spider", "snail", "frog", "duck", "swan", "bat", "parrot", "beetle", "caterpillar", "heron", "seagull", "pigeon", "lizard")),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 439 — L5 (LEGENDARY): научная таксономия                    ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── animal_taxonomy (8) ───────────────────────────────────────────
         WordEntity(id = 43901, setId = 439, languagePair = "en-ru", rarity = "EPIC",
             original = "invertebrate", transliteration = "[ɪnˈvɜrtəbrət]", translation = "беспозвоночное",
             definition = "An animal with no backbone, like a worm or a jellyfish.",
@@ -1091,7 +1015,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43913L, 43914L, 43915L),
             fillInBlankDistractors = listOf("narwhal", "stingray", "manatee", "foal", "fawn", "catfish", "wildebeest", "dromedary", "ruminant", "walrus", "pelican", "antelope", "python", "seahorse", "moose")),
 
-        // ── animal_classification (5) ─────────────────────────────────────
         WordEntity(id = 43909, setId = 439, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "cetacean", transliteration = "[sɪˈteɪʃən]", translation = "китообразное",
             definition = "A water mammal with flippers and a blowhole, like a whale or dolphin.",
@@ -1137,7 +1060,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43908L, 43914L, 43915L),
             fillInBlankDistractors = listOf("manatee", "gharial", "dugong", "cuttlefish", "narwhal", "wombat", "dromedary", "capybara", "foal", "wildebeest", "aardvark", "walrus", "bison", "axolotl", "platypus")),
 
-        // ── animal_legendary_rare (5) ─────────────────────────────────────
         WordEntity(id = 43914, setId = 439, languagePair = "en-ru", rarity = "EPIC",
             original = "gibbon", transliteration = "[ˈgɪbən]", translation = "гиббон",
             definition = "A small Asian ape with very long arms that swings through the trees.",
@@ -1184,7 +1106,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43916L, 43919L, 43921L, 43923L),
             fillInBlankDistractors = listOf("wildebeest", "okapi", "ibex", "dromedary", "foal", "saola", "ruminant", "gibbon", "narwhal", "cuttlefish", "gharial", "fawn", "antelope", "cobra", "moose")),
 
-        // ── animal_obscure_mammals (4) ────────────────────────────────────
         WordEntity(id = 43919, setId = 439, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "echidna", transliteration = "[ɪˈkɪdnə]", translation = "ехидна",
             definition = "A spiny Australian animal that lays eggs but feeds its babies milk.",
@@ -1222,7 +1143,6 @@ object WordDataEnglishAnimals {
             quizConflicts = listOf(43910L, 43911L),
             fillInBlankDistractors = listOf("wolverine", "tapir", "fennec", "aardvark", "echidna", "caracal", "opossum", "kookaburra", "tarsier", "quokka", "crane", "newt", "falcon", "puma", "otter")),
 
-        // ── animal_zoological (3) ─────────────────────────────────────────
         WordEntity(id = 43923, setId = 439, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "fennec", transliteration = "[ˈfɛnɪk]", translation = "фенек",
             definition = "A tiny desert fox with very large ears.",

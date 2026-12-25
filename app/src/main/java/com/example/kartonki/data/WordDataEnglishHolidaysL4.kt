@@ -3,27 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Праздники и традиции (level 4).
- *
- * Set 373: «Праздники и традиции» — профессиональный уровень: фольклор,
- * этнография, культурные обычаи разных стран (L4 / EPIC+LEGENDARY).
- *
- * Подтемы (5×5):
- *   - holidays_world          — мировые праздники (Diwali, Lunar New Year…)
- *   - holidays_ethnography    — этнография и фольклор (folklore, taboo, totem…)
- *   - holidays_religious      — религиозные практики (pilgrimage, fasting…)
- *   - holidays_pagan_roots    — языческие корни (solstice, equinox, bonfire…)
- *   - holidays_modern         — современный формат (public holiday, observance…)
- *
- * Слова не пересекаются с параллельными L1-L3 (370-372) и темами Religion,
- * History. Несколько слов (folklore, taboo, pilgrimage, solstice, equinox)
- * фигурируют в других темах (Политика, Наука) — это допустимо по правилу
- * «между темами одно слово разрешено».
- *
- * Все слова помечены isFillInBlankSafe=false до прохождения FILL_IN_BLANK
- * pipeline (см. docs/claude/fill-in-blank-pipeline.md).
- */
 object WordDataEnglishHolidaysL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -39,9 +18,6 @@ object WordDataEnglishHolidaysL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── holidays_world (5) ────────────────────────────────────────────
-
         WordEntity(id = 37301, setId = 373, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "Diwali", transliteration = "[dɪˈwɑːli]", translation = "Дивали (праздник огней)",
             definition = "An Indian autumn festival of bright lamps, sweets and family gatherings.",
@@ -88,8 +64,6 @@ object WordDataEnglishHolidaysL4 {
             exampleNative = "В Мексике семьи украшают могилы бархатцами и сахарными черепами на Day of the Dead.",
             pos = "noun", semanticGroup = "holidays_world", fillInBlankExclusions = listOf(37301L, 37302L, 37303L, 37304L, 37316L, 37317L, 37318L, 37320L),
             fillInBlankDistractors = listOf("Christmas Eve", "New Year's Eve", "Easter Sunday", "Thanksgiving", "Valentine's Day", "Independence Day", "May Day", "Lunar New Year", "Hanukkah", "Diwali", "Ramadan", "Palm Sunday", "St Patrick's Day", "Boxing Day", "April Fools' Day", "Labour Day")),
-
-        // ── holidays_ethnography (5) ──────────────────────────────────────
 
         WordEntity(id = 37306, setId = 373, languagePair = "en-ru", rarity = "EPIC",
             original = "folklore", transliteration = "[ˈfoʊklɔːr]", translation = "фольклор",
@@ -140,8 +114,6 @@ object WordDataEnglishHolidaysL4 {
             pos = "noun", semanticGroup = "holidays_ethnography", fillInBlankExclusions = listOf(37306L, 37307L, 37308L, 37309L),
             fillInBlankDistractors = listOf("enemy", "rival", "prey", "servant", "prisoner", "pet", "guest", "neighbour", "harvest", "bonfire", "festival", "feast", "banquet", "costume", "dialect", "anthem", "weapon", "recipe")),
 
-        // ── holidays_religious (5) ────────────────────────────────────────
-
         WordEntity(id = 37311, setId = 373, languagePair = "en-ru", rarity = "EPIC",
             original = "pilgrimage", transliteration = "[ˈpɪlɡrəmɪdʒ]", translation = "паломничество",
             definition = "A long sacred journey to a holy site, often on foot and as a spiritual duty.",
@@ -190,8 +162,6 @@ object WordDataEnglishHolidaysL4 {
             pos = "noun", semanticGroup = "holidays_religious", fillInBlankExclusions = listOf(37311L, 37312L, 37313L, 37314L),
             fillInBlankDistractors = listOf("baptism", "christening", "wedding", "funeral", "confession", "coronation", "engagement", "birthday", "retirement", "housewarming", "trial", "audition", "interview", "vaccination", "picnic", "concert", "stag party"),
             quizConflicts = listOf(37313L, 37314L)),
-
-        // ── holidays_pagan_roots (5) ──────────────────────────────────────
 
         WordEntity(id = 37316, setId = 373, languagePair = "en-ru", rarity = "EPIC",
             original = "midwinter", transliteration = "[ˌmɪdˈwɪntər]", translation = "середина зимы",
@@ -242,8 +212,6 @@ object WordDataEnglishHolidaysL4 {
             pos = "noun", semanticGroup = "holidays_pagan_roots", fillInBlankExclusions = listOf(37301L, 37302L, 37303L, 37304L, 37305L, 37316L, 37317L, 37318L, 37319L),
             fillInBlankDistractors = listOf("Christmas Eve", "New Year's Eve", "Halloween", "Thanksgiving", "Valentine's Day", "Independence Day", "Remembrance Day", "Bonfire Night", "Burns Night", "Ash Wednesday", "Good Friday", "Boxing Day", "St Patrick's Day", "Mother's Day", "Father's Day", "April Fools' Day", "Bastille Day"),
             quizConflicts = listOf(37317L, 37318L, 37321L, 37322L, 37323L, 37325L)),
-
-        // ── holidays_modern (5) ───────────────────────────────────────────
 
         WordEntity(id = 37321, setId = 373, languagePair = "en-ru", rarity = "EPIC",
             original = "civic holiday", transliteration = "[ˈsɪvɪk ˈhɑːlədeɪ]", translation = "гражданский праздник",

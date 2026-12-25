@@ -3,36 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Праздники и традиции (level 5, носитель языка).
- *
- * Set 374: «Праздники и традиции» — уровень носителя:
- * антропология обряда, академическая терминология, архаичные/возрождённые праздники,
- * редкие мировые торжества, концепты обрядовой жизни (C2+).
- *
- * Распределение редкости: 13 EPIC + 12 LEGENDARY — два смежных уровня шкалы.
- * isFillInBlankSafe = false для всех 25 слов: формы (Twelfth Night, Yom Kippur и т.п.)
- * многословные либо несклоняемые антропологические термины — generic-пропуски.
- *
- * Параллельные сеты темы «Праздники и традиции»:
- *   - Set 370 (L1, основы)         — параллельная разработка.
- *   - Set 371 (L2, продвинутый)    — параллельная разработка.
- *   - Set 372 (L3, углублённый)    — параллельная разработка.
- *   - Set 373 (L4, профессиональный) — параллельная разработка.
- *
- * Слова setId=374 не пересекаются с темами Religion (нет L*-сетов),
- * History (set 31, 217, 306, 312, 313) и Philosophy (set 87, 258, 83, 341, 342)
- * — проверено grep по ключевым лексемам.
- *
- * SemanticGroups (5 × 5):
- *   holidays_anthropology      — liminality, communitas, sacred time, syncretism, ritual purity
- *   holidays_advanced_terms    — observance, secularization, cultural appropriation, commodification, vernacular tradition
- *   holidays_obsolete_revived  — wassail, Twelfth Night, Beltane, Candlemas, Michaelmas
- *   holidays_obscure_world     — Obon, Kwanzaa, Holi, Yom Kippur, Vesak
- *   holidays_concepts          — rite of passage, gift economy, ceremonial exchange, ancestor veneration, taboo lifting
- *
- * Word IDs: 37401..37425 (setId × 100 + position).
- */
 object WordDataEnglishHolidaysL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -45,9 +15,6 @@ object WordDataEnglishHolidaysL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── holidays_anthropology (5) ─────────────────────────────────────
-
         WordEntity(id = 37401, setId = 374, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "liminality", transliteration = "[ˌlɪmɪˈnæləti]", translation = "лиминальность, пороговое состояние",
             definition = "A threshold stage in a ritual — no longer the old self, not yet the new one.",
@@ -97,8 +64,6 @@ object WordDataEnglishHolidaysL5 {
             pos = "phrase", semanticGroup = "holidays_anthropology", fillInBlankExclusions = listOf(37403L, 37406L),
             fillInBlankDistractors = listOf("cultural appropriation", "ceremonial exchange", "sacred time", "eternal youth", "national unity", "public recognition", "social status", "great wealth", "higher education", "political power", "military victory", "financial independence", "physical strength", "scientific progress", "perfect pitch", "commercial success", "universal literacy"),
             quizConflicts = listOf(37406L)),
-
-        // ── holidays_advanced_terms (5) ───────────────────────────────────
 
         WordEntity(id = 37406, setId = 374, languagePair = "en-ru", rarity = "EPIC",
             original = "observance", transliteration = "[əbˈzɜːrvəns]", translation = "соблюдение (обычая, праздника)",
@@ -150,8 +115,6 @@ object WordDataEnglishHolidaysL5 {
             quizConflicts = listOf(37424L, 37411L, 37421L, 37406L),
             fillInBlankDistractors = listOf("royal decree", "state ceremony", "papal decree", "court ritual", "church doctrine", "religious law", "military parade", "gift economy", "legal requirement", "scientific theory", "medical procedure", "foreign import", "government project", "school subject", "parliamentary vote", "cultural appropriation")),
 
-        // ── holidays_obsolete_revived (5) ─────────────────────────────────
-
         WordEntity(id = 37411, setId = 374, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "wassail", transliteration = "[ˈwɑːseɪl]", translation = "уоссейл (горячий рождественский напиток)",
             definition = "Warm ale or cider with spices, shared from one big bowl at Christmas in old England.",
@@ -199,8 +162,6 @@ object WordDataEnglishHolidaysL5 {
             pos = "noun", semanticGroup = "holidays_obsolete_revived", fillInBlankExclusions = listOf(37411L, 37412L, 37413L, 37414L, 37416L, 37417L, 37418L, 37419L, 37420L),
             fillInBlankDistractors = listOf("Candlemas", "Easter", "Christmas", "Whitsun", "Pentecost", "Epiphany", "Midsummer", "Twelfth Night", "Beltane", "Halloween", "Passover", "Hanukkah", "Diwali", "Thanksgiving", "Holi", "Obon", "Vesak", "New Year")),
 
-        // ── holidays_obscure_world (5) ────────────────────────────────────
-
         WordEntity(id = 37416, setId = 374, languagePair = "en-ru", rarity = "EPIC",
             original = "Obon", transliteration = "[ˈoʊbɒn]", translation = "Обон (праздник поминовения усопших)",
             definition = "A Japanese summer feast when families welcome the souls of dead kin home.",
@@ -246,8 +207,6 @@ object WordDataEnglishHolidaysL5 {
             exampleNative = "На Vesak буддисты вспоминают рождение и просветление Будды.",
             pos = "noun", semanticGroup = "holidays_obscure_world", fillInBlankExclusions = listOf(37413L, 37414L, 37415L, 37416L, 37417L, 37418L, 37419L),
             fillInBlankDistractors = listOf("Diwali", "Holi", "Kwanzaa", "Christmas", "Easter", "Hanukkah", "Passover", "Pentecost", "Epiphany", "Candlemas", "Michaelmas", "Beltane", "Halloween", "Thanksgiving", "Purim", "Whitsun", "Twelfth Night")),
-
-        // ── holidays_concepts (5) ─────────────────────────────────────────
 
         WordEntity(id = 37421, setId = 374, languagePair = "en-ru", rarity = "EPIC",
             original = "rite of passage", transliteration = "[raɪt əv ˈpæsɪʤ]", translation = "обряд перехода, инициация",

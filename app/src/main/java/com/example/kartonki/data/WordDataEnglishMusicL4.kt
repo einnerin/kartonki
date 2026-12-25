@@ -3,57 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Музыка (L4, RARE+EPIC).
- *
- * Set 403: «Музыка» — профессиональный.
- *          Продвинутая теория (chromatic, polyrhythm, hemiola, augmentation,
- *          diminution), мировые музыкальные традиции (flamenco, klezmer,
- *          gamelan, raga, qawwali), авангард XX века (atonality, serialism,
- *          aleatoric, microtonal, drone), язык музыкальной критики высокого
- *          уровня (virtuosic, formulaic, contrived, mesmerizing, bombastic) и
- *          углублённая индустрия (payola, A&R, publishing rights,
- *          distribution deal, advance) — лексика B2-C1 для разговоров о
- *          музыке на уровне статьи в The Wire или Pitchfork.
- *
- * Тема «Музыка» — продолжение L1 (set 400), L2 (set 401), L3 (set 402).
- * Все 25 слов проверены grep'ом по `original = "..."` против WordDataEnglish*.kt:
- *   - Кандидаты, оказавшиеся занятыми и заменённые: residuals (CinemaL4 set 398),
- *     distribution (set 303 boardgame — взято в составе фразы "distribution deal"),
- *     spectral (set 216 astronomy), derivative (FinanceL5), transcendent
- *     (CinemaL5), sublime (EmotionsL5/EntertainmentL5), polyphony (set 239),
- *     counterpoint/syncopation/dissonance/cadence/timbre/vibrato/soprano/symphony/
- *     overture/crescendo (set 205), prodigy (EducationL5), motif (set 60),
- *     leitmotif (set 80/EntertainmentL5), prelude (TimeL3), recital (set 239),
- *     panning (CinemaL3 — иное значение, во избежание путаницы),
- *     orchestration (TechL5 — омоним), cathartic/haunting/evocative/pastiche
- *     (set 60/80), nuanced (set 74), visceral (set 81), relentless (set 82),
- *     cliché (CinemaL2), homage (set 242), introspective (set 71).
- *   - Принятые: chromatic, polyrhythm, hemiola, augmentation, diminution,
- *     flamenco, klezmer, gamelan, raga, qawwali, atonality, serialism,
- *     aleatoric, microtonal, drone, virtuosic, formulaic, contrived,
- *     mesmerizing, bombastic, payola, A&R, publishing rights,
- *     distribution deal, advance.
- *
- * Распределение редкости: 17 EPIC + 8 RARE — два смежных уровня (B2 + C1).
- *
- * SemanticGroups (5 × 5):
- *   music_l4_theory_advanced  — chromatic, polyrhythm, hemiola, augmentation,
- *                               diminution
- *   music_l4_world_traditions — flamenco, klezmer, gamelan, raga, qawwali
- *   music_l4_avant_garde      — atonality, serialism, aleatoric, microtonal,
- *                               drone
- *   music_l4_critic_terms     — virtuosic, formulaic, contrived, mesmerizing,
- *                               bombastic
- *   music_l4_industry_advanced — payola, A&R, publishing rights,
- *                                distribution deal, advance
- *
- * Word IDs: setId × 100 + position (40301..40325).
- *
- * fillInBlankExclusions / isFillInBlankSafe — не выставлены здесь (defaults в
- * WordEntity). FILL_IN_BLANK pipeline инжектит их централизованно после wave;
- * если поставить их заранее, pipeline пропустит запись (известный баг).
- */
 object WordDataEnglishMusicL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -69,13 +18,6 @@ object WordDataEnglishMusicL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 403 — Музыка: профессиональный (L4, RARE+EPIC)               ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── music_l4_theory_advanced (5) ──────────────────────────────────
-
         WordEntity(id = 40301, setId = 403, languagePair = "en-ru", rarity = "RARE",
             original = "chromatic", transliteration = "[kroʊˈmætɪk]", translation = "хроматический (по полутонам)",
             definition = "Moving by the smallest steps that the Western scale can take.",
@@ -126,8 +68,6 @@ object WordDataEnglishMusicL4 {
             fillInBlankDistractors = listOf("augmentation", "improvisation", "atonality", "serialism", "percussion", "vibrato", "harmony", "legato", "amplification", "polyphony", "distortion", "repetition", "orchestration", "dissonance", "sampling", "rhyme", "payola", "falsetto"),
             quizConflicts = listOf(40304L, 40303L)),
 
-        // ── music_l4_world_traditions (5) ─────────────────────────────────
-
         WordEntity(id = 40306, setId = 403, languagePair = "en-ru", rarity = "RARE",
             original = "flamenco", transliteration = "[fləˈmɛŋkoʊ]", translation = "фламенко",
             definition = "A passionate Spanish style of guitar, singing, hand claps and stamping dance.",
@@ -174,8 +114,6 @@ object WordDataEnglishMusicL4 {
             pos = "noun", semanticGroup = "music_l4_world_traditions", fillInBlankExclusions = listOf(40306L, 40307L, 40308L, 40309L),
             fillInBlankDistractors = listOf("techno", "flamenco", "klezmer", "opera", "gamelan", "reggae", "bluegrass", "karaoke", "bossa nova", "hip-hop", "ballet", "disco", "punk", "heavy metal", "tango", "jazz", "K-pop", "prog rock"),
             quizConflicts = listOf(40309L)),
-
-        // ── music_l4_avant_garde (5) ──────────────────────────────────────
 
         WordEntity(id = 40311, setId = 403, languagePair = "en-ru", rarity = "RARE",
             original = "atonality", transliteration = "[ˌeɪtoʊˈnæləti]", translation = "атональность (отсутствие тональной опоры)",
@@ -227,8 +165,6 @@ object WordDataEnglishMusicL4 {
             fillInBlankDistractors = listOf("chorus", "lyric", "raga", "fanfare", "lullaby", "key change", "semitone", "crescendo", "encore", "ballad", "cadenza", "overture", "anthem", "hymn", "verse", "pause", "rhyme", "duet"),
             quizConflicts = listOf(40309L)),
 
-        // ── music_l4_critic_terms (5) ─────────────────────────────────────
-
         WordEntity(id = 40316, setId = 403, languagePair = "en-ru", rarity = "RARE",
             original = "virtuosic", transliteration = "[ˌvərʧuˈoʊsɪk]", translation = "виртуозный",
             definition = "Played with skill so high that very few musicians on Earth could match it.",
@@ -278,8 +214,6 @@ object WordDataEnglishMusicL4 {
             pos = "adjective", semanticGroup = "music_l4_critic_terms", fillInBlankExclusions = listOf(40316L, 40317L, 40318L, 40319L),
             fillInBlankDistractors = listOf("subtle", "modest", "gentle", "delicate", "quiet", "humble", "restrained", "tender", "understated", "minimalist", "soothing", "shy", "simple", "intimate", "sparse", "peaceful", "microtonal", "soft"),
             quizConflicts = listOf(40317L, 40318L)),
-
-        // ── music_l4_industry_advanced (5) ────────────────────────────────
 
         WordEntity(id = 40321, setId = 403, languagePair = "en-ru", rarity = "EPIC",
             original = "payola", transliteration = "[peɪˈoʊlə]", translation = "пайола (взятка за ротацию в эфире)",

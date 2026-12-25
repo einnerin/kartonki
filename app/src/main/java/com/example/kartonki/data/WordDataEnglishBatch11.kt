@@ -24,8 +24,6 @@ object WordDataEnglishBatch11 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── Set 274: Числа и порядковые ───────────────────────────────────
         WordEntity(id = 27401, setId = 274, languagePair = "en-ru", rarity = "COMMON",
             original = "eleven", transliteration = "[ɪˈlɛvən]", translation = "одиннадцать",
             definition = "The number that comes right after ten.",
@@ -229,7 +227,6 @@ object WordDataEnglishBatch11 {
             pos = "number", semanticGroup = "num_ordinals", fillInBlankExclusions = listOf(27419L, 27420L, 27421L, 27422L, 27423L, 27424L),
             fillInBlankDistractors = listOf("third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "first", "second", "eleventh", "twelfth", "thirteenth", "fifteenth", "twentieth", "thirtieth", "fiftieth")),
 
-        // ── Set 275: Аксессуары и украшения ──────────────────────────────
         WordEntity(id = 27501, setId = 275, languagePair = "en-ru", rarity = "COMMON",
             original = "ring", transliteration = "[rɪŋ]", translation = "кольцо",
             definition = "A small round band worn on a finger, often as a sign of marriage.",
@@ -455,7 +452,6 @@ object WordDataEnglishBatch11 {
             fillInBlankDistractors = listOf("furniture", "food", "milk", "bread", "music", "luggage", "homework", "soap", "fruit", "sugar", "cheese", "meat", "coffee", "medicine", "weather"),
             quizConflicts = listOf(27501L, 27502L, 27503L, 27504L, 27505L, 27506L, 27511L)),
 
-        // ── Set 276: Глаголы общения ──────────────────────────────────────
         WordEntity(id = 27601, setId = 276, languagePair = "en-ru", rarity = "COMMON",
             original = "talk", transliteration = "[tɔk]", translation = "говорить / разговаривать",
             definition = "To share thoughts with someone by using your voice.",
@@ -680,7 +676,6 @@ object WordDataEnglishBatch11 {
             fillInBlankDistractors = listOf("invite", "greet", "comfort", "congratulate", "remind", "beg", "act", "applaud", "bake", "borrow", "wear", "build", "paint", "climb", "cook", "wash", "drive", "repair"),
             quizConflicts = listOf(27622L)),
 
-        // ── Set 277: Места в городе ───────────────────────────────────────
         WordEntity(id = 27701, setId = 277, languagePair = "en-ru", rarity = "COMMON",
             original = "cafe", transliteration = "[kæˈfeɪ]", translation = "кафе",
             definition = "A small place where you sit down for coffee, cake or a light meal.",
@@ -904,7 +899,6 @@ object WordDataEnglishBatch11 {
             quizConflicts = listOf(27701L, 27705L, 27715L, 27719L, 27724L),
             fillInBlankDistractors = listOf("library", "hospital", "bank", "pharmacy", "laundromat", "car wash", "kindergarten", "post office", "clinic", "courthouse", "supermarket", "barbershop", "police station", "airport", "gas station")),
 
-        // ── Set 278: Спорт и активности ───────────────────────────────────
         WordEntity(id = 27801, setId = 278, languagePair = "en-ru", rarity = "COMMON",
             original = "golf", transliteration = "[gɑlf]", translation = "гольф",
             definition = "A quiet outdoor game where you hit a small ball into holes.",

@@ -3,34 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Путешествия (level 4, профессиональный).
- *
- * Set 336: «Путешествия» — профессиональная лексика туриндустрии:
- * персонал высокого сервиса, типы маршрутов, описания мест,
- * процессы изменения курса и нюансы гостиничного сервиса (C1).
- *
- * Распределение редкости: 16 EPIC + 9 RARE — два смежных уровня
- * шкалы, преобладает EPIC.
- *
- * Дополняет уже существующие сеты темы «Путешествия»:
- *   - Set 20  (WordDataEnglish.kt)        — L1 COMMON (hotel, passport, tour…).
- *   - Set 40  (WordDataEnglish.kt)        — L2 UNCOMMON (itinerary, layover, baggage…).
- *   - Set 261 (WordDataEnglishBatch6.kt)  — L2 COMMON/UNCOMMON (camping, hiking…).
- *   - Set 335 (L3) и Set 337 (L5) — параллельные уровни той же темы.
- *
- * Слова setId=336 не пересекаются ни с одним из перечисленных setId
- * (проверено grep по всем файлам data/).
- *
- * SemanticGroups (5 × 5):
- *   travel_industry_staff      — concierge, chauffeur, valet, bellhop, hospitality
- *   travel_journey_types       — safari, caravan, passage, peregrination, escapade
- *   travel_scenic_descriptors  — secluded, panoramic, quaint, idyllic, bucolic
- *   travel_route_changes       — reroute, divert, veer, decamp, abscond
- *   travel_luxury_amenities    — gratuity, suite, en-suite, boutique, pampering
- *
- * Word IDs: 33601..33625 (setId × 100 + position).
- */
 object WordDataEnglishTravelL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -43,9 +15,6 @@ object WordDataEnglishTravelL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── travel_industry_staff (5) ─────────────────────────────────────
-
         WordEntity(id = 33601, setId = 336, languagePair = "en-ru", rarity = "EPIC",
             original = "concierge", transliteration = "[ˌkɑnsiˈɛrʒ]", translation = "консьерж (в гостинице)",
             definition = "A hotel worker who books tours, taxis, and restaurant tables for guests.",
@@ -94,8 +63,6 @@ object WordDataEnglishTravelL4 {
             exampleNative = "Официант был так любезен, что мы оставили ему щедрые gratuity.",
             pos = "noun", semanticGroup = "travel_charges",
             fillInBlankDistractors = listOf("invoice", "subpoena", "toll", "penalty", "ransom", "lawsuit", "overdraft", "affidavit", "verdict", "mortgage", "levy", "eviction", "deficit", "forfeit", "alibi")),
-
-        // ── travel_journey_types (5) ──────────────────────────────────────
 
         WordEntity(id = 33606, setId = 336, languagePair = "en-ru", rarity = "RARE",
             original = "boutique", transliteration = "[buˈtik]", translation = "маленький и стильный (об отеле)",
@@ -147,8 +114,6 @@ object WordDataEnglishTravelL4 {
             quizConflicts = listOf(33620L, 33621L, 33623L),
             fillInBlankDistractors = listOf("currency", "tuition", "postage", "rainfall", "scenery", "traffic", "homework", "plumbing", "punctuation", "advertising", "photography", "gravity", "jewelry", "furniture", "surgery")),
 
-        // ── travel_scenic_descriptors (5) ─────────────────────────────────
-
         WordEntity(id = 33611, setId = 336, languagePair = "en-ru", rarity = "RARE",
             original = "transit", transliteration = "[ˈtrænzɪt]", translation = "транзит",
             definition = "Movement through one place on the way to another.",
@@ -196,8 +161,6 @@ object WordDataEnglishTravelL4 {
             pos = "verb", semanticGroup = "travel_route",
             quizConflicts = listOf(33616L, 33617L),
             fillInBlankDistractors = listOf("repaint", "refuel", "insure", "dismantle", "polish", "purchase", "inspect", "decorate", "assemble", "photograph", "recycle", "invent", "vaccinate", "memorize", "translate")),
-
-        // ── travel_route_changes (5) ──────────────────────────────────────
 
         WordEntity(id = 33616, setId = 336, languagePair = "en-ru", rarity = "RARE",
             original = "divert", transliteration = "[daɪˈvɜrt]", translation = "увести (с курса), отклонить",
@@ -247,8 +210,6 @@ object WordDataEnglishTravelL4 {
             pos = "noun", semanticGroup = "travel_hotel",
             quizConflicts = listOf(33610L),
             fillInBlankDistractors = listOf("tenants", "rivals", "debts", "founders", "curtains", "hallways", "invoices", "ceilings", "receptionists", "pillowcases", "staircases", "doorknobs", "investors", "critics", "chandeliers")),
-
-        // ── travel_luxury_amenities (5) ───────────────────────────────────
 
         WordEntity(id = 33621, setId = 336, languagePair = "en-ru", rarity = "EPIC",
             original = "chalet", transliteration = "[ʃæˈleɪ]", translation = "шале, альпийский домик",

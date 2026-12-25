@@ -3,35 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — «Здоровье и фитнес» (новая тема, levels 1-3).
- *
- * Set 345 — L1 (COMMON+UNCOMMON): A1-лексика про спорт, тренировки и ЗОЖ для
- *           повседневных разговоров.
- * Set 346 — L2 (UNCOMMON+RARE): продвинутая лексика фитнеса — упражнения, питание,
- *           спортивные термины.
- * Set 347 — L3 (RARE+EPIC): углублённая лексика здоровья — тренировочные
- *           методики, биомеханика, нутрициология.
- *
- * Топик «Здоровье и фитнес» в en-ru ранее не существовал. Cross-topic дубли с
- * наборами «Спорт» (17/210/253/308/315/316), «Медицина» (12/30/212/254/282/322/323),
- * «Лингвистика» (2/6/...) и др. допустимы по правилу «cross-topic дубли разрешены»
- * (docs/claude/feedback_duplicate_words_policy.md). Внутри-темы коллизий нет —
- * это первый и единственный сет «Здоровье и фитнес».
- *
- * SemanticGroups:
- *   Set 345 (5×5): health_movement, health_body, health_nutrition,
- *                  health_routines, health_concepts
- *   Set 346 (5×5): fitness_exercises, fitness_equipment, fitness_concepts,
- *                  fitness_nutrition, fitness_routines
- *   Set 347 (5×5): health_adv_training, health_adv_systems,
- *                  health_adv_nutrition, health_adv_movement, health_adv_science
- *
- * Word IDs: setId × 100 + position (1..25).
- *
- * fillInBlankExclusions заполнит pipeline (см. fill-in-blank-pipeline.md).
- * Регистрация в WordRegistry / bump WordDataVersion — централизованно.
- */
 object WordDataEnglishHealthFitnessL1L2L3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -56,13 +27,6 @@ object WordDataEnglishHealthFitnessL1L2L3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ════════════════════════════════════════════════════════════════════
-        //  SET 345 — L1 — Здоровье и фитнес (COMMON + UNCOMMON)
-        // ════════════════════════════════════════════════════════════════════
-
-        // ── health_movement (5) ───────────────────────────────────────────────
-
         WordEntity(id = 34501, setId = 345, languagePair = "en-ru", rarity = "COMMON",
             original = "run", transliteration = "[rʌn]", translation = "бегать",
             definition = "To move quickly on your feet, faster than when you walk.",
@@ -112,8 +76,6 @@ object WordDataEnglishHealthFitnessL1L2L3 {
             quizConflicts = listOf(34513L),
             fillInBlankDistractors = listOf("drink", "wear", "boil", "feed", "hear", "answer", "invite", "teach", "pour", "spell", "marry", "cook", "believe", "visit", "melt")),
 
-        // ── health_body (5) ───────────────────────────────────────────────────
-
         WordEntity(id = 34506, setId = 345, languagePair = "en-ru", rarity = "COMMON",
             original = "heart", transliteration = "[hɑrt]", translation = "сердце",
             definition = "The part inside your chest that moves blood around.",
@@ -162,8 +124,6 @@ object WordDataEnglishHealthFitnessL1L2L3 {
             pos = "noun", semanticGroup = "health_habits",
             fillInBlankDistractors = listOf("height", "age", "temperature", "name", "address", "birthday", "job", "question", "phone number", "password", "pulse", "pain", "voice", "eyesight", "schedule")),
 
-        // ── health_nutrition (5) ──────────────────────────────────────────────
-
         WordEntity(id = 34511, setId = 345, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "vitamin", transliteration = "[ˈvaɪtəmən]", translation = "витамин",
             definition = "Something in food that you need to stay well, such as A, C, or D.",
@@ -211,8 +171,6 @@ object WordDataEnglishHealthFitnessL1L2L3 {
             pos = "noun", semanticGroup = "health_fitness",
             quizConflicts = listOf(34514L, 34518L, 34522L),
             fillInBlankDistractors = listOf("nap", "breakfast", "lunch", "dinner", "shower", "dream", "haircut", "birthday", "trip", "vacation", "snack", "headache", "suitcase", "bill", "meeting")),
-
-        // ── health_routines (5) ───────────────────────────────────────────────
 
         WordEntity(id = 34516, setId = 345, languagePair = "en-ru", rarity = "COMMON",
             original = "sleep", transliteration = "[slip]", translation = "сон (не сновидение)",
@@ -264,8 +222,6 @@ object WordDataEnglishHealthFitnessL1L2L3 {
             quizConflicts = listOf(34519L, 34523L, 34524L),
             fillInBlankDistractors = listOf("weak", "tired", "hungry", "thirsty", "sleepy", "sick", "thin", "slow", "short", "lazy", "sad", "old", "polite", "shy", "quiet")),
 
-        // ── health_concepts (5) ───────────────────────────────────────────────
-
         WordEntity(id = 34521, setId = 345, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "energy", transliteration = "[ˈɛnərʤi]", translation = "энергия",
             definition = "The power inside you that lets you move and work all day.",
@@ -314,12 +270,6 @@ object WordDataEnglishHealthFitnessL1L2L3 {
             pos = "noun", semanticGroup = "health_body",
             quizConflicts = listOf(34507L),
             fillInBlankDistractors = listOf("window", "plate", "knee", "promise", "cup", "record", "pencil", "chair", "lamp", "mirror", "tooth", "lip", "nose", "toe", "rule")),
-
-        // ════════════════════════════════════════════════════════════════════
-        //  SET 346 — L2 — Здоровье и фитнес (UNCOMMON + RARE)
-        // ════════════════════════════════════════════════════════════════════
-
-        // ── fitness_exercises (5) ─────────────────────────────────────────────
 
         WordEntity(id = 34601, setId = 346, languagePair = "en-ru", rarity = "RARE",
             original = "squat", transliteration = "[skwɑt]", translation = "приседание",
@@ -371,8 +321,6 @@ object WordDataEnglishHealthFitnessL1L2L3 {
             quizConflicts = listOf(34622L, 34623L),
             fillInBlankDistractors = listOf("barbell", "dumbbell", "kettlebell", "locker", "bench", "ladder", "mattress", "surfboard", "skateboard", "scoreboard", "sauna", "vending machine", "punching bag", "massage table", "radiator")),
 
-        // ── fitness_equipment (5) ─────────────────────────────────────────────
-
         WordEntity(id = 34606, setId = 346, languagePair = "en-ru", rarity = "RARE",
             original = "dumbbell", transliteration = "[ˈdʌmˌbɛl]", translation = "гантель",
             definition = "A short bar with a weight at each end, held in one hand.",
@@ -423,8 +371,6 @@ object WordDataEnglishHealthFitnessL1L2L3 {
             quizConflicts = listOf(34602L, 34603L, 34604L, 34611L),
             fillInBlankDistractors = listOf("sketch", "monologue", "commercial", "crossword", "puzzle", "speech", "drawing", "recording", "painting", "translation", "report", "essay", "concert", "haircut", "cartoon")),
 
-        // ── fitness_concepts (5) ──────────────────────────────────────────────
-
         WordEntity(id = 34611, setId = 346, languagePair = "en-ru", rarity = "RARE",
             original = "cool-down", transliteration = "[ˈkulˌdaʊn]", translation = "заминка (в спорте)",
             definition = "Slow, easy movement at the end of a workout that calms your heart.",
@@ -445,7 +391,7 @@ object WordDataEnglishHealthFitnessL1L2L3 {
             quizConflicts = listOf(34601L, 34604L, 34613L, 34621L),
             fillInBlankDistractors = listOf("cartwheel", "backflip", "jumping jack", "high jump", "long jump", "somersault", "crossword", "haircut", "interview", "pirouette", "curtsy", "survey", "waltz", "audition", "marathon")),
 
-        WordEntity(id = 34613, setId = 346, languagePair = "en-ru", rarity = "UNCOMMON",
+        WordEntity(id = 34613, setId = 346, languagePair = "en-ru", rarity = "RARE",
             original = "pull-up", transliteration = "[ˈpʊlˌʌp]", translation = "подтягивание",
             definition = "You hang from a bar and lift yourself until your chin is above it.",
             definitionNative = "Висишь на перекладине и поднимаешься, пока подбородок не окажется выше неё.",
@@ -474,8 +420,6 @@ object WordDataEnglishHealthFitnessL1L2L3 {
             pos = "noun", semanticGroup = "fitness_abilities",
             quizConflicts = listOf(34616L, 34617L, 34624L),
             fillInBlankDistractors = listOf("politeness", "handwriting", "eyesight", "modesty", "generosity", "elegance", "hearing", "grammar", "honesty", "punctuation", "hospitality", "jealousy", "vocabulary", "sarcasm", "literacy")),
-
-        // ── fitness_nutrition (5) ─────────────────────────────────────────────
 
         WordEntity(id = 34616, setId = 346, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "flexibility", transliteration = "[ˌflɛksəˈbɪləti]", translation = "гибкость",
@@ -527,9 +471,7 @@ object WordDataEnglishHealthFitnessL1L2L3 {
             quizConflicts = listOf(34608L),
             fillInBlankDistractors = listOf("tennis court", "water bottle", "baseball cap", "coffee cup", "bus stop", "treadmill", "parking lot", "front door", "alarm clock", "washing machine", "swimming pool", "desk lamp", "picture frame", "lunch box", "kitchen sink")),
 
-        // ── fitness_routines (5) ──────────────────────────────────────────────
-
-        WordEntity(id = 34621, setId = 346, languagePair = "en-ru", rarity = "UNCOMMON",
+        WordEntity(id = 34621, setId = 346, languagePair = "en-ru", rarity = "RARE",
             original = "sit-up", transliteration = "[ˈsɪtˌʌp]", translation = "подъём туловища (упражнение на пресс)",
             definition = "Lying on your back, you raise your chest to your knees to train your stomach.",
             definitionNative = "Лежишь на спине, тянешься грудью к коленям и чувствуешь, как горит живот.",
@@ -578,12 +520,6 @@ object WordDataEnglishHealthFitnessL1L2L3 {
             pos = "noun", semanticGroup = "fitness_abilities",
             quizConflicts = listOf(34616L, 34617L, 34618L, 34624L),
             fillInBlankDistractors = listOf("homework", "money", "memory", "appetite", "height", "kindness", "accent", "password", "ticket", "luggage", "furniture", "salary", "garden", "breakfast", "address")),
-
-        // ════════════════════════════════════════════════════════════════════
-        //  SET 347 — L3 — Здоровье и фитнес (RARE + EPIC)
-        // ════════════════════════════════════════════════════════════════════
-
-        // ── health_adv_training (5) ───────────────────────────────────────────
 
         WordEntity(id = 34701, setId = 347, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "protein", transliteration = "[ˈproʊˌtin]", translation = "белок (питательное вещество)",
@@ -635,8 +571,6 @@ object WordDataEnglishHealthFitnessL1L2L3 {
             quizConflicts = listOf(34704L, 34707L, 34709L, 34710L, 34711L, 34713L),
             fillInBlankDistractors = listOf("hygiene", "posture", "weather", "luck", "music", "grammar", "spelling", "timing", "handwriting", "pronunciation", "parking", "lighting", "teamwork", "furniture", "traffic")),
 
-        // ── health_adv_systems (5) ────────────────────────────────────────────
-
         WordEntity(id = 34706, setId = 347, languagePair = "en-ru", rarity = "RARE",
             original = "calcium", transliteration = "[ˈkælsiəm]", translation = "кальций",
             definition = "A mineral the body needs to keep bones and teeth strong.",
@@ -686,8 +620,6 @@ object WordDataEnglishHealthFitnessL1L2L3 {
             pos = "noun", semanticGroup = "nutrition_nutrients",
             quizConflicts = listOf(34701L, 34702L, 34705L, 34711L, 34714L, 34719L),
             fillInBlankDistractors = listOf("grease", "lard", "gravy", "frosting", "whipped cream", "ketchup", "alcohol", "poison", "venom", "mayonnaise", "syrup", "bacon", "butter", "wax", "marshmallow")),
-
-        // ── health_adv_nutrition (5) ──────────────────────────────────────────
 
         WordEntity(id = 34711, setId = 347, languagePair = "en-ru", rarity = "RARE",
             original = "digestion", transliteration = "[daɪˈʤɛsʧən]", translation = "пищеварение",
@@ -739,8 +671,6 @@ object WordDataEnglishHealthFitnessL1L2L3 {
             quizConflicts = listOf(34713L, 34721L, 34722L),
             fillInBlankDistractors = listOf("remedy", "substitute", "contract", "nickname", "password", "warranty", "lawsuit", "vaccine", "scholarship", "visa", "diagnosis", "permit", "tournament", "deadline", "blueprint")),
 
-        // ── health_adv_movement (5) ───────────────────────────────────────────
-
         WordEntity(id = 34716, setId = 347, languagePair = "en-ru", rarity = "RARE",
             original = "cholesterol", transliteration = "[kəˈlɛstəˌrɔl]", translation = "холестерин",
             definition = "A fatty substance in the blood that can block arteries if there is too much.",
@@ -789,8 +719,6 @@ object WordDataEnglishHealthFitnessL1L2L3 {
             exampleNative = "Он питается одной junk food: чипсами, конфетами и газировкой.",
             pos = "noun", semanticGroup = "nutrition_eating_habits",
             fillInBlankDistractors = listOf("seafood", "fruit", "poultry", "salad", "soup", "medicine", "rice", "cheese", "bread", "oatmeal", "beef", "fish", "health food", "meat", "tofu")),
-
-        // ── health_adv_science (5) ────────────────────────────────────────────
 
         WordEntity(id = 34721, setId = 347, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "hunger", transliteration = "[ˈhʌŋgər]", translation = "голод",

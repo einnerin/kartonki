@@ -3,20 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary: AI и ML, level 5 (1 set, 25 words).
- * Академическая ML/research-лексика для C2: статистические основы (stochastic,
- * Bayesian, KL divergence, Monte Carlo), архитектурные элементы (KV cache,
- * positional encoding, attention head, residual connection), обучение
- * (teacher forcing, nucleus sampling, masked language model), теория
- * (information bottleneck, manifold hypothesis, mesa-optimization).
- *
- * Set 419 — уровень носителя темы AI и ML.
- * Распределение редкостей: 15 EPIC + 10 LEGENDARY.
- *
- * NOTE: skeleton — definition/example/pos/semanticGroup заполняются
- * через text-author + metadata-filler subagents.
- */
 object WordDataEnglishAiMlL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -32,8 +18,6 @@ object WordDataEnglishAiMlL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── ai_ml_stats (4) ───────────────────────────────────────────────
         WordEntity(id = 41901, setId = 419, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "stochastic", transliteration = "[stəˈkæstɪk]", translation = "стохастический",
             definition = "Driven by randomness — outcomes follow a probability distribution, not a fixed rule.",
@@ -71,7 +55,6 @@ object WordDataEnglishAiMlL5 {
             fillInBlankDistractors = listOf("dropout", "tokenization", "quantization", "distillation", "positional encoding", "nucleus sampling", "teacher forcing", "beam search", "max pooling", "batch normalization", "data augmentation", "early stopping", "random cropping", "transfer learning", "mixed precision", "web scraping", "encryption"),
             quizConflicts = listOf(41903L)),
 
-        // ── ai_ml_architecture_l5 (5) ─────────────────────────────────────
         WordEntity(id = 41905, setId = 419, languagePair = "en-ru", rarity = "EPIC",
             original = "KV cache", transliteration = "[keɪ viː kæʃ]", translation = "кэш ключей и значений",
             definition = "Stored attention results that let a transformer skip recomputing past tokens.",
@@ -117,7 +100,6 @@ object WordDataEnglishAiMlL5 {
             pos = "noun", semanticGroup = "ai_ml_architecture_l5",
             fillInBlankDistractors = listOf("loss function", "learning rate", "context window", "softmax function", "pooling layer", "convolutional filter", "random seed", "batch size", "decision tree", "confusion matrix", "tokenizer", "reward signal", "training set", "validation set", "test set", "vocabulary list", "search query", "data centre")),
 
-        // ── ai_ml_training_l5 (5) ─────────────────────────────────────────
         WordEntity(id = 41910, setId = 419, languagePair = "en-ru", rarity = "EPIC",
             original = "tokenization", transliteration = "[ˌtoʊkənaɪˈzeɪʃən]", translation = "токенизация",
             definition = "Splitting raw text into the small chunks a model actually consumes.",
@@ -162,7 +144,6 @@ object WordDataEnglishAiMlL5 {
             pos = "noun", semanticGroup = "ai_ml_training_l5",
             fillInBlankDistractors = listOf("RLHF", "MLOps", "RAG", "OCR", "CUDA", "PyTorch", "RAM", "SQL", "HTML", "CSS", "JSON", "XML", "DNS", "HTTPS", "GPS", "Wi-Fi", "Bluetooth", "Linux")),
 
-        // ── ai_ml_classical (5) ───────────────────────────────────────────
         WordEntity(id = 41915, setId = 419, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "Markov chain", transliteration = "[ˈmɑːrkɒf tʃeɪn]", translation = "цепь Маркова, марковская цепь",
             definition = "A random process where the next step depends only on the current state.",
@@ -209,7 +190,6 @@ object WordDataEnglishAiMlL5 {
             quizConflicts = listOf(41920L, 41911L),
             fillInBlankDistractors = listOf("classifier", "optimiser", "detector", "recommender", "chatbot", "reward model", "loss function", "decision tree", "scheduler", "annotator", "spam filter", "spell checker", "speech recogniser", "translator", "search engine", "upscaler", "firewall", "webcam")),
 
-        // ── ai_ml_theory_frontier (6) ─────────────────────────────────────
         WordEntity(id = 41920, setId = 419, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "information bottleneck", transliteration = "[ˌɪnfərˈmeɪʃən ˈbɒtlnek]", translation = "информационное бутылочное горлышко",
             definition = "A principle saying good representations keep what predicts the label, drop the rest.",

@@ -3,30 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — История (level 5, носитель языка).
- *
- * Set 313: «История: носитель языка» — академическая историография,
- * редкая терминология и архаика (C2+).
- *
- * Распределение редкости: 23 LEGENDARY + 2 EPIC — два смежных уровня шкалы.
- *
- * Дополняет уже существующие сеты темы «История»:
- *   - Set 31  (WordDataEnglish.kt)         — L2 UNCOMMON.
- *   - Set 217 (WordDataEnglishExpanded.kt) — L2-L3 UNCOMMON/RARE.
- *   - Set 306 (WordDataEnglishHistory2.kt) — L1 COMMON/UNCOMMON.
- *
- * Слова setId=313 не пересекаются ни с одним из этих наборов (проверено grep).
- *
- * SemanticGroups (5 × 5):
- *   history_archaic_periods    — merovingian, antonine, flavian, ottonian, carolingian
- *   history_archaic_terms      — jacquerie, manumission, simony, attainder, regicide
- *   history_dignitaries        — exarchate, margrave, seneschal, condottiere, antipope
- *   history_documents          — cartulary, capitulary, bulla, concordat, interdict
- *   history_historiography     — hagiography, prosopography, epigraphy, diplomatics, annalistic
- *
- * Word IDs: 31301..31325 (setId × 100 + position).
- */
 object WordDataEnglishHistoryL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -39,9 +15,6 @@ object WordDataEnglishHistoryL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── history_archaic_periods (5) ───────────────────────────────────
-
         WordEntity(id = 31301, setId = 313, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "Merovingian", transliteration = "[ˌmɛrəˈvɪnʤiən]", translation = "меровингский (династия первых франкских королей)",
             definition = "Of the long-haired Frankish kings who ruled before Charlemagne's family rose.",
@@ -97,8 +70,6 @@ object WordDataEnglishHistoryL5 {
             fillInBlankDistractors = listOf("Tudor", "Habsburg", "Elizabethan", "Ottoman", "Persian", "Etruscan", "Aztec", "Victorian", "Babylonian", "Mongol", "Confucian", "Egyptian", "Soviet", "Mughal", "Phoenician", "Sumerian", "Edwardian", "Hittite"),
             quizConflicts = listOf(31304L, 31301L)),
 
-        // ── history_archaic_terms (5) ─────────────────────────────────────
-
         WordEntity(id = 31306, setId = 313, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "jacquerie", transliteration = "[ʒækˈri]", translation = "жакерия (крестьянский бунт)",
             definition = "A peasant uprising against feudal lords — fields and manors set ablaze.",
@@ -151,8 +122,6 @@ object WordDataEnglishHistoryL5 {
             fillInBlankExclusions = listOf(31306L, 31307L, 31308L, 31309L),
             quizConflicts = listOf(31306L),
             fillInBlankDistractors = listOf("espionage", "perjury", "witchcraft", "kidnapping", "piracy", "forgery", "smuggling", "arson", "burglary", "fraud", "simony", "theft", "trespassing", "adultery", "plagiarism", "shoplifting", "vandalism")),
-
-        // ── history_dignitaries (5) ───────────────────────────────────────
 
         WordEntity(id = 31311, setId = 313, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "exarchate", transliteration = "[ɛɡˈzɑrkeɪt]", translation = "экзархат (византийская провинция)",
@@ -208,8 +177,6 @@ object WordDataEnglishHistoryL5 {
             fillInBlankExclusions = listOf(31311L, 31312L, 31313L, 31314L),
             fillInBlankDistractors = listOf("abbess", "abbot", "sultan", "ambassador", "mayor", "judge", "cathedral", "bridge", "jester", "minstrel", "executioner", "goldsmith", "architect", "innkeeper", "physician", "vineyard")),
 
-        // ── history_documents (5) ─────────────────────────────────────────
-
         WordEntity(id = 31316, setId = 313, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "cartulary", transliteration = "[ˈkɑrtjəˌlɛri]", translation = "картулярий (сборник грамот)",
             definition = "A bound collection of land charters copied for safekeeping in a monastery.",
@@ -264,8 +231,6 @@ object WordDataEnglishHistoryL5 {
             fillInBlankExclusions = listOf(31316L, 31317L, 31318L, 31319L),
             fillInBlankDistractors = listOf("sceptre", "crown", "banner", "scroll", "tapestry", "drawbridge", "curtain", "veil", "goblet", "sword", "lid", "anchor", "candlestick", "gate", "chandelier", "trophy", "blindfold", "crate"),
             quizConflicts = listOf(31309L, 31317L, 31318L, 31319L)),
-
-        // ── history_historiography (5) ────────────────────────────────────
 
         WordEntity(id = 31321, setId = 313, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "hagiography", transliteration = "[ˌhæɡiˈɑɡrəfi]", translation = "агиография (жития святых)",

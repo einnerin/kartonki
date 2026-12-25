@@ -3,48 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Время и календарь (L5, EPIC+LEGENDARY).
- *
- * Set 389: «Время и календарь» — носитель/архаика/литература/философия.
- *          Архаизмы (yore, eld, whilom, ere, anon), литературные образы
- *          времени (twilight years, sands of time, autumn of life, dotage,
- *          yesteryear), философские категории (kairos, chronos, presentism,
- *          eternalism, immutability), продвинутая хронология (primordial,
- *          atavistic, immemorial, halcyon, aforetime), литературные
- *          описания (eternal, evanescent, abeyance, vicissitudes, coeval).
- *
- * Тема «Время и календарь» — продолжение L1 (set 385), L2 (set 386), L3
- * (set 387). L4 (set 388) — соседний уровень (B2-C1), создаётся в той
- * же волне параллельным агентом. Чтобы избежать дублей с L4, этот сет
- * строго придерживается LEGENDARY-уровня — устаревшие архаизмы, латинизмы,
- * литературные клише, — а не технические/научные термины.
- *
- * Все 25 слов этого сета не пересекаются ни с одним существующим английским
- * словом в базе (проверено grep по `original = "..."`). В частности обойдены
- * уже занятые слова: palimpsest (sets 14, 77), transitory/perennial/recurrent/
- * cyclical (set 70), antediluvian (set 387 TimeL3), sempiternal/ephemeral
- * (set 76), inveterate/nascent (set 82), retrospective (EntertainmentL4),
- * anachronism (Expanded), hoary (AppearanceL5), pilgrimage (set 48 / Holidays
- * L4), ancient/ancestor (set 31), wane (set 83), forebear/posterity (Batch13),
- * fortnight (Batch7), interregnum (HistoryL4), moratorium (FinanceL5),
- * nightfall (set 386 TimeL2), eon/aeon (set 387 TimeL3).
- *
- * Распределение редкости: 18 LEGENDARY + 7 EPIC — два смежных уровня (C1 + C2+).
- *
- * SemanticGroups (5 × 5):
- *   time_l5_archaic              — yore, eld, whilom, ere, anon
- *   time_l5_literary             — twilight years, autumn of life, dotage, sands of time, yesteryear
- *   time_l5_philosophy           — immutability, eternalism, presentism, kairos, chronos
- *   time_l5_chronology_advanced  — primordial, atavistic, immemorial, halcyon, aforetime
- *   time_l5_descriptive_high     — eternal, evanescent, abeyance, vicissitudes, coeval
- *
- * Word IDs: setId × 100 + position (38901..38925).
- *
- * fillInBlankExclusions / isFillInBlankSafe — НЕ задаются здесь. Заполнятся
- * через FILL_IN_BLANK pipeline централизованно после wave (известный баг:
- * если выставить заранее, pipeline пропустит запись).
- */
 object WordDataEnglishTimeL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -60,13 +18,6 @@ object WordDataEnglishTimeL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 389 — Время и календарь: носитель/архаика (L5, EPIC+LEGENDARY) ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── time_l5_archaic (5) ───────────────────────────────────────────
-
         WordEntity(id = 38901, setId = 389, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "yore",
             transliteration = "[jɔr]",
@@ -125,8 +76,6 @@ object WordDataEnglishTimeL5 {
             exampleNative = "Ждите у ворот, милорд, я вернусь anon.",
             pos = "adverb", semanticGroup = "time_l5_archaic",
             fillInBlankDistractors = listOf("yesterday", "lately", "formerly", "recently", "previously", "hitherto", "heretofore", "aforetime", "already", "barely", "hereinafter", "nowadays", "long ago", "last night", "last week", "a year ago")),
-
-        // ── time_l5_literary (5) ──────────────────────────────────────────
 
         WordEntity(id = 38906, setId = 389, languagePair = "en-ru", rarity = "EPIC",
             original = "twilight years",
@@ -188,8 +137,6 @@ object WordDataEnglishTimeL5 {
             fillInBlankDistractors = listOf("tomorrow", "the future", "next week", "eternity", "midnight", "springtime", "bedtime", "midweek", "infancy", "adolescence", "puberty", "parenthood", "retirement", "dotage", "overtime", "abeyance", "immutability"),
             quizConflicts = listOf(38920L, 38901L, 38902L, 38919L)),
 
-        // ── time_l5_philosophy (5) ────────────────────────────────────────
-
         WordEntity(id = 38911, setId = 389, languagePair = "en-ru", rarity = "EPIC",
             original = "immutability",
             transliteration = "[ɪˌmjuːtəˈbɪlɪti]",
@@ -245,8 +192,6 @@ object WordDataEnglishTimeL5 {
             pos = "noun", semanticGroup = "time_l5_philosophy", fillInBlankExclusions = listOf(38911L, 38912L, 38913L),
             fillInBlankDistractors = listOf("kairos", "hubris", "nemesis", "catharsis", "logos", "pathos", "ethos", "eros", "agape", "psyche", "chaos", "cosmos", "agora", "nectar", "ambrosia", "democracy", "tragedy"),
             quizConflicts = listOf(38909L)),
-
-        // ── time_l5_chronology_advanced (5) ───────────────────────────────
 
         WordEntity(id = 38916, setId = 389, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "primordial",
@@ -307,8 +252,6 @@ object WordDataEnglishTimeL5 {
             pos = "adverb", semanticGroup = "time_l5_chronology_advanced",
             fillInBlankDistractors = listOf("anon", "tomorrow", "tonight", "someday", "shortly", "henceforth", "hereinafter", "forthwith", "nowadays", "currently", "momentarily", "hourly", "nightly", "weekly", "annually", "punctually", "hastily"),
             quizConflicts = listOf(38901L, 38902L, 38903L, 38904L, 38910L)),
-
-        // ── time_l5_descriptive_high (5) ──────────────────────────────────
 
         WordEntity(id = 38921, setId = 389, languagePair = "en-ru", rarity = "EPIC",
             original = "eternal",

@@ -3,12 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English sports vocabulary — level 4 (professional).
- * Set 315 (en-ru). Covers match analytics, refereeing, professional training and statistics.
- * Rarity: EPIC + LEGENDARY (two adjacent tiers, C1+).
- * Word IDs follow formula setId*100+pos → 31501..31525.
- */
 object WordDataEnglishSportsL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -22,9 +16,6 @@ object WordDataEnglishSportsL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── Group: sports_officiating (6 words) ─────────────────────────────
-
         WordEntity(id = 31501, setId = 315, languagePair = "en-ru", rarity = "EPIC",
             original = "umpire", translation = "арбитр (теннис/бейсбол)",
             definition = "An official in tennis or baseball who decides if a play is legal.",
@@ -90,8 +81,6 @@ object WordDataEnglishSportsL4 {
             pos = "phrase", semanticGroup = "sports_officiating", fillInBlankExclusions = listOf(31504L, 31505L),
             fillInBlankDistractors = listOf("team captain", "head coach", "goalkeeping coach", "star striker", "centre forward", "left back", "penalty taker", "team doctor", "fitness coach", "youth coach", "kit manager", "opposing captain", "club president", "TV commentator", "sports reporter", "ticket seller"),
             quizConflicts = listOf(31501L, 31502L, 31503L, 31504L, 31505L, 31518L)),
-
-        // ── Group: sports_statistics (7 words) ──────────────────────────────
 
         WordEntity(id = 31507, setId = 315, languagePair = "en-ru", rarity = "EPIC",
             original = "per-game", translation = "средний за матч",
@@ -170,8 +159,6 @@ object WordDataEnglishSportsL4 {
             fillInBlankDistractors = listOf("goal kick", "throw-in", "yellow card", "red card", "hat-trick", "offside trap", "late substitution", "kick-off", "final whistle", "coin toss", "halfway line", "corner flag", "half-time break", "injury break", "drinks break", "team talk", "warm-up", "post-match interview"),
             quizConflicts = listOf(31517L, 31516L, 31509L)),
 
-        // ── Group: sports_match_analysis (6 words) ──────────────────────────
-
         WordEntity(id = 31514, setId = 315, languagePair = "en-ru", rarity = "EPIC",
             original = "possession", translation = "владение мячом",
             definition = "The state of having the ball and controlling the play.",
@@ -236,8 +223,6 @@ object WordDataEnglishSportsL4 {
             transliteration = "[klin ʃit]",
             pos = "phrase", semanticGroup = "sports_match_analysis", fillInBlankExclusions = listOf(31516L, 31518L),
             fillInBlankDistractors = listOf("hat-trick", "penalty kick", "free kick", "corner kick", "late equaliser", "winning goal", "throw-in", "yellow card", "red card", "offside trap", "golden boot", "goal celebration", "shirt number", "lap time", "long jump", "knockout")),
-
-        // ── Group: sports_pro_training (6 words) ────────────────────────────
 
         WordEntity(id = 31520, setId = 315, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "periodization", translation = "периодизация тренировок",

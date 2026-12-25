@@ -3,34 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Медицина (level 5, носитель языка).
- *
- * Set 323: «Медицина: носитель языка» — архаичная и узкоспециальная
- * медицинская лексика: эпонимы синдромов, латинизмы, архаичные диагнозы,
- * редкие клинические концепты и почти забытые процедуры (C2+).
- *
- * Распределение редкости: 21 LEGENDARY + 4 EPIC — два смежных уровня шкалы,
- * LEGENDARY преобладает (узкоспециальная и архаическая лексика).
- *
- * Дополняет уже существующие сеты темы «Медицина»:
- *   - Set 282 (WordDataEnglishBatch12.kt)        — L1 COMMON/UNCOMMON, ощущения и тело.
- *   - Set 254 (WordDataEnglishBatch4.kt)         — L2 COMMON/UNCOMMON, первая помощь.
- *   - Set 212 (WordDataEnglishExpanded.kt)       — L3 UNCOMMON/RARE, общая медицина.
- *   - Set 322 (WordDataEnglishMedicineL4.kt)     — L4 RARE/EPIC, клиническая терминология.
- *
- * Слова setId=323 не пересекаются ни с одним из перечисленных сетов
- * (проверено grep по всей директории data/).
- *
- * SemanticGroups (5 × 5):
- *   medicine_eponyms             — hashimoto, addisonian, cushingoid, parkinsonian, marfanoid
- *   medicine_latinisms           — pruritus, tenesmus, borborygmi, fasciculation, paresthesia
- *   medicine_archaic_diagnoses   — apoplexy, dropsy, phthisis, ague, scrofula
- *   medicine_rare_concepts       — iatrogenic, idiopathic, prodrome, sequela, pathognomonic
- *   medicine_rare_procedures     — venesection, trephination, phlebotomy, cautery, cupping
- *
- * Word IDs: 32301..32325 (setId × 100 + position).
- */
 object WordDataEnglishMedicineL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -42,9 +14,6 @@ object WordDataEnglishMedicineL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── medicine_eponyms (5) ──────────────────────────────────────────
-
         WordEntity(id = 32301, setId = 323, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "apoplexy", transliteration = "[ˈæpəˌplɛksi]", translation = "апоплексия (старое название инсульта)",
             definition = "In the past, a sudden attack in the brain that made a person collapse.",
@@ -94,8 +63,6 @@ object WordDataEnglishMedicineL5 {
             pos = "noun", semanticGroup = "medicine_procedures",
             quizConflicts = listOf(32306L, 32307L, 32310L),
             fillInBlankDistractors = listOf("cartography", "millinery", "joinery", "epistemology", "hermeneutics", "geodesy", "upholstery", "musicology", "jurisprudence", "oceanography", "cryptography", "topography", "optometry", "calligraphy", "bookkeeping")),
-
-        // ── medicine_latinisms (5) ────────────────────────────────────────
 
         WordEntity(id = 32306, setId = 323, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "cautery", transliteration = "[ˈkɔtəri]", translation = "прижигание, каутеризация",
@@ -147,8 +114,6 @@ object WordDataEnglishMedicineL5 {
             quizConflicts = listOf(32305L, 32307L, 32309L, 32313L, 32314L),
             fillInBlankDistractors = listOf("beetle", "caterpillar", "ladybug", "lizard", "moth", "centipede", "grasshopper", "hedgehog", "chameleon", "scorpion", "tadpole", "cockroach", "dragonfly", "toad", "gecko")),
 
-        // ── medicine_archaic_diagnoses (5) ────────────────────────────────
-
         WordEntity(id = 32311, setId = 323, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "apothecary", transliteration = "[əˈpɑθəˌkɛri]", translation = "аптекарь (в старину)",
             definition = "In the past, a person who mixed and sold medicines.",
@@ -199,8 +164,6 @@ object WordDataEnglishMedicineL5 {
             quizConflicts = listOf(32312L),
             fillInBlankDistractors = listOf("accordion", "aquarium", "embassy", "anchor", "orchard", "escalator", "embargo", "interpreter", "auction", "anvil", "obstacle", "itinerary", "observatory", "alibi", "inventory")),
 
-        // ── medicine_rare_concepts (5) ────────────────────────────────────
-
         WordEntity(id = 32316, setId = 323, languagePair = "en-ru", rarity = "EPIC",
             original = "quack", transliteration = "[kwæk]", translation = "врач-шарлатан",
             definition = "A person who pretends to be a doctor and sells useless cures.",
@@ -250,8 +213,6 @@ object WordDataEnglishMedicineL5 {
             pos = "noun", semanticGroup = "medicine_diseases",
             quizConflicts = listOf(32303L, 32308L, 32318L, 32323L),
             fillInBlankDistractors = listOf("pneumonia", "malaria", "cholera", "starvation", "bankruptcy", "heatstroke", "dehydration", "typhoid", "hypoxia", "laryngitis", "exile", "appendicitis", "whooping cough", "food poisoning", "tonsillitis")),
-
-        // ── medicine_rare_procedures (5) ──────────────────────────────────
 
         WordEntity(id = 32321, setId = 323, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "scurvy", transliteration = "[ˈskɜrvi]", translation = "цинга",

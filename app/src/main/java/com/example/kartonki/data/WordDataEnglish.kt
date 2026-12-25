@@ -5,7 +5,6 @@ import com.example.kartonki.data.db.entity.WordSetEntity
 
 object WordDataEnglish {
 
-    // ── Sets ──────────────────────────────────────────────────────────────────
     val sets: List<WordSetEntity> = listOf(
         WordSetEntity(id = 1, name = "Животные", description = "Питомцы и животные на ферме", orderIndex = 0, topic = "Животные", level = 1, languagePair = "en-ru"),
         WordSetEntity(id = 2, name = "Лингвистика", description = "Самые важные глаголы", orderIndex = 1, topic = "Лингвистика", level = 1, languagePair = "en-ru"),
@@ -93,9 +92,7 @@ object WordDataEnglish {
         WordSetEntity(id = 87, name = "Философия", description = "Базовые понятия логики", orderIndex = 83, topic = "Философия", level = 3, languagePair = "en-ru")
     )
 
-    // ── Words ──────────────────────────────────────────────────────────────────
     private fun words1(): List<WordEntity> = listOf(
-        // ━━━ SET 1 — COMMON — Животные ━━━
         WordEntity(id = 101, setId = 1, languagePair = "en-ru", rarity = "COMMON",
             original = "pet", transliteration = "[pɛt]", translation = "питомец",
             definition = "An animal you keep at home because you love it.",
@@ -321,7 +318,6 @@ object WordDataEnglish {
             pos = "noun", semanticGroup = "animals_farm_birds",
             quizConflicts = listOf(102L, 107L, 117L, 118L, 120L, 121L, 122L, 123L, 124L),
             fillInBlankDistractors = listOf("goldfish", "kitten", "puppy", "hamster", "parrot", "owl", "mouse", "horse", "spider", "cat", "dog", "donkey", "snake", "squirrel", "hedgehog")),
-        // ━━━ SET 2 — COMMON — Основные глаголы ━━━
         WordEntity(id = 201, original = "eat", transliteration = "[it]", translation = "есть", rarity = "COMMON", setId = 2, languagePair = "en-ru", pos = "verb", semanticGroup = "basic_verbs",
             definition = "To chew and swallow food — like an apple, bread or soup.",
             example = "I'm so hungry I could eat a whole pizza!",
@@ -482,7 +478,6 @@ object WordDataEnglish {
             definitionNative = "Сдвинуть дверь, крышку или створку на место, чтобы внутрь нельзя было попасть.",
             exampleNative = "Пожалуйста, close окно — в комнате очень холодно.",
             fillInBlankDistractors = listOf("open", "wash", "clean", "paint", "break", "touch", "kick", "sell", "buy", "watch", "hide", "decorate", "wipe", "dry", "measure")),
-        // ━━━ SET 3 — COMMON — Тело человека ━━━
         WordEntity(id = 301, setId = 3, languagePair = "en-ru", rarity = "COMMON",
             original = "head", transliteration = "[hɛd]", translation = "голова",
             definition = "The part of your body above the neck, with the brain inside.",
@@ -708,7 +703,6 @@ object WordDataEnglish {
             pos = "noun", semanticGroup = "body_mouth",
             quizConflicts = listOf(304L, 305L, 314L, 315L, 317L, 321L),
             fillInBlankDistractors = listOf("tail", "paw", "ear", "shoulder", "foot", "blanket", "towel", "leash", "collar", "eyebrow", "back", "wrist", "stomach", "heel", "elbow")),
-        // ━━━ SET 4 — COMMON — Одежда ━━━
         WordEntity(id = 401, setId = 4, languagePair = "en-ru", rarity = "COMMON",
             original = "gloves", transliteration = "[glʌvz]", translation = "перчатки",
             definition = "Warm clothes for your hands, with a place for every finger.",
@@ -933,7 +927,6 @@ object WordDataEnglish {
             pos = "noun", semanticGroup = "clothes_special",
             quizConflicts = listOf(402L, 405L, 417L, 418L, 420L, 422L, 423L, 424L),
             fillInBlankDistractors = listOf("luggage", "hair", "homework", "lunch", "furniture", "breakfast", "soup", "advice", "weather", "bread", "milk", "music", "money", "rice", "garbage")),
-        // ━━━ SET 5 — COMMON — Цвета ━━━
         WordEntity(id = 501, setId = 5, languagePair = "en-ru", rarity = "COMMON",
             original = "red", transliteration = "[rɛd]", translation = "красный",
             definition = "The color of blood and ripe strawberries.",
@@ -1159,7 +1152,6 @@ object WordDataEnglish {
             pos = "adjective", semanticGroup = "colors_patterns",
             quizConflicts = listOf(504L, 505L, 509L, 510L, 514L, 521L),
             fillInBlankDistractors = listOf("navy", "purple", "pink", "blue", "wooden", "plastic", "bright", "woolen", "silver", "noisy", "lime", "red", "empty", "checkered", "shiny")),
-        // ━━━ SET 6 — COMMON — Описания ━━━
         WordEntity(id = 601, original = "big", transliteration = "[bɪg]", translation = "большой", rarity = "COMMON", setId = 6, languagePair = "en-ru", pos = "adjective", semanticGroup = "descriptions_size",
             definition = "Large in size — like a house, an elephant or a bus.",
             example = "Elephants are big, but mice are tiny.",
@@ -1320,7 +1312,6 @@ object WordDataEnglish {
             definitionNative = "Не сильный; лишённый физической или душевной силы.",
             exampleNative = "Я был слишком weak, чтобы поднять тяжёлую коробку.", fillInBlankExclusions = listOf(605L, 606L, 614L, 615L, 624L),
             fillInBlankDistractors = listOf("strong", "big", "tall", "fast", "happy", "clean", "dirty", "fit", "healthy", "brave", "clever", "kind", "loud", "quiet", "wide", "round")),
-        // ━━━ SET 7 — COMMON — Образование ━━━
         WordEntity(id = 701, setId = 7, languagePair = "en-ru", rarity = "COMMON",
             original = "book", transliteration = "[bʊk]", translation = "книга",
             definition = "A thing with a cover and many printed pages that you read.",
@@ -1544,7 +1535,6 @@ object WordDataEnglish {
             pos = "verb", semanticGroup = "school_actions",
             fillInBlankDistractors = listOf("eat", "drink", "wash", "cook", "buy", "open", "close", "drive", "wear", "sell", "clean", "visit", "throw", "climb", "push"),
             quizConflicts = listOf(721L, 722L)),
-        // ━━━ SET 8 — COMMON — Семья ━━━
         WordEntity(id = 801, setId = 8, languagePair = "en-ru", rarity = "COMMON",
             original = "mother", transliteration = "[ˈmʌðər]", translation = "мать",
             definition = "The woman who gave birth to you.",
@@ -1772,7 +1762,6 @@ object WordDataEnglish {
             fillInBlankDistractors = listOf("cousin", "aunt", "daughter", "mother", "wife", "grandmother", "granddaughter", "nephew", "uncle", "son", "father", "husband", "brother", "grandson", "parent"))
     )
     private fun words2(): List<WordEntity> = listOf(
-        // ━━━ SET 9 — COMMON — Еда и продукты 1 ━━━
         WordEntity(id = 901, setId = 9, languagePair = "en-ru", rarity = "COMMON",
             original = "bread", transliteration = "[brɛd]", translation = "хлеб",
             definition = "A baked food that you buy in a loaf and cut for toast.",
@@ -1997,7 +1986,6 @@ object WordDataEnglish {
             pos = "noun", semanticGroup = "food_meat_fish",
             quizConflicts = listOf(905L, 906L, 910L, 916L, 917L),
             fillInBlankDistractors = listOf("pig", "goat", "potato", "carrot", "steak", "sandwich", "pizza", "pumpkin", "cabbage", "mushroom", "burger", "banana", "sausage", "coconut", "lemon")),
-        // ━━━ SET 10 — COMMON — Еда и продукты 2 ━━━
         WordEntity(id = 1001, setId = 10, languagePair = "en-ru", rarity = "COMMON",
             original = "breakfast", transliteration = "[ˈbrɛkfəst]", translation = "завтрак",
             definition = "The first meal of the day, eaten in the morning.",
@@ -2221,7 +2209,6 @@ object WordDataEnglish {
             pos = "noun", semanticGroup = "food_dishes",
             quizConflicts = listOf(1001L, 1002L, 1003L, 1007L, 1008L, 1024L),
             fillInBlankDistractors = listOf("drink", "dessert", "fruit", "restaurant", "color", "sport", "spoon", "candy", "song", "season", "city", "hobby", "game", "month", "kitchen")),
-        // ━━━ SET 11 — COMMON — География ━━━
         WordEntity(id = 1101, setId = 11, languagePair = "en-ru", rarity = "COMMON",
             original = "country", transliteration = "[ˈkʌntri]", translation = "страна",
             definition = "A nation like France or Japan, with its own government and passports.",
@@ -2444,7 +2431,6 @@ object WordDataEnglish {
             pos = "noun", semanticGroup = "geo_land",
             quizConflicts = listOf(1115L, 1116L, 1117L, 1118L, 1120L),
             fillInBlankDistractors = listOf("city", "forest", "village", "garden", "field", "desert", "park", "map", "beach", "kitchen", "farm", "meadow", "classroom", "town", "airport")),
-        // ━━━ SET 12 — COMMON — Здоровье ━━━
         WordEntity(id = 1201, setId = 12, languagePair = "en-ru", rarity = "COMMON",
             original = "health", transliteration = "[hɛlθ]", translation = "здоровье",
             definition = "The condition of your body and mind.",
@@ -2668,7 +2654,6 @@ object WordDataEnglish {
             pos = "noun", semanticGroup = "medicine_illnesses",
             fillInBlankDistractors = listOf("homework", "piano", "calendar", "menu", "traffic", "haircut", "alphabet", "kitchen", "luggage", "library", "radio", "furniture", "blister", "elevator", "dictionary"),
             quizConflicts = listOf(1205L, 1207L, 1209L, 1215L, 1216L, 1217L)),
-        // ━━━ SET 13 — COMMON — Дом ━━━
         WordEntity(id = 1301, setId = 13, languagePair = "en-ru", rarity = "COMMON",
             original = "house", transliteration = "[haʊs]", translation = "дом",
             definition = "A building for one family, often with a yard and its own roof.",
@@ -2892,7 +2877,6 @@ object WordDataEnglish {
             exampleNative = "Я не могу открыть дверь, потому что потерял key.",
             pos = "noun", semanticGroup = "home_things",
             fillInBlankDistractors = listOf("sock", "spoon", "pillow", "hat", "sandwich", "pencil", "towel", "homework", "cat", "ball", "book", "umbrella", "plate", "tooth", "banana")),
-        // ━━━ SET 14 — COMMON — Числа и счёт ━━━
         WordEntity(id = 1401, setId = 14, languagePair = "en-ru", rarity = "COMMON",
             original = "zero", transliteration = "[ˈziroʊ]", translation = "ноль",
             definition = "The number 0; it means nothing at all.",
@@ -3102,7 +3086,6 @@ object WordDataEnglish {
             pos = "noun", semanticGroup = "numbers_groups",
             quizConflicts = listOf(1403L),
             fillInBlankDistractors = listOf("half", "quarter", "third", "fifth", "sixth", "tenth", "dozen", "hundred", "thousand", "million", "trio", "number", "meter", "week", "minute")),
-        // ━━━ SET 15 — COMMON — Школа ━━━
         WordEntity(id = 1501, setId = 15, languagePair = "en-ru", rarity = "COMMON",
             original = "school", transliteration = "[skul]", translation = "школа",
             definition = "The place where children go to learn from Monday to Friday.",
@@ -3327,7 +3310,6 @@ object WordDataEnglish {
             pos = "noun", semanticGroup = "school_subjects",
             fillInBlankDistractors = listOf("swimming", "cooking", "dancing", "fishing", "singing", "painting", "gardening", "running", "skiing", "camping", "hiking", "sewing", "skating", "bowling", "shopping"),
             quizConflicts = listOf(1506L, 1507L, 1511L, 1513L, 1516L, 1518L, 1520L, 1521L, 1522L)),
-        // ━━━ SET 16 — COMMON — Магазины и покупки ━━━
         WordEntity(id = 1601, setId = 16, languagePair = "en-ru", rarity = "COMMON",
             original = "pay", transliteration = "[peɪ]", translation = "платить",
             definition = "To give money for something you buy.",
@@ -3551,7 +3533,6 @@ object WordDataEnglish {
             fillInBlankDistractors = listOf("weather", "traffic", "music", "news", "health", "sleep", "grammar", "food", "memory", "advice", "breath", "behavior", "homework", "eyesight", "temper"))
     )
     private fun words3(): List<WordEntity> = listOf(
-        // ━━━ SET 17 — COMMON — Спорт ━━━
         WordEntity(id = 1701, original = "football", transliteration = "[ˈfʊtˌbɔl]", translation = "футбол", rarity = "COMMON", setId = 17, languagePair = "en-ru", pos = "noun", semanticGroup = "sport_team_games",
             definition = "A team sport played by kicking a round ball into a goal.",
             example = "Messi and Ronaldo are famous football players.",
@@ -3718,7 +3699,6 @@ object WordDataEnglish {
             exampleNative = "В gymnastics девушки часто выступают с лентой или обручем.", fillInBlankExclusions = listOf(1701L, 1702L, 1703L, 1711L, 1712L, 1713L, 1714L, 1715L, 1716L, 1724L),
             fillInBlankDistractors = listOf("tennis", "football", "basketball", "volleyball", "swimming", "cycling", "skiing", "running", "boxing", "athletics", "golf", "hockey", "rugby", "wrestling", "judo", "rowing", "sailing"),
             quizConflicts = listOf(1717L)),
-        // ━━━ SET 18 — COMMON — Технологии ━━━
         WordEntity(id = 1801, original = "email", transliteration = "[iˈmeɪl]", translation = "электронное письмо/электронная почта", rarity = "COMMON", setId = 18, languagePair = "en-ru", pos = "noun", semanticGroup = "technology_online_entities",
             definition = "A message sent electronically over the internet.",
             example = "My email address is tom@gmail.com.",
@@ -3886,7 +3866,6 @@ object WordDataEnglish {
             exampleNative = "На случай, если потеряешь телефон, upload свои фото в облако.", fillInBlankExclusions = listOf(1808L, 1809L, 1819L, 1824L),
             fillInBlankDistractors = listOf("download", "print", "delete", "type", "charge", "click", "search", "sell", "hide", "throw", "burn", "stream", "wash", "paint", "kick", "cook"),
             quizConflicts = listOf(1808L, 1824L)),
-        // ━━━ SET 19 — COMMON — Транспорт ━━━
         WordEntity(id = 1901, setId = 19, languagePair = "en-ru", rarity = "COMMON",
             original = "bus", transliteration = "[bʌs]", translation = "автобус",
             definition = "A long road vehicle with many seats; it stops to let people on and off.",
@@ -4111,7 +4090,6 @@ object WordDataEnglish {
             pos = "noun", semanticGroup = "transport_air",
             quizConflicts = listOf(1904L, 1924L),
             fillInBlankDistractors = listOf("train", "truck", "ship", "bicycle", "tram", "ferry", "bus", "car", "tractor", "yacht", "boat", "motorcycle", "scooter", "submarine", "van")),
-        // ━━━ SET 20 — COMMON — Путешествия ━━━
         WordEntity(id = 2001, setId = 20, languagePair = "en-ru", rarity = "COMMON",
             original = "hotel", transliteration = "[hoʊˈtɛl]", translation = "отель, гостиница",
             definition = "A large building with many rooms where travelers pay to sleep.",
@@ -4332,18 +4310,17 @@ object WordDataEnglish {
             pos = "verb", semanticGroup = "travel_actions",
             quizConflicts = listOf(2003L, 2004L, 2009L, 2013L),
             fillInBlankDistractors = listOf("eat", "cook", "wear", "pack", "drink", "read", "sing", "borrow", "wash", "feed", "marry", "answer", "chew", "teach", "drive")),
-        // ━━━ SET 21 — COMMON — Погода ━━━
         WordEntity(id = 2101, original = "sunny", transliteration = "[ˈsʌni]", translation = "солнечный", rarity = "COMMON", setId = 21, languagePair = "en-ru", pos = "adjective", semanticGroup = "weather_conditions_adj",
             definition = "Bright and clear, with light pouring down from a blue sky.",
             example = "Our kitchen is sunny in the morning because the window faces east.",
             definitionNative = "Ясный, залитый ярким светом — без единой тучи на небе.",
-            exampleNative = "Наша кухня по утрам sunny, потому что окно выходит на восток.", fillInBlankExclusions = listOf(2102L, 2104L, 2105L, 2117L, 2118L, 2119L, 2121L),
+            exampleNative = "Наша кухня по утрам sunny, потому что окно выходит на восток.",
             fillInBlankDistractors = listOf("cloudy", "foggy", "rainy", "snowy", "stormy", "icy", "frosty", "misty", "muddy", "hungry", "sleepy", "angry", "tired", "salty", "lazy", "famous")),
         WordEntity(id = 2102, original = "cloudy", transliteration = "[ˈklaʊdi]", translation = "облачный", rarity = "COMMON", setId = 21, languagePair = "en-ru", pos = "adjective", semanticGroup = "weather_conditions_adj",
             definition = "When you cannot see much blue in the sky, only white or gray.",
             example = "It was cloudy all night, so we couldn't see the stars.",
             definitionNative = "Когда небо затянуто серым и солнце почти не показывается.",
-            exampleNative = "Всю ночь было cloudy, поэтому мы не видели звёзд.", fillInBlankExclusions = listOf(2101L, 2104L, 2105L, 2117L, 2118L, 2119L, 2120L, 2121L),
+            exampleNative = "Всю ночь было cloudy, поэтому мы не видели звёзд.",
             fillInBlankDistractors = listOf("sunny", "hot", "warm", "cold", "chilly", "dry", "windy", "icy", "clear", "calm", "freezing", "noisy", "quiet", "boring", "sleepy"),
             quizConflicts = listOf(2111L)),
         WordEntity(id = 2103, original = "shower", transliteration = "[ˈʃaʊər]", translation = "кратковременный дождь", rarity = "UNCOMMON", setId = 21, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_precipitation",
@@ -4355,139 +4332,139 @@ object WordDataEnglish {
             definition = "Lacking heat — like winter air, a fridge or a frozen lake.",
             example = "Close the fridge door, or the milk won't stay cold.",
             definitionNative = "С низкой температурой — как зимний воздух, снег или лёд.",
-            exampleNative = "Закрой дверцу холодильника, иначе молоко не будет cold.", fillInBlankExclusions = listOf(2105L, 2117L, 2120L, 2121L),
+            exampleNative = "Закрой дверцу холодильника, иначе молоко не будет cold.",
             fillInBlankDistractors = listOf("hot", "warm", "dry", "wet", "sunny", "cloudy", "humid", "windy", "foggy", "rainy", "stormy", "snowy", "hungry", "quiet", "happy", "loud"),
             quizConflicts = listOf(2114L, 2121L)),
-        WordEntity(id = 2105, original = "hot", transliteration = "[hɑt]", translation = "жаркий/горячий", rarity = "COMMON", setId = 21, languagePair = "en-ru", pos = "adjective", semanticGroup = "weather_temperature",
+        WordEntity(id = 2105, original = "hot", transliteration = "[hɑt]", translation = "жаркий, горячий", rarity = "COMMON", setId = 21, languagePair = "en-ru", pos = "adjective", semanticGroup = "weather_temperature",
             definition = "Full of strong heat — like fire, an oven or a beach at noon.",
             example = "The sand was so hot that we couldn't walk barefoot.",
             definitionNative = "Очень сильно нагретый — как печь, огонь или летний полдень.",
-            exampleNative = "Песок был такой hot, что мы не могли ходить босиком.", fillInBlankExclusions = listOf(2101L, 2104L, 2117L, 2118L, 2120L, 2121L),
+            exampleNative = "Песок был такой hot, что мы не могли ходить босиком.",
             fillInBlankDistractors = listOf("warm", "wet", "soft", "white", "clean", "dry", "yellow", "sunny", "humid", "cloudy", "windy", "foggy", "rainy", "beautiful", "quiet", "busy"),
             quizConflicts = listOf(2117L, 2120L)),
         WordEntity(id = 2106, original = "wind", transliteration = "[wɪnd]", translation = "ветер", rarity = "COMMON", setId = 21, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_atmosphere",
             definition = "Air that moves naturally across the land or sea.",
             example = "The wind was so strong that it blew my hat off.",
             definitionNative = "Поток воздуха — то, что треплет волосы и гонит облака.",
-            exampleNative = "Дул такой сильный wind, что сорвал с меня шляпу.", fillInBlankExclusions = listOf(2109L, 2112L, 2113L, 2114L, 2125L),
+            exampleNative = "Дул такой сильный wind, что сорвал с меня шляпу.",
             fillInBlankDistractors = listOf("sun", "sunshine", "rain", "snow", "fog", "frost", "ice", "thunder", "heat", "drizzle", "light", "smell", "coffee", "tea", "music"),
             quizConflicts = listOf(2112L, 2125L)),
         WordEntity(id = 2107, original = "snow", transliteration = "[snoʊ]", translation = "снег", rarity = "COMMON", setId = 21, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_precipitation",
             definition = "Small soft white pieces of frozen water falling from the sky.",
             example = "There was fresh snow on the mountains, so we went skiing.",
             definitionNative = "Белые мягкие кристаллы из замёрзшей воды, падающие с неба зимой.",
-            exampleNative = "В горах лежал свежий snow, поэтому мы поехали кататься на лыжах.", fillInBlankExclusions = listOf(2108L, 2111L),
+            exampleNative = "В горах лежал свежий snow, поэтому мы поехали кататься на лыжах.",
             fillInBlankDistractors = listOf("rain", "fog", "wind", "thunder", "lightning", "sunshine", "heat", "drizzle", "grass", "mud", "dust", "paint", "bread", "milk", "coffee"),
             quizConflicts = listOf(2113L, 2114L)),
         WordEntity(id = 2108, original = "rain", transliteration = "[reɪn]", translation = "дождь", rarity = "COMMON", setId = 21, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_precipitation",
             definition = "Drops of water falling from the sky — the reason we carry umbrellas.",
             example = "Flowers need sun and rain to grow.",
             definitionNative = "Капли воды, падающие с туч — от них прячутся под зонтом.",
-            exampleNative = "Цветам нужны солнце и rain, чтобы расти.", fillInBlankExclusions = listOf(2107L, 2111L, 2112L),
+            exampleNative = "Цветам нужны солнце и rain, чтобы расти.",
             fillInBlankDistractors = listOf("snow", "fog", "ice", "frost", "hail", "thunder", "lightning", "smoke", "salt", "noise", "dust", "paint", "ink", "steam", "gas"),
             quizConflicts = listOf(2103L, 2112L)),
         WordEntity(id = 2109, original = "temperature", transliteration = "[ˈtɛmpərəʧər]", translation = "температура", rarity = "COMMON", setId = 21, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_atmosphere",
             definition = "How hot or cold something is, measured in degrees.",
             example = "The temperature dropped below zero overnight.",
             definitionNative = "Насколько жарко или холодно — показатель в градусах на градуснике.",
-            exampleNative = "Ночью temperature опустилась ниже нуля.", fillInBlankExclusions = listOf(2106L, 2113L, 2114L, 2125L),
+            exampleNative = "Ночью temperature опустилась ниже нуля.",
             fillInBlankDistractors = listOf("rain", "wind", "snow", "fog", "frost", "ice", "storm", "breeze", "thunder", "cloud", "sky", "forecast", "river", "coffee", "music", "garden"),
             quizConflicts = listOf(2110L)),
         WordEntity(id = 2110, original = "weather", transliteration = "[ˈwɛðər]", translation = "погода", rarity = "COMMON", setId = 21, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_concepts",
             definition = "What the sky and air are like outside right now.",
             example = "We had terrible weather on vacation — it rained every single day.",
             definitionNative = "Какое небо и воздух за окном прямо сейчас — дождь, тепло или мороз.",
-            exampleNative = "В отпуске у нас была ужасная weather — дождь шёл каждый божий день.", fillInBlankExclusions = listOf(2123L),
+            exampleNative = "В отпуске у нас была ужасная weather — дождь шёл каждый божий день.",
             fillInBlankDistractors = listOf("snow", "frost", "ice", "sunshine", "sunburn", "dust", "homework", "traffic", "music", "coffee", "furniture", "luggage", "cheese", "bread", "jewelry"),
             quizConflicts = listOf(2109L, 2112L, 2122L)),
         WordEntity(id = 2111, original = "fog", transliteration = "[fɔg]", translation = "туман", rarity = "UNCOMMON", setId = 21, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_precipitation",
             definition = "Very thick mist that makes it difficult to see far.",
             example = "The fog was so thick I couldn't see my own car.",
             definitionNative = "Густая белая дымка в воздухе — из-за неё плохо видно вдаль.",
-            exampleNative = "Стоял такой густой fog, что я не видел собственной машины.", fillInBlankExclusions = listOf(2107L, 2108L, 2113L, 2114L),
+            exampleNative = "Стоял такой густой fog, что я не видел собственной машины.",
             fillInBlankDistractors = listOf("wind", "sunshine", "thunder", "lightning", "breeze", "forecast", "soup", "bread", "butter", "coffee", "cheese", "honey", "chocolate", "carpet", "book"),
             quizConflicts = listOf(2102L)),
-        WordEntity(id = 2112, original = "storm", transliteration = "[stɔrm]", translation = "гроза/буря", rarity = "UNCOMMON", setId = 21, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_storm",
+        WordEntity(id = 2112, original = "storm", transliteration = "[stɔrm]", translation = "гроза, буря", rarity = "UNCOMMON", setId = 21, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_storm",
             definition = "A period of very bad weather with heavy rain, wind or thunder.",
             example = "The storm knocked down several trees in the park.",
             definitionNative = "Сильное ненастье с ливнем, ветром и раскатами в небе.",
-            exampleNative = "В парке storm повалила несколько деревьев.", fillInBlankExclusions = listOf(2106L, 2107L, 2113L, 2115L, 2116L),
+            exampleNative = "В парке storm повалила несколько деревьев.",
             fillInBlankDistractors = listOf("thunder", "breeze", "drizzle", "fog", "sunshine", "frost", "rainbow", "temperature", "forecast", "season", "sunset", "moon", "cloud", "sky", "music", "mist"),
             quizConflicts = listOf(2103L, 2106L, 2108L, 2110L, 2115L, 2116L)),
         WordEntity(id = 2113, original = "ice", transliteration = "[aɪs]", translation = "лёд", rarity = "COMMON", setId = 21, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_atmosphere",
             definition = "Frozen water that is hard and very cold.",
             example = "Put some ice in my lemonade — it's too warm.",
             definitionNative = "Замёрзшая вода, твёрдая и скользкая — зимой покрывает лужи.",
-            exampleNative = "Положи мне в лимонад немного ice — он слишком тёплый.", fillInBlankExclusions = listOf(2106L, 2107L, 2109L, 2114L, 2125L),
+            exampleNative = "Положи мне в лимонад немного ice — он слишком тёплый.",
             fillInBlankDistractors = listOf("rain", "fog", "wind", "sunshine", "thunder", "drizzle", "steam", "sugar", "salt", "milk", "butter", "rice", "sand", "pepper", "honey"),
             quizConflicts = listOf(2107L, 2114L)),
-        WordEntity(id = 2114, original = "frost", transliteration = "[frɔst]", translation = "иней / мороз", rarity = "UNCOMMON", setId = 21, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_atmosphere",
+        WordEntity(id = 2114, original = "frost", transliteration = "[frɔst]", translation = "иней", rarity = "UNCOMMON", setId = 21, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_atmosphere",
             definition = "A thin white frozen layer on grass and windows on freezing mornings.",
             example = "The grass was white with frost this morning.",
             definitionNative = "Тонкий белый налёт на траве и стёклах зимним утром.",
-            exampleNative = "Сегодня утром трава была белой от frost.", fillInBlankExclusions = listOf(2106L, 2107L, 2108L, 2109L, 2111L, 2113L, 2125L),
+            exampleNative = "Сегодня утром трава была белой от frost.",
             fillInBlankDistractors = listOf("rain", "wind", "thunder", "sunshine", "mud", "heat", "drizzle", "lightning", "breeze", "coffee", "music", "homework", "chocolate", "juice", "money", "traffic"),
             quizConflicts = listOf(2104L, 2107L, 2113L)),
         WordEntity(id = 2115, original = "thunder", transliteration = "[ˈθʌndər]", translation = "гром", rarity = "UNCOMMON", setId = 21, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_storm",
             definition = "The loud rumbling noise in the sky that comes after a flash.",
             example = "We saw lightning, and a few seconds later we heard thunder.",
             definitionNative = "Раскатистый рокот в небе в непогоду — слышен после яркой вспышки.",
-            exampleNative = "Мы увидели молнию, а через несколько секунд услышали thunder.", fillInBlankExclusions = listOf(2106L, 2108L, 2112L, 2116L),
+            exampleNative = "Мы увидели молнию, а через несколько секунд услышали thunder.",
             fillInBlankDistractors = listOf("snow", "fog", "frost", "sunshine", "heat", "temperature", "weather", "milk", "bread", "money", "homework", "cheese", "sugar", "rice", "furniture"),
             quizConflicts = listOf(2112L, 2116L)),
         WordEntity(id = 2116, original = "lightning", transliteration = "[ˈlaɪtnɪŋ]", translation = "молния", rarity = "UNCOMMON", setId = 21, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_storm",
             definition = "A sudden bright electric flash that cracks across a dark sky.",
             example = "Lightning hit the old tree, and it caught fire.",
             definitionNative = "Яркая электрическая вспышка в небе во время ненастья.",
-            exampleNative = "В старое дерево ударила lightning, и оно загорелось.", fillInBlankExclusions = listOf(2112L, 2115L),
+            exampleNative = "В старое дерево ударила lightning, и оно загорелось.",
             fillInBlankDistractors = listOf("thunder", "rain", "snow", "wind", "fog", "frost", "hail", "drizzle", "ice", "mud", "water", "milk", "music", "bread", "smoke"),
             quizConflicts = listOf(2112L, 2115L)),
         WordEntity(id = 2117, original = "warm", transliteration = "[wɔrm]", translation = "тёплый", rarity = "COMMON", setId = 21, languagePair = "en-ru", pos = "adjective", semanticGroup = "weather_temperature",
             definition = "Pleasantly heated — like a spring afternoon or a cozy blanket.",
             example = "Put on a sweater — it will keep you warm.",
             definitionNative = "Приятно нагретый — как весенний день или чашка чая в руках.",
-            exampleNative = "Надень свитер — в нём тебе будет warm.", fillInBlankExclusions = listOf(2101L, 2104L, 2105L, 2119L, 2120L, 2121L),
+            exampleNative = "Надень свитер — в нём тебе будет warm.",
             fillInBlankDistractors = listOf("hot", "cold", "wet", "sunny", "cloudy", "chilly", "humid", "foggy", "rainy", "windy", "stormy", "tall", "quiet", "hungry", "salty", "sweet"),
             quizConflicts = listOf(2105L)),
         WordEntity(id = 2118, original = "wet", transliteration = "[wɛt]", translation = "мокрый", rarity = "UNCOMMON", setId = 21, languagePair = "en-ru", pos = "adjective", semanticGroup = "weather_conditions_adj",
             definition = "Covered in water, like your hair after a bath.",
             example = "Don't sit on the bench — the paint is still wet.",
             definitionNative = "Покрытый водой или пропитанный ею — как волосы после ванны.",
-            exampleNative = "Не садись на скамейку — краска ещё wet.", fillInBlankExclusions = listOf(2101L, 2102L, 2104L, 2105L, 2119L, 2120L, 2121L),
+            exampleNative = "Не садись на скамейку — краска ещё wet.",
             fillInBlankDistractors = listOf("dry", "cold", "sunny", "cloudy", "chilly", "humid", "foggy", "windy", "rainy", "frosty", "hungry", "angry", "sleepy", "quiet", "expensive", "famous", "polite"),
             quizConflicts = listOf(2120L)),
         WordEntity(id = 2119, original = "dry", transliteration = "[draɪ]", translation = "сухой", rarity = "COMMON", setId = 21, languagePair = "en-ru", pos = "adjective", semanticGroup = "weather_conditions_adj",
             definition = "With no water or moisture — like a desert or old paper.",
             example = "It hardly ever rains here, so the air is very dry.",
             definitionNative = "Без капли воды — как пустыня, осенние листья или песок.",
-            exampleNative = "Здесь почти никогда не бывает дождей, поэтому воздух очень dry.", fillInBlankExclusions = listOf(2101L, 2102L, 2105L, 2117L, 2118L),
+            exampleNative = "Здесь почти никогда не бывает дождей, поэтому воздух очень dry.",
             fillInBlankDistractors = listOf("wet", "humid", "damp", "foggy", "cloudy", "rainy", "misty", "stormy", "sticky", "noisy", "boring", "expensive", "friendly", "lazy", "polite")),
-        WordEntity(id = 2120, original = "humid", transliteration = "[ˈhjumɪd]", translation = "влажный (о климате/воздухе)", rarity = "UNCOMMON", setId = 21, languagePair = "en-ru", pos = "adjective", semanticGroup = "weather_temperature",
+        WordEntity(id = 2120, original = "humid", transliteration = "[ˈhjumɪd]", translation = "влажный (о климате, воздухе)", rarity = "UNCOMMON", setId = 21, languagePair = "en-ru", pos = "adjective", semanticGroup = "weather_temperature",
             definition = "Heavy with moisture, so the air feels sticky on your skin.",
             example = "In the jungle, the air is hot and humid.",
             definitionNative = "Насыщенный водяным паром — душный и липкий, как в бане.",
-            exampleNative = "В джунглях воздух жаркий и humid.", fillInBlankExclusions = listOf(2101L, 2102L, 2104L, 2117L, 2119L, 2121L),
+            exampleNative = "В джунглях воздух жаркий и humid.",
             fillInBlankDistractors = listOf("dry", "cold", "chilly", "frosty", "icy", "snowy", "cloudy", "sunny", "windy", "stormy", "hungry", "sleepy", "angry", "polite", "famous"),
             quizConflicts = listOf(2105L, 2118L)),
-        WordEntity(id = 2121, original = "chilly", transliteration = "[ˈʧɪli]", translation = "прохладный/холодноватый", rarity = "UNCOMMON", setId = 21, languagePair = "en-ru", pos = "adjective", semanticGroup = "weather_temperature",
+        WordEntity(id = 2121, original = "chilly", transliteration = "[ˈʧɪli]", translation = "прохладный, холодноватый", rarity = "UNCOMMON", setId = 21, languagePair = "en-ru", pos = "adjective", semanticGroup = "weather_temperature",
             definition = "A little too cool — enough to make you reach for a jacket.",
             example = "It's a bit chilly this morning — take a jacket.",
             definitionNative = "Неприятно зябкий — хочется надеть куртку или закутаться в плед.",
-            exampleNative = "Сегодня утром немного chilly — возьми куртку.", fillInBlankExclusions = listOf(2104L, 2105L, 2117L, 2118L, 2120L),
+            exampleNative = "Сегодня утром немного chilly — возьми куртку.",
             fillInBlankDistractors = listOf("hot", "warm", "sunny", "humid", "dry", "stuffy", "sticky", "noisy", "quiet", "busy", "boring", "crowded", "expensive", "late", "early"),
             quizConflicts = listOf(2104L)),
         WordEntity(id = 2122, original = "forecast", transliteration = "[ˈfɔrˌkæst]", translation = "прогноз погоды", rarity = "UNCOMMON", setId = 21, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_concepts",
             definition = "A report that tells you what the sky will do in the next few days.",
             example = "The forecast said it would rain all weekend.",
             definitionNative = "Сообщение по ТВ или в приложении о том, что ждёт нас за окном завтра.",
-            exampleNative = "В forecast говорилось, что дождь будет идти все выходные.", fillInBlankExclusions = listOf(2110L, 2123L),
+            exampleNative = "В forecast говорилось, что дождь будет идти все выходные.",
             fillInBlankDistractors = listOf("temperature", "season", "thunder", "lightning", "rainbow", "umbrella", "storm", "frost", "breeze", "fog", "puddle", "sunset", "menu", "recipe", "timetable", "receipt"),
             quizConflicts = listOf(2110L)),
-        WordEntity(id = 2123, original = "season", transliteration = "[ˈsizən]", translation = "сезон/время года", rarity = "COMMON", setId = 21, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_concepts",
+        WordEntity(id = 2123, original = "season", transliteration = "[ˈsizən]", translation = "сезон, время года", rarity = "COMMON", setId = 21, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_concepts",
             definition = "One of the four main periods of the year.",
             example = "Autumn is my favorite season because the leaves turn gold.",
             definitionNative = "Одна из четырёх частей календарного круга: весна, лето, осень, зима.",
-            exampleNative = "Осень — мой любимый season, потому что листья становятся золотыми.", fillInBlankExclusions = listOf(2110L, 2122L),
+            exampleNative = "Осень — мой любимый season, потому что листья становятся золотыми.",
             fillInBlankDistractors = listOf("forecast", "storm", "breeze", "temperature", "cloud", "rainbow", "thunder", "umbrella", "frost", "sport", "subject", "film", "song", "game", "drink", "city")),
         WordEntity(id = 2124, original = "rainbow", transliteration = "[ˈreɪnˌboʊ]", translation = "радуга", rarity = "UNCOMMON", setId = 21, languagePair = "en-ru", pos = "noun", semanticGroup = "weather_concepts",
             definition = "Bright colors that appear in the sky when the sun shines through rain.", example = "The children counted all seven colors of the rainbow after the storm.",
@@ -4497,10 +4474,9 @@ object WordDataEnglish {
             definition = "A light and gentle movement of air.",
             example = "It's hot — open the window and let the breeze in.",
             definitionNative = "Лёгкое приятное дуновение — едва колышет листья и волосы.",
-            exampleNative = "Жарко — открой окно и впусти breeze.", fillInBlankExclusions = listOf(2106L, 2109L, 2111L, 2113L, 2114L),
+            exampleNative = "Жарко — открой окно и впусти breeze.",
             fillInBlankDistractors = listOf("rain", "snow", "fog", "frost", "hail", "thunder", "lightning", "drizzle", "ice", "storm", "heat", "dust", "smoke", "noise", "mud", "sand"),
             quizConflicts = listOf(2106L)),
-        // ━━━ SET 22 — COMMON — Работа ━━━
         WordEntity(id = 2201, setId = 22, languagePair = "en-ru", rarity = "COMMON",
             original = "job", transliteration = "[ʤɑb]", translation = "работа",
             definition = "What a person does to earn money, like teaching or driving a bus.",
@@ -4726,7 +4702,6 @@ object WordDataEnglish {
             pos = "noun", semanticGroup = "work_people",
             quizConflicts = listOf(2205L, 2206L, 2209L, 2220L, 2221L),
             fillInBlankDistractors = listOf("beggar", "baby", "toddler", "infant", "prisoner", "waiter", "cleaner", "cashier", "pupil", "schoolboy", "babysitter", "mailman", "janitor", "bus driver", "teenager")),
-        // ━━━ SET 23 — UNCOMMON — Искусство ━━━
         WordEntity(id = 2301, original = "performance", transliteration = "[pərˈfɔrməns]", translation = "выступление", rarity = "UNCOMMON", setId = 23, languagePair = "en-ru", pos = "noun", semanticGroup = "arts_events",
             definition = "A public act of playing music, acting or dancing.",
             example = "Her performance as Juliet was so moving that the whole audience cried.",
@@ -4891,7 +4866,6 @@ object WordDataEnglish {
             exampleNative = "В choreography этого танца больше сотни шагов и поворотов.", fillInBlankExclusions = listOf(2301L, 2308L, 2312L, 2313L, 2315L, 2316L, 2318L, 2321L, 2322L, 2323L),
             fillInBlankDistractors = listOf("plot", "poem", "novel", "portrait", "sculpture", "orchestra", "opera", "concert", "instrument", "costume", "ticket", "museum", "gallery", "painting", "critic"),
             quizConflicts = listOf(2323L)),
-        // ━━━ SET 24 — UNCOMMON — Бизнес ━━━
         WordEntity(id = 2401, original = "economy", transliteration = "[ɪˈkɑnəmi]", translation = "экономика", rarity = "UNCOMMON", setId = 24, languagePair = "en-ru", pos = "noun", semanticGroup = "business_concepts",
             definition = "The system of money, work and trade in a country.",
             example = "Oil and gas make up half of the country's economy.",
@@ -5065,7 +5039,6 @@ object WordDataEnglish {
             quizConflicts = listOf(2415L))
     )
     private fun words4(): List<WordEntity> = listOf(
-        // ━━━ SET 25 — UNCOMMON — Повседневная жизнь ━━━
         WordEntity(id = 2501, setId = 25, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "typical", transliteration = "[ˈtɪpɪkəl]", translation = "типичный",
             definition = "Having the usual features of its kind, so it is a good example.",
@@ -5285,7 +5258,6 @@ object WordDataEnglish {
             exampleNative = "После похода он был таким exhausted, что уснул в ботинках.",
             pos = "adjective", semanticGroup = "daily_qualities",
             fillInBlankDistractors = listOf("wealthy", "punctual", "famous", "tasty", "handsome", "tidy", "ambitious", "talkative", "stylish", "nosy", "fluent", "honest", "witty", "muscular", "elegant")),
-        // ━━━ SET 26 — UNCOMMON — Экономика ━━━
         WordEntity(id = 2601, original = "tax", transliteration = "[tæks]", translation = "налог", rarity = "UNCOMMON", setId = 26, languagePair = "en-ru", pos = "noun", semanticGroup = "economy_taxation",
             definition = "Money citizens pay to the government to fund public services.",
             example = "Every worker pays tax, and the government spends it on schools and roads.",
@@ -5454,7 +5426,6 @@ object WordDataEnglish {
             exampleNative = "Центробанк изменил monetary политику, чтобы замедлить инфляцию.", fillInBlankExclusions = listOf(2616L),
             quizConflicts = listOf(2616L, 2606L),
             fillInBlankDistractors = listOf("foreign", "social", "environmental", "sports", "medical", "agricultural", "cultural", "military", "religious", "athletic", "linguistic", "nutritional")),
-        // ━━━ SET 27 — UNCOMMON — Образование ━━━
         WordEntity(id = 2701, setId = 27, languagePair = "en-ru", rarity = "COMMON",
             original = "university", transliteration = "[ˌjunəˈvɜrsəti]", translation = "университет",
             definition = "A big place of study after high school, with many departments and scientists.",
@@ -5680,7 +5651,6 @@ object WordDataEnglish {
             pos = "verb", semanticGroup = "education_actions",
             quizConflicts = listOf(2717L),
             fillInBlankDistractors = listOf("borrow", "wear", "cook", "plant", "swallow", "polish", "weigh", "chase", "boil", "fold", "punish", "climb", "sew", "melt", "feed")),
-        // ━━━ SET 28 — UNCOMMON — Эмоции ━━━
         WordEntity(id = 2801, original = "feeling", transliteration = "[ˈfilɪŋ]", translation = "чувство/предчувствие", rarity = "COMMON", setId = 28, languagePair = "en-ru", pos = "noun", semanticGroup = "emotions_states_general",
             definition = "An emotional state or reaction inside a person.",
             example = "I have a bad feeling about this trip.",
@@ -5854,7 +5824,6 @@ object WordDataEnglish {
             exampleNative = "Старые мультики из моего детства всегда вызывают у меня nostalgia.", fillInBlankExclusions = listOf(2801L, 2811L),
             quizConflicts = listOf(2801L),
             fillInBlankDistractors = listOf("fear", "anger", "panic", "guilt", "disgust", "jealousy", "horror", "rage", "hatred", "terror", "envy", "frustration", "relief", "dread")),
-        // ━━━ SET 29 — UNCOMMON — Окружающая среда ━━━
         WordEntity(id = 2901, setId = 29, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "disaster", transliteration = "[dɪˈzæstər]", translation = "катастрофа, бедствие",
             definition = "A terrible event that kills many people or destroys a whole town.",
@@ -6078,7 +6047,6 @@ object WordDataEnglish {
             pos = "noun", semanticGroup = "disaster_effects",
             quizConflicts = listOf(2901L, 2905L, 2923L),
             fillInBlankDistractors = listOf("construction", "repair", "protection", "decoration", "education", "design", "cleaning", "celebration", "discovery", "heating", "painting", "improvement", "graduation", "purchase", "delivery")),
-        // ━━━ SET 30 — UNCOMMON — Здоровье ━━━
         WordEntity(id = 3001, setId = 30, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "stress", transliteration = "[strɛs]", translation = "стресс",
             definition = "The worried, tired feeling you get when you have too many problems.",
@@ -6298,7 +6266,6 @@ object WordDataEnglish {
             pos = "noun", semanticGroup = "medicine_symptoms",
             quizConflicts = listOf(3004L, 3006L, 3008L, 3016L, 3023L),
             fillInBlankDistractors = listOf("cough", "headache", "fever", "sneeze", "toothache", "stomachache", "nosebleed", "limp", "yawn", "hiccup", "heartbeat", "migraine", "cramp", "lung", "skeleton")),
-        // ━━━ SET 31 — UNCOMMON — История ━━━
         WordEntity(id = 3101, original = "ancient", transliteration = "[ˈeɪnʧənt]", translation = "древний", rarity = "UNCOMMON", setId = 31, languagePair = "en-ru", pos = "adjective", semanticGroup = "history_eras",
             definition = "Very old — from a time long ago, like the Roman era.",
             example = "Plato and Socrates lived and taught in ancient Greece.",
@@ -6471,7 +6438,6 @@ object WordDataEnglish {
             exampleNative = "О первых русских князьях рассказывает chronicle Нестора.", fillInBlankExclusions = listOf(3107L, 3118L, 3119L),
             fillInBlankDistractors = listOf("treaty", "colony", "kingdom", "battle", "republic", "revolution", "empire", "invasion", "reign", "era", "dynasty", "century", "recipe", "salary", "umbrella"),
             quizConflicts = listOf(3118L)),
-        // ━━━ SET 32 — UNCOMMON — Язык и общение ━━━
         WordEntity(id = 3201, original = "describe", transliteration = "[dɪˈskraɪb]", translation = "описывать", rarity = "UNCOMMON", setId = 32, languagePair = "en-ru", pos = "verb", semanticGroup = "language_transmission",
             definition = "To give details about what someone or something is like.",
             example = "How would you describe yourself in three words?",
@@ -6639,7 +6605,6 @@ object WordDataEnglish {
             fillInBlankDistractors = listOf("rich", "dressed", "born", "covered", "wrapped", "guilty", "popular", "famous", "tired", "ancient", "medieval", "silent", "hidden", "buried", "frozen"))
     )
     private fun words5(): List<WordEntity> = listOf(
-        // ━━━ SET 33 — UNCOMMON — СМИ ━━━
         WordEntity(id = 3301, original = "commentary", transliteration = "[ˈkɑmənˌtɛri]", translation = "комментарий/репортаж", rarity = "UNCOMMON", setId = 33, languagePair = "en-ru", pos = "noun", semanticGroup = "media_print_content",
             definition = "A spoken description of an event as it happens, or a written analysis.",
             example = "He gave live commentary on the race, describing every single lap.",
@@ -6810,7 +6775,6 @@ object WordDataEnglish {
             exampleNative = "Зайди на студенческий portal, чтобы проверить оценки за экзамены.", fillInBlankExclusions = listOf(3321L, 3324L),
             fillInBlankDistractors = listOf("magazine", "canteen", "headline", "caption", "column", "review", "episode", "documentary", "rumour", "editor", "presenter", "viewer", "hostel", "discount", "loan"),
             quizConflicts = listOf(3306L)),
-        // ━━━ SET 34 — UNCOMMON — Природа ━━━
         WordEntity(id = 3401, setId = 34, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "environment", transliteration = "[ɪnˈvaɪrənmənt]", translation = "окружающая среда",
             definition = "The world of nature around us: land, water, and all living things.",
@@ -7035,7 +6999,6 @@ object WordDataEnglish {
             pos = "verb", semanticGroup = "nature_actions",
             quizConflicts = listOf(3404L, 3416L),
             fillInBlankDistractors = listOf("build", "repair", "protect", "wash", "clean", "sell", "rent", "buy", "decorate", "count", "design", "invent", "borrow", "rescue", "furnish")),
-        // ━━━ SET 35 — UNCOMMON — Личностный рост ━━━
         WordEntity(id = 3501, original = "improve", transliteration = "[ˌɪmˈpruv]", translation = "улучшать", rarity = "UNCOMMON", setId = 35, languagePair = "en-ru", pos = "verb", semanticGroup = "growth_effort",
             definition = "To make something better than it was — a skill, a mark, your health.",
             example = "Reading every evening will really improve your spelling.",
@@ -7202,7 +7165,6 @@ object WordDataEnglish {
             exampleNative = "Нужна настоящая self-discipline, чтобы отказаться от шоколада на диете.", fillInBlankExclusions = listOf(3503L, 3509L, 3514L, 3515L, 3522L, 3523L, 3524L),
             fillInBlankDistractors = listOf("success", "progress", "generosity", "ambition", "luck", "money", "kindness", "humour", "imagination", "music", "jealousy", "laziness", "sunshine", "weather", "luggage"),
             quizConflicts = listOf(3522L, 3524L)),
-        // ━━━ SET 36 — UNCOMMON — Отношения ━━━
         WordEntity(id = 3601, original = "relationship", transliteration = "[riˈleɪʃənˌʃɪp]", translation = "отношения", rarity = "UNCOMMON", setId = 36, languagePair = "en-ru", pos = "noun", semanticGroup = "relationship_people",
             definition = "How two or more people feel and behave towards each other.",
             example = "She's been in a serious relationship with him for five years.",
@@ -7375,7 +7337,6 @@ object WordDataEnglish {
             exampleNative = "Секреты, которыми они делились поздно ночью, создали между двумя друзьями настоящую intimacy.", fillInBlankExclusions = listOf(3605L, 3607L, 3612L, 3613L, 3614L, 3615L),
             fillInBlankDistractors = listOf("divorce", "marriage", "separation", "silence", "boredom", "hunger", "laziness", "rudeness", "luggage", "furniture", "traffic", "homework", "electricity", "sunshine", "noise"),
             quizConflicts = listOf(3601L, 3612L, 3615L)),
-        // ━━━ SET 37 — UNCOMMON — Наука (базовый) ━━━
         WordEntity(id = 3701, original = "experiment", transliteration = "[ɪkˈspɛrəmənt]", translation = "эксперимент", rarity = "UNCOMMON", setId = 37, languagePair = "en-ru", pos = "noun", semanticGroup = "science_research_method",
             definition = "A scientific test done to learn about something.",
             example = "We did an experiment to see if plants grow better with music.",
@@ -7547,7 +7508,6 @@ object WordDataEnglish {
             definitionNative = "Небольшая проба — например, кусочек ткани для изучения под микроскопом.",
             exampleNative = "Медсестра подписала каждый specimen крови, прежде чем отправить его.", fillInBlankExclusions = listOf(3718L),
             fillInBlankDistractors = listOf("theorem", "laboratory", "atom", "element", "mineral", "acid", "pillow", "ladder", "kettle", "carpet", "pencil", "garden", "window", "castle", "holiday", "poem", "song")),
-        // ━━━ SET 38 — UNCOMMON — Общество ━━━
         WordEntity(id = 3801, original = "society", transliteration = "[soʊˈsaɪɪti]", translation = "общество", rarity = "UNCOMMON", setId = 38, languagePair = "en-ru", pos = "noun", semanticGroup = "society_collectives",
             definition = "All the people of a country, with their shared rules and way of life.",
             example = "Pensioners, students and workers are all important members of society.",
@@ -7719,7 +7679,6 @@ object WordDataEnglish {
             exampleNative = "В России Государственная дума — часть legislature страны.", fillInBlankExclusions = listOf(3802L, 3803L, 3806L),
             fillInBlankDistractors = listOf("census", "election", "campaign", "petition", "citizen", "generation", "benefit", "privilege", "hardship", "kitchen", "garden", "holiday", "breakfast", "weather", "lottery"),
             quizConflicts = listOf(3802L, 3803L, 3814L)),
-        // ━━━ SET 39 — UNCOMMON — Технологии ━━━
         WordEntity(id = 3901, original = "technology", transliteration = "[tɛkˈnɑləʤi]", translation = "технология", rarity = "UNCOMMON", setId = 39, languagePair = "en-ru", pos = "noun", semanticGroup = "tech_general_concepts",
             definition = "The use of scientific knowledge for practical purposes.",
             example = "Thanks to modern technology, I can video-call my grandma in Australia.",
@@ -7895,7 +7854,6 @@ object WordDataEnglish {
             exampleNative = "В WhatsApp используется сквозное encryption, так что никто посторонний не прочтёт твои чаты.", fillInBlankExclusions = listOf(3920L, 3924L),
             fillInBlankDistractors = listOf("connectivity", "software", "backup", "compression", "testing", "delivery", "payment", "support", "advertising", "design", "shipping", "cleaning", "translation", "printing", "transport", "marketing"),
             quizConflicts = listOf(3922L)),
-        // ━━━ SET 40 — UNCOMMON — Путешествия ━━━
         WordEntity(id = 4001, setId = 40, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "journey", transliteration = "[ˈʤɜrni]", translation = "путешествие, поездка",
             definition = "Going from one place to another, especially over a long distance.",
@@ -8120,7 +8078,6 @@ object WordDataEnglish {
             fillInBlankDistractors = listOf("upstairs", "indoors", "yesterday", "forever", "backward", "sideways", "twice", "underwater", "early", "barefoot", "downstairs", "clockwise", "onstage"))
     )
     private fun words6(): List<WordEntity> = listOf(
-        // ━━━ SET 41 — UNCOMMON — Карьера ━━━
         WordEntity(id = 4101, setId = 41, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "achieve", transliteration = "[əˈʧiv]", translation = "достигать",
             definition = "To reach a goal after a lot of hard work.",
@@ -8346,7 +8303,6 @@ object WordDataEnglish {
             pos = "noun", semanticGroup = "career_hiring",
             fillInBlankDistractors = listOf("luggage", "furniture", "weather", "scenery", "silverware", "rainfall", "pollution", "gratitude", "geography", "gravel", "sunshine", "wallpaper", "grammar", "electricity", "oxygen"),
             quizConflicts = listOf(4109L, 4111L, 4112L, 4114L, 4120L, 4121L)),
-        // ━━━ SET 42 — RARE — Абстрактные понятия ━━━
         WordEntity(id = 4201, original = "circumstance", transliteration = "[ˈsərkəmˌstæns]", translation = "обстоятельство", rarity = "RARE", setId = 42, languagePair = "en-ru", pos = "noun", semanticGroup = "abstract_event",
             definition = "A fact or condition that shapes how events unfold.",
             example = "He's not a bad person — just a victim of circumstance.",
@@ -8519,7 +8475,6 @@ object WordDataEnglish {
             exampleNative = "Фастфуд — полная antithesis здорового питания.", fillInBlankExclusions = listOf(4212L, 4224L),
             fillInBlankDistractors = listOf("spectrum", "dimension", "validity", "coherence", "ambiguity", "potential", "justification", "circumstance", "subtlety", "duality", "ideology", "assertion", "conviction", "conception", "timetable", "receipt"),
             quizConflicts = listOf(4224L, 4212L)),
-        // ━━━ SET 43 — RARE — Академический язык ━━━
         WordEntity(id = 4301, setId = 43, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "concept", transliteration = "[ˈkɑnsɛpt]", translation = "понятие, концепция",
             definition = "A general idea of what something is, like time or freedom.",
@@ -8744,7 +8699,6 @@ object WordDataEnglish {
             pos = "adjective", semanticGroup = "research_quality",
             quizConflicts = listOf(4313L, 4314L, 4316L, 4317L, 4319L, 4320L, 4324L),
             fillInBlankDistractors = listOf("edible", "bilingual", "vegetarian", "contagious", "allergic", "waterproof", "muscular", "inflatable", "bankrupt", "carnivorous", "left-handed", "nocturnal", "rectangular", "fertile", "widowed")),
-        // ━━━ SET 44 — RARE — Учебные навыки ━━━
         WordEntity(id = 4401, setId = 44, languagePair = "en-ru", rarity = "RARE",
             original = "cite", transliteration = "[saɪt]", translation = "ссылаться на, цитировать",
             definition = "To name the book or person that a fact or idea came from.",
@@ -8970,7 +8924,6 @@ object WordDataEnglish {
             pos = "verb", semanticGroup = "academic_showing",
             quizConflicts = listOf(4404L, 4405L, 4411L, 4413L, 4415L, 4418L, 4420L, 4421L),
             fillInBlankDistractors = listOf("cultivate", "harvest", "evacuate", "inherit", "purchase", "imprison", "insulate", "proofread", "assemble", "dissolve", "bribe", "postpone", "inhabit", "repair", "infect")),
-        // ━━━ SET 45 — RARE — Поведение ━━━
         WordEntity(id = 4501, original = "manipulate", transliteration = "[məˈnɪpjəˌleɪt]", translation = "манипулировать", rarity = "RARE", setId = 45, languagePair = "en-ru", pos = "verb", semanticGroup = "behaviour_deception",
             definition = "To control people or data cleverly and often unfairly.",
             example = "The accountant was jailed for trying to manipulate the company's figures.",
@@ -9145,7 +9098,6 @@ object WordDataEnglish {
             exampleNative = "Пилоты регулярно simulate отказ двигателя, чтобы учиться сохранять спокойствие.", fillInBlankExclusions = listOf(4501L, 4502L, 4507L, 4516L),
             fillInBlankDistractors = listOf("manipulate", "deceive", "resist", "neglect", "abandon", "intimidate", "rebuke", "appease", "coax", "mediate", "cultivate", "restrain", "forgive", "borrow", "paint", "wash", "rent", "sell"),
             quizConflicts = listOf(4522L, 4502L)),
-        // ━━━ SET 46 — RARE — Бизнес ━━━
         WordEntity(id = 4601, original = "innovation", transliteration = "[ˌɪnəˈveɪʃən]", translation = "инновация", rarity = "RARE", setId = 46, languagePair = "en-ru", pos = "noun", semanticGroup = "business_strategy",
             definition = "A fresh idea or method that improves how something is done.",
             example = "Their latest innovation cut production costs almost in half.",
@@ -9316,7 +9268,6 @@ object WordDataEnglish {
             exampleNative = "Офисное здание в центре — их самый крупный asset.", fillInBlankExclusions = listOf(4604L, 4607L, 4616L, 4624L),
             fillInBlankDistractors = listOf("shareholder", "entrepreneur", "niche", "pitch", "patent", "quota", "tender", "slogan", "dividend", "deadline", "salary", "bankruptcy", "merger", "strategy", "headline", "competitor", "consortium"),
             quizConflicts = listOf(4624L, 4618L, 4622L, 4607L)),
-        // ━━━ SET 47 — RARE — Коммуникация ━━━
         WordEntity(id = 4701, original = "acknowledge", transliteration = "[ækˈnɑlɪʤ]", translation = "признавать", rarity = "RARE", setId = 47, languagePair = "en-ru", pos = "verb", semanticGroup = "communication_agree",
             definition = "To accept or admit the truth of something.",
             example = "Even now, the company refuses to acknowledge any responsibility for the accident.",
@@ -9486,7 +9437,6 @@ object WordDataEnglish {
             definitionNative = "Говорящий всё как есть, без смягчений и попыток приукрасить.",
             exampleNative = "Если быть candid, мне никогда особо не нравился твой бывший парень.", fillInBlankExclusions = listOf(4720L),
             fillInBlankDistractors = listOf("tactful", "polite", "informal", "kind", "modest", "careful", "discreet", "gentle", "diplomatic", "eloquent", "formal", "generous", "patient", "cheerful", "humble", "respectful")),
-        // ━━━ SET 48 — RARE — Культура и общество ━━━
         WordEntity(id = 4801, original = "heritage", transliteration = "[ˈhɛrɪtɪʤ]", translation = "наследие", rarity = "RARE", setId = 48, languagePair = "en-ru", pos = "noun", semanticGroup = "culture_heritage",
             definition = "Traditions, buildings and values passed down from earlier generations.",
             example = "These wooden churches are part of our national heritage and must be protected.",
@@ -9657,7 +9607,6 @@ object WordDataEnglish {
             quizConflicts = listOf(4802L, 4820L, 4814L))
     )
     private fun words7(): List<WordEntity> = listOf(
-        // ━━━ SET 49 — RARE — Окружающая среда ━━━
         WordEntity(id = 4901, setId = 49, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "climate change", transliteration = "[ˈklaɪmət ʧeɪnʤ]", translation = "изменение климата",
             definition = "A long, slow shift in the usual weather of the whole planet.",
@@ -9879,7 +9828,6 @@ object WordDataEnglish {
             exampleNative = "И лягушки, и утки, и цапли живут в этой wetland у реки.",
             pos = "noun", semanticGroup = "eco_land",
             fillInBlankDistractors = listOf("theater", "volcano", "glacier", "attic", "skyscraper", "parking lot", "elevator", "closet", "supermarket", "classroom", "tunnel", "basement", "garage", "airport", "fireplace")),
-        // ━━━ SET 50 — RARE — Логические связки ━━━
         WordEntity(id = 5001, original = "regardless", transliteration = "[rəˈgɑrdləs]", translation = "независимо от", rarity = "RARE", setId = 50, languagePair = "en-ru", pos = "adverb", semanticGroup = "connectors_contrast",
             definition = "Without paying attention to something or letting it change anything.",
             example = "Tickets cost ten pounds for everyone, regardless of age.",
@@ -10043,7 +9991,6 @@ object WordDataEnglish {
             exampleNative = "Она попросила о помощи, specifically со временами и артиклями.", fillInBlankExclusions = listOf(5024L),
             fillInBlankDistractors = listOf("therefore", "consequently", "nevertheless", "nonetheless", "furthermore", "moreover", "thus", "hence", "accordingly"),
             quizConflicts = listOf(5024L)),
-        // ━━━ SET 51 — RARE — СМИ ━━━
         WordEntity(id = 5101, original = "broadcast", transliteration = "[ˈbrɔdˌkæst]", translation = "транслировать", rarity = "RARE", setId = 51, languagePair = "en-ru", pos = "verb", semanticGroup = "media_actions",
             definition = "To send a programme out over radio, TV or online.",
             example = "The radio station will broadcast the match live tonight.",
@@ -10215,7 +10162,6 @@ object WordDataEnglish {
             exampleNative = "Каждое крупное новостное outlet страны отправило репортёра на суд.", fillInBlankExclusions = listOf(5103L, 5104L, 5111L, 5112L),
             fillInBlankDistractors = listOf("headline", "story", "item", "report", "alert", "cycle", "feed", "conference", "blackout", "flash", "quiz", "leak", "summary", "value", "event"),
             quizConflicts = listOf(5111L, 5103L)),
-        // ━━━ SET 52 — RARE — Личные качества ━━━
         WordEntity(id = 5201, original = "capable", transliteration = "[ˈkeɪpəbəl]", translation = "способный", rarity = "RARE", setId = 52, languagePair = "en-ru", pos = "adjective", semanticGroup = "traits_competence",
             definition = "Having enough skill or strength to do a task.",
             example = "Don't worry — she's perfectly capable of fixing a flat tyre herself.",
@@ -10387,7 +10333,6 @@ object WordDataEnglish {
             exampleNative = "Его earnest обещание исправиться наконец убедило родителей простить его.",
             fillInBlankDistractors = listOf("stubborn", "ridiculous", "silly", "sarcastic", "ironic", "playful", "flexible", "impulsive", "reliable", "pessimistic", "optimistic", "meticulous", "punctual", "diligent", "polite", "assertive", "empathetic", "sleepy"),
             quizConflicts = listOf(5224L, 5211L, 5223L)),
-        // ━━━ SET 53 — RARE — Психология ━━━
         WordEntity(id = 5301, original = "anxiety", transliteration = "[æŋˈzaɪəti]", translation = "тревога", rarity = "RARE", setId = 53, languagePair = "en-ru", pos = "noun", semanticGroup = "psych_disorders",
             definition = "A nervous feeling of worry about something that might happen.",
             example = "Our puppy has separation anxiety and howls whenever we leave the house.",
@@ -10558,7 +10503,6 @@ object WordDataEnglish {
             exampleNative = "Десять минут mindfulness в день помогли ей замечать свои мысли, не осуждая их.", fillInBlankExclusions = listOf(5311L, 5321L, 5322L, 5323L),
             fillInBlankDistractors = listOf("cognition", "motivation", "attachment", "identity", "perception", "behaviour", "projection", "gossip", "traffic", "television", "advertising", "paperwork", "gaming", "shopping", "homework", "impulse"),
             quizConflicts = listOf(5305L)),
-        // ━━━ SET 54 — RARE — Риски и опасность ━━━
         WordEntity(id = 5401, original = "threat", transliteration = "[θrɛt]", translation = "угроза", rarity = "RARE", setId = 54, languagePair = "en-ru", pos = "noun", semanticGroup = "risk_danger_types",
             definition = "A warning that someone will do harm — or any serious danger.",
             example = "The journalist received a death threat by email after her article came out.",
@@ -10730,7 +10674,6 @@ object WordDataEnglish {
             definitionNative = "Невнимание к своим обязанностям, из-за которого страдают другие люди.",
             exampleNative = "После неудачной операции семья подала в суд на больницу за врачебную negligence.", fillInBlankExclusions = listOf(5419L, 5420L),
             fillInBlankDistractors = listOf("mitigation", "deterrence", "jeopardy", "mortality", "immunity", "safety", "tourism", "research", "history", "training", "equipment", "chemistry", "geography", "furniture", "poetry")),
-        // ━━━ SET 55 — RARE — Наука (продвинутый) ━━━
         WordEntity(id = 5501, original = "combustion", transliteration = "[kəmˈbəsʧən]", translation = "горение/сгорание", rarity = "RARE", setId = 55, languagePair = "en-ru", pos = "noun", semanticGroup = "science_chemistry",
             definition = "A chemical reaction with oxygen that gives off heat and light.",
             example = "Electric cars have no internal combustion engine, so they make no exhaust fumes.",
@@ -10901,7 +10844,6 @@ object WordDataEnglish {
             exampleNative = "Клеточная membrane решает, что попадает внутрь клетки.", fillInBlankExclusions = listOf(5503L, 5515L, 5518L),
             fillInBlankDistractors = listOf("molecule", "chromosome", "electron", "isotope", "neuron", "catalyst", "mutation", "particle", "wavelength", "frequency", "velocity", "gravity", "conductivity", "enzyme", "atmosphere"),
             quizConflicts = listOf(5508L)),
-        // ━━━ SET 56 — RARE — Общество (продвинутый) ━━━
         WordEntity(id = 5601, original = "controversial", transliteration = "[ˌkɑntrəˈvərʃəl]", translation = "спорный", rarity = "RARE", setId = 56, languagePair = "en-ru", pos = "adjective", semanticGroup = "society_adj_impact",
             definition = "Causing strong disagreement — people take opposite sides.",
             example = "The new tax is highly controversial: half the country loves it, half hates it.",
@@ -11075,7 +11017,6 @@ object WordDataEnglish {
             quizConflicts = listOf(5623L))
     )
     private fun words8(): List<WordEntity> = listOf(
-        // ━━━ SET 57 — RARE — Социальные проблемы ━━━
         WordEntity(id = 5701, original = "welfare", transliteration = "[ˈwɛlˌfɛr]", translation = "благополучие; социальное обеспечение", rarity = "RARE", setId = 57, languagePair = "en-ru", pos = "noun", semanticGroup = "society_nouns_welfare_aid",
             definition = "The health, happiness, and general well-being of a person or group.",
             example = "Animal welfare groups are fighting for better conditions for hens on farms.",
@@ -11247,7 +11188,6 @@ object WordDataEnglish {
             exampleNative = "На американском Юге segregation означала, что чернокожие и белые дети ходили в разные школы.", fillInBlankExclusions = listOf(5704L, 5706L, 5707L, 5716L, 5721L, 5723L),
             quizConflicts = listOf(5704L, 5706L, 5716L),
             fillInBlankDistractors = listOf("tolerance", "welfare", "immigration", "unemployment", "rehabilitation", "alienation", "deprivation", "charity", "inclusion", "solidarity", "equality", "friendship", "harmony", "kindness", "generosity")),
-        // ━━━ SET 58 — RARE — Общество ━━━
         WordEntity(id = 5801, original = "consequence", transliteration = "[ˈkɑnsəkwəns]", translation = "последствие", rarity = "RARE", setId = 58, languagePair = "en-ru", pos = "noun", semanticGroup = "society_nouns_effects",
             definition = "What happens as a result of an earlier action or event.",
             example = "Losing his licence was a direct consequence of drink-driving.",
@@ -11423,7 +11363,6 @@ object WordDataEnglish {
             exampleNative = "При oligarchy горстка богатых семей контролирует всю страну.", fillInBlankExclusions = listOf(5809L, 5813L, 5823L),
             fillInBlankDistractors = listOf("economy", "agenda", "impact", "argument", "opinion", "issue", "ideology", "audience", "office", "orchestra", "illness", "apartment", "alphabet", "orchard", "airport", "insect"),
             quizConflicts = listOf(5809L)),
-        // ━━━ SET 59 — EPIC — Академический дискурс ━━━
         WordEntity(id = 5901, setId = 59, languagePair = "en-ru", rarity = "EPIC",
             original = "discourse", transliteration = "[ˈdɪskɔrs]", translation = "дискурс, обсуждение",
             definition = "Serious talk or writing in which people exchange ideas on a subject.",
@@ -11649,7 +11588,6 @@ object WordDataEnglish {
             pos = "adjective", semanticGroup = "argument_style",
             quizConflicts = listOf(5921L, 5924L),
             fillInBlankDistractors = listOf("transparent", "straightforward", "coherent", "predictable", "plausible", "aerodynamic", "nutritious", "hospitable", "benign", "perishable", "equitable", "spotless", "palatable", "combustible", "convertible")),
-        // ━━━ SET 60 — EPIC — Искусство (C1) ━━━
         WordEntity(id = 6001, original = "portray", transliteration = "[pɔrˈtreɪ]", translation = "изображать", rarity = "EPIC", setId = 60, languagePair = "en-ru", pos = "verb", semanticGroup = "arts_verbs_represent",
             definition = "To show or describe someone in a certain way — in art or writing.",
             example = "Shakespeare chose to portray Richard III as a hunchbacked villain.",
@@ -11820,7 +11758,6 @@ object WordDataEnglish {
             definitionNative = "То, как два или более элемента влияют друг на друга и вместе создают эффект.",
             exampleNative = "Рембрандт был настоящим мастером interplay света и тени.", fillInBlankExclusions = listOf(6008L),
             fillInBlankDistractors = listOf("genre", "protagonist", "sequel", "translator", "publisher", "prologue", "epilogue", "footnote", "soundtrack", "budget", "villain", "price", "pension", "recipe", "bookmark", "librarian")),
-        // ━━━ SET 61 — EPIC — Бизнес (продвинутый) ━━━
         WordEntity(id = 6101, original = "entrepreneurship", transliteration = "[ˌɑntrəprəˈnərʃɪp]", translation = "предпринимательство", rarity = "EPIC", setId = 61, languagePair = "en-ru", pos = "noun", semanticGroup = "business_advanced",
             definition = "The activity of setting up and running businesses.",
             example = "After years in banking, she tried her hand at entrepreneurship and opened a café.",
@@ -11986,7 +11923,6 @@ object WordDataEnglish {
             exampleNative = "У директоров есть fiduciary обязанность действовать в интересах акционеров.",
             fillInBlankDistractors = listOf("lucrative", "solvent", "wealthy", "profitable", "prosperous", "penniless", "rich", "thrifty", "moneyed", "well-off", "destitute", "bankable", "frugal", "thriving", "booming"),
             quizConflicts = listOf(6121L)),
-        // ━━━ SET 62 — EPIC — Изменения ━━━
         WordEntity(id = 6201, original = "deteriorate", transliteration = "[dɪˈtɪriərˌeɪt]", translation = "ухудшаться", rarity = "EPIC", setId = 62, languagePair = "en-ru", pos = "verb", semanticGroup = "change",
             definition = "To become worse in quality or condition.",
             example = "Doctors warned that without treatment her eyesight would quickly deteriorate.",
@@ -12158,7 +12094,6 @@ object WordDataEnglish {
             exampleNative = "Сотрудники лаборатории каждое утро recalibrate приборы, чтобы показания оставались точными.", fillInBlankExclusions = listOf(6206L, 6207L, 6208L, 6211L, 6212L, 6213L, 6214L, 6215L, 6218L, 6219L),
             fillInBlankDistractors = listOf("sap", "nurture", "escalate", "institutionalise", "migrate", "reverse", "accelerate", "restructure", "remodel", "translate", "invoice", "pronounce", "vaccinate", "memorise", "applaud"),
             quizConflicts = listOf(6211L, 6212L, 6214L, 6215L)),
-        // ━━━ SET 63 — EPIC — Условия и обстоятельства ━━━
         WordEntity(id = 6301, original = "deteriorating", transliteration = "[dɪˈtɪriərˌeɪtɪŋ]", translation = "ухудшающийся", rarity = "EPIC", setId = 63, languagePair = "en-ru", pos = "adjective", semanticGroup = "conditions",
             definition = "Becoming progressively worse over time.",
             example = "Doctors grew worried about her rapidly deteriorating health.",
@@ -12329,7 +12264,6 @@ object WordDataEnglish {
             exampleNative = "Холодная погода может aggravate боль в суставах.",
             fillInBlankDistractors = listOf("evacuate", "rescue", "insure", "construe", "deduce", "resemble", "navigate", "reconcile", "lament", "perplex", "distil", "internalise", "crystallise", "rent", "iron", "fold", "knit"),
             quizConflicts = listOf(6313L, 6301L)),
-        // ━━━ SET 64 — EPIC — Опыт и восприятие ━━━
         WordEntity(id = 6401, original = "encounter", transliteration = "[ɪnˈkaʊntər]", translation = "встречать/сталкиваться", rarity = "EPIC", setId = 64, languagePair = "en-ru", pos = "verb", semanticGroup = "experiences",
             definition = "To unexpectedly meet or experience something.",
             example = "We didn't encounter a single person on our long walk through the forest.",
@@ -12501,7 +12435,6 @@ object WordDataEnglish {
             quizConflicts = listOf(6424L, 6419L, 6415L))
     )
     private fun words9(): List<WordEntity> = listOf(
-        // ━━━ SET 65 — EPIC — Глобальные проблемы ━━━
         WordEntity(id = 6501, original = "humanitarian", transliteration = "[ˌjuˌmænəˈtɛriən]", translation = "гуманитарный", rarity = "EPIC", setId = 65, languagePair = "en-ru", pos = "adjective", semanticGroup = "global_issues",
             definition = "Aimed at saving lives and easing suffering, for example after wars or disasters.",
             example = "After the earthquake, lorries brought humanitarian aid: tents, food and medicine.",
@@ -12668,7 +12601,6 @@ object WordDataEnglish {
             exampleNative = "На Брайтон-Бич в Нью-Йорке живёт большая русскоязычная diaspora.",
             fillInBlankDistractors = listOf("regime", "coup", "sanction", "embargo", "armistice", "ceasefire", "epidemic", "hegemony", "deterrent", "proliferation", "colonialism", "diplomacy", "vocabulary", "grammar", "alphabet", "holiday", "recipe", "pension"),
             quizConflicts = listOf(6509L, 6503L)),
-        // ━━━ SET 66 — EPIC — Язык (продвинутый) ━━━
         WordEntity(id = 6601, original = "rhetoric", transliteration = "[ˈrɛtərɪk]", translation = "риторика", rarity = "EPIC", setId = 66, languagePair = "en-ru", pos = "noun", semanticGroup = "language_advanced",
             definition = "The art of persuasive speech; also impressive-sounding but empty talk.",
             example = "Voters are tired of empty rhetoric; they want to see real action.",
@@ -12838,7 +12770,6 @@ object WordDataEnglish {
             exampleNative = "Скороговорки вроде «She sells seashells by the seashore» отлично тренируют diction.", fillInBlankExclusions = listOf(6601L, 6611L, 6612L),
             fillInBlankDistractors = listOf("punctuation", "calligraphy", "etymology", "pragmatics", "satire", "irony", "arithmetic", "geometry", "algebra", "chess", "tennis", "knitting", "embroidery", "gardening", "juggling", "swimming"),
             quizConflicts = listOf(6611L)),
-        // ━━━ SET 67 — EPIC — Право и политика ━━━
         WordEntity(id = 6701, original = "abolish", transliteration = "[əˈbɑlɪʃ]", translation = "отменять/упразднять", rarity = "EPIC", setId = 67, languagePair = "en-ru", pos = "verb", semanticGroup = "law_politics",
             definition = "To officially end a system or institution, such as slavery or the monarchy.",
             example = "Campaigners want to abolish the monarchy and make Britain a republic.",
@@ -13005,7 +12936,6 @@ object WordDataEnglish {
             exampleNative = "Независимый трибунал будет adjudicate по спору между клубом и его игроками.", fillInBlankExclusions = listOf(6701L, 6706L),
             fillInBlankDistractors = listOf("extradite", "impeach", "absolve", "impound", "lobby", "ratify", "repeal", "abolish", "amend", "subpoena", "fingerprint", "handcuff", "indict", "convict", "defrost", "shampoo"),
             quizConflicts = listOf(6709L, 6719L)),
-        // ━━━ SET 68 — EPIC — Логика и аргументация ━━━
         WordEntity(id = 6801, original = "inescapable", transliteration = "[ˌɪnɪˈskeɪpəbəl]", translation = "неизбежный/неотвратимый", rarity = "EPIC", setId = 68, languagePair = "en-ru", pos = "adjective", semanticGroup = "logic_c1",
             definition = "Impossible to avoid or deny; unavoidable.",
             example = "Death and taxes are the two inescapable facts of life.",
@@ -13172,7 +13102,6 @@ object WordDataEnglish {
             definitionNative = "Поместить два явления рядом, чтобы подчеркнуть их различия.",
             exampleNative = "Режиссёр этого фильма любит juxtapose красоту с насилием.",
             fillInBlankDistractors = listOf("extrapolate", "oversimplify", "substantiate", "corroborate", "invalidate", "extradite", "acquit", "impeach", "impound", "ratify", "repeal", "marinate", "upholster", "hoover", "shampoo", "defrost")),
-        // ━━━ SET 69 — EPIC — Организация ━━━
         WordEntity(id = 6901, setId = 69, languagePair = "en-ru", rarity = "EPIC",
             original = "autocratic", transliteration = "[ˌɔtəˈkrætɪk]", translation = "авторитарный",
             definition = "Making all decisions alone and expecting others simply to obey.",
@@ -13397,7 +13326,6 @@ object WordDataEnglish {
             pos = "noun", semanticGroup = "management_roles",
             quizConflicts = listOf(6917L, 6919L),
             fillInBlankDistractors = listOf("predecessor", "spectator", "infant", "passerby", "tenant", "vagrant", "castaway", "adversary", "commuter", "playwright", "nomad", "descendant", "opponent", "burglar", "hitchhiker")),
-        // ━━━ SET 70 — EPIC — Закономерности ━━━
         WordEntity(id = 7001, original = "predominant", transliteration = "[prɪˈdɑmənənt]", translation = "преобладающий", rarity = "EPIC", setId = 70, languagePair = "en-ru", pos = "adjective", semanticGroup = "patterns",
             definition = "The most common or noticeable in a group.",
             example = "The predominant language in Brazil is Portuguese, not Spanish.",
@@ -13563,7 +13491,6 @@ object WordDataEnglish {
             exampleNative = "Посмотрите, как маятник медленно oscillate из стороны в сторону.",
             fillInBlankDistractors = listOf("erode", "converge", "diverge", "stagnate", "evaporate", "flourish", "hesitate", "recover", "apologise", "hibernate", "blush", "sneeze", "procrastinate", "improvise", "dissolve"),
             quizConflicts = listOf(7022L)),
-        // ━━━ SET 71 — EPIC — Личность (продвинутый) ━━━
         WordEntity(id = 7101, original = "aspiration", transliteration = "[ˌæspərˈeɪʃən]", translation = "стремление", rarity = "EPIC", setId = 71, languagePair = "en-ru", pos = "noun", semanticGroup = "personal_advanced",
             definition = "A strong hope or desire to achieve something great.",
             example = "Her aspiration was to become the first woman to lead the company.",
@@ -13736,7 +13663,6 @@ object WordDataEnglish {
             exampleNative = "При judicious использовании соль подчёркивает вкус, не перебивая его.", fillInBlankExclusions = listOf(7113L, 7115L, 7122L),
             quizConflicts = listOf(7122L, 7115L),
             fillInBlankDistractors = listOf("tenacious", "selfless", "principled", "forthright", "steadfast", "talkative", "punctual", "sociable", "cowardly", "polite", "muscular", "cheerful", "hospitable")),
-        // ━━━ SET 72 — EPIC — Процессы ━━━
         WordEntity(id = 7201, original = "preliminary", transliteration = "[prɪˈlɪməˌnɛri]", translation = "предварительный", rarity = "EPIC", setId = 72, languagePair = "en-ru", pos = "adjective", semanticGroup = "process",
             definition = "Happening before the main event; preparing for something.",
             example = "She sailed through the preliminary round and went on to win the final.",
@@ -13913,7 +13839,6 @@ object WordDataEnglish {
             quizConflicts = listOf(7220L))
     )
     private fun words10(): List<WordEntity> = listOf(
-        // ━━━ SET 73 — EPIC — Процессы (C1) ━━━
         WordEntity(id = 7301, original = "assess", transliteration = "[əˈsɛs]", translation = "оценивать", rarity = "EPIC", setId = 73, languagePair = "en-ru", pos = "verb", semanticGroup = "process_c1",
             definition = "To consider something carefully and make a judgement about it.",
             example = "Insurance experts arrived to assess the damage caused by the floods.",
@@ -14082,7 +14007,6 @@ object WordDataEnglish {
             exampleNative = "Бесплатный проездной сначала опробовали в pilot программе в двух городах.", fillInBlankExclusions = listOf(7316L, 7322L, 7323L),
             fillInBlankDistractors = listOf("punctual", "talkative", "polite", "hungry", "sleepy", "furry", "woollen", "rectangular", "fluffy", "thirsty", "metallic", "magnetic", "fragrant", "spherical", "nutritious"),
             quizConflicts = listOf(7322L, 7324L)),
-        // ━━━ SET 74 — EPIC — Наука (C1) ━━━
         WordEntity(id = 7401, original = "empirical", transliteration = "[ˌɛmˈpɪrɪkəl]", translation = "эмпирический", rarity = "EPIC", setId = 74, languagePair = "en-ru", pos = "adjective", semanticGroup = "science",
             definition = "Based on observation and evidence rather than theory.",
             example = "Five years of field studies finally provided empirical evidence for the theory.",
@@ -14254,7 +14178,6 @@ object WordDataEnglish {
             exampleNative = "На занятиях по microbiology мы выращивали бактерии, взятые с наших мобильных телефонов.",
             fillInBlankDistractors = listOf("astronomy", "geology", "physics", "meteorology", "seismology", "mineralogy", "astrophysics", "cosmology", "algebra", "geometry", "trigonometry", "economics", "linguistics", "geography", "history", "drama"),
             quizConflicts = listOf(7424L, 7406L)),
-        // ━━━ SET 75 — EPIC — Общество (продвинутый) ━━━
         WordEntity(id = 7501, original = "suppress", transliteration = "[səˈprɛs]", translation = "подавлять", rarity = "EPIC", setId = 75, languagePair = "en-ru", pos = "verb", semanticGroup = "social_advanced",
             definition = "To stop something by force or prevent it from being known.",
             example = "The army was sent in to suppress the uprising.",
@@ -14424,7 +14347,6 @@ object WordDataEnglish {
             definitionNative = "Утративший веру в своих лидеров и переставший поддерживать правительство.",
             exampleNative = "В день выборов disaffected избиратели остались дома.", fillInBlankExclusions = listOf(7501L, 7505L, 7510L, 7511L, 7515L, 7522L),
             fillInBlankDistractors = listOf("enthusiastic", "jubilant", "devoted", "zealous", "elated", "motivated", "patriotic", "ecstatic", "eager", "triumphant")),
-        // ━━━ SET 76 — LEGENDARY — Изысканные прилагательные ━━━
         WordEntity(id = 7601, original = "ubiquitous", transliteration = "[juˈbɪkwɪtəs]", translation = "вездесущий", rarity = "LEGENDARY", setId = 76, languagePair = "en-ru", pos = "adjective", semanticGroup = "advanced_descriptions",
             definition = "Seeming to appear everywhere at the same time.",
             example = "Smartphones have become ubiquitous in modern daily life.",
@@ -14591,7 +14513,6 @@ object WordDataEnglish {
             exampleNative = "Древним путешественникам путь указывали sempiternal звёзды.", fillInBlankExclusions = listOf(7601L, 7622L),
             fillInBlankDistractors = listOf("sycophantic", "parsimonious", "platitudinous", "fastidious", "stentorian", "obstreperous", "abstruse", "mordant", "bilingual", "courteous", "talkative", "gregarious", "garrulous"),
             quizConflicts = listOf(7624L)),
-        // ━━━ SET 77 — LEGENDARY — Редкие существительные ━━━
         WordEntity(id = 7701, original = "zeitgeist", transliteration = "[ˈtsaɪtˌɡaɪst]", translation = "дух времени", rarity = "LEGENDARY", setId = 77, languagePair = "en-ru", pos = "noun", semanticGroup = "advanced_nouns",
             definition = "The general mood or spirit of a particular period of history.",
             example = "With 'All You Need Is Love', the Beatles captured the zeitgeist of the sixties.",
@@ -14760,7 +14681,6 @@ object WordDataEnglish {
             exampleNative = "Согласно solipsism, наверняка существует только мой разум — все остальные, возможно, лишь сон.", fillInBlankExclusions = listOf(7702L, 7710L),
             fillInBlankDistractors = listOf("ennui", "entropy", "catharsis", "metonymy", "synecdoche", "juxtaposition", "hubris", "punctuation", "arithmetic", "botany", "astronomy", "chemistry", "nostalgia", "grammar", "geometry"),
             quizConflicts = listOf(7702L)),
-        // ━━━ SET 78 — LEGENDARY — Аналитическое мышление ━━━
         WordEntity(id = 7801, original = "myopic", transliteration = "[maɪˈɑpɪk]", translation = "недальновидный/близорукий", rarity = "LEGENDARY", setId = 78, languagePair = "en-ru", pos = "adjective", semanticGroup = "advanced_thinking",
             definition = "Short-sighted; lacking foresight or long-term planning.",
             example = "Cutting down the whole forest for one year's profit was myopic.",
@@ -14933,7 +14853,6 @@ object WordDataEnglish {
             exampleNative = "Джон Кейдж писал aleatory музыку, подбрасывая монеты, чтобы выбрать ноты.", fillInBlankExclusions = listOf(7804L, 7816L, 7821L, 7822L),
             fillInBlankDistractors = listOf("dialectical", "teleological", "ontological", "axiological", "apodeictic", "equivocal", "pedantic", "sanguine", "myopic", "sagacious", "perspicacious", "prescient", "reductive", "tendentious", "solipsistic"),
             quizConflicts = listOf(7817L)),
-        // ━━━ SET 79 — LEGENDARY — Изысканные глаголы ━━━
         WordEntity(id = 7901, original = "alleviate", transliteration = "[əˈliviˌeɪt]", translation = "облегчать", rarity = "EPIC", setId = 79, languagePair = "en-ru", pos = "verb", semanticGroup = "advanced_verbs",
             definition = "To make suffering or a problem less severe.",
             example = "This cream will alleviate the itching from your mosquito bites.",
@@ -15106,7 +15025,6 @@ object WordDataEnglish {
             exampleNative = "На суде Галилея вынудили abjure идею, что Земля движется.",
             fillInBlankDistractors = listOf("alleviate", "usurp", "subjugate", "inundate", "exacerbate", "ameliorate", "burnish", "placate", "extradite", "embezzle", "exonerate", "incarcerate", "reprimand", "impersonate", "fumigate", "exhume"),
             quizConflicts = listOf(7911L)),
-        // ━━━ SET 80 — LEGENDARY — Литература и искусство ━━━
         WordEntity(id = 8001, original = "verisimilitude", transliteration = "[ˌvɛrəsəˈmɪləˌtud]", translation = "правдоподобие", rarity = "LEGENDARY", setId = 80, languagePair = "en-ru", pos = "noun", semanticGroup = "art_literature",
             definition = "The appearance of being true or real in fiction or art.",
             example = "Real street names and accurate uniforms give the war film its verisimilitude.",
@@ -15276,7 +15194,6 @@ object WordDataEnglish {
             fillInBlankDistractors = listOf("ekphrasis", "mimesis", "hyperbole", "intertextuality", "verisimilitude", "didacticism", "alliteration", "onomatopoeia", "assonance", "personification", "sarcasm", "satire", "slang", "jargon", "rhyme", "flattery", "plagiarism"))
     )
     private fun words11(): List<WordEntity> = listOf(
-        // ━━━ SET 81 — LEGENDARY — Ум и характер ━━━
         WordEntity(id = 8101, original = "proclivity", transliteration = "[proʊˈklɪvəti]", translation = "склонность", rarity = "LEGENDARY", setId = 81, languagePair = "en-ru", pos = "noun", semanticGroup = "character",
             definition = "A natural tendency towards a particular behaviour or activity.",
             example = "His natural proclivity for exaggeration made his stories hard to believe.",
@@ -15450,7 +15367,6 @@ object WordDataEnglish {
             exampleNative = "Газета напечатала mendacious статью, полную выдуманных фактов, и позже ей пришлось извиниться.", fillInBlankExclusions = listOf(8104L, 8114L, 8121L),
             fillInBlankDistractors = listOf("truthful", "factual", "veracious", "sincere", "candid", "reliable", "scrupulous", "trustworthy", "well-researched", "rigorous", "meticulous", "conscientious", "balanced", "faithful", "genuine", "verifiable", "forthright"),
             quizConflicts = listOf(8124L, 8117L)),
-        // ━━━ SET 82 — LEGENDARY — Сила и перемены ━━━
         WordEntity(id = 8201, original = "inexorable", transliteration = "[ˌɪˈnɛksərəbəl]", translation = "неумолимый", rarity = "LEGENDARY", setId = 82, languagePair = "en-ru", pos = "adjective", semanticGroup = "force_change",
             definition = "Impossible to stop or prevent; continuing without pity.",
             example = "Nobody can stop the inexorable passage of time.",
@@ -15621,7 +15537,6 @@ object WordDataEnglish {
             exampleNative = "Вакцинация помогла eradicate оспу, поэтому ею больше никто не заражается.", fillInBlankExclusions = listOf(8215L, 8218L),
             fillInBlankDistractors = listOf("spread", "transmit", "unleash", "trigger", "provoke", "intensify", "prolong", "worsen", "cause", "cultivate", "contract", "revive", "preserve", "introduce", "nurture", "disguise", "breed"),
             quizConflicts = listOf(8217L, 8219L, 8220L)),
-        // ━━━ SET 83 — LEGENDARY — Рост и влияние ━━━
         WordEntity(id = 8301, original = "burgeon", transliteration = "[ˈbərʤən]", translation = "стремительно расти", rarity = "LEGENDARY", setId = 83, languagePair = "en-ru", pos = "verb", semanticGroup = "growth",
             definition = "To grow or develop rapidly.",
             example = "After the airport opened, tourism on the island began to burgeon.",
@@ -15811,287 +15726,189 @@ object WordDataEnglish {
     )
     val words: List<WordEntity> = words1() + words2() + words3() + words4() + words5() + words6() + words7() + words8() + words9() + words10() + words11()
 
-    // ── Pre-built Decks (en-ru only — he-ru decks live in WordDataHebrew) ────────
-    // See DeckSeed.kt for the data class. WordRegistry.allPrebuiltDecks aggregates all languages.
-
     val prebuiltDecks: List<DeckSeed> = listOf(
-
-        // ── Уровень 1 (★) ──────────────────────────────────────────────────────
-
-        // 1-A ── Повседневная жизнь ────────────────────────────────────────────
-        // COMMON×12 / UNCOMMON×9 = 21
         DeckSeed(
             name = "Повседневная жизнь",
             level = 1,
             wordOriginals = listOf(
-                // COMMON ×12
                 "wake up", "get dressed", "lunch break", "sleep",
                 "morning", "evening", "today", "tomorrow",
                 "night", "weekend", "eat", "week",
-                // UNCOMMON ×9
                 "habit", "schedule", "routine", "appointment",
                 "alarm", "delay", "commute", "leisure",
                 "bedtime",
             ),
         ),
 
-        // 1-B ── Семья ─────────────────────────────────────────────────────────
-        // COMMON×12 (setId=8) + UNCOMMON×9 (setId=284) = 21
         DeckSeed(
             name = "Семья",
             level = 1,
             wordOriginals = listOf(
-                // COMMON ×12 — setId=8
                 "mother", "father", "brother", "sister",
                 "son", "daughter", "grandfather", "grandmother",
                 "husband", "wife", "uncle", "aunt",
-                // UNCOMMON ×9 — наборы 284 и 285
                 "relative", "sibling", "in-law", "twin",
                 "stepparent", "grandson", "granddaughter", "ancestor",
                 "teenager",
             ),
         ),
 
-        // ── Уровень 2 (★★) ─────────────────────────────────────────────────────
-
-        // 2-A ── Еда и кулинария ───────────────────────────────────────────────
-        // COMMON×10 / UNCOMMON×6 / RARE×5 = 21
         DeckSeed(
             name = "Еда и кулинария",
             level = 2,
             wordOriginals = listOf(
-                // COMMON ×10
                 "bread", "milk", "cheese", "chicken",
                 "rice", "soup", "coffee", "tea",
                 "breakfast", "dinner",
-                // UNCOMMON ×6
                 "sauce", "recipe", "ingredient", "cuisine",
                 "spice", "appetite",
-                // RARE ×5
                 "marinate", "garnish", "ferment", "knead", "pickle",
             ),
         ),
 
-        // 2-B ── Путешествия ───────────────────────────────────────────────────
-        // COMMON×10 / UNCOMMON×6 / RARE×5 = 21
         DeckSeed(
             name = "Путешествия",
             level = 2,
             wordOriginals = listOf(
-                // COMMON ×10
                 "hotel", "tourist", "tour", "flight", "suitcase",
                 "trip", "travel", "ticket", "airport", "vacation",
-                // UNCOMMON ×6
                 "luggage", "journey", "destination", "visa", "guide",
                 "reservation",
-                // RARE ×5
                 "itinerary", "landmark", "scenic", "expedition", "hitchhike",
             ),
         ),
 
-        // ── Уровень 3 (★★★) ────────────────────────────────────────────────────
-
-        // 3-A ── Одежда ────────────────────────────────────────────────────────
-        // COMMON×8 / UNCOMMON×6 / RARE×4 / EPIC×2 / LEGENDARY×1 = 21
         DeckSeed(
             name = "Одежда",
             level = 3,
             wordOriginals = listOf(
-                // COMMON ×8
                 "clothes", "shirt", "dress", "jeans",
                 "jacket", "boots", "hat", "scarf",
-                // UNCOMMON ×6
                 "fabric", "outfit", "trend", "collar",
                 "sleeve", "zipper",
-                // RARE ×4
                 "tailor", "cuff", "seam", "lining",
-                // EPIC ×2
                 "bespoke", "lapel",
-                // LEGENDARY ×1
                 "gabardine",
             ),
         ),
 
-        // 3-B ── Дом и быт ─────────────────────────────────────────────────────
-        // COMMON×8 / UNCOMMON×6 / RARE×4 / EPIC×2 / LEGENDARY×1 = 21
         DeckSeed(
             name = "Дом и быт",
             level = 3,
             wordOriginals = listOf(
-                // COMMON ×8
                 "house", "room", "kitchen", "door",
                 "window", "bed", "table", "chair",
-                // UNCOMMON ×6
                 "hallway", "closet", "patio", "attic",
                 "basement", "doorbell",
-                // RARE ×4
                 "pantry", "blinds", "boiler", "thermostat",
-                // EPIC ×2
                 "mantelpiece", "vestibule",
-                // LEGENDARY ×1
                 "scullery",
             ),
         ),
 
-        // ── Уровень 4 (★★★★) ───────────────────────────────────────────────────
-
-        // 4-A ── Спорт ─────────────────────────────────────────────────────────
-        // COMMON×4 / UNCOMMON×7 / RARE×6 / EPIC×3 / LEGENDARY×1 = 21
         DeckSeed(
             name = "Спорт",
             level = 4,
             wordOriginals = listOf(
-                // COMMON ×4
                 "football", "tennis", "team", "stadium",
-                // UNCOMMON ×7
                 "tournament", "championship", "medal", "trophy",
                 "marathon", "league", "match",
-                // RARE ×6
                 "podium", "triathlon", "endurance", "tactic",
                 "champion", "ranking",
-                // EPIC ×3
                 "underdog", "footwork", "possession",
-                // LEGENDARY ×1
                 "southpaw",
             ),
         ),
 
-        // 4-B ── Работа и карьера ──────────────────────────────────────────────
-        // COMMON×4 / UNCOMMON×7 / RARE×6 / EPIC×3 / LEGENDARY×1 = 21
         DeckSeed(
             name = "Работа и карьера",
             level = 4,
             wordOriginals = listOf(
-                // COMMON ×4
                 "job", "office", "meeting", "boss",
-                // UNCOMMON ×7
                 "colleague", "salary", "career", "skill", "deadline",
                 "promote", "experience",
-                // RARE ×6
                 "bureaucracy", "headhunter", "milestone", "workaholic", "workflow",
                 "bottleneck",
-                // EPIC ×3
                 "hierarchy", "accountability", "directive",
-                // LEGENDARY ×1
                 "sinecure",
             ),
         ),
 
-        // ── Уровень 5 (★★★★★) ──────────────────────────────────────────────────
-
-        // 5-A ── Наука ─────────────────────────────────────────────────────────
-        // UNCOMMON×6 / RARE×8 / EPIC×5 / LEGENDARY×2 = 21
         DeckSeed(
             name = "Наука",
             level = 5,
             wordOriginals = listOf(
-                // UNCOMMON ×6
                 "experiment", "laboratory", "element", "solution",
                 "chemistry", "physics",
-                // RARE ×8
                 "atmosphere", "gravity", "electron", "nucleus",
                 "catalyst", "velocity", "isotope", "enzyme",
-                // EPIC ×5
                 "hypothesis", "empirical", "synthesis", "calibrate", "quantify",
-                // LEGENDARY ×2
                 "heuristic", "asymptotic",
             ),
         ),
 
-        // 5-B ── Технологии ────────────────────────────────────────────────────
-        // UNCOMMON×6 / RARE×8 / EPIC×5 / LEGENDARY×2 = 21
         DeckSeed(
             name = "Технологии",
             level = 5,
             wordOriginals = listOf(
-                // UNCOMMON ×6
                 "software", "network", "digital", "browser",
                 "server", "algorithm",
-                // RARE ×8
                 "firewall", "phishing", "malware", "compiler",
                 "kernel", "latency", "API", "VPN",
-                // EPIC ×5
                 "ransomware", "bandwidth", "blockchain", "cryptography", "authentication",
-                // LEGENDARY ×2
                 "Kubernetes", "deadlock",
             ),
         ),
 
-        // ── Уровень 6 (★×6) ────────────────────────────────────────────────────
-
-        // 6-A ── Политика ──────────────────────────────────────────────────────
-        // UNCOMMON×3 / RARE×8 / EPIC×7 / LEGENDARY×3 = 21
         DeckSeed(
             name = "Политика",
             level = 6,
             wordOriginals = listOf(
-                // UNCOMMON ×3
                 "election", "democracy", "parliament",
-                // RARE ×8
                 "sovereignty", "referendum", "coalition", "sanction",
                 "regime", "authority", "veto", "impeachment",
-                // EPIC ×7
                 "diplomacy", "hegemony", "embargo", "armistice",
                 "totalitarianism", "federalism", "suffrage",
-                // LEGENDARY ×3
                 "demagogue", "kleptocracy", "rapprochement",
             ),
         ),
 
-        // 6-B ── Философия ─────────────────────────────────────────────────────
-        // UNCOMMON×3 / RARE×8 / EPIC×7 / LEGENDARY×3 = 21
         DeckSeed(
             name = "Философия",
             level = 6,
             wordOriginals = listOf(
-                // UNCOMMON ×3
                 "fallacy", "doctrine", "reasoning",
-                // RARE ×8
                 "paradox", "ideology", "notion", "ethics",
                 "virtue", "nihilism", "subjectivity", "antithesis",
-                // EPIC ×7
                 "ontology", "metaphysics", "pragmatism", "determinism",
                 "utilitarianism", "existentialism", "syllogism",
-                // LEGENDARY ×3
                 "epistemology", "dialectical", "tautological",
             ),
         ),
 
-        // ── Уровень 7 (★×7) ────────────────────────────────────────────────────
-
-        // 7-A ── История ───────────────────────────────────────────────────────
-        // RARE×6 / EPIC×10 / LEGENDARY×5 = 21
         DeckSeed(
             name = "История",
             level = 7,
             wordOriginals = listOf(
-                // RARE ×6
                 "siege", "feudalism", "Renaissance", "imperialism",
                 "guerrilla", "exile",
-                // EPIC ×10
                 "historiography", "provenance", "antiquarian", "apocryphal",
                 "excavation", "sarcophagus", "Phoenician", "Byzantine",
                 "interregnum", "abdication",
-                // LEGENDARY ×5
                 "stratigraphy", "necropolis", "ziggurat", "Sumerian",
                 "regicide",
             ),
         ),
 
-        // 7-B ── Культура и искусство ──────────────────────────────────────────
-        // RARE×6 / EPIC×10 / LEGENDARY×5 = 21
         DeckSeed(
             name = "Культура и искусство",
             level = 7,
             wordOriginals = listOf(
-                // RARE ×6
                 "narrative", "symphony", "crescendo", "dissonance",
                 "antagonist", "foreshadowing",
-                // EPIC ×10
                 "protagonist", "aesthetic", "allegorical", "archetype",
                 "motif", "cinematography", "montage", "chiaroscuro",
                 "iconography", "auteur",
-                // LEGENDARY ×5
                 "verisimilitude", "elegy", "leitmotif", "pastiche",
                 "ekphrasis",
             ),

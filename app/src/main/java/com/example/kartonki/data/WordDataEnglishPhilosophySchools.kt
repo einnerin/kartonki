@@ -3,55 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — set 469.
- * Философия: школы и направления (L4 / RARE + EPIC).
- *
- * Расширение темы «Философия». Дополняет существующие сеты:
- *   - 42, 62, 63, 78, 82  — общая лексика мышления, логики и понятий.
- *   - 68, 87              — рассуждение, аргументация, fallacies.
- *   - 83                  — стиль "Влияние, рост и изменения".
- *   - 258                 — L4 RARE/EPIC, профессиональная философия
- *                            (ontology, deontology, hermeneutics,
- *                             phenomenology, existentialism, nihilism,
- *                             utilitarianism, determinism, …).
- *   - 341 (L1)            — основы (truth, life, mind, death).
- *   - 342 (L2)            — продвинутая лексика (morality, duty, identity).
- *
- * Подтема — конкретные философские школы и -измы:
- *   античные течения (stoicism, epicureanism, skepticism, cynicism, platonism),
- *   континентальные направления XIX-XX вв. (absurdism, perspectivism,
- *     romanticism, transcendentalism, fatalism),
- *   метафизика (materialism, idealism, dualism, monism, panpsychism),
- *   методология и наука о познании (humanism, scientism, functionalism,
- *     foundationalism, holism),
- *   этические школы (hedonism, asceticism, consequentialism,
- *     virtue ethics, eudaimonia).
- *
- * НЕ дубли с set 258: existentialism, phenomenology, hermeneutics, nihilism,
- *   utilitarianism, deontology, determinism, free will, moral relativism,
- *   pragmatism, rationalism, empiricism, solipsism, deconstruction,
- *   structuralism, postmodernism, positivism, reductionism — все уже там
- *   или в смежных сетах (Batch5, Batch15, ScienceL5, CinemaL5).
- *
- * Распределение редкости (2 смежных уровня по `validate_rarity_spread`):
- *   RARE  — 9 слов  (stoicism, skepticism, romanticism, materialism,
- *                    idealism, dualism, humanism, hedonism, asceticism).
- *   EPIC  — 16 слов (epicureanism, cynicism, platonism, absurdism,
- *                    perspectivism, fatalism, transcendentalism,
- *                    monism, panpsychism, scientism, functionalism,
- *                    foundationalism, holism, consequentialism,
- *                    eudaimonia, virtue ethics).
- *
- * Пять семантических групп по 5 слов:
- *   philo_school_ancient      — античные школы
- *   philo_school_continental  — направления XIX-XX вв.
- *   philo_school_metaphysics  — онтологические позиции о природе реальности
- *   philo_school_metascience  — школы о методе и роли науки/человека
- *   philo_school_ethics       — этические доктрины
- *
- * Word IDs: 46901..46925 (setId × 100 + position).
- */
 object WordDataEnglishPhilosophySchools {
 
     val sets = listOf(
@@ -67,8 +18,6 @@ object WordDataEnglishPhilosophySchools {
     )
 
     val words = listOf(
-
-        // ── philo_school_ancient (античные школы) ─────────────────────────────
         WordEntity(
             id = 46901, original = "stoicism", transliteration = "[ˈstoʊɪsɪzəm]", translation = "стоицизм",
             definition = "Ancient school founded by Zeno teaching calm acceptance of fate and control of desires.",
@@ -120,7 +69,6 @@ object WordDataEnglishPhilosophySchools {
             fillInBlankDistractors = listOf("hedonism", "consequentialism", "fatalism", "absurdism", "functionalism", "asceticism", "egoism", "pacifism", "capitalism", "vegetarianism", "feudalism", "consumerism", "journalism", "patriotism", "urbanism", "nationalism", "tourism"),
             quizConflicts = listOf(46912L, 46913L)),
 
-        // ── philo_school_continental (направления XIX–XX вв.) ────────────────
         WordEntity(
             id = 46906, original = "absurdism", transliteration = "[əbˈsɜːrdɪzəm]", translation = "абсурдизм",
             definition = "View developed by Camus that life has no inherent meaning yet must be lived with revolt and joy.",
@@ -172,7 +120,6 @@ object WordDataEnglishPhilosophySchools {
             fillInBlankDistractors = listOf("scientism", "materialism", "functionalism", "consequentialism", "rationalism", "capitalism", "consumerism", "commercialism", "industrialism", "journalism", "imperialism", "colonialism", "patriotism", "protectionism", "urbanism", "minimalism", "tourism", "vandalism"),
             quizConflicts = listOf(46912L, 46909L)),
 
-        // ── philo_school_metaphysics (онтологические позиции) ─────────────────
         WordEntity(
             id = 46911, original = "materialism", transliteration = "[məˈtɪəriəlɪzəm]", translation = "материализм",
             definition = "View that only physical things exist, and thoughts are just processes in the brain.",
@@ -224,7 +171,6 @@ object WordDataEnglishPhilosophySchools {
             fillInBlankDistractors = listOf("hedonism", "consequentialism", "humanism", "scientism", "asceticism", "foundationalism", "absurdism", "stoicism", "egoism", "pacifism", "capitalism", "feudalism", "patriotism", "consumerism", "nationalism", "perfectionism", "journalism"),
             quizConflicts = listOf(46912L, 46914L)),
 
-        // ── philo_school_metascience (метод и наука) ──────────────────────────
         WordEntity(
             id = 46916, original = "humanism", transliteration = "[ˈhjuːmənɪzəm]", translation = "гуманизм",
             definition = "Tradition that puts people, their dignity, reason and freedom at the centre of thought.",
@@ -274,7 +220,6 @@ object WordDataEnglishPhilosophySchools {
             fillInBlankDistractors = listOf("dualism", "materialism", "fatalism", "hedonism", "surgery", "cardiology", "dermatology", "radiology", "dentistry", "vaccination", "disinfection", "anaesthesia", "malpractice", "alcoholism", "commercialism", "favouritism", "plagiarism"),
             quizConflicts = listOf(46914L)),
 
-        // ── philo_school_ethics (этические доктрины) ──────────────────────────
         WordEntity(
             id = 46921, original = "hedonism", transliteration = "[ˈhiːdənɪzəm]", translation = "гедонизм",
             definition = "Ethical view that pleasure is the highest good and pain the only real evil.",

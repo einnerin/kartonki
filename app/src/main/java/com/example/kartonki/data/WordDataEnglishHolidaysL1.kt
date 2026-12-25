@@ -3,47 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Праздники и традиции (L1, COMMON+UNCOMMON).
- *
- * Set 370: «Праздники и традиции» — основы.
- *          Дни рождения, подарки, поздравления, гости и совместные действия
- *          на праздниках.
- *
- * Не пересекается с темами «Семья» (set 8: family/friend/parent…),
- * «Еда и кулинария» (set 9: cake), «Развлечения и досуг» (set 351-353:
- * party, friend) — слова из этих сетов исключены по требованию.
- *
- * Не пересекается со смежными уровнями той же темы:
- *   - Set 371 L2 (decoration, garland, ceremony, invitation, feast…),
- *   - Set 372 L3 (Christmas, Halloween, wedding, toast, fireworks…),
- *   - Set 373 L4 (Diwali, ritual, harvest festival, public holiday…),
- *   - Set 374 L5 (liminality, communitas, Yom Kippur, Holi…).
- *
- * Cross-topic совпадения допустимы и встречаются:
- *   - candle, balloon, confetti, wrapping, ribbon → set 202 «Культура и
- *     искусство» (semanticGroup `celebrations`).
- *   - applause → set 321 «Культура и искусство».
- *   - bow («бант») → set 275 «Одежда».
- *   - sing, dance → set 267, 202 (разные темы).
- *   - invite, clap → set 277 «Лингвистика».
- *   - birthday → set 265 «Повседневная жизнь».
- *   - host, guest, gift, surprise → различные темы (Шоппинг, Игры).
- *
- * Распределение редкости: 13 COMMON + 12 UNCOMMON — два смежных уровня.
- *
- * SemanticGroups (5 × 5):
- *   holidays_basic_birthday   — birthday, candle, balloon, confetti, streamer
- *   holidays_basic_gifts      — gift, surprise, wrapping, ribbon, bow
- *   holidays_basic_greetings  — congratulations, wishes, cheers, hooray, applause
- *   holidays_basic_gathering  — guest, host, family meal, get-together, celebration
- *   holidays_basic_actions    — invite, decorate, sing, dance, clap
- *
- * Word IDs: setId × 100 + position (37001..37025).
- *
- * isFillInBlankSafe = false на всех словах (требование ТЗ).
- * fillInBlankExclusions пустые — заполнятся через FILL_IN_BLANK pipeline.
- */
 object WordDataEnglishHolidaysL1 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -59,13 +18,6 @@ object WordDataEnglishHolidaysL1 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 370 — Праздники и традиции: основы (L1, COMMON+UNCOMMON)     ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── holidays_basic_birthday (5) ───────────────────────────────────
-
         WordEntity(id = 37001, setId = 370, languagePair = "en-ru", rarity = "COMMON",
             original = "birthday", transliteration = "[ˈbərθˌdeɪ]", translation = "день рождения",
             definition = "The yearly date when people mark another year of someone's life.",
@@ -113,8 +65,6 @@ object WordDataEnglishHolidaysL1 {
             pos = "noun", semanticGroup = "holidays_basic_birthday", fillInBlankExclusions = listOf(37001L, 37002L, 37003L, 37004L, 37009L, 37010L),
             quizConflicts = listOf(37009L, 37010L, 37004L),
             fillInBlankDistractors = listOf("lantern", "hat", "crown", "card", "balloon", "mask", "plate", "cup", "box", "bag", "envelope", "napkin", "lampshade", "bowl", "candle", "cake", "butterfly")),
-
-        // ── holidays_basic_gifts (5) ──────────────────────────────────────
 
         WordEntity(id = 37006, setId = 370, languagePair = "en-ru", rarity = "COMMON",
             original = "gift", transliteration = "[ɡɪft]", translation = "подарок",
@@ -166,8 +116,6 @@ object WordDataEnglishHolidaysL1 {
             fillInBlankDistractors = listOf("card", "cake", "candle", "balloon", "hat", "dress", "bag", "cup", "plate", "song", "picture", "garden", "room", "doll", "shoe", "bottle", "mirror", "lamp", "toy"),
             quizConflicts = listOf(37008L, 37009L, 37005L)),
 
-        // ── holidays_basic_greetings (5) ──────────────────────────────────
-
         WordEntity(id = 37011, setId = 370, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "congratulations", transliteration = "[kənˌɡræʧəˈleɪʃənz]", translation = "поздравляю!",
             definition = "Warm words you say when someone has good news or a success.",
@@ -218,8 +166,6 @@ object WordDataEnglishHolidaysL1 {
             fillInBlankDistractors = listOf("confetti", "jewellery", "clothing", "lighting", "perfume", "wrapping", "food", "furniture", "homework", "luggage", "money", "weather", "housework", "sunshine", "sleep", "patience", "fashion", "make-up"),
             quizConflicts = listOf(37025L, 37011L, 37014L)),
 
-        // ── holidays_basic_gathering (5) ──────────────────────────────────
-
         WordEntity(id = 37016, setId = 370, languagePair = "en-ru", rarity = "COMMON",
             original = "guest", transliteration = "[ɡɛst]", translation = "гость",
             definition = "A person who comes to visit your home for a meal or event.",
@@ -269,8 +215,6 @@ object WordDataEnglishHolidaysL1 {
             pos = "noun", semanticGroup = "holidays_basic_gathering", fillInBlankExclusions = listOf(37016L, 37017L, 37018L, 37019L),
             fillInBlankDistractors = listOf("lesson", "exam", "race", "match", "test", "queue", "accident", "headache", "fridge", "farm", "kitchen", "shop", "nose", "problem", "storm", "window", "hospital"),
             quizConflicts = listOf(37001L, 37018L, 37019L, 37007L)),
-
-        // ── holidays_basic_actions (5) ────────────────────────────────────
 
         WordEntity(id = 37021, setId = 370, languagePair = "en-ru", rarity = "COMMON",
             original = "invite", transliteration = "[ɪnˈvaɪt]", translation = "приглашать",

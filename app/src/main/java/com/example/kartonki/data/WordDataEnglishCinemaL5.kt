@@ -3,51 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Кино и сериалы (L5, EPIC+LEGENDARY).
- *
- * Set 399: «Кино и сериалы» — носитель/архаика индустрии/авторские движения/
- *          теория кино/эстетика/литературные описания. Архаика индустрии
- *          (silent reel, magic lantern, Cinéma vérité, Vitaphone, Technicolor),
- *          авторские движения (Dogme 95, Mumblecore, German Expressionism,
- *          Soviet montage, Cinema Novo), теория кино (apparatus theory,
- *          suture, Kuleshov effect, structuralism, post-structuralism),
- *          эстетика (tableau, vignette, low-key, painterly, dreamlike),
- *          литературные описания (cinematic, transcendent, kafkaesque,
- *          tarkovskian, Lynchian).
- *
- * Тема «Кино и сериалы» — продолжение L1 (set 395), L2 (set 396), L3 (set 397).
- * L4 (set 398) — соседний уровень (B2-C1), создаётся в той же волне
- * параллельным агентом. Чтобы избежать дублей с L4, этот сет строго
- * придерживается LEGENDARY-уровня — устаревшие термины индустрии, авторские
- * киношколы, философско-теоретические категории, литературные описания, —
- * а не базовые жанровые/технические термины.
- *
- * Все 25 слов этого сета не пересекаются ни с одним существующим английским
- * словом в базе (проверено grep по `original = "..."`). В частности обойдены
- * уже занятые слова: chiaroscuro, sfumato (set 239 art), hermeneutics
- * (Batch5), allegorical (set 60), mise-en-scène, montage, auteur, diegetic,
- * gaffer, grip, continuity, tracking shot, nouvelle vague (set 245 cinema),
- * jump cut (set 397 CinemaL3), surrealism, magical realism, sublime
- * (EntertainmentL5), epiphany (set 64), liminal/aleatory/verisimilitude/
- * metafiction/intertextuality (sets 78, 80), expressionism, baroque (set 239),
- * art-house (set 397), psychogeography (Batch14), phenomenology (Batch5).
- *
- * Распределение редкости: 18 LEGENDARY + 7 EPIC — два смежных уровня (C1 + C2+).
- *
- * SemanticGroups (5 × 5):
- *   cinema_l5_archaic_tech    — silent reel, magic lantern, Cinéma vérité, Vitaphone, Technicolor
- *   cinema_l5_movements       — Dogme 95, Mumblecore, German Expressionism, Soviet montage, Cinema Novo
- *   cinema_l5_theory          — apparatus theory, suture, Kuleshov effect, structuralism, post-structuralism
- *   cinema_l5_aesthetics      — tableau, vignette, low-key, painterly, dreamlike
- *   cinema_l5_descriptive     — cinematic, transcendent, kafkaesque, tarkovskian, Lynchian
- *
- * Word IDs: setId × 100 + position (39901..39925).
- *
- * fillInBlankExclusions / isFillInBlankSafe — НЕ задаются здесь. Заполнятся
- * через FILL_IN_BLANK pipeline централизованно после wave (известный баг:
- * если выставить заранее, pipeline пропустит запись).
- */
 object WordDataEnglishCinemaL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -63,13 +18,6 @@ object WordDataEnglishCinemaL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 399 — Кино и сериалы: носитель/архаика (L5, EPIC+LEGENDARY)  ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── cinema_l5_archaic_tech (5) ────────────────────────────────────
-
         WordEntity(id = 39901, setId = 399, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "intertitle",
             transliteration = "[ˈɪntərˌtaɪtəl]",
@@ -130,8 +78,6 @@ object WordDataEnglishCinemaL5 {
             fillInBlankDistractors = listOf("Vitaphone", "Dolby Stereo", "Braille", "Esperanto", "Latin", "Morse Code", "Kabuki", "Shakespeare", "Film Noir", "Gregorian Chant", "Dogme 95", "Vaudeville", "Teletext", "Movietone", "Sanskrit", "Baroque Opera", "Swahili", "Surround Sound"),
             quizConflicts = listOf(39904L)),
 
-        // ── cinema_l5_movements (5) ───────────────────────────────────────
-
         WordEntity(id = 39906, setId = 399, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "Dogme 95",
             transliteration = "[ˈdɔɡmə ˌnaɪnti ˈfaɪv]",
@@ -190,8 +136,6 @@ object WordDataEnglishCinemaL5 {
             pos = "noun", semanticGroup = "cinema_l5_movements", fillInBlankExclusions = listOf(39906L, 39907L, 39908L, 39909L),
             fillInBlankDistractors = listOf("New Hollywood", "Dogme 95", "Bollywood", "German Expressionism", "Italian Neorealism", "Film Noir", "Mumblecore", "Swan Lake", "Star Wars", "James Bond", "Art Nouveau", "Art Deco", "Pop Art", "Poetic Realism", "Space Opera", "Gothic Horror", "Silent Comedy", "Spaghetti Westerns"),
             quizConflicts = listOf(39906L, 39903L)),
-
-        // ── cinema_l5_theory (5) ──────────────────────────────────────────
 
         WordEntity(id = 39911, setId = 399, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "apparatus theory",
@@ -253,8 +197,6 @@ object WordDataEnglishCinemaL5 {
             fillInBlankDistractors = listOf("impressionism", "surrealism", "romanticism", "capitalism", "pacifism", "nationalism", "vegetarianism", "cubism", "classicism", "heroism", "patriotism", "journalism", "expressionism", "stoicism", "tourism", "consumerism", "realism", "optimism"),
             quizConflicts = listOf(39914L, 39911L)),
 
-        // ── cinema_l5_aesthetics (5) ──────────────────────────────────────
-
         WordEntity(id = 39916, setId = 399, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "tableau",
             transliteration = "[tæˈbloʊ]",
@@ -313,8 +255,6 @@ object WordDataEnglishCinemaL5 {
             pos = "adjective", semanticGroup = "cinema_l5_aesthetics", fillInBlankExclusions = listOf(39918L, 39919L, 39921L, 39923L, 39924L, 39925L),
             fillInBlankDistractors = listOf("realistic", "lifelike", "down-to-earth", "documentary", "mundane", "routine", "historical", "true-to-life", "commonplace", "predictable", "logical", "conventional", "sensible", "factual", "businesslike", "believable", "warlike"),
             quizConflicts = listOf(39919L, 39922L, 39923L, 39924L, 39925L)),
-
-        // ── cinema_l5_descriptive (5) ─────────────────────────────────────
 
         WordEntity(id = 39921, setId = 399, languagePair = "en-ru", rarity = "EPIC",
             original = "cinematic",

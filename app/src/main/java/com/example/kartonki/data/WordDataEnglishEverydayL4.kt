@@ -3,32 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Повседневная жизнь (level 4, профессиональный).
- *
- * Set 328: «Повседневная жизнь: профессиональный» — C1-лексика быта:
- * нестандартные глаголы движения, тонкие эмоциональные оттенки,
- * литературные описания состояний и идиоматические концепции переполоха.
- *
- * Распределение редкости: 6 RARE + 19 EPIC — два смежных уровня шкалы (B2→C1).
- *
- * Дополняет уже существующие сеты темы «Повседневная жизнь»:
- *   - Set 25  (WordDataEnglish.kt)            — L2 UNCOMMON (привычки, расписание).
- *   - Set 256 (WordDataEnglishBatch5.kt)      — L2 COMMON/UNCOMMON (распорядок дня).
- *   - Set 265 (WordDataEnglishBatch8.kt)      — L1 COMMON/UNCOMMON (месяцы, сезоны, погода).
- *   - Set 327 (WordDataEnglishEverydayL3.kt)  — L3 UNCOMMON/RARE (тонкие действия и эмоции).
- *
- * Слова setId=328 не пересекаются ни с одним из этих наборов (проверено grep).
- *
- * SemanticGroups (5 × 5):
- *   everyday_motion        — loiter, saunter, traipse, prowl, dither
- *   everyday_irked         — peeved, exasperated, vexed, indignant, disgruntled
- *   everyday_appeased      — mollified, placated, wistful, forlorn, morose
- *   everyday_drudgery      — drudgery, tedium, malaise, doldrums, lassitude
- *   everyday_commotion     — upheaval, kerfuffle, hubbub, brouhaha, palaver
- *
- * Word IDs: 32801..32825 (setId × 100 + position).
- */
 object WordDataEnglishEverydayL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -40,9 +14,6 @@ object WordDataEnglishEverydayL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── everyday_motion (5) ──────────────────────────────────────────
-
         WordEntity(id = 32801, setId = 328, languagePair = "en-ru", rarity = "EPIC",
             original = "saunter", transliteration = "[ˈsɔntər]", translation = "вальяжно прохаживаться",
             definition = "To walk slowly in a relaxed, confident way, enjoying the moment.",
@@ -93,8 +64,6 @@ object WordDataEnglishEverydayL4 {
             quizConflicts = listOf(32801L, 32802L, 32804L, 32806L, 32807L, 32825L),
             fillInBlankDistractors = listOf("rush", "hurry", "sprint", "hustle", "accelerate", "scurry", "dash", "hasten", "levitate", "applaud", "kneel", "slither", "hibernate", "gallop", "abscond")),
 
-        // ── everyday_irked (5) ───────────────────────────────────────────
-
         WordEntity(id = 32806, setId = 328, languagePair = "en-ru", rarity = "EPIC",
             original = "meander", transliteration = "[miˈændər]", translation = "неспешно бродить, петлять",
             definition = "To follow a winding path with many turns and no fixed plan.",
@@ -143,8 +112,6 @@ object WordDataEnglishEverydayL4 {
             pos = "adjective", semanticGroup = "daily_annoyance",
             quizConflicts = listOf(32809L, 32811L, 32812L, 32814L, 32815L, 32817L),
             fillInBlankDistractors = listOf("serene", "tranquil", "placid", "elated", "jovial", "euphoric", "jubilant", "speechless", "carefree", "docile", "affectionate", "timid", "meek", "grateful", "contented")),
-
-        // ── everyday_appeased (5) ────────────────────────────────────────
 
         WordEntity(id = 32811, setId = 328, languagePair = "en-ru", rarity = "EPIC",
             original = "indignant", transliteration = "[ɪnˈdɪgnənt]", translation = "возмущённый (несправедливостью)",
@@ -195,8 +162,6 @@ object WordDataEnglishEverydayL4 {
             quizConflicts = listOf(32809L, 32810L, 32811L, 32812L, 32814L, 32816L),
             fillInBlankDistractors = listOf("jovial", "hospitable", "exuberant", "witty", "sociable", "eloquent", "flirtatious", "verbose", "boisterous", "carefree", "affable", "talkative", "elated", "euphoric", "youthful")),
 
-        // ── everyday_drudgery (5) ────────────────────────────────────────
-
         WordEntity(id = 32816, setId = 328, languagePair = "en-ru", rarity = "EPIC",
             original = "listless", transliteration = "[ˈlɪstləs]", translation = "апатичный, вялый",
             definition = "Having no energy and no interest in anything.",
@@ -246,8 +211,6 @@ object WordDataEnglishEverydayL4 {
             pos = "noun", semanticGroup = "daily_boredom",
             quizConflicts = listOf(32818L, 32819L),
             fillInBlankDistractors = listOf("medals", "foothills", "rapids", "memoirs", "festivities", "celebrations", "footnotes", "meadows", "finals", "orchards", "tropics", "lagoons", "fireworks", "highlands", "badlands")),
-
-        // ── everyday_commotion (5) ───────────────────────────────────────
 
         WordEntity(id = 32821, setId = 328, languagePair = "en-ru", rarity = "EPIC",
             original = "kerfuffle", transliteration = "[kərˈfʌfəl]", translation = "переполох, суматоха",

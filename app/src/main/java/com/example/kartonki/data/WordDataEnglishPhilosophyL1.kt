@@ -3,39 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Философия (level 1, основы / A1).
- *
- * Set 341: «Философия» — базовая лексика про мысли, истину и жизнь
- * для простых разговоров о философских понятиях (COMMON / UNCOMMON,
- * преобладает COMMON).
- *
- * Дополняет уже существующие сеты темы «Философия» в en-ru:
- *   - Set 87  (WordDataEnglish.kt + WordDataEnglishExpanded.kt) — L3 базовые понятия логики.
- *   - Set 258 (WordDataEnglishBatch5.kt)                        — L4 философские понятия и этика.
- *   - Set 83  (WordDataEnglish.kt)                              — L5 рост, влияние, перемены.
- *   - Set 342 (WordDataEnglishPhilosophyL2.kt)                  — L2 (создаётся параллельно).
- *
- * Слова setId=341 не пересекаются ни с одним из этих наборов (проверено grep
- * по `original = "..."`). Также не дублируются со свежим L1-набором темы
- * «Психология» (set 334): из задачи запрещены happy, sad, fear, hope, mind,
- * heart, soul, mood, smile — не использованы.
- *
- * Cross-topic дубли (одно слово в разных темах допустимо): `know` (set 2),
- * `ask` (set 7), `learn` (set 15), `choose` (set 16), `good`/`bad` (set 6),
- * `right` (set 236), `wrong` (set 219), `luck` (set 301).
- *
- * Распределение редкости: 21 COMMON + 4 UNCOMMON — два смежных уровня шкалы (A1+A2).
- *
- * SemanticGroups (5 × 5):
- *   philosophy_truth_lies     — truth, lie, real, fake, false
- *   philosophy_life_death     — life, death, live, fate, end
- *   philosophy_thought_actions — know, understand, guess, ask, wonder
- *   philosophy_concepts       — chance, luck, choose, decide, learn
- *   philosophy_judgments      — good, bad, right, wrong, fair
- *
- * Word IDs: 34101..34125 (setId × 100 + position).
- */
 object WordDataEnglishPhilosophyL1 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -47,9 +14,6 @@ object WordDataEnglishPhilosophyL1 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── philosophy_truth_lies (5) ─────────────────────────────────────
-
         WordEntity(id = 34101, setId = 341, languagePair = "en-ru", rarity = "COMMON",
             original = "truth", transliteration = "[truθ]", translation = "правда",
             definition = "What really happened — not a story made up to hide the facts.",
@@ -99,8 +63,6 @@ object WordDataEnglishPhilosophyL1 {
             pos = "adjective", semanticGroup = "philosophy_truth_lies", fillInBlankExclusions = listOf(34103L, 34104L, 34124L),
             fillInBlankDistractors = listOf("bad", "sad", "hard", "dark", "cold", "late", "old", "cheap", "small", "empty", "short", "wet", "closed", "slow", "dirty", "young"),
             quizConflicts = listOf(34122L, 34124L, 34101L, 34102L, 34104L)),
-
-        // ── philosophy_life_death (5) ─────────────────────────────────────
 
         WordEntity(id = 34106, setId = 341, languagePair = "en-ru", rarity = "COMMON",
             original = "life", transliteration = "[laɪf]", translation = "жизнь",
@@ -152,8 +114,6 @@ object WordDataEnglishPhilosophyL1 {
             fillInBlankDistractors = listOf("name", "price", "size", "weight", "height", "truth", "colour", "speed", "corner", "door", "key", "owner", "window", "address", "taste", "picture", "sound", "kitchen", "luck"),
             quizConflicts = listOf(34106L, 34107L, 34109L)),
 
-        // ── philosophy_thought_actions (5) ────────────────────────────────
-
         WordEntity(id = 34111, setId = 341, languagePair = "en-ru", rarity = "COMMON",
             original = "know", transliteration = "[noʊ]", translation = "знать",
             definition = "To have the right answer in your head — like the name of a friend.",
@@ -204,8 +164,6 @@ object WordDataEnglishPhilosophyL1 {
             fillInBlankDistractors = listOf("believe", "understand", "promise", "agree", "choose", "smile", "laugh", "sleep", "sing", "dance", "eat", "run", "cook", "swim", "wave", "draw"),
             quizConflicts = listOf(34112L, 34113L, 34114L, 34119L)),
 
-        // ── philosophy_concepts (5) ───────────────────────────────────────
-
         WordEntity(id = 34116, setId = 341, languagePair = "en-ru", rarity = "COMMON",
             original = "chance", transliteration = "[ʧæns]", translation = "случай / случайность",
             definition = "Something that happens with no plan — just by accident.",
@@ -255,8 +213,6 @@ object WordDataEnglishPhilosophyL1 {
             pos = "verb", semanticGroup = "philosophy_concepts", fillInBlankExclusions = listOf(34111L, 34112L, 34118L, 34119L),
             fillInBlankDistractors = listOf("ask", "answer", "decide", "call", "open", "close", "eat", "drink", "wash", "cook", "wear", "buy", "sell", "visit", "cut", "drive", "break", "catch", "paint"),
             quizConflicts = listOf(34112L, 34114L, 34111L)),
-
-        // ── philosophy_judgments (5) ──────────────────────────────────────
 
         WordEntity(id = 34121, setId = 341, languagePair = "en-ru", rarity = "COMMON",
             original = "good", transliteration = "[gʊd]", translation = "хороший",

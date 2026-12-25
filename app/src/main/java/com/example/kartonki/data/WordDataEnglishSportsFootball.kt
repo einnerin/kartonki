@@ -3,15 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English football vocabulary — extension of the «Спорт» topic, level 2.
- * Set 450 (en-ru). Covers football positions, set pieces, offences, competitions, gear/fans.
- * Rarity: UNCOMMON + RARE (two adjacent tiers, A2..B2).
- * Word IDs follow formula setId*100+pos → 45001..45025.
- *
- * Не пересекается со словами из set 17, 210, 253, 278, 308, 315, 316 — общие термины спорта
- * там, тут — узкая лексика именно про футбол (правила, позиции, лиги).
- */
 object WordDataEnglishSportsFootball {
 
     val sets: List<WordSetEntity> = listOf(
@@ -25,9 +16,6 @@ object WordDataEnglishSportsFootball {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── Group: sport_football_positions (5 words) ───────────────────────
-
         WordEntity(id = 45001, setId = 450, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "midfielder", translation = "полузащитник",
             definition = "A player who links attack and defence from the central part of the pitch.",
@@ -82,8 +70,6 @@ object WordDataEnglishSportsFootball {
             fillInBlankDistractors = listOf("goalkeeper", "shot-stopper", "goal poacher", "referee", "linesman", "coach", "manager", "physio", "commentator", "ball boy", "steward", "mascot", "doctor", "sponsor", "scout", "photographer", "reporter", "groundsman"),
             quizConflicts = listOf(45001L, 45002L)),
 
-        // ── Group: sport_football_set_pieces (5 words) ──────────────────────
-
         WordEntity(id = 45006, setId = 450, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "corner kick", translation = "угловой удар",
             definition = "A restart by the flag after defenders send the ball over their own goal line.",
@@ -136,8 +122,6 @@ object WordDataEnglishSportsFootball {
             quizConflicts = listOf(45009L),
             fillInBlankDistractors = listOf("header", "free kick", "penalty", "corner kick", "throw-in", "tackle", "goal kick", "handball", "kick-off", "hat-trick", "dribble", "dive", "derby", "red card", "substitution", "sprint", "whistle")),
 
-        // ── Group: sport_football_offences (5 words) ────────────────────────
-
         WordEntity(id = 45011, setId = 450, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "tackle", translation = "подкат, отбор",
             definition = "An attempt to take the ball away from an opponent with your feet.",
@@ -188,8 +172,6 @@ object WordDataEnglishSportsFootball {
             pos = "noun", semanticGroup = "sport_football_offences", fillInBlankExclusions = listOf(45011L, 45014L),
             fillInBlankDistractors = listOf("red card", "yellow card", "penalty", "free kick", "corner kick", "throw-in", "goal kick", "tackle", "handball", "header", "volley", "derby", "relegation", "clean sheet", "substitution", "warning", "ban", "quarter-final")),
 
-        // ── Group: sport_football_competitions (5 words) ────────────────────
-
         WordEntity(id = 45016, setId = 450, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "derby", translation = "дерби",
             definition = "A heated match between two teams from the same city or area.",
@@ -239,8 +221,6 @@ object WordDataEnglishSportsFootball {
             transliteration = "[ˌrɛləˈɡeɪʃən]",
             pos = "noun", semanticGroup = "sport_football_competitions", fillInBlankExclusions = listOf(45016L),
             fillInBlankDistractors = listOf("promotion", "qualification", "victory", "selection", "celebration", "possession", "offside", "training", "preparation", "participation", "competition", "sponsorship", "extra time", "injury", "success", "retirement", "coaching", "glory")),
-
-        // ── Group: sport_football_gear_fans (5 words) ───────────────────────
 
         WordEntity(id = 45021, setId = 450, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "kit", translation = "футбольная форма",

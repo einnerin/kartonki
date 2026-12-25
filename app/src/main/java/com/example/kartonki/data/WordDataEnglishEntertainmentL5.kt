@@ -3,43 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Развлечения и досуг (level 5, носитель языка).
- *
- * Set 359: «Развлечения и досуг» — носитель языка (L5, EPIC+LEGENDARY):
- *          теория экранных искусств, кинокритика, философия искусства,
- *          экономика индустрии, продвинутые жанры.
- *
- * Слова не пересекаются с L1/L2/L3 (351-353): другая лексика, нет однокоренных.
- * Дубли с темой «Культура и искусство» (auteur 24521, diegetic 24524, leitmotif 8016,
- * aesthetic 6008, blockbuster 20622, anthology 22401, critic 2317), темой «Наука»
- * (peer review 7417), темой «Лингвистика» (catharsis 7708) — допустимы как
- * межтематические совпадения; в данном сете используются как многословные термины
- * («auteur theory», «blockbuster economics», «peer review», «anthology series»),
- * либо как самостоятельные термины индустрии.
- *
- * Распределение редкости: 13 EPIC + 12 LEGENDARY (2 смежных уровня).
- *
- * SemanticGroups (5 × 5):
- *   entertainment_theory          — auteur theory, mise-en-scène, diegetic sound,
- *                                   fourth wall, leitmotif
- *   entertainment_criticism       — film critic, peer review, longform essay,
- *                                   retrospective analysis, semiotic reading
- *   entertainment_philosophy      — aesthetic experience, suspension of disbelief,
- *                                   catharsis, sublime, gesamtkunstwerk
- *   entertainment_industry_econ   — box office return, residual payment,
- *                                   ancillary revenue, syndication deal,
- *                                   blockbuster economics
- *   entertainment_advanced_genre  — magical realism, surrealism, slipstream,
- *                                   anthology series, dieselpunk
- *
- * Все 25 слов помечены isFillInBlankSafe=false: это специализированные многословные
- * термины из теории/индустрии, для которых FILL_IN_BLANK выдаёт generic-контекст
- * (любой из соседей по semanticGroup правдоподобен). Квиз использует TRANSLATION/
- * DEFINITION-форматы, где близкие дистракторы по делу.
- *
- * Word IDs: setId × 100 + position (35901..35925).
- */
 object WordDataEnglishEntertainmentL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -52,13 +15,6 @@ object WordDataEnglishEntertainmentL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 359 — Развлечения и досуг: носитель языка (L5, EPIC+LEG)     ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── entertainment_theory (5) ──────────────────────────────────────
-
         WordEntity(
             id = 35901, setId = 359, languagePair = "en-ru", rarity = "EPIC",
             original = "auteur theory", transliteration = "[oʊˈtɜːr ˈθɪri]",
@@ -123,8 +79,6 @@ object WordDataEnglishEntertainmentL5 {
          fillInBlankExclusions = listOf(35901L, 35902L, 35903L, 35904L),
             fillInBlankDistractors = listOf("catchphrase", "costume", "backstory", "sidekick", "nickname", "disguise", "laugh", "motive", "prophecy", "stuntman", "bodyguard", "uniform", "weapon", "spaceship", "castle", "horse"),
             quizConflicts = listOf(35903L)),
-
-        // ── entertainment_criticism (5) ───────────────────────────────────
 
         WordEntity(
             id = 35906, setId = 359, languagePair = "en-ru", rarity = "EPIC",
@@ -191,8 +145,6 @@ object WordDataEnglishEntertainmentL5 {
             fillInBlankDistractors = listOf("early sketch", "pencil copy", "paper version", "film adaptation", "stage adaptation", "radio adaptation", "framed print", "digital scan", "blurred photo", "careless printing", "tiny photocopy", "price estimate", "online purchase", "quick sale", "free delivery", "accidental damage"),
             quizConflicts = listOf(35907L, 35908L, 35909L)),
 
-        // ── entertainment_philosophy (5) ──────────────────────────────────
-
         WordEntity(
             id = 35911, setId = 359, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "aesthetic experience", transliteration = "[ɛsˈθɛtɪk ɪkˈspɪriəns]",
@@ -256,8 +208,6 @@ object WordDataEnglishEntertainmentL5 {
          fillInBlankExclusions = listOf(35912L, 35913L, 35914L),
             quizConflicts = listOf(35902L),
             fillInBlankDistractors = listOf("monologue", "solo", "sonnet", "ballad", "parody", "comedy", "sketch", "portrait", "landscape", "documentary", "short story", "folk song", "lullaby", "haiku", "sermon", "lecture", "slogan")),
-
-        // ── entertainment_industry_econ (5) ───────────────────────────────
 
         WordEntity(
             id = 35916, setId = 359, languagePair = "en-ru", rarity = "EPIC",
@@ -323,8 +273,6 @@ object WordDataEnglishEntertainmentL5 {
          fillInBlankExclusions = listOf(35916L, 35917L, 35918L, 35919L),
             fillInBlankDistractors = listOf("home economics", "film criticism", "method acting", "sound editing", "costume design", "set design", "voice acting", "stage lighting", "silent comedy", "film photography", "amateur theatre", "art history", "colour theory", "game theory", "classical physics", "family law", "ballet training"),
             quizConflicts = listOf(35916L, 35918L)),
-
-        // ── entertainment_advanced_genre (5) ──────────────────────────────
 
         WordEntity(
             id = 35921, setId = 359, languagePair = "en-ru", rarity = "EPIC",

@@ -3,46 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Идиомы и устойчивые выражения (L3, RARE+UNCOMMON).
- *
- * Set 407: «Идиомы и устойчивые выражения» — углублённый уровень.
- *          Продолжение L1 (set 405) и L2 (set 406). Идиомы более
- *          сложного регистра — деловые, идиомы про проблемы и
- *          конфликты, изменения, правду и ложь, упорство. Эти
- *          выражения уже редко встречаются в учебниках общего курса —
- *          они ближе к нативному словарю и медиа-языку.
- *
- * Распределение редкости: 18 RARE (B2) + 7 UNCOMMON (B1+).
- * Это два смежных уровня — правило разброса соблюдено. COMMON-слов
- * в идиомах не бывает по определению (см. комментарий к L1).
- *
- * Дублей с L1 (set 405) нет — все 25 фраз новые. Также проверено
- * grep'ом по `original = "..."` для всех 25 фраз — в других сетах
- * en-ru эти многословные идиомы отсутствуют.
- *
- * SemanticGroups (5 × 5):
- *   idioms_l3_business    — cut corners, the ball is in your court,
- *                           run a tight ship, get down to brass tacks,
- *                           in the long run
- *   idioms_l3_problems    — open a can of worms, a wild goose chase,
- *                           between a rock and a hard place, smell a rat,
- *                           blow things out of proportion
- *   idioms_l3_change      — turn over a new leaf, jump on the bandwagon,
- *                           fall through the cracks, bury the hatchet,
- *                           light at the end of the tunnel
- *   idioms_l3_truth_lies  — the writing on the wall, take with a pinch
- *                           of salt, see through a ruse, cry wolf,
- *                           throw smoke and mirrors
- *   idioms_l3_persistence — keep your nose to the grindstone, go the
- *                           extra mile, against all odds, dig your heels
- *                           in, weather the storm
- *
- * Word IDs: setId × 100 + position (40701..40725).
- *
- * Все слова — pos = "phrase". fillInBlankExclusions пустые — заполнятся
- * через FILL_IN_BLANK pipeline централизованно после wave.
- */
 object WordDataEnglishIdiomsL3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -58,13 +18,6 @@ object WordDataEnglishIdiomsL3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 407 — Идиомы: углублённый уровень (L3, RARE+UNCOMMON)        ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── idioms_l3_business (5) ────────────────────────────────────────
-
         WordEntity(id = 40701, setId = 407, languagePair = "en-ru", rarity = "RARE",
             original = "cut corners", transliteration = "[kʌt ˈkɔrnərz]", translation = "халтурить, экономить на качестве",
             definition = "To do something in the easiest, cheapest or quickest way, often lowering quality.",
@@ -113,8 +66,6 @@ object WordDataEnglishIdiomsL3 {
             pos = "phrase", semanticGroup = "idioms_l3_business", fillInBlankExclusions = listOf(40701L, 40702L, 40703L, 40704L),
             fillInBlankDistractors = listOf("in the nick of time", "on the spur of the moment", "in the heat of the moment", "at the crack of dawn", "in the dead of night", "out of the blue", "in full swing", "in the middle of nowhere", "on thin ice", "by heart", "in broad daylight", "behind closed doors", "in the same boat", "by word of mouth", "under the weather", "at the top of your voice", "on the tip of your tongue", "in cold blood"),
             quizConflicts = listOf(40715L)),
-
-        // ── idioms_l3_problems (5) ────────────────────────────────────────
 
         WordEntity(id = 40706, setId = 407, languagePair = "en-ru", rarity = "RARE",
             original = "open a can of worms", transliteration = "[ˈoʊpən ə kæn əv wɜrmz]", translation = "открыть ящик Пандоры, создать кучу проблем",
@@ -165,8 +116,6 @@ object WordDataEnglishIdiomsL3 {
             quizConflicts = listOf(40720L, 40706L, 40719L),
             fillInBlankDistractors = listOf("beat around the bush", "sit on the fence", "jump on the bandwagon", "put all your eggs in one basket", "bury the hatchet", "miss the boat", "burn the midnight oil", "jump the queue", "steal the show", "climb the ladder", "kill two birds with one stone", "learn the ropes", "pull my leg", "break the ice", "hit the sack", "tie the knot", "paint the town red", "go with the flow")),
 
-        // ── idioms_l3_change (5) ──────────────────────────────────────────
-
         WordEntity(id = 40711, setId = 407, languagePair = "en-ru", rarity = "RARE",
             original = "turn over a new leaf", transliteration = "[tɜrn ˈoʊvər ə nu lif]", translation = "начать с чистого листа",
             definition = "To change your behaviour and start to live in a better way.",
@@ -214,8 +163,6 @@ object WordDataEnglishIdiomsL3 {
             pos = "phrase", semanticGroup = "idioms_l3_change", fillInBlankExclusions = listOf(40711L, 40712L, 40713L, 40714L),
             fillInBlankDistractors = listOf("clouds on the horizon", "food for thought", "smoke and mirrors", "pie in the sky", "salt in the wound", "icing on the cake", "red tape", "crocodile tears", "stars in his eyes", "skeletons in the cupboard", "butterflies in his stomach", "flies in the ointment", "ants in his pants", "birds of a feather", "blood out of a stone", "feet of clay", "needles in a haystack", "small fry"),
             quizConflicts = listOf(40705L, 40723L, 40725L)),
-
-        // ── idioms_l3_truth_lies (5) ──────────────────────────────────────
 
         WordEntity(id = 40716, setId = 407, languagePair = "en-ru", rarity = "RARE",
             original = "the writing on the wall", transliteration = "[ðə ˈraɪtɪŋ ɑn ðə wɔl]", translation = "тревожные признаки, предвестие беды",
@@ -266,8 +213,6 @@ object WordDataEnglishIdiomsL3 {
             pos = "noun", semanticGroup = "idioms_l3_truth_lies", fillInBlankExclusions = listOf(40716L, 40717L, 40718L, 40719L),
             quizConflicts = listOf(40710L, 40717L, 40718L, 40719L),
             fillInBlankDistractors = listOf("red tape", "food for thought", "sour grapes", "crocodile tears", "common knowledge", "teething troubles", "small talk", "home truths", "child's play", "birds of a feather", "small fry", "pins and needles", "second nature", "bread and butter", "early birds", "couch potatoes", "flesh and blood", "bricks and mortar")),
-
-        // ── idioms_l3_persistence (5) ─────────────────────────────────────
 
         WordEntity(id = 40721, setId = 407, languagePair = "en-ru", rarity = "RARE",
             original = "keep your nose to the grindstone", transliteration = "[kip jər noʊz tu ðə ˈɡraɪndˌstoʊn]", translation = "вкалывать без передышки",

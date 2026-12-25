@@ -3,65 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Внешность и тело (L4, профессиональный / C1).
- *
- * Set 383: «Внешность и тело» — медицинский / анатомический регистр.
- *          Лексика, которую используют врачи, антропологи, художники-
- *          портретисты и судебные эксперты: соматотипы, тонкая анатомия
- *          лица и черепа, кожные состояния и опорно-двигательная ось.
- *
- * Параллельные сеты того же топика:
- *   - set 380 (L1): cheek, chin, forehead, eyebrow, eyelash, blonde,
- *     curly, bald, beard, ponytail, freckle, wrinkle, mole, dimple,
- *     sunburn, slim, plump, skinny, muscular, slender, lips, teeth,
- *     palm, ankle, toe.
- *   - set 381 (L2): bun, braid, fringe, sideburns, stubble, grin,
- *     smirk, scowl, glare, wink, burly, stocky, chubby, scrawny, brawny,
- *     whisker, nape, blush, cleft, gap, tattoo, piercing, crease,
- *     birthmark, wart.
- *   - set 382 (L3): hairline, lobe, eyelid, nostril, brow, collarbone,
- *     knuckle, temple, jaw, biceps, hourglass, athletic, petite, wiry,
- *     curvaceous, freckled, acne, tanned, olive, ruddy, groomed,
- *     dishevelled, polished, scruffy, dapper.
- *
- * L4-фокус (профессиональный, медико-анатомический):
- *   соматотипы (mesomorph/ectomorph/endomorph/hirsute/cherubic),
- *   тонкая анатомия лица (philtrum/columella/vermilion/nasolabial/
- *   periorbital), скелет черепа и зубочелюстная система (prognathism/
- *   malocclusion/supraorbital/cleft palate/ptosis), кожно-волосяные
- *   состояния и слёзный аппарат (melanocyte/alopecia/vitiligo/
- *   dermatoglyphic/lacrimal), опорно-двигательная ось (contralateral/
- *   scapular/deltoid/clavicular/gluteal).
- *
- * Cross-topic совпадений нет — grep по WordData*.kt чистый
- * (включая `cleft palate` — отдельная фраза, set 381 содержит
- * только `cleft` как ямочка на подбородке).
- *
- * Распределение редкости: 8 RARE + 17 EPIC — два смежных уровня B2/C1.
- *   RARE — широко известные медицинские прилагательные, попадающиеся
- *   в популярной анатомии (nasolabial, periorbital, supraorbital,
- *   lacrimal, scapular, deltoid, clavicular, gluteal).
- *   EPIC — узкоспециальная терминология врачебного / научного регистра.
- *
- * SemanticGroups (5 × 5):
- *   appearance_anthropometry        — mesomorph, ectomorph, endomorph,
- *                                     hirsute, cherubic
- *   appearance_face_anatomy_med     — philtrum, columella, vermilion,
- *                                     nasolabial, periorbital
- *   appearance_skull_jaw            — prognathism, malocclusion,
- *                                     supraorbital, cleft palate, ptosis
- *   appearance_skin_conditions      — melanocyte, alopecia, vitiligo,
- *                                     dermatoglyphic, lacrimal
- *   appearance_musculoskeletal      — contralateral, scapular, deltoid,
- *                                     clavicular, gluteal
- *
- * Word IDs: setId × 100 + position (38301..38325).
- *
- * isFillInBlankSafe / fillInBlankExclusions — не задаём; FILL_IN_BLANK
- * pipeline (см. `docs/claude/fill-in-blank-pipeline.md`) заполнит
- * exclusion-списки автоматически после прохода LLM.
- */
 object WordDataEnglishAppearanceL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -77,13 +18,6 @@ object WordDataEnglishAppearanceL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 383 — Внешность и тело: профессиональный (L4, RARE+EPIC)    ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── appearance_anthropometry (5) ──────────────────────────────────
-
         WordEntity(id = 38301, setId = 383, languagePair = "en-ru", rarity = "EPIC",
             original = "burly", transliteration = "[ˈbɜrli]", translation = "здоровенный, дюжий",
             definition = "Big, heavy and very strong, like a bouncer or a lumberjack.",
@@ -133,8 +67,6 @@ object WordDataEnglishAppearanceL4 {
             pos = "adjective", semanticGroup = "looks_face",
             quizConflicts = listOf(38307L, 38311L, 38314L, 38315L, 38316L, 38317L, 38322L, 38325L),
             fillInBlankDistractors = listOf("refreshed", "radiant", "jaunty", "glowing", "carefree", "rosy", "glamorous", "perky", "tanned", "toned", "dazzling", "polished", "robust", "exuberant", "vigorous")),
-
-        // ── appearance_face_anatomy_med (5) ───────────────────────────────
 
         WordEntity(id = 38306, setId = 383, languagePair = "en-ru", rarity = "EPIC",
             original = "ruddy", transliteration = "[ˈrʌdi]", translation = "румяный",
@@ -186,8 +118,6 @@ object WordDataEnglishAppearanceL4 {
             quizConflicts = listOf(38308L, 38309L, 38312L, 38318L, 38319L, 38324L),
             fillInBlankDistractors = listOf("haggard", "hideous", "gaunt", "shabby", "sloppy", "wan", "weary", "unkempt", "homely", "plain", "clumsy", "sallow", "sickly", "dowdy", "drab")),
 
-        // ── appearance_skull_jaw (5) ──────────────────────────────────────
-
         WordEntity(id = 38311, setId = 383, languagePair = "en-ru", rarity = "RARE",
             original = "scrawny", transliteration = "[ˈskrɔni]", translation = "тощий, костлявый",
             definition = "Too thin in an ugly, unhealthy way, with bones showing.",
@@ -238,8 +168,6 @@ object WordDataEnglishAppearanceL4 {
             quizConflicts = listOf(38305L, 38311L, 38312L, 38313L, 38316L, 38323L),
             fillInBlankDistractors = listOf("sturdy", "robust", "energetic", "athletic", "agile", "muscular", "vigorous", "brawny", "elegant", "witty", "punctual", "generous", "stylish", "nimble", "tactful")),
 
-        // ── appearance_skin_conditions (5) ────────────────────────────────
-
         WordEntity(id = 38316, setId = 383, languagePair = "en-ru", rarity = "EPIC",
             original = "stooped", transliteration = "[stupt]", translation = "сутулый",
             definition = "With the head and shoulders always bent forward.",
@@ -289,8 +217,6 @@ object WordDataEnglishAppearanceL4 {
             pos = "adjective", semanticGroup = "looks_face",
             quizConflicts = listOf(38301L, 38302L, 38303L, 38307L, 38317L),
             fillInBlankDistractors = listOf("childish", "timid", "polished", "glamorous", "frail", "elegant", "chic", "manicured", "exquisite", "plump", "graceful", "babyish", "angelic", "dainty", "feminine")),
-
-        // ── appearance_musculoskeletal (5) ────────────────────────────────
 
         WordEntity(id = 38321, setId = 383, languagePair = "en-ru", rarity = "RARE",
             original = "clean-shaven", transliteration = "[ˌklinˈʃeɪvən]", translation = "гладко выбритый",

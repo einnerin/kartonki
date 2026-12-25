@@ -3,16 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * Batch 3 — everyday practical topics.
- * Sets 250–252 (en-ru block: 1..999)
- *
- *   250 — Кафе и рестораны  (A2/B1)
- *   251 — Банки и финансы   (A2/B1)
- *   252 — Аэропорт           (A2/B1)
- *
- * Word IDs: setId × 100 + position (1–25).
- */
 object WordDataEnglishBatch3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -22,9 +12,6 @@ object WordDataEnglishBatch3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── Set 250: Кафе и рестораны ────────────────────────────────────────
-
         WordEntity(id = 25001, setId = 250, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "napkin", transliteration = "[ˈnæpkɪn]", translation = "салфетка",
             definition = "A piece of cloth or paper for wiping your mouth and hands while eating.",
@@ -268,8 +255,6 @@ object WordDataEnglishBatch3 {
             quizConflicts = listOf(25003L, 25012L, 25016L, 25020L, 25022L),
             fillInBlankDistractors = listOf("dessert", "beverage", "spoon", "napkin", "recipe", "tablecloth", "chef", "tip", "bill", "menu", "receipt", "reservation", "candle", "kitchen", "coffee")),
 
-        // ── Set 251: Банки и финансы ─────────────────────────────────────────
-
         WordEntity(id = 25101, original = "payslip", transliteration = "[ˈpeɪslɪp]", translation = "расчётный листок, квиток о зарплате",
             definition = "A small sheet from your employer showing wages and deductions.",
             definitionNative = "Бумажка от работодателя: сколько начислили и сколько удержали.",
@@ -479,8 +464,6 @@ object WordDataEnglishBatch3 {
             exampleNative = "Мою карту не приняли, потому что я потратил больше, чем позволяет credit limit.", fillInBlankExclusions = listOf(25117L, 25119L, 25120L),
             quizConflicts = listOf(25121L),
             fillInBlankDistractors = listOf("bank statement", "direct debit", "standing order", "payslip", "receipt", "PIN", "cash machine", "account number", "expiry date", "insurance policy", "mortgage application", "bank branch", "password", "signature", "phone number", "driving licence", "bank manager")),
-
-        // ── Set 252: Аэропорт ────────────────────────────────────────────────
 
         WordEntity(id = 25201, setId = 252, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "boarding pass", transliteration = "[ˈbɔrdɪŋ pæs]", translation = "посадочный талон",

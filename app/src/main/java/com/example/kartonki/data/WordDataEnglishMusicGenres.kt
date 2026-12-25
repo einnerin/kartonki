@@ -3,48 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Музыка (расширение темы, level 2-3, UNCOMMON+RARE).
- *
- * Set 457: «Музыка» — жанры и направления.
- *          25 жанров и поджанров мировой музыки уровня A2-B2: джаз и блюз
- *          (jazz, bebop, ragtime, fusion, rhythm and blues), рок и метал
- *          (grunge, hard rock, punk rock, heavy metal, death metal),
- *          электроника (techno, dubstep, drum and bass, trip-hop, synthwave),
- *          поп и R&B (K-pop, J-pop, R&B, funk, dream pop), мировая музыка
- *          (salsa, reggae, ska, samba, tango). Это шестой сет темы «Музыка»
- *          поверх L1-L5 (set 400-404), фокус не на теории/индустрии/
- *          инструментах, а именно на названиях стилей и жанров.
- *
- * Все 25 слов проверены grep'ом по `original = "..."` против
- * WordDataEnglish*.kt — пересечений нет. Часто встречающиеся жанры из
- * базовых сетов уже заняты и НЕ повторяются: hip-hop, rap, blues, folk,
- * disco (set 400 MusicL1); electronic, ambient (set 401 MusicL2);
- * bossa nova, bluegrass, gospel, prog rock, shoegaze (set 402 MusicL3);
- * flamenco, klezmer, gamelan, raga, qawwali (set 403 MusicL4); gagaku,
- * mbira, qanun, didgeridoo, throat singing (set 404 MusicL5); opera (set
- * 23 Искусство), baroque (set 239 Искусство, art context). Омонимы
- * country/house/garage/swing/metal/soul/drill заняты в других тематиках
- * (страны, дома, инструменты, душа), а не как музыкальные жанры — здесь
- * берём именно жанры, которых нет в базе.
- *
- * Распределение редкости: 17 UNCOMMON + 8 RARE — два смежных уровня
- * (A2-B1 + B2). Никаких COMMON/EPIC/LEGENDARY.
- *
- * SemanticGroups (5 × 5):
- *   music_genres_jazz_blues  — jazz, bebop, ragtime, fusion, rhythm and blues
- *   music_genres_rock_metal  — grunge, hard rock, punk rock, heavy metal, death metal
- *   music_genres_electronic  — techno, dubstep, drum and bass, trip-hop, synthwave
- *   music_genres_pop_rnb     — K-pop, J-pop, R&B, funk, dream pop
- *   music_genres_world       — salsa, reggae, ska, samba, tango
- *
- * Word IDs: setId × 100 + position (45701..45725).
- *
- * fillInBlankExclusions / isFillInBlankSafe — НЕ задаются здесь (defaults
- * в WordEntity). FILL_IN_BLANK pipeline инжектит их централизованно
- * после написания сета (известный баг: если выставить заранее, pipeline
- * пропустит запись).
- */
 object WordDataEnglishMusicGenres {
 
     val sets: List<WordSetEntity> = listOf(
@@ -60,13 +18,6 @@ object WordDataEnglishMusicGenres {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 457 — Музыка: жанры и направления (level 2-3, UNCOMMON+RARE) ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── music_genres_jazz_blues (5) ───────────────────────────────────
-
         WordEntity(id = 45701, setId = 457, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "jazz", transliteration = "[ʤæz]", translation = "джаз",
             definition = "An American style with swung rhythms and lots of room for solo improvisation.",
@@ -116,8 +67,6 @@ object WordDataEnglishMusicGenres {
             pos = "noun", semanticGroup = "music_genres_jazz_blues", fillInBlankExclusions = listOf(45701L, 45702L, 45703L, 45704L),
             fillInBlankDistractors = listOf("drum and bass", "punk rock", "hard rock", "heavy metal", "death metal", "grunge", "techno", "dubstep", "trip-hop", "synthwave", "dream pop", "reggae", "ska", "disco", "hip-hop", "bossa nova", "tango"),
             quizConflicts = listOf(45701L, 45718L, 45719L)),
-
-        // ── music_genres_rock_metal (5) ───────────────────────────────────
 
         WordEntity(id = 45706, setId = 457, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "grunge", transliteration = "[ɡrʌnʤ]", translation = "гранж",
@@ -169,8 +118,6 @@ object WordDataEnglishMusicGenres {
             fillInBlankDistractors = listOf("dream pop", "synthwave", "trip-hop", "reggae", "ska", "funk", "bebop", "ragtime", "salsa", "samba", "tango", "disco", "country music", "folk music", "opera", "gospel", "bossa nova"),
             quizConflicts = listOf(45706L, 45707L, 45708L, 45709L)),
 
-        // ── music_genres_electronic (5) ───────────────────────────────────
-
         WordEntity(id = 45711, setId = 457, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "techno", transliteration = "[ˈtɛknoʊ]", translation = "техно",
             definition = "A fast electronic dance style built on repeating beats and machine sounds.",
@@ -221,8 +168,6 @@ object WordDataEnglishMusicGenres {
             fillInBlankDistractors = listOf("dubstep", "trip-hop", "drum and bass", "grunge", "death metal", "punk rock", "bebop", "ragtime", "reggae", "ska", "salsa", "samba", "tango", "jazz", "gospel", "country music", "flamenco"),
             quizConflicts = listOf(45712L, 45714L, 45711L)),
 
-        // ── music_genres_pop_rnb (5) ──────────────────────────────────────
-
         WordEntity(id = 45716, setId = 457, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "K-pop", transliteration = "[ˈkeɪˌpɑp]", translation = "кей-поп",
             definition = "Polished dance songs from Seoul with tight choreography, bright videos and global fan armies.",
@@ -272,8 +217,6 @@ object WordDataEnglishMusicGenres {
             pos = "noun", semanticGroup = "music_genres_pop_rnb", fillInBlankExclusions = listOf(45716L, 45717L, 45718L, 45719L),
             fillInBlankDistractors = listOf("death metal", "heavy metal", "hard rock", "punk rock", "techno", "dubstep", "drum and bass", "ragtime", "bebop", "ska", "salsa", "samba", "funk", "hip-hop", "disco", "polka", "opera"),
             quizConflicts = listOf(45714L)),
-
-        // ── music_genres_world (5) ────────────────────────────────────────
 
         WordEntity(id = 45721, setId = 457, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "salsa", transliteration = "[ˈsɑlsə]", translation = "сальса",

@@ -3,44 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Фразовые глаголы (L3, UNCOMMON+RARE).
- *
- * Set 412: «Фразовые глаголы» — углублённый уровень.
- *          Phrasal verbs уровня B2: бизнес-лексика, сложные действия,
- *          социальная динамика, принятие решений и описание исходов.
- *          Продолжение L1 (set 410, A2-B1) и L2 (set 411, B1-B2).
- *          На этом уровне у фразовых лексем смысл почти всегда
- *          идиоматичен и не выводится из значения частей: bring about
- *          (= вызвать перемену), pan out (= обернуться, сложиться),
- *          stick up for (= вступиться за).
- *
- * Phrasal verbs остаются отдельным классом от:
- *   • обычных verbs (run, eat, sleep — одно слово)
- *   • idioms (kill two birds with one stone — образное выражение)
- *
- * Распределение редкости: 7 UNCOMMON + 18 RARE.
- * UNCOMMON — фразовые глаголы, которые встречаются в речи B1-B2
- * почти ежедневно (work out, get over, go ahead, turn out, stick with,
- * go through, carry out). RARE — менее частотные или с более узким
- * деловым/абстрактным смыслом.
- *
- * ⚠️ Коллизии при подготовке (проверено grep'ом по `original = "..."`):
- *   все 25 phrasal verbs L3 свободны — пересечений с L1 (set 410),
- *   с Batch и с прочими тематическими наборами не обнаружено.
- *
- * SemanticGroups (5 × 5):
- *   phrasal_l3_business         — bring about, carry out, follow up, factor in, weigh up
- *   phrasal_l3_complex_actions  — bring up, work out, go through, brush off, knock out
- *   phrasal_l3_social_dynamics  — fall apart, get over, lash out, walk out on, stick up for
- *   phrasal_l3_decisions        — back out, settle for, talk into, go ahead, stick with
- *   phrasal_l3_outcomes         — turn out, come about, pan out, fall through, come around
- *
- * Word IDs: setId × 100 + position (41201..41225).
- *
- * Все слова — pos = "phrase". fillInBlankExclusions пустые — заполнятся
- * через FILL_IN_BLANK pipeline централизованно после wave.
- */
 object WordDataEnglishPhrasalVerbsL3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -56,13 +18,6 @@ object WordDataEnglishPhrasalVerbsL3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 412 — Фразовые глаголы: углублённый (L3, UNCOMMON+RARE)         ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── phrasal_l3_business (5) ────────────────────────────────────────
-
         WordEntity(id = 41201, setId = 412, languagePair = "en-ru", rarity = "RARE",
             original = "bring about", transliteration = "[brɪŋ əˈbaʊt]", translation = "вызвать, повлечь за собой",
             definition = "To make something happen, especially a change or a result.",
@@ -113,8 +68,6 @@ object WordDataEnglishPhrasalVerbsL3 {
             fillInBlankDistractors = listOf("look after", "pick up", "cut down", "warm up", "lock up", "put on", "plug in", "pour out", "ring up", "fill up", "chop up", "take off", "wipe off", "clean up", "dry off"),
             quizConflicts = listOf(41204L, 41207L)),
 
-        // ── phrasal_l3_complex_actions (5) ─────────────────────────────────
-
         WordEntity(id = 41206, setId = 412, languagePair = "en-ru", rarity = "RARE",
             original = "bring up", transliteration = "[brɪŋ ʌp]", translation = "поднять тему, упомянуть",
             definition = "To start talking about a subject in a discussion.",
@@ -163,8 +116,6 @@ object WordDataEnglishPhrasalVerbsL3 {
             pos = "phrase", semanticGroup = "phrasal_l3_complex_actions", fillInBlankExclusions = listOf(41206L, 41207L, 41208L, 41209L),
             quizConflicts = listOf(41213L),
             fillInBlankDistractors = listOf("look up to", "catch up with", "wait for", "look after", "ask out", "call back", "ring up", "look for", "invite over", "show around", "let in", "sign up", "care for", "listen to", "queue for")),
-
-        // ── phrasal_l3_social_dynamics (5) ─────────────────────────────────
 
         WordEntity(id = 41211, setId = 412, languagePair = "en-ru", rarity = "RARE",
             original = "fall apart", transliteration = "[fɔl əˈpɑrt]", translation = "разваливаться, распадаться",
@@ -215,8 +166,6 @@ object WordDataEnglishPhrasalVerbsL3 {
             pos = "phrase", semanticGroup = "phrasal_l3_social_dynamics", fillInBlankExclusions = listOf(41211L, 41212L, 41213L, 41214L, 41220L),
             fillInBlankDistractors = listOf("walk out on", "give up on", "look down on", "break up with", "fall out with", "run away from", "catch up with", "keep up with", "dress up as", "sign up for", "cut down on", "sneak up on", "stock up on", "queue up for", "come up with")),
 
-        // ── phrasal_l3_decisions (5) ───────────────────────────────────────
-
         WordEntity(id = 41216, setId = 412, languagePair = "en-ru", rarity = "RARE",
             original = "back out", transliteration = "[bæk aʊt]", translation = "пойти на попятную, отказаться",
             definition = "To decide not to do something that you had agreed to do.",
@@ -266,8 +215,6 @@ object WordDataEnglishPhrasalVerbsL3 {
             pos = "phrase", semanticGroup = "phrasal_l3_decisions", fillInBlankExclusions = listOf(41202L, 41203L, 41207L, 41216L, 41217L, 41218L, 41219L),
             fillInBlankDistractors = listOf("argue with", "catch up with", "break up with", "chat with", "run out of", "laugh at", "dance with", "flirt with", "meet up with", "dress up", "wake up", "queue for", "try on", "pour out", "eat up"),
             quizConflicts = listOf(41219L)),
-
-        // ── phrasal_l3_outcomes (5) ────────────────────────────────────────
 
         WordEntity(id = 41221, setId = 412, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "turn out", transliteration = "[tɜrn aʊt]", translation = "оказаться, обернуться",

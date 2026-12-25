@@ -3,16 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * Batch 4 — practical life topics.
- * Sets 253–255 (en-ru block: 1..999)
- *
- *   253 — Фитнес и тренажёрный зал  (A2/B1)
- *   254 — Первая помощь              (A2/B1)
- *   255 — Собеседование на работу    (B1/B2)
- *
- * Word IDs: setId × 100 + position (1–25).
- */
 object WordDataEnglishBatch4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -22,9 +12,6 @@ object WordDataEnglishBatch4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── Set 253: Фитнес и тренажёрный зал ───────────────────────────────
-
         WordEntity(id = 25301, original = "workout", transliteration = "[ˈwɜːrkaʊt]", translation = "тренировка",
             definition = "A time you spend doing exercise, like at the gym.",
             definitionNative = "Занятие физкультурой — например, в спортзале или дома.",
@@ -231,8 +218,6 @@ object WordDataEnglishBatch4 {
             exampleNative = "Долгие равномерные aerobic упражнения, например бег трусцой, укрепляют сердце.", fillInBlankExclusions = listOf(25303L, 25307L, 25308L, 25309L, 25314L, 25315L, 25316L, 25317L, 25320L, 25321L),
             fillInBlankDistractors = listOf("motionless", "injured", "breathless", "nutritional", "sleepy", "written", "spoken", "grammatical", "academic", "musical", "vocal", "verbal", "mathematical", "financial", "artistic", "digital", "historical"),
             quizConflicts = listOf(25322L, 25308L, 25301L)),
-
-        // ── Set 254: Первая помощь ───────────────────────────────────────────
 
         WordEntity(id = 25401, setId = 254, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "first aid", transliteration = "[ˌfɜrst ˈeɪd]", translation = "первая помощь",
@@ -480,8 +465,6 @@ object WordDataEnglishBatch4 {
             pos = "noun", semanticGroup = "first_aid_emergencies",
             fillInBlankDistractors = listOf("head cold", "headache", "toothache", "backache", "broken toe", "runny nose", "sore throat", "leg cramp", "flat tire", "tattoo", "cavity", "weather forecast", "birthday party", "haircut", "traffic jam"),
             quizConflicts = listOf(25423L)),
-
-        // ── Set 255: Собеседование на работу ─────────────────────────────────
 
         WordEntity(id = 25501, setId = 255, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "feedback", transliteration = "[ˈfidˌbæk]", translation = "обратная связь",

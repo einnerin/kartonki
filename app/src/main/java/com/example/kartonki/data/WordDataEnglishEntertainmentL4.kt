@@ -3,38 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Развлечения и досуг (level 4, профессиональный).
- *
- * Set 358: «Развлечения и досуг» — профессиональный (L4, EPIC + LEGENDARY):
- *          производство, фестивали, gaming-индустрия, streaming, креативные индустрии.
- *
- * Слова не повторяются с Entertainment L1L2L3 (351, 352, 353): заменены
- * speedrun → microtransaction, indie game → battle pass, binge-watch → simulcast,
- * чтобы исключить пересечения с уже существующими сетами темы.
- *
- * Cross-topic совпадения (допустимо — разные темы):
- *   - premiere (cinema, set 206) и foley (cinema, set 245) встречаются как
- *     отдельные слова; здесь идут многословные термины «world premiere» и
- *     «foley artist», что само по себе уникально и относится к теме
- *     «Развлечения», а не «Культура и искусство».
- *
- * Распределение редкости: 13 EPIC + 12 LEGENDARY (спред 1, на границе L4-L5).
- *
- * SemanticGroups (5 × 5):
- *   entertainment_production   — production company, executive producer, location scouting, post-production, sound design
- *   entertainment_festivals    — film festival, world premiere, official selection, retrospective, audience award
- *   entertainment_gaming       — esports tournament, battle pass, microtransaction, downloadable content, season pass
- *   entertainment_streaming    — streaming platform, original series, watch party, simulcast, viewership rating
- *   entertainment_creative     — script doctor, location manager, casting director, foley artist, intimacy coordinator
- *
- * Word IDs: setId × 100 + position (35801..35825).
- *
- * isFillInBlankSafe = false — все слова многословные термины, в FILL_IN_BLANK
- * пропуск создаётся механической заменой и для двусловных терминов «protekает»
- * либо неоднозначен. Pipeline позже подберёт exclusions и при необходимости
- * флипнет флаг в Phase 3.
- */
 object WordDataEnglishEntertainmentL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -46,13 +14,6 @@ object WordDataEnglishEntertainmentL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 358 — Развлечения и досуг: профессиональный (L4, EPIC+LEG)   ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── entertainment_production (5) ──────────────────────────────────
-
         WordEntity(id = 35801, setId = 358, languagePair = "en-ru", rarity = "EPIC",
             original = "production company", transliteration = "[prəˈdʌkʃən ˈkʌmpəni]",
             translation = "продюсерская компания",
@@ -107,8 +68,6 @@ object WordDataEnglishEntertainmentL4 {
             pos = "noun", semanticGroup = "entertainment_production", fillInBlankExclusions = listOf(35801L, 35802L, 35803L, 35804L),
             fillInBlankDistractors = listOf("costume design", "set design", "camera work", "lighting", "casting", "choreography", "colour palette", "make-up", "stunt work", "graphic design", "poster art", "photography", "wardrobe", "title font", "budget", "scenery"),
             quizConflicts = listOf(35824L, 35804L)),
-
-        // ── entertainment_festivals (5) ───────────────────────────────────
 
         WordEntity(id = 35806, setId = 358, languagePair = "en-ru", rarity = "EPIC",
             original = "film festival", transliteration = "[fɪlm ˈfɛstɪvəl]",
@@ -165,8 +124,6 @@ object WordDataEnglishEntertainmentL4 {
             quizConflicts = listOf(35808L, 35806L),
             fillInBlankDistractors = listOf("lifetime award", "lead role", "poetry prize", "fashion award", "Nobel Prize", "science prize", "sports trophy", "chess title", "boxing title", "bravery medal", "lottery jackpot", "student grant", "world record", "tennis title", "cooking prize")),
 
-        // ── entertainment_gaming (5) ──────────────────────────────────────
-
         WordEntity(id = 35811, setId = 358, languagePair = "en-ru", rarity = "EPIC",
             original = "esports tournament", transliteration = "[ˈiːˌspɔrts ˈtʊrnəmənt]",
             translation = "киберспортивный турнир",
@@ -221,8 +178,6 @@ object WordDataEnglishEntertainmentL4 {
             quizConflicts = listOf(35812L, 35813L, 35814L),
             fillInBlankDistractors = listOf("game controller", "graphics card", "memory card", "wireless headset", "gaming keyboard", "gaming chair", "final boss", "main character", "high score", "opening level", "boarding pass", "ski pass", "press pass", "bus pass", "parking permit", "library card")),
 
-        // ── entertainment_streaming (5) ───────────────────────────────────
-
         WordEntity(id = 35816, setId = 358, languagePair = "en-ru", rarity = "EPIC",
             original = "streaming platform", transliteration = "[ˈstrimɪŋ ˈplætˌfɔrm]",
             translation = "стриминговый сервис, стриминговая платформа",
@@ -276,8 +231,6 @@ object WordDataEnglishEntertainmentL4 {
             exampleNative = "Финальная серия собрала десять миллионов человек — это самый высокий viewership rating за всю историю шоу.",
             pos = "noun", semanticGroup = "entertainment_streaming", fillInBlankExclusions = listOf(35816L, 35817L, 35818L, 35819L),
             fillInBlankDistractors = listOf("production budget", "ticket price", "jury score", "sound level", "age limit", "video resolution", "monthly salary", "opening bid", "test score", "exam mark", "interest rate", "heart rate", "speed limit", "phone bill", "tax bill", "insurance claim")),
-
-        // ── entertainment_creative (5) ────────────────────────────────────
 
         WordEntity(id = 35821, setId = 358, languagePair = "en-ru", rarity = "EPIC",
             original = "script doctor", transliteration = "[skrɪpt ˈdɑktər]",

@@ -3,55 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Идиомы и устойчивые выражения (L5, LEGENDARY+EPIC).
- *
- * Set 409: «Идиомы и устойчивые выражения» — носительский / литературный
- *          уровень. Финальный сет темы (после L1 = 405, L2 = 406,
- *          L3 = 407, L4 = 408). Здесь — латинские крылатые выражения,
- *          вошедшие в английский высокий регистр (carpe diem, sine qua non,
- *          quid pro quo и т.д.), литературные классические идиомы
- *          (gild the lily, hoist by your own petard — Шекспир, the die
- *          is cast — Цезарь), пословицы (birds of a feather, a stitch in
- *          time saves nine), отсылки к классическому миру (sword of
- *          Damocles, achilles' heel, gordian knot, pyrrhic victory) и
- *          формулы классического регистра (ad hominem, ipso facto,
- *          modus operandi). Эти выражения встречаются в качественной
- *          прозе, юридическом и академическом дискурсе и эрудированной
- *          речи — их понимание = метка C2.
- *
- * Распределение редкости: 17 LEGENDARY (C2) + 8 EPIC (C1).
- * Это два смежных уровня — правило разброса соблюдено. COMMON-слов
- * в идиомах не бывает по определению (см. комментарий к L1).
- *
- * Дублей с L1-L3 нет — все 25 фраз новые. Cross-topic пересечения:
- *   - "ad hominem" уже есть в set 87 (Философия / logic_fallacies)
- *   - "ipso facto" уже есть в set 298 (Право / law_latin_formulas_evidence)
- * Это разные темы — по политике дублей (см. feedback_duplicate_words_policy)
- * допустимо.
- *
- * SemanticGroups (5 × 5):
- *   idioms_l5_latin_archaic       — carpe diem, sine qua non, ad nauseam,
- *                                   mea culpa, status quo
- *   idioms_l5_literary_archaic    — gild the lily, hoist by your own
- *                                   petard, the die is cast, the proof
- *                                   is in the pudding, a man of straw
- *   idioms_l5_proverbial          — birds of a feather flock together,
- *                                   a stitch in time saves nine, fortune
- *                                   favors the bold, every cloud has a
- *                                   silver lining, where there's smoke
- *                                   there's fire
- *   idioms_l5_advanced_idiomatic  — pyrrhic victory, throw down the
- *                                   gauntlet, sword of Damocles,
- *                                   achilles' heel, gordian knot
- *   idioms_l5_classical_register  — quid pro quo, ad hominem, vox populi,
- *                                   ipso facto, modus operandi
- *
- * Word IDs: setId × 100 + position (40901..40925).
- *
- * Все слова — pos = "phrase". fillInBlankExclusions пустые — заполнятся
- * через FILL_IN_BLANK pipeline централизованно после wave.
- */
 object WordDataEnglishIdiomsL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -67,13 +18,6 @@ object WordDataEnglishIdiomsL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 409 — Идиомы: носительский уровень (L5, LEGENDARY+EPIC)      ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── idioms_l5_latin_archaic (5) ───────────────────────────────────
-
         WordEntity(id = 40901, setId = 409, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "carpe diem", transliteration = "[ˈkɑrpeɪ ˈdiɛm]", translation = "лови момент / живи настоящим",
             definition = "A call to seize the present moment and not to delay enjoying life.",
@@ -122,8 +66,6 @@ object WordDataEnglishIdiomsL5 {
             pos = "phrase", semanticGroup = "idioms_l5_latin_archaic",  fillInBlankExclusions = listOf(40901L, 40902L, 40903L, 40904L, 40925L),
             quizConflicts = listOf(40925L),
             fillInBlankDistractors = listOf("vox populi", "sine qua non", "magnum opus", "curriculum vitae", "alter ego", "mea culpa", "persona non grata", "short straw", "last straw", "wild goose chase", "black sheep", "tip of the iceberg", "sword of Damocles", "devil's advocate", "cold shoulder", "red herring", "swan song")),
-
-        // ── idioms_l5_literary_archaic (5) ────────────────────────────────
 
         WordEntity(id = 40906, setId = 409, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "gild the lily", transliteration = "[ɡɪld ðə ˈlɪli]", translation = "украшать и без того красивое",
@@ -174,8 +116,6 @@ object WordDataEnglishIdiomsL5 {
             quizConflicts = listOf(40919L),
             fillInBlankDistractors = listOf("a man of his word", "a jack of all trades", "a chip off the old block", "a night owl", "an early bird", "a tough cookie", "a safe pair of hands", "a rising star", "a knight in shining armour", "a self-made man", "a dab hand", "a man of many talents", "a creature of habit", "a busy bee", "a morning person")),
 
-        // ── idioms_l5_proverbial (5) ──────────────────────────────────────
-
         WordEntity(id = 40911, setId = 409, languagePair = "en-ru", rarity = "EPIC",
             original = "birds of a feather flock together", transliteration = "[bɜrdz əv ə ˈfɛðər flɑk təˈɡɛðər]", translation = "рыбак рыбака видит издалека",
             definition = "People who are alike tend to become friends and keep each other company.",
@@ -224,8 +164,6 @@ object WordDataEnglishIdiomsL5 {
             pos = "phrase", semanticGroup = "idioms_l5_proverbial",  fillInBlankExclusions = listOf(40911L, 40912L, 40913L, 40914L),
             fillInBlankDistractors = listOf("practice makes perfect", "two heads are better than one", "laughter is the best medicine", "the early bird catches the worm", "many hands make light work", "too many cooks spoil the broth", "every cloud has a silver lining", "home is where the heart is", "time flies", "beauty is in the eye of the beholder", "a stitch in time saves nine", "better late than never", "an apple a day keeps the doctor away", "the more the merrier", "money doesn't grow on trees", "absence makes the heart grow fonder", "great minds think alike", "variety is the spice of life"),
             quizConflicts = listOf(40922L, 40923L, 40909L)),
-
-        // ── idioms_l5_advanced_idiomatic (5) ──────────────────────────────
 
         WordEntity(id = 40916, setId = 409, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "Pyrrhic victory", transliteration = "[ˈpɪrɪk ˈvɪktəri]", translation = "пиррова победа",
@@ -276,8 +214,6 @@ object WordDataEnglishIdiomsL5 {
             pos = "phrase", semanticGroup = "idioms_l5_advanced_idiomatic",  fillInBlankExclusions = listOf(40916L, 40917L, 40918L, 40919L),
             quizConflicts = listOf(40918L, 40902L),
             fillInBlankDistractors = listOf("Hollywood ending", "Midas touch", "Christmas present", "Freudian slip", "Swiss watch", "Turkish delight", "Mexican wave", "Good Samaritan", "Nobel Prize", "Dutch auction", "Scotch egg", "Halloween costume", "French window", "Bunsen burner", "Panama hat", "Caesar salad")),
-
-        // ── idioms_l5_classical_register (5) ──────────────────────────────
 
         WordEntity(id = 40921, setId = 409, languagePair = "en-ru", rarity = "EPIC",
             original = "quid pro quo", transliteration = "[ˌkwɪd proʊ ˈkwoʊ]", translation = "услуга за услугу",

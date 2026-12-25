@@ -3,47 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Фразовые глаголы (L2, UNCOMMON+RARE).
- *
- * Set 411: «Фразовые глаголы» — продолжение L1 (set 410). Уровень B1:
- *          phrasal verbs про учёбу/работу, проблемы и неудачи, изменения
- *          и новые занятия, отношения с людьми, а также действия с
- *          деньгами и вещами. По сравнению с L1 здесь смыслы реже
- *          буквальные («break down» — не только «сломаться о вещи», но
- *          и «расклеиться эмоционально»; «end up» — «оказаться в итоге»;
- *          «take after» — «пойти в кого-то из родителей»), поэтому
- *          уровень CEFR — B1.
- *
- * Распределение редкости: 17 UNCOMMON (B1) + 8 RARE (B1, чуть менее
- * частотные или с менее очевидным значением).
- *
- * ⚠️ Коллизии при подготовке (проверено grep'ом по `original = "..."`):
- *   • "make up" — занят в WordDataEnglish (id 3624, «мириться»).
- *     Заменён на "patch up" (помириться, уладить ссору) в группе
- *     phrasal_l2_social — близкое значение, но без коллизии.
- *   • "give up" — уже использован в L1 (id 41019). В TODO к этому сету
- *     стояло «give up» в phrasal_l2_problems — это дубль с L1. Сначала
- *     рассматривался "let down" (⛔ занят в WordDataEnglishEmotionsL2,
- *     id 40913) и "back out" (⛔ занят в WordDataEnglishPhrasalVerbsL3,
- *     id 41216). Итог — взято "give in" (уступить, сдаться) — близкое
- *     по смыслу к «give up», но это отдельный phrasal verb.
- *   • "look up" в этом сете — про поиск в словаре/справочнике
- *     (work_study), а "look up to" — про восхищение (social). Это
- *     разные phrasal verbs, оба свободны.
- *
- * SemanticGroups (5 × 5):
- *   phrasal_l2_work_study     — go over, look up, hand in, drop out, sign up
- *   phrasal_l2_problems       — break down, give in, run out, mess up, slip away
- *   phrasal_l2_changes        — turn into, end up, come up with, take up, calm down
- *   phrasal_l2_social         — patch up, fall out, look up to, take after, get on
- *   phrasal_l2_money_things   — pay back, save up, throw away, sort out, set up
- *
- * Word IDs: setId × 100 + position (41101..41125).
- *
- * Все слова — pos = "phrase". fillInBlankExclusions пустые — заполнятся
- * через FILL_IN_BLANK pipeline централизованно после wave.
- */
 object WordDataEnglishPhrasalVerbsL2 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -59,13 +18,6 @@ object WordDataEnglishPhrasalVerbsL2 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 411 — Фразовые глаголы: продолжение (L2, UNCOMMON+RARE)         ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── phrasal_l2_work_study (5) ─────────────────────────────────────
-
         WordEntity(id = 41101, setId = 411, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "go over", transliteration = "[ɡoʊ ˈoʊvər]", translation = "просматривать, повторять",
             definition = "To examine or review something carefully, often step by step.",
@@ -115,8 +67,6 @@ object WordDataEnglishPhrasalVerbsL2 {
             pos = "phrase", semanticGroup = "phrasal_l2_work_study", fillInBlankExclusions = listOf(41101L, 41102L, 41103L, 41104L, 41122L),
             fillInBlankDistractors = listOf("calm down", "break down", "grow up", "slow down", "fall out", "turn back", "give in", "lie down", "run away", "drop out", "tidy up", "fall over", "get lost", "fall asleep", "get married", "cheer up", "sit down", "hang up"),
             quizConflicts = listOf(41103L, 41114L, 41125L)),
-
-        // ── phrasal_l2_problems (5) ───────────────────────────────────────
 
         WordEntity(id = 41106, setId = 411, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "break down", transliteration = "[breɪk daʊn]", translation = "сломаться, выйти из строя",
@@ -168,8 +118,6 @@ object WordDataEnglishPhrasalVerbsL2 {
             fillInBlankDistractors = listOf("sign up", "calm down", "grow up", "break down", "wake up", "give in", "cheer up", "sit down", "save up", "catch up", "join in", "tidy up", "dress up", "show off", "settle down", "lie down", "slow down", "warm up"),
             quizConflicts = listOf(41104L)),
 
-        // ── phrasal_l2_changes (5) ────────────────────────────────────────
-
         WordEntity(id = 41111, setId = 411, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "turn into", transliteration = "[tɜrn ˈɪntu]", translation = "превратиться в",
             definition = "To change and become something different in form or character.",
@@ -220,8 +168,6 @@ object WordDataEnglishPhrasalVerbsL2 {
             quizConflicts = listOf(41107L, 41116L),
             fillInBlankDistractors = listOf("break down", "grow up", "dress up", "save up", "sign up", "drop out", "eat out", "show off", "fall out", "hang out", "move out", "run out", "tidy up", "fall over", "get married")),
 
-        // ── phrasal_l2_social (5) ─────────────────────────────────────────
-
         WordEntity(id = 41116, setId = 411, languagePair = "en-ru", rarity = "RARE",
             original = "patch up", transliteration = "[pæʧ ʌp]", translation = "наладить (отношения), помириться",
             definition = "To repair a friendship or relationship after a quarrel.",
@@ -271,8 +217,6 @@ object WordDataEnglishPhrasalVerbsL2 {
             pos = "phrase", semanticGroup = "phrasal_l2_social", fillInBlankExclusions = listOf(41116L, 41117L, 41118L, 41119L),
             fillInBlankDistractors = listOf("wake up", "grow up", "give in", "run out", "break down", "sign up", "save up", "dress up", "drop out", "fall out", "set off", "sit down", "log in", "lie down", "turn back", "calm down", "fall over", "slow down"),
             quizConflicts = listOf(41116L, 41118L)),
-
-        // ── phrasal_l2_money_things (5) ───────────────────────────────────
 
         WordEntity(id = 41121, setId = 411, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "pay back", transliteration = "[peɪ bæk]", translation = "вернуть долг",

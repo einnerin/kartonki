@@ -3,32 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Работа и карьера (level 3, углублённый).
- *
- * Set 338: «Работа и карьера: углублённая лексика».
- * Процессы, карьерные движения, оценка результата, корпоративные отношения и
- * современные форматы занятости (B2).
- *
- * Распределение редкости: 22 RARE + 3 UNCOMMON — два смежных уровня шкалы.
- *
- * Дополняет уже существующие сеты темы «Работа и карьера»:
- *   - Set 280 (WordDataEnglishBatch12.kt)   — L1 COMMON (базовые профессии).
- *   - Set 203 (WordDataEnglishExpanded.kt)  — L2 COMMON/UNCOMMON (распространённые профессии).
- *   - Set 243 (WordDataEnglishExpanded.kt)  — L4 RARE (узкоспециализированные профессии).
- *   - Set 339 (WordDataEnglishWorkL5.kt)    — L5 LEGENDARY (создаётся параллельно).
- *
- * Слова setId=338 не пересекаются с другими сетами темы (проверено grep).
- *
- * SemanticGroups (5 × 5):
- *   work_processes        — onboard, mentor, prioritize, debrief, expedite
- *   work_career_moves     — secondment, sabbatical, retainer, attrition, relocate
- *   work_evaluation       — backlog, bottleneck, milestone, punctuality, absenteeism
- *   work_relations        — counterpart, underling, protege, micromanager, whistleblower
- *   work_modes            — moonlight, telecommute, upskill, reskill, kickoff
- *
- * Word IDs: 33801..33825 (setId × 100 + position).
- */
 object WordDataEnglishWorkL3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -41,9 +15,6 @@ object WordDataEnglishWorkL3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── work_processes (5) ────────────────────────────────────────────
-
         WordEntity(id = 33801, setId = 338, languagePair = "en-ru", rarity = "RARE",
             original = "mentor", transliteration = "[ˈmɛnˌtɔr]", translation = "наставлять (быть наставником)",
             definition = "To guide and teach a less experienced colleague over a long time.",
@@ -93,8 +64,6 @@ object WordDataEnglishWorkL3 {
             pos = "verb", semanticGroup = "work_growth",
             quizConflicts = listOf(33801L, 33802L, 33806L),
             fillInBlankDistractors = listOf("retire", "hibernate", "gossip", "oversleep", "procrastinate", "eavesdrop", "trespass", "hitchhike", "sunbathe", "overeat", "panic", "quarrel", "faint", "shoplift")),
-
-        // ── work_career_moves (5) ─────────────────────────────────────────
 
         WordEntity(id = 33806, setId = 338, languagePair = "en-ru", rarity = "RARE",
             original = "recruit", transliteration = "[rɪˈkrut]", translation = "набирать (сотрудников)",
@@ -146,8 +115,6 @@ object WordDataEnglishWorkL3 {
             quizConflicts = listOf(33809L, 33817L, 33818L),
             fillInBlankDistractors = listOf("invoice", "payroll", "vacancy", "warranty", "overdraft", "salary", "pension", "refund", "bankruptcy", "mortgage", "divorce", "eviction", "lawsuit", "alimony", "funeral")),
 
-        // ── work_evaluation (5) ───────────────────────────────────────────
-
         WordEntity(id = 33811, setId = 338, languagePair = "en-ru", rarity = "RARE",
             original = "counterpart", transliteration = "[ˈkaʊntərˌpɑrt]", translation = "коллега того же ранга (в другой организации)",
             definition = "A person with the same position as yours in a different company or country.",
@@ -197,8 +164,6 @@ object WordDataEnglishWorkL3 {
             fillInBlankDistractors = listOf("trainee", "cashier", "courier", "plumber", "waiter", "librarian", "babysitter", "tourist", "dentist", "florist", "locksmith", "janitor", "patient", "paramedic", "burglar"),
             quizConflicts = listOf(33806L, 33811L)),
 
-        // ── work_relations (5) ────────────────────────────────────────────
-
         WordEntity(id = 33816, setId = 338, languagePair = "en-ru", rarity = "EPIC",
             original = "underling", transliteration = "[ˈʌndərlɪŋ]", translation = "подчинённый (пренебрежительно)",
             definition = "A person of low rank whom the boss does not treat as important.",
@@ -246,8 +211,6 @@ object WordDataEnglishWorkL3 {
             exampleNative = "Никто не посмел спорить, и это groupthink привело к ужасному решению.",
             pos = "noun", semanticGroup = "work_culture",
             fillInBlankDistractors = listOf("gluttony", "punctuality", "overtime", "inflation", "insomnia", "nostalgia", "vandalism", "homesickness", "shoplifting", "plagiarism", "sunburn", "jealousy", "perfectionism", "unemployment", "amnesia")),
-
-        // ── work_modes (5) ────────────────────────────────────────────────
 
         WordEntity(id = 33821, setId = 338, languagePair = "en-ru", rarity = "RARE",
             original = "brainstorm", transliteration = "[ˈbreɪnˌstɔrm]", translation = "проводить мозговой штурм",

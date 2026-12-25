@@ -3,53 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — set 464.
- * Технологии: базовые структуры данных и алгоритмы — то, что изучают на первом
- * курсе CS (L3 / RARE + EPIC).
- *
- * Расширение темы «Технологии». Дополняет:
- *   - 18         (L1) — базовые гаджеты.
- *   - 234        (L2) — повседневная IT-лексика.
- *   - 235        (L3) — программирование и кибербезопасность RARE+EPIC.
- *   - 247        (L4) — продвинутая разработка.
- *   - 249        (L2) — геймерская лексика.
- *   - 340        (L5) — теоретические термины (monad, lambda, NP-complete, big-O).
- *
- * Подтема — CS fundamentals: структуры данных, алгоритмы сортировки и поиска,
- * базовые концепции сложности и низкоуровневые понятия времени выполнения.
- * Пять семантических групп:
- *   tech_algo_structures_linear     — array, linked list, stack, heap, deque
- *   tech_algo_structures_nonlinear  — node, graph, hash table, pointer, tuple
- *   tech_algo_sorting_search        — sorting, binary search, traversal, lookup, quicksort
- *   tech_algo_concepts              — complexity, runtime, dynamic programming,
- *                                     greedy algorithm, brute force, encapsulation
- *   tech_algo_lowlevel              — race condition, syscall, stack frame, abstract class
- *
- * Исключены дубли:
- *   - cache, debug, compiler, recursion, polymorphism, kernel, latency,
- *     binary, throughput, jitter — setId 235.
- *   - memoization, mutex, deadlock, big-O, monad, functor, currying, closure,
- *     lambda, NP-complete, halting, idempotent, handshake, payload,
- *     deprecation, reentrant, thread-safe, instrumentation, observability,
- *     telemetry, lock-free, orchestration, kubernetes, hypervisor,
- *     semaphore — setId 340.
- *   - algorithm, interface — setId 39.
- *   - tree, leaf — setId 208 (gardening).
- *   - dictionary — setId 15 (school).
- *   - queue — setId 25 (verb «стоять в очереди») и shopping L1 (noun «очередь»).
- *   - fork — setId Batch10 («вилка»).
- *   - thread — setId Batch5 («тред цепочки сообщений»).
- *   - abstraction — setId Batch5.
- *   - reference — setId Batch4 («рекомендация»).
- *   - inheritance — setId Batch13 («наследство имущества»).
- *   - iteration — setId 303 (boardgame design).
- *   - indexing — setId InternetL3.
- *   - hashing — setId InternetL4.
- *   - garbage collection — setId CityLifeL3 («вывоз мусора»).
- *
- * Word IDs: 46401..46425 (setId × 100 + position).
- */
 object WordDataEnglishTechAlgorithms {
 
     val sets = listOf(
@@ -65,8 +18,6 @@ object WordDataEnglishTechAlgorithms {
     )
 
     val words = listOf(
-
-        // ── tech_algo_structures_linear (линейные структуры данных) ───────────
         WordEntity(
             id = 46401, original = "array", transliteration = "[əˈreɪ]", translation = "массив",
             definition = "An ordered container that stores items of the same type in fixed numbered slots, accessed by index.",
@@ -118,7 +69,6 @@ object WordDataEnglishTechAlgorithms {
             fillInBlankDistractors = listOf("stack", "hash table", "tuple", "graph", "heap", "pointer", "binary search", "constant", "loop", "function", "boolean", "compiler", "class", "variable", "thread", "lookup", "syscall"),
             quizConflicts = listOf(46402L, 46403L, 46404L)),
 
-        // ── tech_algo_structures_nonlinear (нелинейные структуры) ─────────────
         WordEntity(
             id = 46406, original = "node", transliteration = "[noʊd]", translation = "узел",
             definition = "A single unit inside a tree, graph or linked list that stores one value plus links to its neighbours.",
@@ -170,7 +120,6 @@ object WordDataEnglishTechAlgorithms {
             fillInBlankDistractors = listOf("loop", "pointer", "compiler", "thread", "syscall", "boolean", "runtime", "traversal", "bug", "keyword", "debugger", "server", "browser", "breakpoint", "framework", "race condition"),
             quizConflicts = listOf(46401L)),
 
-        // ── tech_algo_sorting_search (сортировка и поиск) ─────────────────────
         WordEntity(
             id = 46411, original = "sorting", transliteration = "[ˈsɔːrtɪŋ]", translation = "сортировка",
             definition = "The act of arranging items in a chosen order — ascending, alphabetical or by any custom rule.",
@@ -222,7 +171,6 @@ object WordDataEnglishTechAlgorithms {
             quizConflicts = listOf(46418L, 46411L, 46412L),
             fillInBlankDistractors = listOf("bubble sort", "merge sort", "insertion sort", "linear search", "brute force", "dynamic programming", "hashing", "recursion", "encapsulation", "inheritance", "encryption", "compression", "caching", "multithreading", "debugging", "garbage collection")),
 
-        // ── tech_algo_concepts (концепции и парадигмы) ────────────────────────
         WordEntity(
             id = 46416, original = "complexity", transliteration = "[kəmˈpleksəti]", translation = "сложность",
             definition = "A measure of how the time or memory needed by an algorithm grows with the input size.",
@@ -284,7 +232,6 @@ object WordDataEnglishTechAlgorithms {
             fillInBlankDistractors = listOf("inheritance", "polymorphism", "recursion", "iteration", "overloading", "concurrency", "dynamic programming", "garbage collection", "sorting", "compression", "compilation", "debugging", "caching", "hashing", "brute force", "indentation", "multitasking"),
             quizConflicts = listOf(46425L)),
 
-        // ── tech_algo_lowlevel (низкоуровневые понятия времени выполнения) ────
         WordEntity(
             id = 46422, original = "race condition", transliteration = "[reɪs kənˈdɪʃən]", translation = "состояние гонки",
             definition = "A bug where the result depends on the unpredictable order in which threads happen to run.",

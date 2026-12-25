@@ -3,41 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — «Здоровье и фитнес» (level 5, носитель языка).
- *
- * Set 355: «Здоровье и фитнес: уровень носителя» — академическая медицинская
- * лексика на стыке эндокринологии, физиологии, патологии, фармакологии и
- * клинической доказательной медицины (C2+).
- *
- * Распределение редкости: 13 EPIC + 12 LEGENDARY — два смежных уровня шкалы.
- *
- * Дополняет уже существующие сеты темы «Здоровье и фитнес»:
- *   - Set 345 (WordDataEnglishHealthFitnessL1L2L3.kt) — L1 COMMON/UNCOMMON
- *   - Set 346 (WordDataEnglishHealthFitnessL1L2L3.kt) — L2 UNCOMMON/RARE
- *   - Set 347 (WordDataEnglishHealthFitnessL1L2L3.kt) — L3 RARE/EPIC
- *   - Set 354 (TBD) — L4 EPIC, клиническая лексика спортмеда
- *
- * Слова setId=355 не пересекаются ни с одним из перечисленных сетов
- * (проверено grep по всей директории data/). Cross-topic дубль
- * `contraindication` с set 322 (Медицина L4) допустим по правилу
- * «cross-topic дубли разрешены» (docs/claude/feedback_duplicate_words_policy.md).
- *
- * SemanticGroups (5 × 5):
- *   health_endocrine     — cortisol, insulin sensitivity, thyroid hormone, adrenal fatigue, leptin
- *   health_physiology    — homeostasis, mitochondrial function, neuroplasticity, autophagy, telomere
- *   health_pathology     — chronic inflammation, autoimmune disease, oxidative stress, metabolic syndrome, sarcopenia
- *   health_pharmacology  — pharmacokinetics, bioavailability, drug interaction, contraindication, off-label use
- *   health_clinical      — randomized controlled trial, placebo effect, evidence-based practice, longitudinal study, biomarker
- *
- * Word IDs: 35501..35525 (setId × 100 + position).
- *
- * isFillInBlankSafe = false для всех слов: множество многословных терминов
- * («randomized controlled trial», «evidence-based practice», «off-label use»)
- * и плотная семантическая близость соседей по подтеме (cortisol ↔ leptin,
- * pharmacokinetics ↔ bioavailability) делают пропуски плохо разрешимыми
- * без полного контекста — exclusion-списки были бы огромными.
- */
 object WordDataEnglishHealthFitnessL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -50,9 +15,6 @@ object WordDataEnglishHealthFitnessL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── health_endocrine (5) ──────────────────────────────────────────────
-
         WordEntity(id = 35501, setId = 355, languagePair = "en-ru", rarity = "EPIC",
             original = "cortisol", transliteration = "[ˈkɔrtɪˌsɔl]", translation = "кортизол (гормон стресса)",
             definition = "A hormone the body makes more of when you are worried or under pressure.",
@@ -103,8 +65,6 @@ object WordDataEnglishHealthFitnessL5 {
             quizConflicts = listOf(35501L, 35503L, 35512L),
             fillInBlankDistractors = listOf("pollination", "hypertension", "buoyancy", "germination", "pronation", "periodization", "claustrophobia", "precipitation", "hypertrophy", "refraction", "convection", "insolation", "photosynthesis", "proprioception", "insomnia")),
 
-        // ── health_physiology (5) ─────────────────────────────────────────────
-
         WordEntity(id = 35506, setId = 355, languagePair = "en-ru", rarity = "EPIC",
             original = "bone marrow", transliteration = "[ˈboʊn ˌmɛroʊ]", translation = "костный мозг",
             definition = "Soft tissue filling the hollow parts of the skeleton, where new blood cells form.",
@@ -151,8 +111,6 @@ object WordDataEnglishHealthFitnessL5 {
             pos = "noun", semanticGroup = "physiology_substances",
             quizConflicts = listOf(35501L, 35520L),
             fillInBlankDistractors = listOf("chlorophyll", "tannin", "methane", "starch", "sulfur", "sediment", "resin", "silt", "sap", "polyphenol", "brine", "saliva", "bile", "helium", "enamel")),
-
-        // ── health_pathology (5) ──────────────────────────────────────────────
 
         WordEntity(id = 35511, setId = 355, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "proprioception", transliteration = "[ˌproʊprioʊˈsɛpʃən]", translation = "проприоцепция (чувство тела)",
@@ -202,8 +160,6 @@ object WordDataEnglishHealthFitnessL5 {
             quizConflicts = listOf(35507L, 35518L, 35519L, 35525L),
             fillInBlankDistractors = listOf("eloquence", "altruism", "generosity", "notoriety", "hospitality", "punctuality", "diligence", "sincerity", "craftsmanship", "modesty", "ingenuity", "intuition", "versatility", "frugality", "virtuosity")),
 
-        // ── health_pharmacology (5) ───────────────────────────────────────────
-
         WordEntity(id = 35516, setId = 355, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "fascia", transliteration = "[ˈfæʃə]", translation = "фасция (оболочка мышц)",
             definition = "A thin, tough sheet that wraps around muscles and organs.",
@@ -251,8 +207,6 @@ object WordDataEnglishHealthFitnessL5 {
             pos = "noun", semanticGroup = "physiology_conditions",
             quizConflicts = listOf(35510L, 35519L),
             fillInBlankDistractors = listOf("soil erosion", "peer pressure", "stage fright", "absenteeism", "claustrophobia", "insolvency", "pollination", "gentrification", "monotony", "precipitation", "seasickness", "nepotism", "favoritism", "inflation", "nostalgia")),
-
-        // ── health_clinical (5) ───────────────────────────────────────────────
 
         WordEntity(id = 35521, setId = 355, languagePair = "en-ru", rarity = "EPIC",
             original = "exertion", transliteration = "[ɪgˈzɜrʃən]", translation = "физическое напряжение, нагрузка",

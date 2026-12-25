@@ -3,37 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Кино и сериалы: жанры и сабжанры.
- * Set 456 (L2-L3, UNCOMMON+RARE) — расширение темы «Кино и сериалы»
- * (наряду с L1-L5: 395, 396, 397, 398, 399). Фокус — конкретные жанровые
- * подвиды и форматы, не пересекающиеся со старыми сетами темы.
- *
- * Уже занятые в L1-L5 и потому обойдённые: rom-com, slasher, period drama,
- * noir, tear-jerker, neo-noir, found-footage, body horror, kitchen-sink drama,
- * art-house, biopic, ensemble cast, mockumentary (Entertainment), sitcom
- * (Entertainment), anthology (Expanded), magical realism (EntertainmentL5),
- * anthology series (EntertainmentL5), satire (Base), parody (Expanded),
- * whodunit (Literature), anime (Entertainment).
- *
- * Все 25 слов проверены grep'ом по `original = "..."` против всех
- * WordDataEnglish*.kt — дублей нет.
- *
- * Распределение редкости: 17 UNCOMMON + 8 RARE — два смежных уровня (B1 + B2).
- *
- * SemanticGroups (5 × 5):
- *   cinema_genres_comedy_subtypes  — dark comedy, screwball comedy, cringe comedy, buddy comedy, dramedy
- *   cinema_genres_drama_subtypes   — melodrama, courtroom drama, legal drama, medical drama, costume drama
- *   cinema_genres_thriller_horror  — spy thriller, psychological thriller, heist film, supernatural horror, monster movie
- *   cinema_genres_tv_formats       — soap opera, procedural, miniseries, docuseries, limited series
- *   cinema_genres_hybrid_intl      — K-drama, telenovela, road movie, spaghetti western, disaster film
- *
- * Word IDs: setId × 100 + position (45601..45625).
- *
- * fillInBlankExclusions / isFillInBlankSafe заполнятся через FILL_IN_BLANK
- * pipeline после валидации (известный баг: если задать заранее, pipeline
- * пропустит запись).
- */
 object WordDataEnglishCinemaGenres {
 
     val sets: List<WordSetEntity> = listOf(
@@ -49,13 +18,6 @@ object WordDataEnglishCinemaGenres {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 456 — Кино и сериалы: жанры и сабжанры (L2-L3, UNCOMMON+RARE)║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── cinema_genres_comedy_subtypes (5) ─────────────────────────────
-
         WordEntity(id = 45601, setId = 456, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "dark comedy", transliteration = "[dɑrk ˈkɑmədi]", translation = "чёрная комедия",
             definition = "A funny film about gloomy or painful topics like death, illness or crime.",
@@ -105,8 +67,6 @@ object WordDataEnglishCinemaGenres {
             pos = "noun", semanticGroup = "cinema_genres_comedy_subtypes", fillInBlankExclusions = listOf(45601L, 45602L, 45603L, 45604L),
             fillInBlankDistractors = listOf("melodrama", "docuseries", "soap opera", "procedural", "spy thriller", "medical drama", "courtroom drama", "supernatural horror", "documentary", "western", "cartoon", "musical", "quiz show", "talk show", "game show", "cooking show", "news bulletin"),
             quizConflicts = listOf(45601L, 45602L, 45603L, 45604L, 45606L)),
-
-        // ── cinema_genres_drama_subtypes (5) ──────────────────────────────
 
         WordEntity(id = 45606, setId = 456, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "melodrama", transliteration = "[ˈmɛləˌdrɑmə]", translation = "мелодрама",
@@ -158,8 +118,6 @@ object WordDataEnglishCinemaGenres {
             fillInBlankDistractors = listOf("medical drama", "courtroom drama", "legal drama", "spy thriller", "heist film", "road movie", "monster movie", "disaster film", "spaghetti western", "buddy comedy", "teen comedy", "war film", "sports film", "gangster film", "superhero film", "nature documentary", "zombie film"),
             quizConflicts = listOf(45606L)),
 
-        // ── cinema_genres_thriller_horror (5) ─────────────────────────────
-
         WordEntity(id = 45611, setId = 456, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "spy thriller", transliteration = "[spaɪ ˈθrɪlər]", translation = "шпионский триллер",
             definition = "A tense film about secret agents, hidden codes and dangerous foreign missions.",
@@ -210,8 +168,6 @@ object WordDataEnglishCinemaGenres {
             fillInBlankDistractors = listOf("road movie", "heist film", "spy thriller", "courtroom drama", "medical drama", "costume drama", "psychological thriller", "spaghetti western", "romantic comedy", "buddy comedy", "melodrama", "soap opera", "musical", "gangster film", "sports film", "nature documentary", "war film"),
             quizConflicts = listOf(45625L, 45612L, 45614L)),
 
-        // ── cinema_genres_tv_formats (5) ──────────────────────────────────
-
         WordEntity(id = 45616, setId = 456, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "soap opera", transliteration = "[soʊp ˈɑpərə]", translation = "мыльная опера",
             definition = "A long emotional show with many families, secret affairs and never-ending storylines.",
@@ -261,8 +217,6 @@ object WordDataEnglishCinemaGenres {
             pos = "noun", semanticGroup = "cinema_genres_tv_formats", fillInBlankExclusions = listOf(45616L, 45617L, 45618L, 45619L),
             fillInBlankDistractors = listOf("soap opera", "sitcom", "procedural", "medical drama", "legal drama", "road movie", "heist film", "disaster film", "monster movie", "talk show", "quiz show", "game show", "cooking show", "news bulletin", "weather forecast", "reality show", "silent film"),
             quizConflicts = listOf(45618L, 45619L, 45621L, 45622L)),
-
-        // ── cinema_genres_hybrid_intl (5) ─────────────────────────────────
 
         WordEntity(id = 45621, setId = 456, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "K-drama", transliteration = "[ˈkeɪ ˈdrɑmə]", translation = "корейская дорама",

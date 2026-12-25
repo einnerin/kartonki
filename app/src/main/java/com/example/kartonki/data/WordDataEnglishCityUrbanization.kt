@@ -3,22 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — set 460.
- * Город: Районы и урбанизация (L3 / RARE + EPIC).
- *
- * Седьмой набор темы «Город». Дополняет:
- *   - 277 (L1) — заведения и улицы
- *   - 288 (L2) — общественные пространства, транспорт
- *   - 289 (L3) — муниципальные службы, планирование
- *   - 290 (L4) — урбанистика, градостроительство
- *   - 291 (L5) — теория города, антропология
- *   - 299 (L3 #2) — городской пейзаж, жильё, улицы
- *
- * Фокус — типы районов (slum, ghetto, barrio, inner city) и городская
- * иерархия / urban planning vocabulary (CBD, primate city, NIMBY/YIMBY,
- * anchor tenant, infill).
- */
 object WordDataEnglishCityUrbanization {
 
     val sets = listOf(
@@ -34,8 +18,6 @@ object WordDataEnglishCityUrbanization {
     )
 
     val words = listOf(
-
-        // ── city_urbanization_districts (типы районов) ─────────────────────────
         WordEntity(id = 46001, setId = 460, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "suburb", transliteration = "[ˈsʌbərb]", translation = "пригород",
             definition = "An area of homes just outside a big city.",
@@ -91,7 +73,6 @@ object WordDataEnglishCityUrbanization {
             quizConflicts = listOf(46007L, 46014L, 46017L),
             fillInBlankDistractors = listOf("cottage", "barn", "farmhouse", "stable", "greenhouse", "mansion", "windmill", "chapel", "cellar", "hut", "warehouse", "cabin", "tollbooth", "campground", "lighthouse")),
 
-        // ── city_urbanization_housing (жильё и его модели) ─────────────────────
         WordEntity(id = 46007, setId = 460, languagePair = "en-ru", rarity = "RARE",
             original = "low-rise", transliteration = "[ˈloʊˌraɪz]", translation = "малоэтажный дом",
             definition = "A building with only a few floors, often without an elevator.",
@@ -120,7 +101,6 @@ object WordDataEnglishCityUrbanization {
             quizConflicts = listOf(46002L, 46003L, 46010L, 46011L, 46014L, 46015L, 46016L, 46017L),
             fillInBlankDistractors = listOf("library", "casino", "cathedral", "freeway", "airport", "monument", "skyscraper", "mansion", "museum", "courthouse", "theater", "palace", "fountain", "observatory", "aquarium")),
 
-        // ── city_urbanization_satellite (пригороды и отдельные поселения) ─────
         WordEntity(id = 46010, setId = 460, languagePair = "en-ru", rarity = "RARE",
             original = "ghetto", transliteration = "[ˈgɛtoʊ]", translation = "гетто",
             definition = "A part of a city where one ethnic group is forced to live apart.",
@@ -158,7 +138,6 @@ object WordDataEnglishCityUrbanization {
             quizConflicts = listOf(46001L, 46002L, 46003L, 46005L, 46011L, 46012L, 46014L, 46016L, 46017L),
             fillInBlankDistractors = listOf("fountain", "statue", "bus stop", "footbridge", "parking lot", "playground", "fence", "tennis court", "monument", "crosswalk", "canal", "bike lane", "swimming pool", "traffic light", "billboard")),
 
-        // ── city_urbanization_growth (динамика и доступность) ──────────────────
         WordEntity(id = 46014, setId = 460, languagePair = "en-ru", rarity = "RARE",
             original = "bedroom community", transliteration = "[ˈbɛdˌrum kəˈmjunəti]", translation = "спальный пригород",
             definition = "A place near a city where people live but do not work.",
@@ -187,7 +166,6 @@ object WordDataEnglishCityUrbanization {
             quizConflicts = listOf(46002L, 46005L, 46009L, 46013L),
             fillInBlankDistractors = listOf("cemetery", "monastery", "lighthouse", "prairie", "desert", "wilderness", "nature reserve", "golf course", "waterfall", "meadow", "swamp", "vineyard", "museum", "monument", "lagoon")),
 
-        // ── city_urbanization_hierarchy (иерархия городов) ─────────────────────
         WordEntity(id = 46017, setId = 460, languagePair = "en-ru", rarity = "RARE",
             original = "housing project", transliteration = "[ˈhaʊzɪŋ ˌprɑʤɛkt]", translation = "комплекс социального жилья",
             definition = "Low-rent apartment buildings owned by the government.",
@@ -225,7 +203,6 @@ object WordDataEnglishCityUrbanization {
             quizConflicts = listOf(46018L, 46021L, 46022L),
             fillInBlankDistractors = listOf("empty", "spacious", "quiet", "modern", "clean", "fresh", "bright", "sunny", "peaceful", "ancient", "tidy", "silent", "colorful", "boring", "lonely")),
 
-        // ── city_urbanization_planning (политика и инструменты) ────────────────
         WordEntity(id = 46021, setId = 460, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "noisy", transliteration = "[ˈnɔɪzi]", translation = "шумный",
             definition = "Full of loud sounds that make it hard to rest or talk.",

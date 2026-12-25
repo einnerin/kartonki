@@ -3,14 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Погода и климат, set 376 (level 3, UNCOMMON+RARE).
- * Содержание: пасмурная погода, осадки, влажность и климат.
- *
- * Тема целиком: 21 (L1) · 375 (L2) · 376, 377 (L3) · 378 (L4) · 379, 226 (L5).
- * Наборы 21 и 226 перенесены из «Природа и экология»; слова распределены по темам
- * после калибровки редкости 2026-12-24 (редкость = сложность самого слова).
- */
 object WordDataEnglishWeatherL2 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -26,18 +18,13 @@ object WordDataEnglishWeatherL2 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 376 — Погода и климат (L3, UNCOMMON+RARE)                    ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
         WordEntity(id = 37601, setId = 376, languagePair = "en-ru", rarity = "RARE",
             original = "gloomy", transliteration = "[ˈglumi]", translation = "мрачный, пасмурный",
             definition = "Dark and a bit sad — like a sky covered with thick gray clouds.",
             definitionNative = "Тёмный и немного унылый — как небо, затянутое плотными серыми тучами.",
             example = "On dark, gloomy days without any sun, we keep the lights on.",
             exampleNative = "В тёмные, gloomy дни совсем без солнца мы не выключаем свет.",
-            pos = "adjective", semanticGroup = "weather_l2_sky_appearance", fillInBlankExclusions = listOf(37602L, 37603L, 37604L),
+            pos = "adjective", semanticGroup = "weather_l2_sky_appearance",
             fillInBlankDistractors = listOf("sunny", "bright", "cloudless", "clear", "sweltering", "scorching", "balmy", "tropical", "starry", "dazzling", "cheerful", "colorful", "sparkling", "lively", "radiant"),
             quizConflicts = listOf(37602L, 37603L, 37604L, 37605L, 37625L)),
 
@@ -47,7 +34,7 @@ object WordDataEnglishWeatherL2 {
             definitionNative = "Слегка размытый из-за жары или пыли в воздухе — солнце кажется бледным, а даль нечёткой.",
             example = "Dust hung in the hot air, so the distant hills looked hazy.",
             exampleNative = "В горячем воздухе висела пыль, поэтому далёкие холмы казались hazy.",
-            pos = "adjective", semanticGroup = "weather_l2_sky_appearance", fillInBlankExclusions = listOf(37601L, 37603L, 37604L, 37623L),
+            pos = "adjective", semanticGroup = "weather_l2_sky_appearance",
             fillInBlankDistractors = listOf("clear", "crisp", "sharp", "snowy", "icy", "frosty", "wintry", "rainy", "stormy", "damp", "flooded", "frozen", "soaked", "slippery", "spotless"),
             quizConflicts = listOf(37601L, 37603L, 37604L, 37605L)),
 
@@ -57,7 +44,7 @@ object WordDataEnglishWeatherL2 {
             definitionNative = "Окутанный тонкой белой пеленой у самой земли — как поле или озеро на рассвете.",
             example = "The valley was so misty at dawn that we could hardly see the river.",
             exampleNative = "На рассвете долина была такой misty, что мы едва видели реку.",
-            pos = "adjective", semanticGroup = "weather_l2_sky_appearance", fillInBlankExclusions = listOf(37601L, 37602L, 37604L, 37612L, 37625L),
+            pos = "adjective", semanticGroup = "weather_l2_sky_appearance",
             fillInBlankDistractors = listOf("clear", "sweltering", "scorching", "breezy", "peaceful", "parched", "noisy", "arid", "starry", "dry", "hot", "quiet", "muddy", "fertile", "green", "warm"),
             quizConflicts = listOf(37601L, 37602L)),
 
@@ -67,7 +54,7 @@ object WordDataEnglishWeatherL2 {
             definitionNative = "Безрадостный и серый на вид — когда небо обещает дожди на много дней.",
             example = "It rained every day, and the gray, dismal week made everyone sad.",
             exampleNative = "Дождь шёл каждый день, и эта серая, dismal неделя нагнала на всех тоску.",
-            pos = "adjective", semanticGroup = "weather_l2_sky_appearance", fillInBlankExclusions = listOf(37601L, 37602L, 37603L, 37625L),
+            pos = "adjective", semanticGroup = "weather_l2_sky_appearance",
             fillInBlankDistractors = listOf("sunny", "dry", "balmy", "cloudless", "scorching", "bright", "rainless", "cheerful", "delightful", "pleasant", "festive", "parched", "joyful", "sunlit", "dazzling"),
             quizConflicts = listOf(37601L, 37602L, 37605L, 37625L)),
 
@@ -87,7 +74,7 @@ object WordDataEnglishWeatherL2 {
             definitionNative = "Ненастье, при котором с неба сыплются твёрдые ледяные шарики.",
             example = "The hailstorm broke two windows and left balls of ice all over the lawn.",
             exampleNative = "Из-за hailstorm разбились два окна, а вся лужайка была усыпана ледяными шариками.",
-            pos = "noun", semanticGroup = "weather_l2_precipitation", fillInBlankExclusions = listOf(37608L),
+            pos = "noun", semanticGroup = "weather_l2_precipitation",
             fillInBlankDistractors = listOf("breeze", "drizzle", "heatwave", "drought", "rainbow", "sunset", "sunrise", "mist", "fog", "sandstorm", "earthquake", "sunbeam", "warmth", "haze", "dampness", "moonlight", "outlook"),
             quizConflicts = listOf(37608L, 37609L, 37619L)),
 
@@ -105,7 +92,7 @@ object WordDataEnglishWeatherL2 {
             definitionNative = "Маленькие шарики воды, которые летят с неба и стучат по крыше.",
             example = "Big wet raindrops ran down the window as the storm began.",
             exampleNative = "Когда началась гроза, по окну побежали крупные мокрые raindrops.",
-            pos = "noun", semanticGroup = "weather_l2_precipitation", fillInBlankExclusions = listOf(37606L),
+            pos = "noun", semanticGroup = "weather_l2_precipitation",
             fillInBlankDistractors = listOf("sunbeams", "puddles", "rainbows", "icicles", "clouds", "breezes", "gusts", "heatwaves", "umbrellas", "raincoats", "moonbeams", "thermometers", "stars", "sandstorms", "forecasts", "droughts", "boots"),
             quizConflicts = listOf(37606L, 37607L, 37609L, 37610L, 37618L)),
 
@@ -142,7 +129,7 @@ object WordDataEnglishWeatherL2 {
             definitionNative = "Прохладный — такой, что хочется идти быстрее и чувствуешь себя живее.",
             example = "A cool, brisk wind woke us up and made us walk faster.",
             exampleNative = "Прохладный, brisk ветер разбудил нас и заставил идти быстрее.",
-            pos = "adjective", semanticGroup = "weather_l2_temp_feel", fillInBlankExclusions = listOf(37604L, 37623L, 37625L),
+            pos = "adjective", semanticGroup = "weather_l2_temp_feel",
             fillInBlankDistractors = listOf("sultry", "balmy", "sweltering", "tropical", "stifling", "warm", "scorching", "hot", "muggy", "faint", "weak", "stuffy", "steamy", "leaden", "sleepy", "boiling", "lukewarm"),
             quizConflicts = listOf(37611L, 37625L)),
 
@@ -171,7 +158,7 @@ object WordDataEnglishWeatherL2 {
             definitionNative = "Типичный для юга Европы — с жарким сухим летом, мягкой дождливой зимой и оливами.",
             example = "Greece has a Mediterranean climate, with hot dry summers and mild wet winters.",
             exampleNative = "В Греции Mediterranean климат: жаркое сухое лето и мягкая дождливая зима.",
-            pos = "adjective", semanticGroup = "weather_l2_meteo", fillInBlankExclusions = listOf(37620L),
+            pos = "adjective", semanticGroup = "weather_l2_meteo",
             fillInBlankDistractors = listOf("Siberian", "Nordic", "Canadian", "Scottish", "Norwegian", "Swedish", "Himalayan", "Finnish", "Russian", "British", "Baltic", "Welsh", "Danish", "Polish", "Saharan", "Mongolian", "Tibetan", "Scandinavian"),
             quizConflicts = listOf(37623L)),
 
@@ -181,7 +168,7 @@ object WordDataEnglishWeatherL2 {
             definitionNative = "Приятное ощущение, когда тебя греет солнце, костёр или чьи-то объятия.",
             example = "We sat close to the fire to enjoy its warmth.",
             exampleNative = "Мы сели поближе к костру, чтобы насладиться его warmth.",
-            pos = "noun", semanticGroup = "weather_l2_temp_feel", fillInBlankExclusions = listOf(37617L, 37618L, 37619L),
+            pos = "noun", semanticGroup = "weather_l2_temp_feel",
             fillInBlankDistractors = listOf("dampness", "moisture", "frost", "chill", "coolness", "cold", "humidity", "breeze", "darkness", "ice", "fog", "snow", "rain", "shade", "thunder", "drizzle", "wind")),
 
         WordEntity(id = 37617, setId = 376, languagePair = "en-ru", rarity = "RARE",
@@ -190,7 +177,7 @@ object WordDataEnglishWeatherL2 {
             definitionNative = "Лёгкая влажность воздуха, стен или одежды — будто ничто не просыхает до конца.",
             example = "Black mold grew on the cellar walls because of the constant dampness.",
             exampleNative = "Из-за постоянной dampness на стенах подвала выросла чёрная плесень.",
-            pos = "noun", semanticGroup = "weather_l2_atmosphere", fillInBlankExclusions = listOf(37616L, 37618L, 37619L),
+            pos = "noun", semanticGroup = "weather_l2_atmosphere",
             fillInBlankDistractors = listOf("sunshine", "drought", "dryness", "sunlight", "wind", "frost", "breeze", "thunder", "noise", "brightness", "silence", "dust", "smoke", "light", "lightning", "ventilation", "traffic"),
             quizConflicts = listOf(37610L, 37611L, 37618L)),
 
@@ -200,7 +187,7 @@ object WordDataEnglishWeatherL2 {
             definitionNative = "Крошечные частички воды в воздухе, почве или ткани.",
             example = "Cactuses store moisture in their thick stems to survive in the desert.",
             exampleNative = "Чтобы выжить в пустыне, кактусы запасают moisture в толстых стеблях.",
-            pos = "noun", semanticGroup = "weather_l2_atmosphere", fillInBlankExclusions = listOf(37616L, 37617L, 37619L),
+            pos = "noun", semanticGroup = "weather_l2_atmosphere",
             fillInBlankDistractors = listOf("wind", "snow", "frost", "fog", "ice", "thunder", "lightning", "sunshine", "sand", "dust", "smoke", "metal", "gas", "coal", "gravel", "soot"),
             quizConflicts = listOf(37607L, 37608L, 37610L, 37617L)),
 
@@ -210,7 +197,7 @@ object WordDataEnglishWeatherL2 {
             definitionNative = "Вращающийся столб воздуха — поднимает пыль, листья и мелкие предметы.",
             example = "A small whirlwind spun round and round, lifting dry leaves off the ground.",
             exampleNative = "Маленький whirlwind кружился и кружился, поднимая с земли сухие листья.",
-            pos = "noun", semanticGroup = "weather_l2_atmosphere", fillInBlankExclusions = listOf(37616L, 37617L, 37618L),
+            pos = "noun", semanticGroup = "weather_l2_atmosphere",
             fillInBlankDistractors = listOf("raindrop", "cloudburst", "drizzle", "puddle", "snowdrift", "heatwave", "shower", "deluge", "rainbow", "sunbeam", "icicle", "sunset", "hailstone", "thunderclap", "drought", "frost", "moonbeam"),
             quizConflicts = listOf(37606L)),
 
@@ -220,7 +207,7 @@ object WordDataEnglishWeatherL2 {
             definitionNative = "Относящийся к ледяным зонам в самом верху и в самом низу планеты.",
             example = "The polar bear has thick white fur and hunts seals on the sea ice.",
             exampleNative = "У polar медведя густой белый мех, и он охотится на тюленей на морском льду.",
-            pos = "adjective", semanticGroup = "weather_l2_meteo", fillInBlankExclusions = listOf(37615L),
+            pos = "adjective", semanticGroup = "weather_l2_meteo",
             quizConflicts = listOf(37625L),
             fillInBlankDistractors = listOf("tropical", "equatorial", "subtropical", "desert", "brown", "black", "grizzly", "jungle", "spotted", "toy", "dancing", "tame")),
 
@@ -230,7 +217,7 @@ object WordDataEnglishWeatherL2 {
             definitionNative = "Человек на ТВ или радио, который рассказывает, какая ожидается погода.",
             example = "As a forecaster, she studies weather data and tells viewers if it will rain.",
             exampleNative = "Она работает forecaster: изучает данные о погоде и говорит зрителям, будет ли дождь.",
-            pos = "noun", semanticGroup = "weather_l2_meteo", fillInBlankExclusions = listOf(37622L),
+            pos = "noun", semanticGroup = "weather_l2_meteo",
             fillInBlankDistractors = listOf("geologist", "biologist", "chemist", "chef", "gardener", "plumber", "dentist", "tailor", "goalkeeper", "librarian", "hairdresser", "referee", "butcher", "baker", "cashier", "waiter")),
 
         WordEntity(id = 37622, setId = 376, languagePair = "en-ru", rarity = "RARE",
@@ -239,7 +226,7 @@ object WordDataEnglishWeatherL2 {
             definitionNative = "Короткая сводка о том, какой, скорее всего, будет погода в ближайшие дни.",
             example = "The outlook for the weekend is good: dry, warm and mostly sunny.",
             exampleNative = "На выходные outlook хороший: сухо, тепло и в основном солнечно.",
-            pos = "noun", semanticGroup = "weather_l2_meteo", fillInBlankExclusions = listOf(37621L),
+            pos = "noun", semanticGroup = "weather_l2_meteo",
             fillInBlankDistractors = listOf("thermometer", "barometer", "rainbow", "drought", "deluge", "whirlwind", "snowflake", "satellite", "umbrella", "raincoat", "sunset", "map", "ticket", "puddle", "jacket", "menu", "season")),
 
         WordEntity(id = 37623, setId = 376, languagePair = "en-ru", rarity = "UNCOMMON",
@@ -248,7 +235,7 @@ object WordDataEnglishWeatherL2 {
             definitionNative = "Относящийся к жарким влажным краям у экватора — пальмы, джунгли, попугаи.",
             example = "Parrots fly among the palm trees on this hot tropical island.",
             exampleNative = "На этом жарком tropical острове среди пальм летают попугаи.",
-            pos = "adjective", semanticGroup = "weather_l2_meteo", fillInBlankExclusions = listOf(37601L, 37602L, 37603L, 37625L),
+            pos = "adjective", semanticGroup = "weather_l2_meteo",
             fillInBlankDistractors = listOf("polar", "arctic", "wintry", "snowy", "icy", "frozen", "temperate", "chilly", "frosty", "nippy", "cool", "alpine", "glacial", "freezing", "brisk", "leaden"),
             quizConflicts = listOf(37605L, 37615L)),
 
@@ -267,7 +254,7 @@ object WordDataEnglishWeatherL2 {
             definitionNative = "Похожий на декабрь — холодный, серый и, может быть, со снегом в воздухе.",
             example = "Snow and ice covered the park on that wintry December morning.",
             exampleNative = "В то wintry декабрьское утро парк покрывали снег и лёд.",
-            pos = "adjective", semanticGroup = "weather_l2_temp_feel", fillInBlankExclusions = listOf(37601L, 37602L, 37603L, 37604L, 37612L, 37623L),
+            pos = "adjective", semanticGroup = "weather_l2_temp_feel",
             fillInBlankDistractors = listOf("balmy", "sweltering", "sultry", "tropical", "warm", "hot", "scorching", "humid", "muggy", "summery", "springlike", "stuffy", "boiling", "steamy", "torrid"),
             quizConflicts = listOf(37601L, 37604L, 37611L, 37612L, 37620L)),
     )

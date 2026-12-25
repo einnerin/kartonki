@@ -3,10 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — batch 15.
- * Sets 292–295: Архитектура L1, L2, L3, L5 (дополнение к L4 из set 211).
- */
 object WordDataEnglishBatch15 {
 
     val sets = listOf(
@@ -29,7 +25,6 @@ object WordDataEnglishBatch15 {
     )
 
     val words = listOf(
-        // ── Set 292 — Архитектура: основы (L1: COMMON + UNCOMMON) ────────
         WordEntity(id = 29201, setId = 292, languagePair = "en-ru", rarity = "COMMON",
             original = "building", transliteration = "[ˈbɪldɪŋ]", translation = "здание",
             definition = "A structure with walls and a roof where people live, work or shop.",
@@ -255,7 +250,6 @@ object WordDataEnglishBatch15 {
             pos = "noun", semanticGroup = "arch_outdoor_structures", fillInBlankExclusions = listOf(29217L, 29218L, 29219L, 29220L, 29221L),
             fillInBlankDistractors = listOf("balcony", "roof", "porch", "fence", "wall", "gate", "chimney", "gutter", "attic", "staircase", "landing", "doorstep", "ceiling", "corridor", "windowsill", "fireplace", "carpet", "doormat")),
 
-        // ── Set 293 — Архитектура: продвинутый (L2: UNCOMMON + RARE) ─────
         WordEntity(id = 29301, setId = 293, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "column", transliteration = "[ˈkɑːləm]", translation = "колонна",
             definition = "A tall round stone support — holds up a roof or porch.",
@@ -473,7 +467,6 @@ object WordDataEnglishBatch15 {
             fillInBlankDistractors = listOf("balustrade", "frieze", "staircase", "gable", "spire", "gutter", "chimney", "ceiling", "balcony", "fence", "driveway", "basement", "handrail", "beam", "bench", "ladder", "carpet", "curtain"),
             quizConflicts = listOf(29324L, 29301L, 29302L)),
 
-        // ── Set 294 — Архитектура: углублённый (L3: RARE + EPIC) ─────────
         WordEntity(id = 29401, setId = 294, languagePair = "en-ru", rarity = "RARE",
             original = "load-bearing", transliteration = "[ˈloʊd ˌberɪŋ]", translation = "несущий (элемент)",
             definition = "Holding the weight of a building above — like main walls or pillars.",
@@ -695,7 +688,6 @@ object WordDataEnglishBatch15 {
             fillInBlankDistractors = listOf("acoustic design", "landscape gardening", "wood carving", "modern sculpture", "stained glass", "abstract art", "central heating", "mass production", "waste disposal", "traffic control", "fire prevention", "water management", "crop rotation", "market research", "crowd control", "product placement", "industrial espionage"),
             quizConflicts = listOf(29422L, 29423L)),
 
-        // ── Set 295 — Архитектура: носитель языка (L5: EPIC + LEGENDARY) ──
         WordEntity(id = 29501, setId = 295, languagePair = "en-ru", rarity = "EPIC",
             original = "Palladian", transliteration = "[pəˈleɪdiən]", translation = "палладианский (стиль Палладио)",
             definition = "In the elegant, symmetrical manner of a 16th-century Italian architect of villas.",

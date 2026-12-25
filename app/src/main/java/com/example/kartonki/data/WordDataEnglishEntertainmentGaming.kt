@@ -3,33 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Развлечения и досуг (level 2, продвинутый, gaming-focus).
- *
- * Set 459: «Развлечения и досуг» — продвинутые (L2, UNCOMMON+RARE):
- *          видеоигры и геймерская культура — жанры, gameplay-термины,
- *          киберспорт, экономика игр, фан-сленг.
- *
- * Это 6-й сет темы (расширение). L1-L5 уже покрыты сетами 351-353, 358, 359.
- * Этот сет идёт параллельно 352 на L2, но фокусируется именно на видеоиграх и
- * геймерской культуре, тогда как 352 — широкий L2 (жанры экрана, события,
- * стриминг, фан-мета). Все 25 слов проверены grep'ом против всей базы и
- * против существующих gaming-терминов в сетах 249 (Технологии), 351-353,
- * 358, 359, 454 (Internet Platforms).
- *
- * Cross-topic совпадения отсутствуют — все 25 слов уникальны для базы.
- *
- * Распределение редкости: 12 UNCOMMON + 13 RARE (2 смежных уровня).
- *
- * SemanticGroups (5 × 5):
- *   entertainment_gaming_genres      — MOBA, FPS, MMORPG, open-world, free-to-play
- *   entertainment_gaming_play        — joystick, walkthrough, skin, lag, ping
- *   entertainment_gaming_competitive — ranked, casual, PvP, guild, OP
- *   entertainment_gaming_culture     — noob, nerf, buff, easter egg, Let's Play
- *   entertainment_gaming_economy     — DLC, gacha, loot box, pay-to-win, crossplay
- *
- * Word IDs: setId × 100 + position (45901..45925).
- */
 object WordDataEnglishEntertainmentGaming {
 
     val sets: List<WordSetEntity> = listOf(
@@ -42,13 +15,6 @@ object WordDataEnglishEntertainmentGaming {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 459 — Развлечения и досуг: видеоигры (L2, UNCOMMON+RARE)     ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── entertainment_gaming_genres (5) ───────────────────────────────
-
         WordEntity(id = 45901, setId = 459, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "MOBA", transliteration = "[ˈmoʊbə]", translation = "МОБА, онлайн-арена",
             definition = "A team genre where each side's heroes try to destroy the enemy base.",
@@ -99,8 +65,6 @@ object WordDataEnglishEntertainmentGaming {
             fillInBlankDistractors = listOf("overpriced", "expensive", "sold-out", "subscription-only", "second-hand", "discontinued", "unreleased", "unavailable", "costly", "limited-edition", "pre-owned", "banned", "pay-per-view", "unaffordable", "disc-only", "high-priced", "cancelled"),
             quizConflicts = listOf(45921L, 45922L, 45924L)),
 
-        // ── entertainment_gaming_play (5) ─────────────────────────────────
-
         WordEntity(id = 45906, setId = 459, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "joystick", transliteration = "[ˈʤɔɪˌstɪk]", translation = "джойстик",
             definition = "A vertical lever you tilt with your hand to steer planes or arcade ships.",
@@ -149,8 +113,6 @@ object WordDataEnglishEntertainmentGaming {
             pos = "noun", semanticGroup = "entertainment_gaming_play", fillInBlankExclusions = listOf(45906L, 45907L, 45908L, 45909L),
             fillInBlankDistractors = listOf("score", "level", "rank", "budget", "price", "distance", "temperature", "weight", "password", "height", "discount", "bonus", "salary", "prize", "lifespan", "health bar", "username"),
             quizConflicts = listOf(45909L)),
-
-        // ── entertainment_gaming_competitive (5) ──────────────────────────
 
         WordEntity(id = 45911, setId = 459, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "ranked", transliteration = "[ræŋkt]", translation = "рейтинговый",
@@ -202,8 +164,6 @@ object WordDataEnglishEntertainmentGaming {
             quizConflicts = listOf(45924L),
             fillInBlankDistractors = listOf("AFK", "PvE", "CGI", "VIP", "DIY", "HD", "3D", "Gothic", "Victorian", "harmless", "useless", "outdated", "toothless", "fragile", "rusty", "blunt", "clumsy")),
 
-        // ── entertainment_gaming_culture (5) ──────────────────────────────
-
         WordEntity(id = 45916, setId = 459, languagePair = "en-ru", rarity = "RARE",
             original = "noob", transliteration = "[nuːb]", translation = "нуб",
             definition = "A slang term for a newcomer who hasn't yet learned the basic moves.",
@@ -250,8 +210,6 @@ object WordDataEnglishEntertainmentGaming {
             pos = "noun", semanticGroup = "entertainment_gaming_culture", fillInBlankExclusions = listOf(45916L, 45919L),
             quizConflicts = listOf(45907L),
             fillInBlankDistractors = listOf("DLC", "NPC", "HUD", "GPU", "CPU", "FAQ", "CV", "PhD", "Christmas card", "ID card", "SMS", "PDF", "X-ray", "IQ test", "DNA test")),
-
-        // ── entertainment_gaming_economy (5) ──────────────────────────────
 
         WordEntity(id = 45921, setId = 459, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "DLC", transliteration = "[ˌdiː ɛl ˈsiː]", translation = "загружаемое дополнение",

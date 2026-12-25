@@ -3,28 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Шоппинг и покупки (новая тема, levels 1–3).
- *
- * Sets:
- *   - 348 (L1, COMMON+UNCOMMON) — базовая лексика магазинов и оплаты.
- *   - 349 (L2, UNCOMMON+RARE)   — продвинутая: бренды, скидки, гарантии, онлайн-заказы.
- *   - 350 (L3, RARE+EPIC)       — углублённая: маркетинг, лояльность, поведенческая
- *                                  экономика покупок.
- *
- * Тема «Шоппинг и покупки» новая — same-topic дублей быть не может. Кросс-топиковые
- * пересечения с темой «Дом и быт» (sets 16/200/240) допустимы по политике 2026-04-20.
- *
- * SemanticGroups (5 × 5 × 3):
- *   348 shopping_places, shopping_money, shopping_items, shopping_offers,
- *       shopping_people_actions
- *   349 shopping_offers_l2, shopping_logistics, shopping_returns,
- *       shopping_packaging, shopping_retail
- *   350 shopping_marketing, shopping_behavior, shopping_pricing,
- *       shopping_subscription, shopping_strategy
- *
- * Word IDs: setId * 100 + position (34801..34825, 34901..34925, 35001..35025).
- */
 object WordDataEnglishShoppingL1L2L3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -46,13 +24,6 @@ object WordDataEnglishShoppingL1L2L3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ═══════════════════════════════════════════════════════════════════
-        // Set 348 — L1, COMMON + UNCOMMON
-        // ═══════════════════════════════════════════════════════════════════
-
-        // ── shopping_places (5) ───────────────────────────────────────────
-
         WordEntity(id = 34801, setId = 348, languagePair = "en-ru", rarity = "COMMON",
             original = "store", transliteration = "[stɔr]", translation = "магазин",
             definition = "A room or building with shelves of things you can take and pay for.",
@@ -102,8 +73,6 @@ object WordDataEnglishShoppingL1L2L3 {
             pos = "noun", semanticGroup = "shop_money",
             quizConflicts = listOf(34806L, 34807L, 34808L),
             fillInBlankDistractors = listOf("luggage", "water", "rain", "furniture", "music", "snow", "homework", "soup", "advice", "weather", "sugar", "sand", "traffic", "hair", "juice")),
-
-        // ── shopping_money (5) ────────────────────────────────────────────
 
         WordEntity(id = 34806, setId = 348, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "cash", transliteration = "[kæʃ]", translation = "наличные",
@@ -155,8 +124,6 @@ object WordDataEnglishShoppingL1L2L3 {
             quizConflicts = listOf(34809L),
             fillInBlankDistractors = listOf("umbrella", "piano", "bed", "scooter", "sofa", "bicycle", "mirror", "motorcycle", "lawn mower", "ladder", "swing", "skateboard", "vacuum cleaner", "guitar", "broom")),
 
-        // ── shopping_items (5) ────────────────────────────────────────────
-
         WordEntity(id = 34811, setId = 348, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "receipt", transliteration = "[rɪˈsit]", translation = "чек (после оплаты)",
             definition = "A small piece of paper that proves what you bought and how much you paid.",
@@ -205,8 +172,6 @@ object WordDataEnglishShoppingL1L2L3 {
             exampleNative = "В этом магазине customer всегда прав, даже когда требует вернуть деньги.",
             pos = "noun", semanticGroup = "shop_buying",
             fillInBlankDistractors = listOf("cashier", "baker", "butcher", "barber", "manager", "cleaner", "security guard", "thief", "waiter", "cook", "driver", "mailman", "plumber", "painter", "electrician")),
-
-        // ── shopping_offers (5) ───────────────────────────────────────────
 
         WordEntity(id = 34816, setId = 348, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "bill", transliteration = "[bɪl]", translation = "счёт (за услугу)",
@@ -258,8 +223,6 @@ object WordDataEnglishShoppingL1L2L3 {
             quizConflicts = listOf(34821L, 34823L),
             fillInBlankDistractors = listOf("break", "wash", "forget", "kick", "teach", "burn", "close", "draw", "sing", "climb", "throw", "paint", "wear", "lose", "sweep")),
 
-        // ── shopping_people_actions (5) ───────────────────────────────────
-
         WordEntity(id = 34821, setId = 348, languagePair = "en-ru", rarity = "COMMON",
             original = "sell", transliteration = "[sɛl]", translation = "продавать",
             definition = "To give something to a person who pays you for it.",
@@ -308,12 +271,6 @@ object WordDataEnglishShoppingL1L2L3 {
             pos = "noun", semanticGroup = "shop_things",
             quizConflicts = listOf(34809L, 34812L),
             fillInBlankDistractors = listOf("sport", "season", "number", "holiday", "city", "month", "vegetable", "teacher", "language", "hobby", "meal", "lesson", "subject", "relative", "sandwich")),
-
-        // ═══════════════════════════════════════════════════════════════════
-        // Set 349 — L2, UNCOMMON + RARE
-        // ═══════════════════════════════════════════════════════════════════
-
-        // ── shopping_offers_l2 (5) ────────────────────────────────────────
 
         WordEntity(id = 34901, setId = 349, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "discount", transliteration = "[ˈdɪskaʊnt]", translation = "скидка",
@@ -365,8 +322,6 @@ object WordDataEnglishShoppingL1L2L3 {
             quizConflicts = listOf(34904L, 34914L),
             fillInBlankDistractors = listOf("pharmacy", "clinic", "courtroom", "orchard", "vineyard", "swamp", "gymnasium", "cemetery", "kindergarten", "bathtub", "chapel", "cockpit", "sauna", "aquarium", "stadium")),
 
-        // ── shopping_logistics (5) ────────────────────────────────────────
-
         WordEntity(id = 34906, setId = 349, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "brand", transliteration = "[brænd]", translation = "марка, бренд",
             definition = "The name a company gives its goods so that buyers can recognize them.",
@@ -416,8 +371,6 @@ object WordDataEnglishShoppingL1L2L3 {
             pos = "noun", semanticGroup = "shopping_orders",
             quizConflicts = listOf(34908L, 34909L),
             fillInBlankDistractors = listOf("haircut", "salary", "balcony", "sidewalk", "kitchen", "bakery", "journey", "staircase", "hallway", "ceiling", "bridge", "garage", "conversation", "weekend", "discount")),
-
-        // ── shopping_returns (5) ──────────────────────────────────────────
 
         WordEntity(id = 34911, setId = 349, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "refund", transliteration = "[ˈriˌfʌnd]", translation = "возврат (денег)",
@@ -469,8 +422,6 @@ object WordDataEnglishShoppingL1L2L3 {
             quizConflicts = listOf(34914L),
             fillInBlankDistractors = listOf("dentist", "surgeon", "pilot", "gardener", "tailor", "plumber", "singer", "firefighter", "lifeguard", "athlete", "poet", "astronaut", "nurse", "customer", "judge")),
 
-        // ── shopping_packaging (5) ────────────────────────────────────────
-
         WordEntity(id = 34916, setId = 349, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "label", transliteration = "[ˈleɪbəl]", translation = "ярлык, этикетка",
             definition = "A small piece of paper or cloth on a product with information about it.",
@@ -521,8 +472,6 @@ object WordDataEnglishShoppingL1L2L3 {
             quizConflicts = listOf(34902L, 34919L),
             fillInBlankDistractors = listOf("sneeze", "snore", "yawn", "hibernate", "meditate", "kneel", "shiver", "stutter", "limp", "hallucinate", "giggle", "drown", "sprint", "mourn", "blush")),
 
-        // ── shopping_retail (5) ───────────────────────────────────────────
-
         WordEntity(id = 34921, setId = 349, languagePair = "en-ru", rarity = "RARE",
             original = "splurge", transliteration = "[splɜrʤ]", translation = "раскошелиться (на удовольствие)",
             definition = "To spend a lot of money on something nice that you don't really need.",
@@ -570,12 +519,6 @@ object WordDataEnglishShoppingL1L2L3 {
             pos = "adjective", semanticGroup = "shopping_returns",
             quizConflicts = listOf(34922L, 34924L),
             fillInBlankDistractors = listOf("flawless", "reliable", "durable", "efficient", "exquisite", "spotless", "jealous", "fragrant", "pregnant", "innocent", "immaculate", "impeccable", "versatile", "priceless", "obedient")),
-
-        // ═══════════════════════════════════════════════════════════════════
-        // Set 350 — L3, RARE + EPIC
-        // ═══════════════════════════════════════════════════════════════════
-
-        // ── shopping_marketing (5) ────────────────────────────────────────
 
         WordEntity(id = 35001, setId = 350, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "shipping", transliteration = "[ˈʃɪpɪŋ]", translation = "доставка, пересылка",
@@ -625,8 +568,6 @@ object WordDataEnglishShoppingL1L2L3 {
             pos = "noun", semanticGroup = "shopping_quality",
             fillInBlankDistractors = listOf("chore", "threat", "crime", "punishment", "disaster", "disease", "nuisance", "mistake", "weakness", "souvenir", "profession", "hobby", "rumor", "burden", "debt"),
             quizConflicts = listOf(35006L, 35007L, 35008L, 35015L, 35024L)),
-
-        // ── shopping_behavior (5) ─────────────────────────────────────────
 
         WordEntity(id = 35006, setId = 350, languagePair = "en-ru", rarity = "RARE",
             original = "limited edition", transliteration = "[ˈlɪmɪtɪd ɪˈdɪʃən]", translation = "ограниченная серия",
@@ -678,8 +619,6 @@ object WordDataEnglishShoppingL1L2L3 {
             fillInBlankDistractors = listOf("cashier", "janitor", "bodyguard", "referee", "locksmith", "babysitter", "hairdresser", "lifeguard", "plumber", "dentist", "burglar", "librarian", "photographer", "tourist", "tailor"),
             quizConflicts = listOf(35018L)),
 
-        // ── shopping_pricing (5) ──────────────────────────────────────────
-
         WordEntity(id = 35011, setId = 350, languagePair = "en-ru", rarity = "RARE",
             original = "backorder", transliteration = "[ˈbækˌɔrdər]", translation = "отложенный заказ (товара нет в наличии)",
             definition = "A request for a sold-out item that the store will send you later.",
@@ -729,8 +668,6 @@ object WordDataEnglishShoppingL1L2L3 {
             fillInBlankDistractors = listOf("diluted", "contaminated", "low-grade", "spilled", "stolen", "wasted", "inferior", "stale", "dirty", "faulty", "leftover", "worthless", "discounted", "secondhand", "unwanted"),
             quizConflicts = listOf(35005L, 35007L, 35018L)),
 
-        // ── shopping_subscription (5) ─────────────────────────────────────
-
         WordEntity(id = 35016, setId = 350, languagePair = "en-ru", rarity = "RARE",
             original = "recurring", transliteration = "[rɪˈkɜrɪŋ]", translation = "регулярный, повторяющийся",
             definition = "Happening again and again, usually after the same amount of time.",
@@ -778,8 +715,6 @@ object WordDataEnglishShoppingL1L2L3 {
             exampleNative = "Я добавил новый велосипед в свой wish list за три месяца до дня рождения.",
             pos = "noun", semanticGroup = "shopping_buyer",
             fillInBlankDistractors = listOf("guest list", "report card", "name tag", "business card", "boarding pass", "reading list", "class schedule", "lunch menu", "sick note", "tax form", "train ticket", "medical chart", "library card", "weather report", "job application")),
-
-        // ── shopping_strategy (5) ─────────────────────────────────────────
 
         WordEntity(id = 35021, setId = 350, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "free trial", transliteration = "[ˌfri ˈtraɪəl]", translation = "бесплатный пробный период",

@@ -3,40 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Наука (level 5, носитель языка).
- *
- * Set 325: «Наука: носитель языка» — высокая академическая лексика на стыке
- * методологии, философии науки и формальных дисциплин (C2+).
- *
- * Распределение редкости: 17 LEGENDARY + 8 EPIC — два смежных уровня шкалы,
- * LEGENDARY преобладает (узкоспециальная мета-научная терминология).
- *
- * Дополняет уже существующие сеты темы «Наука» (en-ru):
- *   - Set 37  (WordDataEnglish.kt)         — L2 UNCOMMON, базовая научная лексика.
- *   - Set 55  (WordDataEnglish.kt)         — L3 RARE, продвинутая научная лексика.
- *   - Set 70  (WordDataEnglish.kt)         — L4 EPIC, закономерности и тенденции.
- *   - Set 72  (WordDataEnglish.kt)         — L4 EPIC, процессы и управление.
- *   - Set 73  (WordDataEnglish.kt)         — L4 EPIC, организационные процессы.
- *   - Set 74  (WordDataEnglish.kt)         — L4 EPIC, продвинутые научные термины.
- *   - Set 216 (WordDataEnglishExpanded.kt) — L3 RARE, космос и небесные тела.
- *   - Set 218 (WordDataEnglishExpanded.kt) — L3 RARE, математика.
- *   - Set 219 (WordDataEnglishExpanded.kt) — L2 UNCOMMON, химия — базовые.
- *   - Set 248 (WordDataEnglishExpanded.kt) — L4 EPIC, химия — углублённая.
- *   - Set 324 (WordDataEnglishScienceL1.kt) — L1 COMMON, школьная наука (создаётся параллельно).
- *
- * Слова setId=325 не пересекаются ни с одним из перечисленных сетов
- * (проверено grep по теме «Наука»).
- *
- * SemanticGroups (5 × 5):
- *   science_epistemology  — heuristic, axiomatic, parsimony, falsifiability, positivism
- *   science_methodology   — stochastic, deterministic, asymptotic, orthogonal, monotonic
- *   science_concepts      — emergent, holistic, ontological, isomorphism, eigenvalue
- *   science_rhetoric      — extrapolate, postulate, infer, refute, corroborate
- *   science_philosophy    — reductionism, rationalism, paradigmatic, epistemic, nomothetic
- *
- * Word IDs: 32501..32525 (setId × 100 + position).
- */
 object WordDataEnglishScienceL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -48,9 +14,6 @@ object WordDataEnglishScienceL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── science_epistemology (5) ──────────────────────────────────────
-
         WordEntity(id = 32501, setId = 325, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "heuristic", transliteration = "[hjʊˈrɪstɪk]", translation = "эвристический (упрощающий поиск решения)",
             definition = "Of a rough rule that finds a workable answer when the perfect one is too costly.",
@@ -101,8 +64,6 @@ object WordDataEnglishScienceL5 {
             fillInBlankDistractors = listOf("idealism", "rationalism", "holism", "mysticism", "existentialism", "relativism", "dualism", "romanticism", "nihilism", "spiritualism", "surrealism", "fatalism", "stoicism", "altruism", "pacifism", "vegetarianism"),
             quizConflicts = listOf(32504L, 32521L, 32522L, 32524L)),
 
-        // ── science_methodology (5) ───────────────────────────────────────
-
         WordEntity(id = 32506, setId = 325, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "stochastic", transliteration = "[stəˈkæstɪk]", translation = "стохастический (со случайной составляющей)",
             definition = "Driven partly by chance, so each outcome can only be given a probability.",
@@ -150,8 +111,6 @@ object WordDataEnglishScienceL5 {
             pos = "adjective", semanticGroup = "science_methodology", fillInBlankExclusions = listOf(32506L, 32507L, 32508L, 32509L),
             fillInBlankDistractors = listOf("periodic", "constant", "cyclical", "stochastic", "decreasing", "oscillating", "symmetrical", "random", "erratic", "orthogonal", "epistemic", "ontological", "circular", "volatile", "chaotic", "holistic", "seasonal", "unpredictable"),
             quizConflicts = listOf(32508L)),
-
-        // ── science_concepts (5) ──────────────────────────────────────────
 
         WordEntity(id = 32511, setId = 325, languagePair = "en-ru", rarity = "EPIC",
             original = "emergent", transliteration = "[ɪˈmərʤənt]", translation = "эмерджентный (возникающий на уровне системы)",
@@ -202,8 +161,6 @@ object WordDataEnglishScienceL5 {
             pos = "noun", semanticGroup = "science_concepts", fillInBlankExclusions = listOf(32514L),
             fillInBlankDistractors = listOf("dimension", "exponent", "angle", "remainder", "denominator", "variance", "radius", "average", "median", "probability", "temperature", "frequency", "wavelength", "diameter", "percentage", "perimeter", "price")),
 
-        // ── science_rhetoric (5) ──────────────────────────────────────────
-
         WordEntity(id = 32516, setId = 325, languagePair = "en-ru", rarity = "EPIC",
             original = "extrapolate", transliteration = "[ɪkˈstræpəˌleɪt]", translation = "экстраполировать (распространять данные за пределы выборки)",
             definition = "To stretch a known trend out beyond the measured range to guess unseen values.",
@@ -253,8 +210,6 @@ object WordDataEnglishScienceL5 {
             pos = "verb", semanticGroup = "science_rhetoric", fillInBlankExclusions = listOf(32516L, 32517L, 32518L, 32519L),
             fillInBlankDistractors = listOf("refute", "contradict", "disprove", "undermine", "discredit", "challenge", "deny", "doubt", "distort", "forget", "misunderstand", "dismiss", "weaken", "interrupt", "misquote", "ignore", "ridicule"),
             quizConflicts = listOf(32518L)),
-
-        // ── science_philosophy (5) ────────────────────────────────────────
 
         WordEntity(id = 32521, setId = 325, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "reductionism", transliteration = "[rɪˈdəkʃəˌnɪzəm]", translation = "редукционизм (сведение целого к частям)",

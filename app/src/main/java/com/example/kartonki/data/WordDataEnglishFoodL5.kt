@@ -3,33 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Еда и кулинария (level 5, носитель языка).
- *
- * Set 320: «Еда и кулинария: носитель языка» — высокая гастрономия:
- * винодельческая лексика, дегустационная терминология, концепты haute cuisine,
- * редкие описательные прилагательные и литературные глаголы поглощения пищи.
- *
- * Распределение редкости: 22 LEGENDARY + 3 EPIC — два смежных уровня шкалы.
- *
- * Дополняет уже существующие сеты темы «Еда и кулинария»:
- *   - Set 262 (WordDataEnglishBatch7.kt)    — L1 COMMON/UNCOMMON, фрукты и ягоды.
- *   - Set 230 (WordDataEnglishExpanded.kt)  — L2, базовая кулинарная лексика.
- *   - Set 231 (WordDataEnglishExpanded.kt)  — L3, гастрономия (часть EPIC).
- *   - Set 319 (WordDataEnglishFoodL4.kt)    — L4 RARE/EPIC, техники готовки.
- *
- * L5 берёт более «литературную» зону темы: не техники готовки (это L4),
- * а культуру еды — вино, дегустация, гастрономические концепты, поэтика вкуса.
- *
- * SemanticGroups (5 × 5):
- *   food_oenology       — sommelier, terroir, decanter, varietal, tannin
- *   food_tasting        — palate, mouthfeel, finish, sapid, gustatory
- *   food_haute_cuisine  — degustation, prix-fixe, foie-gras, nouvelle, gastronomique
- *   food_descriptive    — ambrosial, palatable, succulent, piquant, unctuous
- *   food_literary_verbs — masticate, savour, imbibe, regale, sup
- *
- * Word IDs: 32001..32025 (setId × 100 + position).
- */
 object WordDataEnglishFoodL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -41,9 +14,6 @@ object WordDataEnglishFoodL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── food_oenology (5) ─────────────────────────────────────────────
-
         WordEntity(id = 32001, setId = 320, languagePair = "en-ru", rarity = "EPIC",
             original = "sommelier", transliteration = "[ˌsʌməlˈjeɪ]", translation = "сомелье (специалист по винам)",
             definition = "A trained restaurant expert who helps guests pick a wine to match each dish.",
@@ -92,8 +62,6 @@ object WordDataEnglishFoodL5 {
             pos = "noun", semanticGroup = "gourmet_senses",
             quizConflicts = listOf(32003L, 32004L, 32011L),
             fillInBlankDistractors = listOf("rind", "marinade", "ladle", "corkscrew", "hem", "lapel", "gangway", "preface", "waybill", "hairline", "lease", "summons", "silhouette", "footnote", "spatula")),
-
-        // ── food_tasting (5) ──────────────────────────────────────────────
 
         WordEntity(id = 32006, setId = 320, languagePair = "en-ru", rarity = "EPIC",
             original = "foie gras", transliteration = "[ˌfwɑˈgrɑ]", translation = "фуа-гра (печень гуся или утки)",
@@ -144,8 +112,6 @@ object WordDataEnglishFoodL5 {
             quizConflicts = listOf(32006L, 32009L),
             fillInBlankDistractors = listOf("broth", "stew", "consommé", "confit", "aspic", "marinade", "reduction", "seasoning", "roux", "crouton", "doneness", "goulash", "casserole", "gravy", "bouillon")),
 
-        // ── food_haute_cuisine (5) ────────────────────────────────────────
-
         WordEntity(id = 32011, setId = 320, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "terroir", transliteration = "[tɛrˈwɑr]", translation = "терруар (природные условия виноградника)",
             definition = "The soil, climate, and slope of one place that give its wine a special character.",
@@ -194,8 +160,6 @@ object WordDataEnglishFoodL5 {
             exampleNative = "Выбери prix fixe: закуска, основное блюдо и десерт за тридцать долларов.",
             pos = "noun", semanticGroup = "gourmet_dining",
             fillInBlankDistractors = listOf("charcuterie", "foie gras", "tartare", "amuse-bouche", "aspic", "consommé", "confit", "gratuity", "ganache", "mirepoix", "decanter", "varietal", "caviar", "veal", "condiment")),
-
-        // ── food_descriptive (5) ──────────────────────────────────────────
 
         WordEntity(id = 32016, setId = 320, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "ambrosial", transliteration = "[æmˈbroʊʒəl]", translation = "божественный на вкус",
@@ -246,8 +210,6 @@ object WordDataEnglishFoodL5 {
             pos = "verb", semanticGroup = "gourmet_actions",
             quizConflicts = listOf(32021L),
             fillInBlankDistractors = listOf("extradite", "impeach", "acquit", "vilify", "castigate", "rebuke", "denounce", "usurp", "disenfranchise", "slander", "antagonize", "discredit", "impersonate", "evict", "deport")),
-
-        // ── food_literary_verbs (5) ───────────────────────────────────────
 
         WordEntity(id = 32021, setId = 320, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "sup", transliteration = "[sʌp]", translation = "ужинать (устар.)",

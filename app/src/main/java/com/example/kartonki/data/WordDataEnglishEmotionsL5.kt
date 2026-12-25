@@ -3,50 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Эмоции и чувства (level 5, носитель языка).
- *
- * Set 364: «Эмоции и чувства» — литературные, философские и экзистенциальные
- * термины для тонких оттенков чувств: непереводимые заимствования (Sehnsucht-
- * подобные слова), экзистенциальная лексика, литературные категории, философские
- * концепты возвышенного и трансцендентного, продвинутая клиническая психология
- * аффекта (C1-C2).
- *
- * Распределение редкости: 13 EPIC + 12 LEGENDARY — два смежных уровня шкалы.
- *
- * Дополняет уже существующие/параллельные сеты темы «Эмоции и чувства»:
- *   - Set 360 (параллельно) — L1 COMMON/UNCOMMON.
- *   - Set 361 (параллельно) — L2 UNCOMMON/RARE.
- *   - Set 362 (параллельно) — L3 RARE/EPIC (или UNCOMMON/RARE).
- *   - Set 363 (параллельно) — L4 RARE/EPIC.
- *
- * Слова setId=364 не пересекаются с темами «Психология» (set 28, 35, 36, 45, 52,
- * 53, 54, 64, 71, 81, 215, 334) и «Философия» (set 87, 258, 83, 78, 82, 341, 342)
- * — проверено grep по `original = "..."`. `liminal` (Философия L5 set 78) сознательно
- * исключён и заменён на `ineffable` (Лингвистика L5 — другая тема, дубль допустим).
- *
- * Cross-topic дубли (одно слово в разных темах допустимо по политике проекта):
- *   - schadenfreude, weltschmerz, ennui, malaise — set 329 «Повседневная жизнь» L5.
- *   - sublime, catharsis — set 359 «Развлечения» L5.
- *   - pathos, bathos, hubris, ennui — set 77/80 «Лингвистика»/«Культура» L5.
- *   - alienation — set 57 «Политика» L3.
- *   - dissociation — set 354 «Здоровье и фитнес» L4.
- *   - ineffable — set 76 «Лингвистика» L5.
- *
- * SemanticGroups (5 × 5):
- *   emotions_loanwords        — schadenfreude, weltschmerz, saudade, hygge, sonder
- *   emotions_existential      — angst, ennui, anomie, alienation, malaise
- *   emotions_literary         — sublime, pathos, bathos, catharsis, hubris
- *   emotions_philosophical    — uncanny, numinous, transcendence, ineffable, apophenia
- *   emotions_dark_advanced    — psychic numbing, derealization, dissociation, anhedonia, languishing
- *
- * Word IDs: 36401..36425 (setId × 100 + position).
- *
- * isFillInBlankSafe = false для всех слов: тема предельно абстрактна, многие
- * концепты — близкие синонимы экзистенциальной/эстетической тоски, любые соседи
- * по семантике легко встают в пропуск (saudade ↔ sehnsucht ↔ weltschmerz и т.д.).
- * Pipeline-exclusions не справится — слишком много пересечений.
- */
 object WordDataEnglishEmotionsL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -59,9 +15,6 @@ object WordDataEnglishEmotionsL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── emotions_loanwords (5) ────────────────────────────────────────
-
         WordEntity(id = 36401, setId = 364, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "schadenfreude", transliteration = "[ˈʃɑdənˌfrɔɪdə]",
             translation = "злорадство",
@@ -113,8 +66,6 @@ object WordDataEnglishEmotionsL5 {
             exampleNative = "В переполненном поезде её настиг sonder: у каждого незнакомца жизнь такая же сложная, как у неё.",
             pos = "noun", semanticGroup = "emotions_loanwords", fillInBlankExclusions = listOf(36401L, 36402L, 36403L, 36404L),
             fillInBlankDistractors = listOf("nostalgia", "homesickness", "boredom", "envy", "schadenfreude", "ennui", "grief", "wanderlust", "claustrophobia", "stage fright", "hunger", "nausea", "vertigo", "insomnia", "amnesia", "jet lag", "hay fever")),
-
-        // ── emotions_existential (5) ──────────────────────────────────────
 
         WordEntity(id = 36406, setId = 364, languagePair = "en-ru", rarity = "EPIC",
             original = "angst", transliteration = "[ɑːŋst]",
@@ -171,8 +122,6 @@ object WordDataEnglishEmotionsL5 {
             fillInBlankDistractors = listOf("hope", "suspicion", "attraction", "hostility", "curiosity", "resentment", "excitement", "contentment", "satisfaction", "admiration", "gratitude", "pride", "sympathy", "affection", "tenderness", "amusement", "envy"),
             quizConflicts = listOf(36424L, 36425L, 36402L, 36406L, 36407L, 36408L)),
 
-        // ── emotions_literary (5) ─────────────────────────────────────────
-
         WordEntity(id = 36411, setId = 364, languagePair = "en-ru", rarity = "EPIC",
             original = "sublime", transliteration = "[səˈblaɪm]",
             translation = "возвышенное (в эстетике)",
@@ -227,8 +176,6 @@ object WordDataEnglishEmotionsL5 {
             pos = "noun", semanticGroup = "emotions_literary", fillInBlankExclusions = listOf(36411L, 36412L, 36413L, 36414L),
             fillInBlankDistractors = listOf("humility", "modesty", "cowardice", "jealousy", "grief", "fear", "shyness", "piety", "nostalgia", "loneliness", "laziness", "homesickness", "hunger", "poverty", "old age", "boredom", "insomnia", "hospitality")),
 
-        // ── emotions_philosophical (5) ────────────────────────────────────
-
         WordEntity(id = 36416, setId = 364, languagePair = "en-ru", rarity = "EPIC",
             original = "uncanny", transliteration = "[ʌnˈkæni]",
             translation = "жутковатый, необъяснимо странный",
@@ -282,8 +229,6 @@ object WordDataEnglishEmotionsL5 {
             exampleNative = "Видеть тайные послания в случайных числах — классический случай apophenia.",
             pos = "noun", semanticGroup = "emotions_philosophical", fillInBlankExclusions = listOf(36418L),
             fillInBlankDistractors = listOf("amnesia", "insomnia", "claustrophobia", "agoraphobia", "kleptomania", "burnout", "stage fright", "homesickness", "colour blindness", "vertigo", "hay fever", "jet lag", "anorexia", "plagiarism", "food poisoning", "bribery", "asthma")),
-
-        // ── emotions_dark_advanced (5) ────────────────────────────────────
 
         WordEntity(id = 36421, setId = 364, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "psychic numbing", transliteration = "[ˈsaɪkɪk ˈnʌmɪŋ]",

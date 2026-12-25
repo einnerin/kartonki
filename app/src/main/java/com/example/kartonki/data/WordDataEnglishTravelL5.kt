@@ -3,34 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Путешествия (level 5, носитель языка).
- *
- * Set 337: «Путешествия: носитель языка» — литературная и архаичная
- * лексика странствий: высокие глаголы пути, типы странников, старинные
- * средства передвижения и редкие географические концепции (C2+).
- *
- * Распределение редкости: 23 LEGENDARY + 2 EPIC — два смежных уровня шкалы.
- *
- * Дополняет уже существующие сеты темы «Путешествия»:
- *   - Set 20  (WordDataEnglish.kt)            — L1 COMMON/UNCOMMON (туризм, поездки).
- *   - Set 261 (WordDataEnglishBatch6.kt)      — L2 COMMON/UNCOMMON (кемпинг, поход).
- *   - Set 335 (WordDataEnglishTravelL3.kt)    — L3 RARE (углублённая туристическая лексика).
- *   - Set 336 (WordDataEnglishTravelL4.kt)    — L4 RARE/EPIC (туриндустрия, сервис, литературные обороты).
- *
- * Слова setId=337 не пересекаются ни с одним из этих наборов и не
- * дублируют L5-Повседневная (set 329, где уже взяты `peregrinate, wend,
- * meander, gallivant`) — здесь использованы другие корни.
- *
- * SemanticGroups (5 × 5):
- *   travel_journeying_acts    — traverse, errantry, hegira, junket, circumnavigation
- *   travel_wanderers          — wayfaring, peripatetic, itinerant, vagabond, gadabout
- *   travel_old_conveyance     — caravanserai, postilion, equipage, palanquin, dromedary
- *   travel_far_lands          — hinterland, antipodes, badlands, environs, vicinage
- *   travel_old_dwellings      — hostelry, wayside, byway, posada, tarry
- *
- * Word IDs: 33701..33725 (setId × 100 + position).
- */
 object WordDataEnglishTravelL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -42,9 +14,6 @@ object WordDataEnglishTravelL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── travel_journeying_acts (5) ────────────────────────────────────
-
         WordEntity(id = 33701, setId = 337, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "circumnavigation", transliteration = "[ˌsɜrkəmˌnævɪˈgeɪʃən]", translation = "кругосветное плавание",
             definition = "A voyage all the way around the world, ending where it began.",
@@ -94,8 +63,6 @@ object WordDataEnglishTravelL5 {
             pos = "noun", semanticGroup = "journey_wanderers",
             quizConflicts = listOf(33702L, 33703L, 33706L),
             fillInBlankDistractors = listOf("magistrate", "hotelier", "tycoon", "magnate", "alderman", "potentate", "concierge", "actuary", "comptroller", "courtier", "homeowner", "landlord", "shopkeeper", "banker", "mayor")),
-
-        // ── travel_wanderers (5) ──────────────────────────────────────────
 
         WordEntity(id = 33706, setId = 337, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "gadabout", transliteration = "[ˈgædəˌbaʊt]", translation = "гуляка, непоседа",
@@ -147,8 +114,6 @@ object WordDataEnglishTravelL5 {
             quizConflicts = listOf(33708L, 33711L),
             fillInBlankDistractors = listOf("hedgerows", "vestibules", "cloisters", "glades", "thickets", "copses", "mangroves", "canopies", "promenades", "peatlands", "orchards", "meadows", "gardens", "marshes", "vineyards")),
 
-        // ── travel_old_conveyance (5) ─────────────────────────────────────
-
         WordEntity(id = 33711, setId = 337, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "environs", transliteration = "[ɪnˈvaɪrənz]", translation = "окрестности",
             definition = "The area just around a town, including its nearest villages and roads.",
@@ -199,8 +164,6 @@ object WordDataEnglishTravelL5 {
             quizConflicts = listOf(33701L, 33717L, 33722L, 33723L, 33724L),
             fillInBlankDistractors = listOf("plumage", "countenance", "pallor", "cravat", "dowry", "larynx", "cassock", "visage", "trousseau", "solecism", "breakfast", "beard", "signature", "haircut", "handwriting")),
 
-        // ── travel_far_lands (5) ──────────────────────────────────────────
-
         WordEntity(id = 33716, setId = 337, languagePair = "en-ru", rarity = "EPIC",
             original = "provisions", transliteration = "[prəˈvɪʒənz]", translation = "провизия, запасы продовольствия",
             definition = "Food and drink taken along on a long trip.",
@@ -249,8 +212,6 @@ object WordDataEnglishTravelL5 {
             pos = "verb", semanticGroup = "journey_moves",
             quizConflicts = listOf(33719L),
             fillInBlankDistractors = listOf("hibernate", "oscillate", "reminisce", "slumber", "collaborate", "converge", "dawdle", "coalesce", "cohabit", "persevere", "argue", "chat", "compete", "sneeze", "quarrel")),
-
-        // ── travel_old_dwellings (5) ──────────────────────────────────────
 
         WordEntity(id = 33721, setId = 337, languagePair = "en-ru", rarity = "EPIC",
             original = "traverse", transliteration = "[trəˈvɜrs]", translation = "пересекать, преодолевать (пространство)",

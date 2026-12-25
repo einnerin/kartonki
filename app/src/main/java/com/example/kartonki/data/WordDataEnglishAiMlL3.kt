@@ -3,20 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary: AI и ML, level 3 (1 set, 25 words).
- * Углублённая ML-лексика для уровня B2: проблемы обучения (overfitting,
- * regularization), техники (backpropagation, boosting, transfer learning),
- * архитектуры (convolutional, recurrent, diffusion, multimodal),
- * компоненты (generator, discriminator, latent), данные (corpus, knowledge
- * graph, vector database), inference (RAG, chain-of-thought, zero/few-shot).
- *
- * Set 417 — углублённый уровень темы AI и ML.
- * Распределение редкостей: 12 RARE + 13 EPIC.
- *
- * NOTE: skeleton — definition/example/pos/semanticGroup заполняются через
- * text-author + metadata-filler subagents после регистрации.
- */
 object WordDataEnglishAiMlL3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -32,8 +18,6 @@ object WordDataEnglishAiMlL3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── ai_ml_problems (4) ────────────────────────────────────────────
         WordEntity(id = 41701, setId = 417, languagePair = "en-ru", rarity = "RARE",
             original = "overfitting", transliteration = "[ˌoʊvərˈfɪtɪŋ]", translation = "переобучение",
             definition = "When a model memorises the training data and fails on anything new.",
@@ -69,7 +53,6 @@ object WordDataEnglishAiMlL3 {
             fillInBlankDistractors = listOf("corpus", "tokenizer", "checkpoint", "gradient", "label", "metric", "prompt", "knowledge graph", "layer", "vector database", "embedding", "hyperparameter", "dataset", "password", "keyboard", "folder", "menu"),
             quizConflicts = listOf(41725L)),
 
-        // ── ai_ml_techniques (5) ──────────────────────────────────────────
         WordEntity(id = 41705, setId = 417, languagePair = "en-ru", rarity = "RARE",
             original = "backpropagation", transliteration = "[ˌbækˌprɒpəˈɡeɪʃən]", translation = "обратное распространение ошибки",
             definition = "An algorithm that goes from output to input, finding how much each weight caused the error.",
@@ -114,7 +97,6 @@ object WordDataEnglishAiMlL3 {
             fillInBlankDistractors = listOf("supervised", "convolutional", "recurrent", "multimodal", "few-shot", "latent", "bilingual", "musical", "outdoor", "distance", "adult", "classroom", "workplace", "mobile", "vocational", "culinary", "evening"),
             quizConflicts = listOf(41712L, 41707L)),
 
-        // ── ai_ml_architectures (5) ───────────────────────────────────────
         WordEntity(id = 41710, setId = 417, languagePair = "en-ru", rarity = "RARE",
             original = "convolutional", transliteration = "[ˌkɒnvəˈluːʃənəl]", translation = "свёрточный",
             definition = "Using small filters that slide over an image to spot patterns.",
@@ -159,7 +141,6 @@ object WordDataEnglishAiMlL3 {
             pos = "adjective", semanticGroup = "ai_ml_architectures",
             fillInBlankDistractors = listOf("autoregressive", "convolutional", "recurrent", "latent", "self-supervised", "zero-shot", "few-shot", "monolingual", "colour-blind", "waterproof", "wireless", "symmetrical", "encrypted", "portable", "inflatable", "offline")),
 
-        // ── ai_ml_components (3) ──────────────────────────────────────────
         WordEntity(id = 41715, setId = 417, languagePair = "en-ru", rarity = "RARE",
             original = "generator", transliteration = "[ˈdʒenəreɪtər]", translation = "генератор",
             definition = "The half of a GAN that invents fake samples, trying to fool the other half.",
@@ -186,7 +167,6 @@ object WordDataEnglishAiMlL3 {
             pos = "adjective", semanticGroup = "ai_ml_components",
             fillInBlankDistractors = listOf("recurrent", "convolutional", "zero-shot", "few-shot", "self-supervised", "wireless", "public", "green", "rented", "sunny", "commercial", "residential", "playful", "muddy", "grassy")),
 
-        // ── ai_ml_data_context (3) ────────────────────────────────────────
         WordEntity(id = 41718, setId = 417, languagePair = "en-ru", rarity = "RARE",
             original = "corpus", transliteration = "[ˈkɔːrpəs]", translation = "корпус текстов",
             definition = "A large, carefully collected body of writing used to study language or train models.",
@@ -215,7 +195,6 @@ object WordDataEnglishAiMlL3 {
             fillInBlankDistractors = listOf("knowledge graph", "training set", "test set", "loss curve", "learning rate", "bar chart", "spam folder", "progress bar", "user manual", "error message", "chat history", "phone book", "weather forecast", "price list", "power cable", "web page", "search history"),
             quizConflicts = listOf(41721L, 41719L)),
 
-        // ── ai_ml_inference (5) ───────────────────────────────────────────
         WordEntity(id = 41721, setId = 417, languagePair = "en-ru", rarity = "EPIC",
             original = "RAG", transliteration = "[ræɡ]", translation = "генерация, дополненная поиском",
             definition = "Finding relevant passages in documents first, then letting a language model answer from them.",

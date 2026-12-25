@@ -3,44 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Музыка (L1, COMMON+UNCOMMON).
- *
- * Set 400: «Музыка» — основы.
- *          Базовая лексика A1-A2 о музыке: звуки, инструменты, жанры,
- *          действия и люди. Слова, которые встречаются в наушниках,
- *          на афишах концертов и в обычных разговорах «что слушаешь».
- *
- * Тема пересекается с несколькими существующими наборами: set 23 «Искусство»
- * (где живут concert, opera, rhythm, stage, composer, orchestra, rehearse),
- * set 33 «Развлечения и досуг» (festival, stream, playlist), set 205 «Music»
- * в WordDataEnglishExpanded (melody, chord, lyrics, conductor, solo, cello,
- * duet), set 238 (music, song), CultureL1 (guitar, piano, violin, drum,
- * flute, album, vinyl, chorus). А также базовые глаголы listen/play/sing
- * заняты в WordDataEnglish/Holidays/Batch8. Поэтому все 25 слов этого сета
- * не пересекаются с существующими английскими словами в базе (проверено
- * grep'ом по `original = "..."`). Пришлось обойти базовые лексемы (music,
- * song, sing, play, listen, guitar, piano, drum, violin, flute, rock, jazz,
- * classical, pop, country, singer, artist, fan, perform, album, melody,
- * chord, lyrics, concert, rhythm, stage, composer, orchestra) и взять
- * смежные понятия того же уровня — tune, beat, note, hit, bass, harp,
- * trumpet, saxophone, tambourine, hip-hop, rap, blues, folk, disco, hum,
- * whistle, bop, strum, encore, musician, band, drummer, pianist, dj.
- *
- * Распределение редкости: 18 COMMON + 7 UNCOMMON — два смежных уровня (A1 + A2).
- *
- * SemanticGroups (5 × 5):
- *   music_l1_basic       — sound, tune, beat, note, hit
- *   music_l1_instruments — bass, harp, trumpet, saxophone, tambourine
- *   music_l1_genres      — hip-hop, rap, blues, folk, disco
- *   music_l1_actions     — hum, whistle, bop, strum, encore
- *   music_l1_people      — musician, band, drummer, pianist, dj
- *
- * Word IDs: setId × 100 + position (40001..40025).
- *
- * isFillInBlankSafe = false на всех словах. fillInBlankExclusions пустые —
- * заполнятся через FILL_IN_BLANK pipeline централизованно после wave.
- */
 object WordDataEnglishMusicL1 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -56,13 +18,6 @@ object WordDataEnglishMusicL1 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 400 — Музыка: основы (L1, COMMON+UNCOMMON)                   ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── music_l1_basic (5) ────────────────────────────────────────────
-
         WordEntity(id = 40001, setId = 400, languagePair = "en-ru", rarity = "COMMON",
             original = "sound", transliteration = "[saʊnd]", translation = "звук",
             definition = "Anything you hear with your ears — voices, music or noises around you.",
@@ -113,8 +68,6 @@ object WordDataEnglishMusicL1 {
             fillInBlankDistractors = listOf("concert", "festival", "band", "stage", "guitar", "piano", "radio", "singer", "crowd", "ticket", "party", "holiday", "storm", "sale", "trip", "prize", "game"),
             quizConflicts = listOf(40002L, 40020L)),
 
-        // ── music_l1_instruments (5) ──────────────────────────────────────
-
         WordEntity(id = 40006, setId = 400, languagePair = "en-ru", rarity = "COMMON",
             original = "bass", transliteration = "[beɪs]", translation = "бас-гитара",
             definition = "An electric instrument with thick strings and a deep, low sound — common in rock bands.",
@@ -161,8 +114,6 @@ object WordDataEnglishMusicL1 {
             exampleNative = "Она потрясла tambourine, и его маленькие металлические диски зазвенели.",
             pos = "noun", semanticGroup = "music_l1_instruments", fillInBlankExclusions = listOf(40006L, 40007L, 40008L, 40009L),
             fillInBlankDistractors = listOf("drum", "guitar", "trumpet", "flute", "piano", "violin", "harp", "saxophone", "whistle", "cello", "keyboard", "microphone", "triangle", "xylophone", "accordion", "trombone", "clarinet")),
-
-        // ── music_l1_genres (5) ───────────────────────────────────────────
 
         WordEntity(id = 40011, setId = 400, languagePair = "en-ru", rarity = "COMMON",
             original = "hip-hop", transliteration = "[ˈhɪpˌhɑp]", translation = "хип-хоп",
@@ -214,8 +165,6 @@ object WordDataEnglishMusicL1 {
             quizConflicts = listOf(40011L, 40003L, 40018L),
             fillInBlankDistractors = listOf("opera", "ballet", "poetry", "theatre", "comedy", "cinema", "television", "fashion", "furniture", "football", "cooking", "painting", "architecture", "photography", "homework", "sculpture")),
 
-        // ── music_l1_actions (5) ──────────────────────────────────────────
-
         WordEntity(id = 40016, setId = 400, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "hum", transliteration = "[hʌm]", translation = "напевать",
             definition = "To make a soft musical sound with closed lips — without using words.",
@@ -264,8 +213,6 @@ object WordDataEnglishMusicL1 {
             pos = "noun", semanticGroup = "music_l1_actions", fillInBlankExclusions = listOf(40002L, 40004L, 40005L),
             fillInBlankDistractors = listOf("stage", "microphone", "studio", "ticket", "poster", "manager", "costume", "interval", "contract", "break", "holiday", "hotel", "journey", "salary", "queue", "timetable", "website"),
             quizConflicts = listOf(40005L)),
-
-        // ── music_l1_people (5) ───────────────────────────────────────────
 
         WordEntity(id = 40021, setId = 400, languagePair = "en-ru", rarity = "COMMON",
             original = "musician", transliteration = "[mjuˈzɪʃən]", translation = "музыкант",

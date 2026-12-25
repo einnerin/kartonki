@@ -3,46 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Музыка (L3, RARE+UNCOMMON).
- *
- * Set 402: «Музыка» — углублённый.
- *          Терминология теории музыки, серьёзного исполнительства, студийной
- *          продакшен-кухни, продвинутых жанров и языка музыкальной критики
- *          уровня B1-B2. Лексика рецензий, интервью с продюсерами и
- *          фестивальных обзоров.
- *
- * Тема — продолжение L1 (set 400) и L2 (set 401, создаётся параллельно).
- * L1 покрывает базовую лексику A1-A2 (sound, tune, beat, note, hit, bass,
- * harp, trumpet, saxophone, tambourine, hip-hop, rap, blues, folk, disco,
- * hum, whistle, bop, strum, encore, musician, band, drummer, pianist, dj).
- * L2 (создаётся параллельно) — повседневные понятия B1 (chord, scale,
- * harmony типа слов, не покрыто здесь). L3 строго придерживается B1/B2 —
- * терминология теории, продакшена и критики.
- *
- * Все 25 слов этого сета не пересекаются с уже существующими английскими
- * словами в базе (проверено grep'ом по `original = "..."`). Обойдены, в
- * частности: dissonance, counterpoint, syncopation (set 205), recital, tempo,
- * crescendo, polyphony, refrain, vibrato, timbre, soprano, symphony, ballad,
- * harmony, rehearsal (set 205/239), prodigy (EducationL5), indie
- * (CinemaL3), tonal (set 239 art), а также базовые music-термины из L1
- * (set 400) и из set 23/33/CultureL1.
- *
- * Распределение редкости: 18 RARE + 7 UNCOMMON — два смежных уровня (B1 + B2).
- *
- * SemanticGroups (5 × 5):
- *   music_l3_theory          — modulation, fugue, cadenza, atonal, tonality
- *   music_l3_performance     — virtuoso, maestro, setlist, busking, frontman
- *   music_l3_production      — mastering, mixing, overdub, sampling, multitrack
- *   music_l3_genres_advanced — bossa nova, bluegrass, gospel, prog rock, shoegaze
- *   music_l3_critique        — pitch-perfect, off-key, in tune, earworm, technically flawless
- *
- * Word IDs: setId × 100 + position (40201..40225).
- *
- * fillInBlankExclusions / isFillInBlankSafe — не выставлены здесь (defaults в
- * WordEntity). FILL_IN_BLANK pipeline инжектит их централизованно после wave;
- * если поставить их заранее, pipeline пропустит запись (известный баг).
- */
 object WordDataEnglishMusicL3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -58,13 +18,6 @@ object WordDataEnglishMusicL3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 402 — Музыка: углублённый (L3, RARE+UNCOMMON)                ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── music_l3_theory (5) ───────────────────────────────────────────
-
         WordEntity(id = 40201, setId = 402, languagePair = "en-ru", rarity = "RARE",
             original = "modulation", transliteration = "[ˌmɑʤəˈleɪʃən]", translation = "модуляция (смена тональности)",
             definition = "A smooth move of a piece of music from one key into another key.",
@@ -114,8 +67,6 @@ object WordDataEnglishMusicL3 {
             fillInBlankDistractors = listOf("rhythm", "percussion", "improvisation", "applause", "folklore", "jazz", "sampling", "mixing", "busking", "songwriting", "poetry", "amplification", "choreography", "publicity", "vibrato", "silence", "romance", "fame"),
             quizConflicts = listOf(40201L, 40204L)),
 
-        // ── music_l3_performance (5) ──────────────────────────────────────
-
         WordEntity(id = 40206, setId = 402, languagePair = "en-ru", rarity = "RARE",
             original = "virtuoso", transliteration = "[ˌvərʧuˈoʊsoʊ]", translation = "виртуоз",
             definition = "A musician with extraordinary technical skill that few others can match.",
@@ -163,8 +114,6 @@ object WordDataEnglishMusicL3 {
             pos = "noun", semanticGroup = "music_l3_performance", fillInBlankExclusions = listOf(40206L, 40207L, 40208L, 40209L),
             fillInBlankDistractors = listOf("drummer", "bassist", "conductor", "roadie", "choreographer", "manager", "promoter", "maestro", "organist", "trumpeter", "cellist", "ballet dancer", "violinist", "publisher", "critic", "narrator", "referee"),
             quizConflicts = listOf(40206L)),
-
-        // ── music_l3_production (5) ───────────────────────────────────────
 
         WordEntity(id = 40211, setId = 402, languagePair = "en-ru", rarity = "RARE",
             original = "mastering", transliteration = "[ˈmæstərɪŋ]", translation = "мастеринг (финальная обработка записи)",
@@ -216,8 +165,6 @@ object WordDataEnglishMusicL3 {
             fillInBlankDistractors = listOf("setlist", "contract", "concerto", "poster", "libretto", "metronome", "keyboard", "microphone", "ticket", "songbook", "envelope", "dressing room", "concert hall", "gramophone", "amplifier", "diary", "drum kit", "curtain"),
             quizConflicts = listOf(40211L, 40212L, 40213L)),
 
-        // ── music_l3_genres_advanced (5) ──────────────────────────────────
-
         WordEntity(id = 40216, setId = 402, languagePair = "en-ru", rarity = "RARE",
             original = "bossa nova", transliteration = "[ˈbɑsə ˈnoʊvə]", translation = "босса-нова",
             definition = "A soft Brazilian style mixing samba rhythm with cool, jazz-flavoured guitar.",
@@ -264,8 +211,6 @@ object WordDataEnglishMusicL3 {
             pos = "noun", semanticGroup = "music_l3_genres_advanced", fillInBlankExclusions = listOf(40216L, 40217L, 40218L, 40219L),
             fillInBlankDistractors = listOf("bluegrass", "gospel", "reggae", "swing", "hip-hop", "disco", "techno", "flamenco", "folk", "ska", "bossa nova", "synth-pop", "funk", "country", "klezmer", "soul", "brass", "marching"),
             quizConflicts = listOf(40219L)),
-
-        // ── music_l3_critique (5) ─────────────────────────────────────────
 
         WordEntity(id = 40221, setId = 402, languagePair = "en-ru", rarity = "RARE",
             original = "pitch-perfect", transliteration = "[pɪʧ ˈpərfɪkt]", translation = "идеально точный по звуку (о пении, игре)",

@@ -3,10 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Повседневная жизнь, set 473 (level 1, COMMON+UNCOMMON).
- * Самые частые существительные, которых не было ни в одной теме (scripts/validate/rarity/gaps.py).
- */
 object WordDataEnglishEverydayBasics {
 
     val sets: List<WordSetEntity> = listOf(
@@ -21,7 +17,6 @@ object WordDataEnglishEverydayBasics {
     )
 
     val words: List<WordEntity> = listOf(
-
         WordEntity(id = 47301, setId = 473, languagePair = "en-ru", rarity = "COMMON",
             original = "person", transliteration = "[ˈpɜrsən]", translation = "человек",
             definition = "One man, woman, or child.",

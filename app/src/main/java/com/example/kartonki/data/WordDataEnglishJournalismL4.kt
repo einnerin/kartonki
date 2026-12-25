@@ -3,30 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Journalism, Level 4 (Professional).
- * Set 310 — профессиональный мир медиа: редакционная работа, правовые аспекты,
- * жаргон отрасли, профессиональные форматы материалов и этика.
- *
- * Rarity strategy: EPIC + LEGENDARY (adjacent CEFR C1-C2+), per rule 3
- * «разброс редкости в наборе ≤ 2 смежных уровня». Level 4 (профессиональный)
- * соответствует знанию отраслевого жаргона и специализированной терминологии.
- *
- * Соседи по теме «Журналистика» (дубли исключены):
- *  - Set 33  — UNCOMMON лексика (commentary, headline, editor, source, column ...).
- *  - Set 51  — RARE лексика (broadcast, media, bias, censorship, propaganda ...).
- *  - Set 305 — COMMON/UNCOMMON основы (news, interview, reporter, newspaper ...).
- *
- * SemanticGroups (5 × 3-6 слов, в оптимуме 3-8):
- *   journalism_editorial_process     — subedit, copyedit, fact-check, lede, nut graf, spike
- *   journalism_legal                 — defamation, libel, slander, privilege, redact
- *   journalism_formats               — op-ed, longform, backgrounder, explainer, exposé
- *   journalism_pro_lingo             — stringer, copydesk, scoop, embargo, attribution
- *   journalism_publication_elements  — byline, dateline, masthead, stylebook
- *
- * Распределение редкости: 16 EPIC + 9 LEGENDARY (2 смежных уровня).
- * Word IDs: 31001..31025 (setId × 100 + position).
- */
 object WordDataEnglishJournalismL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -42,8 +18,6 @@ object WordDataEnglishJournalismL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── journalism_editorial_process (редакционный процесс) ────────────
         WordEntity(
             id = 31001, setId = 310, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "subedit", transliteration = "[ˈsʌbˌedɪt]", translation = "редактировать и готовить текст к печати",
@@ -111,7 +85,6 @@ object WordDataEnglishJournalismL4 {
             fillInBlankDistractors = listOf("serialise", "syndicate", "reprint", "publish", "broadcast", "illustrate", "advertise", "plagiarise", "expand", "promote", "celebrate", "exaggerate", "narrate", "memorise", "applaud", "recite"),
             quizConflicts = listOf(31011L, 31020L)),
 
-        // ── journalism_legal (правовые аспекты) ────────────────────────────
         WordEntity(
             id = 31007, setId = 310, languagePair = "en-ru", rarity = "EPIC",
             original = "defamation", transliteration = "[ˌdefəˈmeɪʃən]", translation = "клевета (общий термин)",
@@ -167,7 +140,6 @@ object WordDataEnglishJournalismL4 {
             fillInBlankDistractors = listOf("publish", "reveal", "announce", "misspell", "translate", "broadcast", "confirm", "leak", "pronounce", "memorise", "spell", "recite", "shout", "whisper", "forget", "invent", "repeat", "guess"),
             quizConflicts = listOf(31001L, 31006L)),
 
-        // ── journalism_formats (профессиональные форматы) ──────────────────
         WordEntity(
             id = 31012, setId = 310, languagePair = "en-ru", rarity = "EPIC",
             original = "op-ed", transliteration = "[ˌɒpˈed]", translation = "авторская колонка (мнение со стороны)",
@@ -224,7 +196,6 @@ object WordDataEnglishJournalismL4 {
             fillInBlankDistractors = listOf("horoscope", "crossword", "weather forecast", "byline", "stylebook", "book review", "film review", "travel guide", "recipe", "dateline", "sudoku", "shopping list", "lullaby", "press pass", "restaurant review", "fairy tale", "autograph"),
             quizConflicts = listOf(31012L, 31013L, 31014L, 31015L, 31019L)),
 
-        // ── journalism_pro_lingo (профессиональный жаргон) ─────────────────
         WordEntity(
             id = 31017, setId = 310, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "stringer", transliteration = "[ˈstrɪŋə]", translation = "внештатный корреспондент",
@@ -280,7 +251,6 @@ object WordDataEnglishJournalismL4 {
             quizConflicts = listOf(31022L, 31023L),
             fillInBlankDistractors = listOf("translation", "circulation", "illustration", "censorship", "photography", "advertising", "grammar", "handwriting", "pronunciation", "lighting", "packaging", "distribution", "decoration", "spelling", "ventilation")),
 
-        // ── journalism_publication_elements (элементы выпуска) ─────────────
         WordEntity(
             id = 31022, setId = 310, languagePair = "en-ru", rarity = "EPIC",
             original = "byline", transliteration = "[ˈbaɪlaɪn]", translation = "строка с именем автора",

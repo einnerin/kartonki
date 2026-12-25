@@ -3,32 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Технологии (level 5, носитель языка).
- *
- * Set 340: «Технологии: носитель языка» — высокая техническая лексика
- * (компиляторы, протоколы, криптография, специальные термины разработки) C2+.
- *
- * Распределение редкости: 5 EPIC + 20 LEGENDARY — два смежных уровня.
- *
- * Дополняет уже существующие сеты темы «Технологии» (en-ru):
- *   - Set 18  (WordDataEnglish.kt)         — L1 COMMON.
- *   - Set 234 (WordDataEnglishExpanded.kt) — L2 COMMON/UNCOMMON.
- *   - Set 235 (WordDataEnglishExpanded.kt) — L3 RARE/EPIC.
- *   - Set 247 (WordDataEnglishExpanded.kt) — L4 RARE/EPIC.
- *   - Set 249 (WordDataEnglishExpanded.kt) — L2 UNCOMMON/RARE (геймерская лексика).
- *
- * Слова setId=340 не пересекаются ни с одним из этих наборов (проверено grep).
- *
- * SemanticGroups (5 × 5):
- *   tech_paradigms      — monad, functor, currying, memoization, closure
- *   tech_theory         — halting, lambda, idempotent, NP-complete, big-O
- *   tech_protocols      — handshake, payload, deprecation, reentrant, thread-safe
- *   tech_observability  — instrumentation, observability, telemetry, lock-free, mutex
- *   tech_infrastructure — orchestration, kubernetes, hypervisor, semaphore, deadlock
- *
- * Word IDs: 34001..34025 (setId × 100 + position).
- */
 object WordDataEnglishTechL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -40,9 +14,6 @@ object WordDataEnglishTechL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── tech_paradigms (5) ────────────────────────────────────────────
-
         WordEntity(id = 34001, setId = 340, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "monad", transliteration = "[ˈmɑnæd]", translation = "монада (контейнер вычисления)",
             definition = "An abstract structure that wraps a value and rules for chaining computations on it.",
@@ -92,8 +63,6 @@ object WordDataEnglishTechL5 {
             pos = "noun", semanticGroup = "tech_paradigms", fillInBlankExclusions = listOf(34001L, 34002L, 34003L, 34004L, 34007L),
             fillInBlankDistractors = listOf("compiler", "mutex", "thread", "pointer", "loop", "semaphore", "deadlock", "constant", "comment", "hypervisor", "packet", "handshake", "server", "database", "library", "browser", "protocol", "router"),
             quizConflicts = listOf(34001L, 34002L, 34003L, 34007L)),
-
-        // ── tech_theory (5) ───────────────────────────────────────────────
 
         WordEntity(id = 34006, setId = 340, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "halting problem", transliteration = "[ˈhɔltɪŋ ˈprɑbləm]", translation = "проблема остановки",
@@ -145,8 +114,6 @@ object WordDataEnglishTechL5 {
             fillInBlankDistractors = listOf("hexadecimal", "decimal", "octal", "scientific", "infix", "prefix", "postfix", "matrix", "vector", "bracket", "dot", "arrow", "musical", "chess", "phonetic", "fraction"),
             quizConflicts = listOf(34009L)),
 
-        // ── tech_protocols (5) ────────────────────────────────────────────
-
         WordEntity(id = 34011, setId = 340, languagePair = "en-ru", rarity = "EPIC",
             original = "handshake", transliteration = "[ˈhændˌʃeɪk]", translation = "рукопожатие (протокола)",
             definition = "An opening exchange of messages where two systems agree on rules of a session.",
@@ -195,8 +162,6 @@ object WordDataEnglishTechL5 {
             pos = "adjective", semanticGroup = "tech_protocols", fillInBlankExclusions = listOf(34008L, 34014L, 34019L),
             fillInBlankDistractors = listOf("deprecated", "recursive", "encrypted", "NP-complete", "case-sensitive", "open-source", "object-oriented", "backward-compatible", "password-protected", "user-friendly", "wireless", "cloud-based", "self-explanatory", "battery-powered", "colour-coded", "waterproof", "browser-based", "hard-coded"),
             quizConflicts = listOf(34019L, 34020L, 34024L, 34008L, 34014L)),
-
-        // ── tech_observability (5) ────────────────────────────────────────
 
         WordEntity(id = 34016, setId = 340, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "instrumentation", transliteration = "[ˌɪnstrəmɛnˈteɪʃən]", translation = "инструментирование (внедрение метрик в код)",
@@ -247,8 +212,6 @@ object WordDataEnglishTechL5 {
             pos = "noun", semanticGroup = "tech_observability", fillInBlankExclusions = listOf(34018L, 34024L),
             fillInBlankDistractors = listOf("payload", "lambda", "closure", "compiler", "checksum", "handshake", "kernel", "deadlock", "hypervisor", "breakpoint", "debugger", "timestamp", "cursor", "router", "header", "comment", "server", "firewall"),
             quizConflicts = listOf(34024L, 34025L, 34019L, 34015L)),
-
-        // ── tech_infrastructure (5) ───────────────────────────────────────
 
         WordEntity(id = 34021, setId = 340, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "orchestration", transliteration = "[ˌɔrkəˈstreɪʃən]", translation = "оркестрация (координация работы сервисов)",

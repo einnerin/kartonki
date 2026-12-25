@@ -3,45 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Интернет и соцсети, расширение #6 (L2, UNCOMMON+RARE).
- *
- * Set 454: «Интернет и соцсети» — современные платформы и форматы контента.
- *          Брендовые названия соцсетей (TikTok, Discord, Reddit, Twitch, Patreon),
- *          форматы коротких видео (shorts, reels, stories, FYP, stitch), стриминг
- *          (raid, emote, super chat, donation, subscriber), creator economy
- *          (creator, creator economy, merch, ad-free, demonetization) и
- *          сообщества (subreddit, karma, AMA, shoutout, collab).
- *
- * Тема — продолжение L1-L5 (set 390-394). Все 25 слов проверены grep'ом против
- * базы — нет пересечений ни с InternetL1-L5, ни с другими en-ru сетами:
- *   - Платформы (TikTok/Discord/Reddit/Twitch/Patreon) — отсутствуют в базе
- *   - Форматы (shorts/reels/stories/FYP/stitch) — свободны (story в L1, reel в Batch5
- *     — но множественное "reels" = Instagram-формат и "stories" = Instagram-формат
- *     — отдельные лексемы)
- *   - Стриминг (raid/emote/super chat/donation/subscriber) — свободны (livestream
- *     в L2, streamer в Batch18, но эти 5 — отдельные термины)
- *   - Creator economy (creator/creator economy/merch/ad-free/demonetization) —
- *     свободны (monetization в L3, monetize в WorkL5 — это разные формы)
- *   - Сообщества (subreddit/karma/AMA/shoutout/collab) — отсутствуют
- *
- * Распределение редкости: 17 UNCOMMON + 8 RARE — два смежных уровня (A2-B1 + B2).
- * Брендовые имена платформ — UNCOMMON (узнаваемы любым подростком в мире).
- * Бизнес-термины (creator economy, demonetization, influencer-related) — RARE.
- *
- * SemanticGroups (5 × 5):
- *   internet_l6_platforms     — TikTok, Discord, Reddit, Twitch, Patreon
- *   internet_l6_short_video   — shorts, reels, stories, FYP, stitch
- *   internet_l6_streaming     — raid, emote, super chat, donation, subscriber
- *   internet_l6_creator_econ  — creator, creator economy, merch, ad-free, demonetization
- *   internet_l6_community     — subreddit, karma, AMA, shoutout, collab
- *
- * Word IDs: setId × 100 + position (45401..45425).
- *
- * fillInBlankExclusions / isFillInBlankSafe — НЕ задаются здесь. Заполнятся через
- * FILL_IN_BLANK pipeline централизованно (известный баг: если выставить заранее,
- * pipeline пропустит запись).
- */
 object WordDataEnglishInternetPlatforms {
 
     val sets: List<WordSetEntity> = listOf(
@@ -57,13 +18,6 @@ object WordDataEnglishInternetPlatforms {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 454 — Интернет и соцсети: платформы и форматы (L2, UNCOMMON+RARE) ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── internet_l6_platforms (5) ─────────────────────────────────────
-
         WordEntity(id = 45401, setId = 454, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "TikTok", transliteration = "[ˈtɪkˌtɑk]", translation = "ТикТок",
             definition = "A mobile app where people post short vertical videos, often with music.",
@@ -113,8 +67,6 @@ object WordDataEnglishInternetPlatforms {
             pos = "noun", semanticGroup = "internet_l6_platforms", fillInBlankExclusions = listOf(45401L, 45402L, 45403L, 45404L),
             quizConflicts = listOf(45417L, 45413L, 45414L),
             fillInBlankDistractors = listOf("Netflix", "Wikipedia", "Pinterest", "Gmail", "Duolingo", "Google Maps", "Tinder", "Shazam", "Excel", "Photoshop", "Zoom", "Uber", "Airbnb", "PowerPoint", "Skype")),
-
-        // ── internet_l6_short_video (5) ───────────────────────────────────
 
         WordEntity(id = 45406, setId = 454, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "shorts", transliteration = "[ʃɔrts]", translation = "шортсы",
@@ -166,8 +118,6 @@ object WordDataEnglishInternetPlatforms {
             fillInBlankDistractors = listOf("password", "username", "hashtag", "follower", "caption", "emoji", "login", "comment", "subscription", "notification", "nickname", "hoodie", "keyboard", "inbox", "microphone", "donation", "subscriber", "logo"),
             quizConflicts = listOf(45401L, 45425L, 45406L, 45407L)),
 
-        // ── internet_l6_streaming (5) ─────────────────────────────────────
-
         WordEntity(id = 45411, setId = 454, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "raid", transliteration = "[reɪd]", translation = "рейд",
             definition = "The moment a streamer ends the show and sends all the viewers to another channel.",
@@ -217,8 +167,6 @@ object WordDataEnglishInternetPlatforms {
             pos = "noun", semanticGroup = "internet_l6_streaming", fillInBlankExclusions = listOf(45411L, 45412L, 45413L, 45414L, 45416L),
             fillInBlankDistractors = listOf("playlist", "keyboard", "hashtag", "thumbnail", "webcam", "microphone", "password", "logo", "caption", "emote", "screenshot", "browser", "livestream", "bookmark", "hoodie", "username", "headset")),
 
-        // ── internet_l6_creator_econ (5) ──────────────────────────────────
-
         WordEntity(id = 45416, setId = 454, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "creator", transliteration = "[kriˈeɪtər]", translation = "автор контента, создатель",
             definition = "Anyone who makes videos, photos or posts for an online audience as a job or hobby.",
@@ -267,8 +215,6 @@ object WordDataEnglishInternetPlatforms {
             pos = "noun", semanticGroup = "internet_l6_creator_econ", fillInBlankExclusions = listOf(45416L, 45417L, 45418L),
             quizConflicts = listOf(45419L),
             fillInBlankDistractors = listOf("popularity", "encryption", "autocorrect", "photography", "multitasking", "typing", "brainstorming", "gravity", "punctuality", "navigation", "insulation", "recycling", "jet lag", "nostalgia", "handwriting", "etiquette")),
-
-        // ── internet_l6_community (5) ─────────────────────────────────────
 
         WordEntity(id = 45421, setId = 454, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "subreddit", transliteration = "[ˈsʌbˌrɛdɪt]", translation = "сабреддит",

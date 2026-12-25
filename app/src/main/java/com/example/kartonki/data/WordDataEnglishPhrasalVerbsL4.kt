@@ -3,46 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Фразовые глаголы (L4, RARE+EPIC).
- *
- * Set 413: «Фразовые глаголы» — профессиональный уровень.
- *          Phrasal verbs уровня C1: продвинутый бизнес-регистр,
- *          сложные эмоциональные оттенки, тонкие действия в социальном
- *          контексте, преодоление препятствий и более книжные/высокие
- *          по регистру лексемы (touch upon, brood over, pore over).
- *          Продолжение L1 (set 410, A2-B1), L2 (set 411, B1-B2)
- *          и L3 (set 412, B2). На этом уровне у фразовых глаголов
- *          смысл не выводится из частей вообще: pencil in (= вписать
- *          предварительно), churn out (= штамповать массово),
- *          chance upon (= наткнуться случайно), set forth (= изложить).
- *
- * Phrasal verbs остаются отдельным классом от:
- *   • обычных verbs (run, eat, sleep — одно слово)
- *   • idioms (kill two birds with one stone — образное выражение)
- *
- * Распределение редкости: 8 RARE + 17 EPIC.
- * RARE — phrasal verbs C1, которые ещё встречаются в продвинутой
- * деловой и разговорной речи (chip in, pitch in, back down, drop off,
- * pull off, weigh in, square up, simmer down). EPIC — лексемы с узким
- * специализированным смыслом или высоким письменным регистром.
- *
- * ⚠️ Коллизии при подготовке (проверено grep'ом по `original = "..."`):
- *   все 25 phrasal verbs L4 свободны — пересечений с L1 (410), L2 (411),
- *   L3 (412), Batch'ами и прочими тематическими наборами не обнаружено.
- *
- * SemanticGroups (5 × 5):
- *   phrasal_l4_advanced_business   — pencil in, drum up, hash out, churn out, pull off
- *   phrasal_l4_complex_emotions    — well up, choke up, swing back, simmer down, pin away
- *   phrasal_l4_subtle_actions      — chip in, pitch in, weigh in, gloss over, square up
- *   phrasal_l4_obstacles           — back down, bow out, drop off, drift off, pass over
- *   phrasal_l4_high_register       — touch upon, brood over, pore over, chance upon, set forth
- *
- * Word IDs: setId × 100 + position (41301..41325).
- *
- * Все слова — pos = "phrase". fillInBlankExclusions пустые — заполнятся
- * через FILL_IN_BLANK pipeline централизованно после wave.
- */
 object WordDataEnglishPhrasalVerbsL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -58,13 +18,6 @@ object WordDataEnglishPhrasalVerbsL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 413 — Фразовые глаголы: профессиональный (L4, RARE+EPIC)        ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── phrasal_l4_advanced_business (5) ───────────────────────────────
-
         WordEntity(id = 41301, setId = 413, languagePair = "en-ru", rarity = "EPIC",
             original = "pencil in", transliteration = "[ˈpɛnsəl ɪn]", translation = "предварительно назначить, наметить",
             definition = "To arrange a meeting or event tentatively, knowing it might still change.",
@@ -111,8 +64,6 @@ object WordDataEnglishPhrasalVerbsL4 {
             exampleNative = "Никто не думал, что наша крошечная команда сможет pull off такую крупную победу.",
             pos = "phrase", semanticGroup = "phrasal_l4_advanced_business", fillInBlankExclusions = listOf(41301L, 41302L, 41303L, 41304L, 41314L, 41320L, 41323L, 41325L),
             fillInBlankDistractors = listOf("call off", "sign up for", "put out", "turn off", "hand in", "wipe off", "put on", "try on", "look after", "tidy up", "plug in", "log into", "switch on", "fill up", "take after")),
-
-        // ── phrasal_l4_complex_emotions (5) ────────────────────────────────
 
         WordEntity(id = 41306, setId = 413, languagePair = "en-ru", rarity = "EPIC",
             original = "well up", transliteration = "[wɛl ʌp]", translation = "наворачиваться (о слезах), подкатывать",
@@ -164,8 +115,6 @@ object WordDataEnglishPhrasalVerbsL4 {
             quizConflicts = listOf(41322L, 41318L),
             fillInBlankDistractors = listOf("chat away", "speak up", "show off", "catch up", "join in", "turn up", "grow up", "check in", "log out", "move in", "wash up", "line up", "sign up", "tidy up", "drop by")),
 
-        // ── phrasal_l4_subtle_actions (5) ──────────────────────────────────
-
         WordEntity(id = 41311, setId = 413, languagePair = "en-ru", rarity = "RARE",
             original = "chip in", transliteration = "[tʃɪp ɪn]", translation = "скинуться, внести лепту",
             definition = "To contribute money or effort along with others to a shared cause.",
@@ -216,8 +165,6 @@ object WordDataEnglishPhrasalVerbsL4 {
             fillInBlankDistractors = listOf("give up", "slow down", "speak up", "break down", "calm down", "grow up", "hang up", "log out", "fall over", "pass out", "lie down", "doze off", "dress up", "dry off", "show off"),
             quizConflicts = listOf(41311L)),
 
-        // ── phrasal_l4_obstacles (5) ───────────────────────────────────────
-
         WordEntity(id = 41316, setId = 413, languagePair = "en-ru", rarity = "RARE",
             original = "back down", transliteration = "[bæk daʊn]", translation = "отступить, уступить",
             definition = "To stop demanding or insisting on something during an argument or conflict.",
@@ -267,8 +214,6 @@ object WordDataEnglishPhrasalVerbsL4 {
             pos = "phrase", semanticGroup = "phrasal_l4_obstacles", fillInBlankExclusions = listOf(41301L, 41316L, 41317L, 41318L, 41319L),
             fillInBlankDistractors = listOf("look up to", "catch up with", "turn into", "cheer up", "run out of", "dress up", "plug in", "hang up", "put on", "log into", "fill up", "switch on", "ring up", "wake up", "tidy up"),
             quizConflicts = listOf(41314L)),
-
-        // ── phrasal_l4_high_register (5) ───────────────────────────────────
 
         WordEntity(id = 41321, setId = 413, languagePair = "en-ru", rarity = "EPIC",
             original = "touch upon", transliteration = "[tʌtʃ əˈpɑn]", translation = "затронуть, коснуться",

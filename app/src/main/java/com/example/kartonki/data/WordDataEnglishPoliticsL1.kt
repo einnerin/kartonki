@@ -3,33 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Политика (level 1, основы / A1).
- *
- * Set 330: «Политика: основы» — базовая лексика про власть, страны, людей,
- * выступления, войну и мир для повседневных разговоров (COMMON / UNCOMMON,
- * преобладает COMMON).
- *
- * Дополняет уже существующие сеты темы «Политика» в en-ru:
- *   - Set 38, 48, 56, 57, 58, 65, 67, 75 (WordDataEnglish.kt) — L2-L4.
- *   - Set 236 (WordDataEnglishExpanded.kt) — L2 базовая лексика.
- *   - Set 237 (WordDataEnglishExpanded.kt) — L3 системы и термины.
- *   - Set 331 (parallel session)            — L5 (создаётся параллельно).
- *
- * Слова из этого сета не пересекаются ни с одним из 10 уже существующих
- * en-ru сетов темы «Политика» (проверено grep по `original = "..."`).
- * Cross-topic дубли с set 11 (geography), 31 (history), 22 (work) и пр. —
- * допустимы по политике проекта: одно слово в разных темах не запрещено.
- *
- * SemanticGroups (5 × 5):
- *   politics_country     — country, capital, flag, nation, border
- *   politics_people      — chief, mayor, queen, public, ambassador
- *   politics_actions     — support, march, speech, meeting, agreement
- *   politics_concepts    — rule, news, unity, kingdom, republic
- *   politics_war_peace   — war, army, soldier, weapon, embassy
- *
- * Word IDs: 33001..33025 (setId × 100 + position).
- */
 object WordDataEnglishPoliticsL1 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -42,9 +15,6 @@ object WordDataEnglishPoliticsL1 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── politics_country (5) ─────────────────────────────────────────
-
         WordEntity(id = 33001, setId = 330, languagePair = "en-ru", rarity = "COMMON",
             original = "country", transliteration = "[ˈkəntri]", translation = "страна",
             definition = "A large area of land with its own people, leaders and laws.",
@@ -91,8 +61,6 @@ object WordDataEnglishPoliticsL1 {
             exampleNative = "Река обозначает border между двумя королевствами.",
             pos = "noun", semanticGroup = "politics_country", fillInBlankExclusions = listOf(33001L, 33002L, 33003L, 33004L),
             fillInBlankDistractors = listOf("embassy", "army", "capital", "soldier", "flag", "queen", "weapon", "speech", "law", "vote", "minister", "castle", "palace", "village", "crown", "market", "ticket", "harbour")),
-
-        // ── politics_people (5) ──────────────────────────────────────────
 
         WordEntity(id = 33006, setId = 330, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "chief", transliteration = "[ʧif]", translation = "вождь",
@@ -144,8 +112,6 @@ object WordDataEnglishPoliticsL1 {
             fillInBlankDistractors = listOf("army", "weapon", "archer", "castle", "sword", "horse", "hunter", "blacksmith", "cook", "gardener", "tailor", "baker", "dancer", "painter", "shoemaker", "farmer", "barber", "carpenter"),
             quizConflicts = listOf(33025L, 33006L)),
 
-        // ── politics_actions (5) ─────────────────────────────────────────
-
         WordEntity(id = 33011, setId = 330, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "support", transliteration = "[səˈpɔrt]", translation = "поддерживать",
             definition = "To stand on someone's side and help them with words, money or work.",
@@ -195,8 +161,6 @@ object WordDataEnglishPoliticsL1 {
             fillInBlankDistractors = listOf("army", "border", "soldier", "weapon", "palace", "capital", "embassy", "flag", "kingdom", "country", "ambassador", "crown", "castle", "horse", "sword", "village", "throne"),
             quizConflicts = listOf(33016L, 33018L, 33014L)),
 
-        // ── politics_concepts (5) ────────────────────────────────────────
-
         WordEntity(id = 33016, setId = 330, languagePair = "en-ru", rarity = "COMMON",
             original = "rule", transliteration = "[rul]", translation = "правило",
             definition = "Something that tells you what you may or may not do — in a game, say.",
@@ -245,8 +209,6 @@ object WordDataEnglishPoliticsL1 {
             pos = "noun", semanticGroup = "politics_concepts", fillInBlankExclusions = listOf(33001L, 33004L, 33016L, 33017L, 33019L),
             quizConflicts = listOf(33001L, 33019L, 33004L),
             fillInBlankDistractors = listOf("kingdom", "monarchy", "palace", "castle", "crown", "throne", "soldier", "forest", "desert", "market", "hotel", "hospital", "farm", "restaurant", "garden", "ship")),
-
-        // ── politics_war_peace (5) ───────────────────────────────────────
 
         WordEntity(id = 33021, setId = 330, languagePair = "en-ru", rarity = "COMMON",
             original = "war", transliteration = "[wɔr]", translation = "война",

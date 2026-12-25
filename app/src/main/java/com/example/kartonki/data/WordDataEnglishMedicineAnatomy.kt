@@ -3,31 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — set 462.
- * Медицина: внутренние органы и анатомические системы (L3 / RARE + EPIC).
- *
- * Расширение темы «Медицина». Дополняет:
- *   - 3   (L1) — внешние части тела (head, eye, arm, leg).
- *   - 12  (L1) — здоровье и общая медицина.
- *   - 30, 254, 282 (L2) — питание, первая помощь, ощущения.
- *   - 212 (L3) — общая медицина: диагноз, перелом, симптом, опухоль.
- *   - 322 (L4) — клиническая терминология (диагностика, патология).
- *   - 323 (L5) — латинизмы, синдромы, эпонимы.
- *
- * Подтема — анатомия человека: внутренние органы и системы тела.
- * Пять семантических групп по системам организма:
- *   medicine_anatomy_digestive    — liver, pancreas, gallbladder, esophagus, duodenum, intestine
- *   medicine_anatomy_respiratory  — trachea, larynx, pharynx, bronchus, alveolus
- *   medicine_anatomy_circulatory  — artery, vein, aorta, ventricle, capillary
- *   medicine_anatomy_urogenital   — kidney, bladder, urethra, ovary, uterus
- *   medicine_anatomy_endocrine    — thyroid, adrenal, pituitary, gland
- *
- * Дубли atrium/ligament/cartilage/neuron/appendix уже заняты другими сетами
- * (setId=211 architecture, 212 medicine, 354 fitness, 55 science) — исключены.
- *
- * Word IDs: 46201..46225 (setId × 100 + position).
- */
 object WordDataEnglishMedicineAnatomy {
 
     val sets = listOf(
@@ -43,8 +18,6 @@ object WordDataEnglishMedicineAnatomy {
     )
 
     val words = listOf(
-
-        // ── medicine_anatomy_digestive (пищеварительная система) ──────────────
         WordEntity(id = 46201, setId = 462, languagePair = "en-ru", rarity = "RARE",
             original = "liver", transliteration = "[ˈlɪvər]", translation = "печень",
             definition = "A large reddish-brown organ on the right side of the belly that makes bile.",
@@ -100,7 +73,6 @@ object WordDataEnglishMedicineAnatomy {
             quizConflicts = listOf(46207L, 46208L, 46219L, 46222L),
             fillInBlankDistractors = listOf("heel", "kidney", "lung", "shin", "wrist", "collarbone", "liver", "knuckle", "bladder", "forearm", "skull", "spine", "hip", "toenail", "kneecap")),
 
-        // ── medicine_anatomy_respiratory (дыхательная система) ────────────────
         WordEntity(id = 46207, setId = 462, languagePair = "en-ru", rarity = "RARE",
             original = "artery", transliteration = "[ˈɑrtəri]", translation = "артерия",
             definition = "A blood vessel with thick walls that carries blood from the heart to the organs.",
@@ -147,7 +119,6 @@ object WordDataEnglishMedicineAnatomy {
             quizConflicts = listOf(46207L, 46208L, 46209L, 46210L),
             fillInBlankDistractors = listOf("kneecap", "collarbone", "retina", "cornea", "femur", "molar", "nostril", "shin", "forearm", "tendon", "skull", "cheekbone", "pelvis", "knuckle", "rib")),
 
-        // ── medicine_anatomy_circulatory (кровеносная система) ────────────────
         WordEntity(id = 46212, setId = 462, languagePair = "en-ru", rarity = "RARE",
             original = "kidney", transliteration = "[ˈkɪdni]", translation = "почка (орган)",
             definition = "One of two bean-shaped organs that clean the blood and make urine.",
@@ -194,7 +165,6 @@ object WordDataEnglishMedicineAnatomy {
             quizConflicts = listOf(46203L, 46213L, 46215L),
             fillInBlankDistractors = listOf("liver", "skull", "kidney", "lung", "throat", "jaw", "tongue", "forearm", "eyelid", "heel", "eardrum", "shin", "wrist", "nostril", "collarbone")),
 
-        // ── medicine_anatomy_urogenital (мочеполовая система) ─────────────────
         WordEntity(id = 46217, setId = 462, languagePair = "en-ru", rarity = "EPIC",
             original = "thyroid", transliteration = "[ˈθaɪrɔɪd]", translation = "щитовидная железа",
             definition = "A butterfly-shaped gland in the neck that controls how fast the body uses energy.",
@@ -241,7 +211,6 @@ object WordDataEnglishMedicineAnatomy {
             quizConflicts = listOf(46201L, 46202L, 46205L, 46212L, 46213L, 46218L),
             fillInBlankDistractors = listOf("collarbone", "femur", "hamstring", "pelvis", "diaphragm", "trachea", "skull", "spinal cord", "forearm", "shin", "knuckle", "molar", "cheekbone", "retina", "sternum")),
 
-        // ── medicine_anatomy_endocrine (эндокринная система и железы) ─────────
         WordEntity(id = 46222, setId = 462, languagePair = "en-ru", rarity = "EPIC",
             original = "tendon", transliteration = "[ˈtɛndən]", translation = "сухожилие",
             definition = "A strong cord of tissue that attaches a muscle to a bone.",

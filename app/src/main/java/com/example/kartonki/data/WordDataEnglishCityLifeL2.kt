@@ -3,31 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — «Городская жизнь и услуги», level 2 (продвинутый базовый).
- *
- * Set 366: терминалы, посылки, рецепты, билеты, парковка — бытовые услуги
- * в городской среде. Дополняет L1 (set 365), даёт продвинутую лексику для
- * самостоятельного решения городских задач.
- *
- * Распределение редкости: 13 UNCOMMON + 12 RARE — два смежных уровня шкалы.
- *
- * SemanticGroups (5 × 5):
- *   city_money          — банкомат, снятие, пополнение, номер счёта, обменник
- *   city_post           — трекинг, окно доставки, наклейка возврата, ПВЗ, отправка
- *   city_pharmacy       — обезболивающее, без рецепта, капли, повтор, листок
- *   city_transport_pay  — проездной, разовый, месячный, штраф, сезонный
- *   city_parking        — паркомат, разрешение, штраф-талон, платная, эвакуатор
- *
- * Не пересекается с L1 (365), Финансы (343/251/214/61), Шоппинг (364/...),
- * Транспорт (228/229) — дубли проверены grep по `original`.
- *
- * isFillInBlankSafe = false для всех 25 слов: тематически близкие соседи
- * по подгруппе создают неоднозначные пропуски (paid parking ↔ parking permit,
- * tracking number ↔ delivery slot и т.д.).
- *
- * Word IDs: 36601..36625 (setId × 100 + position).
- */
 object WordDataEnglishCityLifeL2 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -43,9 +18,6 @@ object WordDataEnglishCityLifeL2 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── city_money (5) ────────────────────────────────────────────────
-
         WordEntity(id = 36601, setId = 366, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "zip code", transliteration = "[ˈzɪp ˌkoʊd]", translation = "почтовый индекс",
             definition = "The five digits at the end of an American mailing address.",
@@ -96,8 +68,6 @@ object WordDataEnglishCityLifeL2 {
             quizConflicts = listOf(36604L),
             fillInBlankDistractors = listOf("concert ticket", "gift card", "library card", "haircut", "massage", "refund", "loan", "bouquet", "manicure", "bus pass", "monthly pass", "compliment", "souvenir", "certificate", "cookbook")),
 
-        // ── city_post (5) ─────────────────────────────────────────────────
-
         WordEntity(id = 36606, setId = 366, languagePair = "en-ru", rarity = "RARE",
             original = "tow truck", transliteration = "[ˈtoʊ ˌtrʌk]", translation = "эвакуатор",
             definition = "A vehicle that hauls away broken or badly parked cars.",
@@ -146,8 +116,6 @@ object WordDataEnglishCityLifeL2 {
             pos = "noun", semanticGroup = "services_mail",
             quizConflicts = listOf(36609L, 36612L),
             fillInBlankDistractors = listOf("boarding pass", "train ticket", "shopping list", "bank statement", "movie ticket", "doorbell", "restaurant menu", "family photo", "report card", "phone bill", "road map", "wedding invitation", "parking ticket", "crossword puzzle", "bus schedule")),
-
-        // ── city_pharmacy (5) ─────────────────────────────────────────────
 
         WordEntity(id = 36611, setId = 366, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "pickup point", transliteration = "[ˈpɪkˌʌp ˌpɔɪnt]", translation = "пункт выдачи",
@@ -199,8 +167,6 @@ object WordDataEnglishCityLifeL2 {
             quizConflicts = listOf(36617L),
             fillInBlankDistractors = listOf("bandage", "toothbrush", "thermometer", "wheelchair", "hairbrush", "hearing aid", "toothpick", "stethoscope", "cotton ball", "waiting room", "crutch", "seat belt", "eye test", "X-ray", "stretcher")),
 
-        // ── city_transport_pay (5) ────────────────────────────────────────
-
         WordEntity(id = 36616, setId = 366, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "eye drops", transliteration = "[ˈaɪ ˌdrɑps]", translation = "глазные капли",
             definition = "Liquid medicine that you put in and blink, to stop redness and itching.",
@@ -247,8 +213,6 @@ object WordDataEnglishCityLifeL2 {
             pos = "noun", semanticGroup = "services_health",
             quizConflicts = listOf(36621L),
             fillInBlankDistractors = listOf("legal advice", "tech support", "roadside assistance", "customer support", "internet access", "public transportation", "pest control", "fire protection", "car insurance", "currency exchange", "higher education", "military training", "live entertainment", "street cleaning", "child support")),
-
-        // ── city_parking (5) ──────────────────────────────────────────────
 
         WordEntity(id = 36621, setId = 366, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "flu shot", transliteration = "[ˈflu ˌʃɑt]", translation = "прививка от гриппа",

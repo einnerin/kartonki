@@ -3,54 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — set 471.
- * Журналистика: fact-checking и цифровая журналистика (L4 / RARE + EPIC).
- *
- * Расширение темы «Журналистика». Дополняет существующие сеты:
- *   - 33        — СМИ и технологии (L2): newspaper, journalist, podcast, blog, anchor.
- *   - 51        — Влияние СМИ и источники (L3): propaganda, disinformation,
- *                 fake news, viral, clickbait, paywall.
- *   - 305 (L4)  — Производство материала: fact-check, lede, op-ed, longform,
- *                 stringer, scoop, embargo, byline, dateline, attribution.
- *   - 311 (L5)  — Архаика типографики: linotype, muckraker, samizdat.
- *
- * Подтема — современная digital-журналистика (середина 2020-х):
- *   fact-checking процедуры (debunk, retraction, correction, source verification,
- *     primary source),
- *   дезинформация и поддельные медиа (misinformation, conspiracy theory,
- *     AI-generated content, manipulated media, doctored image),
- *   цифровые форматы (newsletter, native advertising, sponsored content,
- *     listicle, secondary source),
- *   профессиональная лексика (exclusive, investigative journalism, beat reporter,
- *     Pulitzer, on-background),
- *   workflow и взаимодействие с источниками (off-the-record, OSINT, wire service,
- *     embed, fixer).
- *
- * НЕ дубли с другими en-ru сетами (проверено grep по всем WordDataEnglish*.kt):
- *   propaganda/disinformation/viral/clickbait/paywall (51), fact-check/lede/op-ed/
- *   longform/stringer/scoop/embargo/byline/dateline (305), podcast (33),
- *   deepfake/hoax (Internet L2), ghostwriter (Literature), sponsored post (257
- *   social_media_business — там другой паттерн, у нас sponsored content как
- *   формат материала). exclusive, retraction, correction, debunk, misinformation,
- *   conspiracy theory, OSINT, Pulitzer и прочие — впервые в базе.
- *
- * Распределение редкости (2 смежных уровня по `validate_rarity_spread`):
- *   RARE — 13 слов (отраслевой стандарт цифровой журналистики).
- *   EPIC — 12 слов (продвинутая профлексика: source verification, primary source,
- *          manipulated media, doctored image, secondary source, Pulitzer,
- *          on-background, OSINT, wire service, embed, fixer, listicle no —
- *          listicle = RARE; считаем точно ниже).
- *
- * Пять семантических подгрупп:
- *   journalism_fact_checking   — процедуры проверки фактов (5 слов)
- *   journalism_disinformation  — дезинформация и поддельные медиа (5 слов)
- *   journalism_digital_formats — цифровые форматы материалов (5 слов)
- *   journalism_pro_lexicon     — профлексика репортёра (5 слов)
- *   journalism_workflow        — workflow и взаимодействие с источниками (5 слов)
- *
- * Word IDs: 47101..47125 (setId × 100 + position).
- */
 object WordDataEnglishJournalismDigital {
 
     val sets: List<WordSetEntity> = listOf(
@@ -66,8 +18,6 @@ object WordDataEnglishJournalismDigital {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── journalism_fact_checking (процедуры проверки фактов) ──────────────
         WordEntity(
             id = 47101, original = "debunk", transliteration = "[diːˈbʌŋk]", translation = "развенчивать",
             definition = "To prove that a popular claim, rumour or theory is false by checking the evidence.",
@@ -119,7 +69,6 @@ object WordDataEnglishJournalismDigital {
             fillInBlankDistractors = listOf("secondary source", "press release", "news agency", "press conference", "live broadcast", "breaking story", "daily newspaper", "front page", "gossip column", "photo caption", "book review", "weather report", "history textbook", "travel guide", "job reference", "legal contract", "public library", "school subject"),
             quizConflicts = listOf(47104L, 47115L)),
 
-        // ── journalism_disinformation (дезинформация и поддельные медиа) ──────
         WordEntity(
             id = 47106, original = "misinformation", transliteration = "[ˌmɪsɪnfərˈmeɪʃən]", translation = "недостоверная информация",
             definition = "False facts that people share by mistake, honestly believing they are true.",
@@ -171,7 +120,6 @@ object WordDataEnglishJournalismDigital {
             quizConflicts = listOf(47106L, 47108L, 47109L),
             fillInBlankDistractors = listOf("family portrait", "passport photo", "school photo", "wedding picture", "baby picture", "selfie", "close-up", "landscape shot", "black-and-white print", "front page", "press pass", "bird's-eye view", "genuine photo", "live broadcast", "weather map")),
 
-        // ── journalism_digital_formats (цифровые форматы материалов) ──────────
         WordEntity(
             id = 47111, original = "newsletter", transliteration = "[ˈnuːzlɛtər]", translation = "рассылка",
             definition = "A regular email publication a journalist sends directly to readers who subscribed.",
@@ -221,7 +169,6 @@ object WordDataEnglishJournalismDigital {
             fillInBlankDistractors = listOf("primary source", "press release", "news agency", "breaking story", "live broadcast", "daily newspaper", "front page", "gossip column", "war diary", "love letter", "birth certificate", "museum exhibit", "historical site", "treasure map", "family photo", "personal memory", "job reference"),
             quizConflicts = listOf(47104L, 47105L)),
 
-        // ── journalism_pro_lexicon (профлексика репортёра) ────────────────────
         WordEntity(
             id = 47116, original = "exclusive", transliteration = "[ɪkˈskluːsɪv]", translation = "эксклюзив",
             definition = "A story that one newspaper gets first, before any rival can publish it.",
@@ -272,7 +219,6 @@ object WordDataEnglishJournalismDigital {
             quizConflicts = listOf(47121L),
             fillInBlankDistractors = listOf("on air", "on stage", "on screen", "on site", "off topic", "off key", "non-stop", "face to face", "on television", "in public", "at length", "on schedule", "too fast", "fluently", "loudly", "in rhyme", "in Latin")),
 
-        // ── journalism_workflow (workflow и взаимодействие с источниками) ─────
         WordEntity(
             id = 47121, original = "off the record", transliteration = "[ˌɒf ðə ˈrɛkɔːrd]", translation = "не для печати",
             definition = "When nothing a person tells a reporter may appear in the story at all.",

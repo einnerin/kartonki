@@ -3,48 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Развлечения и досуг (levels 1-3).
- *
- * Set 351: «Развлечения и досуг» — основы (L1, COMMON+UNCOMMON):
- *          игры, шоу, вечеринки, детские забавы.
- * Set 352: «Развлечения и досуг» — продвинутые (L2, UNCOMMON+RARE):
- *          жанры экрана, события, гейминг, стриминг, фан-культура.
- * Set 353: «Развлечения и досуг» — углублённые (L3, RARE+EPIC):
- *          индустрия, продакшн, киноязык, гейм-дизайн, фандом.
- *
- * Слова не пересекаются с темами «Культура и искусство» (en-ru: 23, 60, 80,
- * 202, 205, 206, 224, 225, 238, 239, 242, 245, 259, 321) и «Спорт» (17, 210,
- * 253). Все cross-topic совпадения лежат вне Культуры/Спорта (Транспорт,
- * Технологии, Лингвистика, Семья, Город) — допустимо.
- *
- * Распределение редкости:
- *   Set 351: 20 COMMON + 5 UNCOMMON.
- *   Set 352: 16 UNCOMMON + 9 RARE.
- *   Set 353: 22 RARE + 3 EPIC.
- *
- * SemanticGroups (5 × 5 в каждом сете):
- *   Set 351:
- *     entertainment_party_social   — party, picnic, sleepover, club, friend
- *     entertainment_humor_fun      — fun, joke, laugh, magic, trick
- *     entertainment_kids_outdoor   — swing, slide, kite, hopscotch, bowling
- *     entertainment_games_indoor   — game, toy, puzzle, riddle, quiz
- *     entertainment_show_event     — video, show, prize, ticket, ride
- *   Set 352:
- *     entertainment_screen_genres  — drama, thriller, anime, sitcom, prequel
- *     entertainment_offline_events — festival, escape-room, karaoke, paintball, cosplay
- *     entertainment_gaming_gear    — gamer, console, controller, mod, multiplayer
- *     entertainment_streaming      — stream, podcast, playlist, unboxing, binge-watch
- *     entertainment_fan_meta       — spoiler, leaderboard, achievement, glitch, fanfic
- *   Set 353:
- *     entertainment_storytelling   — antihero, plot-twist, denouement, mockumentary, trope
- *     entertainment_film_craft     — easter-egg, soundtrack, tracking-shot, jump-scare, blooper
- *     entertainment_game_design    — sandbox, indie-game, roguelike, RPG, MMO
- *     entertainment_production     — worldbuilding, lore, canon, showrunner, finale
- *     entertainment_fan_culture    — speedrun, fandom, esports, grind, leveling
- *
- * Word IDs: setId × 100 + position (35101..35125, 35201..35225, 35301..35325).
- */
 object WordDataEnglishEntertainmentL1L2L3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -69,13 +27,6 @@ object WordDataEnglishEntertainmentL1L2L3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 351 — Развлечения и досуг: основы (L1, COMMON+UNCOMMON)      ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── entertainment_party_social (5) ────────────────────────────────
-
         WordEntity(id = 35101, setId = 351, languagePair = "en-ru", rarity = "COMMON",
             original = "party", transliteration = "[ˈpɑrti]", translation = "вечеринка",
             definition = "A happy meeting where people eat, talk, dance and have fun.",
@@ -124,8 +75,6 @@ object WordDataEnglishEntertainmentL1L2L3 {
             exampleNative = "Я рассказываю своему лучшему friend все свои секреты.",
             pos = "noun", semanticGroup = "entertainment_party_social", fillInBlankExclusions = listOf(35102L, 35103L, 35104L),
             fillInBlankDistractors = listOf("toy", "game", "joke", "prize", "kite", "puzzle", "trick", "picture", "shirt", "idea", "ticket", "score", "dress", "photo", "video", "result", "jacket")),
-
-        // ── entertainment_humor_fun (5) ───────────────────────────────────
 
         WordEntity(id = 35106, setId = 351, languagePair = "en-ru", rarity = "COMMON",
             original = "fun", transliteration = "[fən]", translation = "веселье",
@@ -177,8 +126,6 @@ object WordDataEnglishEntertainmentL1L2L3 {
             quizConflicts = listOf(35107L, 35109L, 35118L, 35119L, 35122L),
             fillInBlankDistractors = listOf("toy", "ticket", "prize", "costume", "riddle", "suit", "party", "holiday", "video", "song", "book", "school", "meal", "kite", "garden", "letter")),
 
-        // ── entertainment_kids_outdoor (5) ────────────────────────────────
-
         WordEntity(id = 35111, setId = 351, languagePair = "en-ru", rarity = "COMMON",
             original = "swing", transliteration = "[swɪŋ]", translation = "качели",
             definition = "A seat hung by ropes that kids ride to move back and forth in the air.",
@@ -228,8 +175,6 @@ object WordDataEnglishEntertainmentL1L2L3 {
             pos = "noun", semanticGroup = "entertainment_kids_outdoor", fillInBlankExclusions = listOf(35111L, 35112L, 35113L, 35114L),
             fillInBlankDistractors = listOf("tennis", "golf", "snooker", "basketball", "hockey", "cricket", "volleyball", "football", "chess", "swimming", "badminton", "skating", "boxing", "rugby", "karate", "fencing", "cycling"),
             quizConflicts = listOf(35116L)),
-
-        // ── entertainment_games_indoor (5) ────────────────────────────────
 
         WordEntity(id = 35116, setId = 351, languagePair = "en-ru", rarity = "COMMON",
             original = "game", transliteration = "[ɡeɪm]", translation = "игра (любая)",
@@ -281,8 +226,6 @@ object WordDataEnglishEntertainmentL1L2L3 {
             fillInBlankDistractors = listOf("race", "match", "lottery", "marathon", "picnic", "party", "joke", "song", "kite", "dance", "concert", "toy", "garden", "parade", "kitchen", "ticket"),
             quizConflicts = listOf(35122L, 35116L, 35118L, 35119L)),
 
-        // ── entertainment_show_event (5) ──────────────────────────────────
-
         WordEntity(id = 35121, setId = 351, languagePair = "en-ru", rarity = "COMMON",
             original = "video", transliteration = "[ˈvɪdioʊ]", translation = "видео",
             definition = "A short clip with moving pictures and sound that you watch on a screen.",
@@ -330,12 +273,6 @@ object WordDataEnglishEntertainmentL1L2L3 {
             pos = "noun", semanticGroup = "entertainment_show_event", fillInBlankExclusions = listOf(35121L, 35122L, 35123L, 35124L),
             fillInBlankDistractors = listOf("toy", "game", "show", "kite", "race", "bike", "bus", "car", "horse", "runner", "dog", "boat", "bird", "swimmer", "path", "walk", "lift"),
             quizConflicts = listOf(35112L, 35111L)),
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 352 — Развлечения и досуг: продвинутые (L2, UNCOMMON+RARE)   ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── entertainment_screen_genres (5) ───────────────────────────────
 
         WordEntity(id = 35201, setId = 352, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "drama", transliteration = "[ˈdrɑmə]", translation = "драма (жанр)",
@@ -387,8 +324,6 @@ object WordDataEnglishEntertainmentL1L2L3 {
             fillInBlankDistractors = listOf("sequel", "soundtrack", "audience", "playlist", "podcast", "leaderboard", "orchestra", "ticket", "stadium", "microphone", "curtain", "choir", "joystick", "trophy", "applause", "encore", "menu"),
             quizConflicts = listOf(35201L, 35202L, 35204L, 35225L)),
 
-        // ── entertainment_offline_events (5) ──────────────────────────────
-
         WordEntity(id = 35206, setId = 352, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "festival", transliteration = "[ˈfɛstɪvəl]", translation = "фестиваль",
             definition = "A big public event with music, food and shows over several days.",
@@ -438,8 +373,6 @@ object WordDataEnglishEntertainmentL1L2L3 {
             pos = "noun", semanticGroup = "entertainment_offline_events", fillInBlankExclusions = listOf(35206L, 35207L, 35208L, 35209L),
             fillInBlankDistractors = listOf("fanfic", "photo", "video", "stream", "review", "trailer", "poster", "painting", "podcast", "playlist", "biography", "song", "recording", "description", "speech", "essay", "translation"),
             quizConflicts = listOf(35206L)),
-
-        // ── entertainment_gaming_gear (5) ─────────────────────────────────
 
         WordEntity(id = 35211, setId = 352, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "gamer", transliteration = "[ˈɡeɪmər]", translation = "геймер (заядлый игрок)",
@@ -491,8 +424,6 @@ object WordDataEnglishEntertainmentL1L2L3 {
             fillInBlankDistractors = listOf("soundtrack", "tutorial", "plot", "score", "dialogue", "timer", "map", "music", "sound", "ending", "violence", "subtitles", "advertising", "colour", "humour", "puzzles", "weapons", "magic"),
             quizConflicts = listOf(35216L, 35211L)),
 
-        // ── entertainment_streaming (5) ───────────────────────────────────
-
         WordEntity(id = 35216, setId = 352, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "stream", transliteration = "[strim]", translation = "стрим (прямая трансляция в интернете)",
             definition = "A live broadcast on the internet where viewers watch a host in real time.",
@@ -541,8 +472,6 @@ object WordDataEnglishEntertainmentL1L2L3 {
             exampleNative = "На улице дождь, поэтому давай сегодня binge-watch все десять серий сериала.",
             pos = "verb", semanticGroup = "entertainment_streaming",
             fillInBlankDistractors = listOf("sing", "hum", "whistle", "dance", "paint", "applaud", "photograph", "cook", "bake", "wash", "sew", "climb", "plant", "knit", "iron", "fry", "decorate", "sweep")),
-
-        // ── entertainment_fan_meta (5) ────────────────────────────────────
 
         WordEntity(id = 35221, setId = 352, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "spoiler", transliteration = "[ˈspɔɪlər]", translation = "спойлер (раскрытие сюжета)",
@@ -593,12 +522,6 @@ object WordDataEnglishEntertainmentL1L2L3 {
             fillInBlankDistractors = listOf("textbook", "dictionary", "guidebook", "cookbook", "leaflet", "melody", "recipe", "cheque", "shopping list", "receipt", "password", "prescription", "timetable", "phone book", "contract", "postcode", "menu"),
             quizConflicts = listOf(35205L, 35214L)),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 353 — Развлечения и досуг: углублённые (L3, RARE+EPIC)       ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── entertainment_storytelling (5) ────────────────────────────────
-
         WordEntity(id = 35301, setId = 353, languagePair = "en-ru", rarity = "RARE",
             original = "antihero", transliteration = "[ˈæntiˌhɪroʊ]", translation = "антигерой",
             definition = "A main character who is selfish, rude or dishonest, yet we still follow their story.",
@@ -648,8 +571,6 @@ object WordDataEnglishEntertainmentL1L2L3 {
             fillInBlankDistractors = listOf("plot hole", "prologue", "chapter", "sequel", "illustration", "rhyme", "riddle", "castle", "spell", "melody", "publisher", "costume", "weapon", "spaceship", "kingdom", "translator", "forest"),
             quizConflicts = listOf(35309L, 35302L)),
 
-        // ── entertainment_film_craft (5) ──────────────────────────────────
-
         WordEntity(id = 35306, setId = 353, languagePair = "en-ru", rarity = "RARE",
             original = "plot hole", transliteration = "[ˈplɑt hoʊl]", translation = "сюжетная дыра (нестыковка)",
             definition = "A mistake in a story that makes events impossible or illogical.",
@@ -697,8 +618,6 @@ object WordDataEnglishEntertainmentL1L2L3 {
             pos = "noun", semanticGroup = "entertainment_film_craft", fillInBlankExclusions = listOf(35306L, 35307L, 35308L, 35309L),
             fillInBlankDistractors = listOf("soundtrack", "subtitle", "screenplay", "script", "voice-over", "plot hole", "costume", "ticket", "microphone", "lyric", "anthem", "crossword", "leaderboard", "logo", "audiobook", "stadium", "melody"),
             quizConflicts = listOf(35304L, 35306L)),
-
-        // ── entertainment_game_design (5) ─────────────────────────────────
 
         WordEntity(id = 35311, setId = 353, languagePair = "en-ru", rarity = "RARE",
             original = "sandbox", transliteration = "[ˈsændˌbɑks]", translation = "песочница (игра с открытым миром)",
@@ -750,8 +669,6 @@ object WordDataEnglishEntertainmentL1L2L3 {
             fillInBlankDistractors = listOf("NPC", "GPU", "CPU", "DVD", "CD", "USB", "MP3", "GPS", "ATM", "PIN", "PDF", "CV", "SMS", "FAQ", "LED", "SUV", "MRI"),
             quizConflicts = listOf(35312L, 35313L, 35314L, 35311L)),
 
-        // ── entertainment_production (5) ──────────────────────────────────
-
         WordEntity(id = 35316, setId = 353, languagePair = "en-ru", rarity = "RARE",
             original = "worldbuilding", transliteration = "[ˈwɜːrldˌbɪldɪŋ]", translation = "построение вымышленного мира",
             definition = "The work of inventing the geography, history and culture of a fictional setting.",
@@ -800,8 +717,6 @@ object WordDataEnglishEntertainmentL1L2L3 {
             pos = "noun", semanticGroup = "entertainment_production", fillInBlankExclusions = listOf(35303L, 35316L, 35317L, 35318L, 35319L),
             fillInBlankDistractors = listOf("premiere", "pilot", "trailer", "prequel", "rehearsal", "audition", "blooper", "interval", "advert", "quiz", "weather forecast", "match", "parade", "lottery draw", "cartoon", "news", "karaoke"),
             quizConflicts = listOf(35303L)),
-
-        // ── entertainment_fan_culture (5) ─────────────────────────────────
 
         WordEntity(id = 35321, setId = 353, languagePair = "en-ru", rarity = "RARE",
             original = "speedrun", transliteration = "[ˈspidˌrən]", translation = "спидран (прохождение игры на скорость)",

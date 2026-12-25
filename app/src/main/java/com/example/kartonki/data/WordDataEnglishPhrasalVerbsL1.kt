@@ -3,52 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Фразовые глаголы (L1, UNCOMMON+RARE).
- *
- * Set 410: «Фразовые глаголы» — основы.
- *          Базовые англоязычные phrasal verbs уровня A2-B1: фразовые
- *          лексемы вида «verb + particle», у которых смысл часто не
- *          складывается из значений отдельных слов. Это первый сет
- *          совершенно новой темы в репо — phrasal verbs как класс лексики
- *          никогда раньше не выделялись отдельным набором (в отличие от
- *          идиом в наборе 405-409 и обычных глаголов в Batch).
- *
- * Phrasal verbs — отдельный класс от:
- *   • обычных verbs (run, eat, sleep — одно слово)
- *   • idioms (kill two birds with one stone — образное выражение)
- * У phrasal verbs смысл «verb + particle» может быть как буквальным
- * (sit down, walk in), так и идиоматичным (give up = сдаваться).
- *
- * Распределение редкости: 17 UNCOMMON (A2-B1) + 8 RARE (B1).
- * Самые базовые буквальные движения/действия (sit down, get up,
- * turn on, pick up) — UNCOMMON; чуть менее частотные или с менее
- * очевидным смыслом (run into = случайно встретить, put off =
- * отложить, drop by = заглянуть) — RARE.
- *
- * ⚠️ Коллизии при подготовке (проверено grep'ом по `original = "..."`):
- *   • "wake up" — занят в WordDataEnglishBatch5 (id 25602).
- *     Заменён на "dress up" (нарядиться) — тоже daily routine.
- *   • "get dressed" — занят в WordDataEnglishBatch5 (id 25603) и это
- *     не phrasal verb, а passive participle. Заменён на "tidy up"
- *     (прибраться) — действие из бытовой рутины.
- *   • "get along" — занят в WordDataEnglishIdiomsL2 (id 40805).
- *     Заменён на "get together" (собраться вместе) — про отношения.
- *   • "break up" и "make up" — заняты в WordDataEnglish (id 3623, 3624).
- *     Не использовались, но проверены, чтобы не пытаться их брать.
- *
- * SemanticGroups (5 × 5):
- *   phrasal_l1_movement       — get up, sit down, come back, go away, walk in
- *   phrasal_l1_daily_routines — tidy up, dress up, turn on, turn off, switch off
- *   phrasal_l1_relationships  — get together, hang out, run into, drop by, catch up
- *   phrasal_l1_actions_simple — pick up, put on, put off, give up, look for
- *   phrasal_l1_communication  — call back, write down, find out, point out, fill in
- *
- * Word IDs: setId × 100 + position (41001..41025).
- *
- * Все слова — pos = "phrase". fillInBlankExclusions пустые — заполнятся
- * через FILL_IN_BLANK pipeline централизованно после wave.
- */
 object WordDataEnglishPhrasalVerbsL1 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -64,13 +18,6 @@ object WordDataEnglishPhrasalVerbsL1 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 410 — Фразовые глаголы: основы (L1, UNCOMMON+RARE)              ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── phrasal_l1_movement (5) ───────────────────────────────────────
-
         WordEntity(id = 41001, setId = 410, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "get up", transliteration = "[ɡɛt ʌp]", translation = "вставать",
             definition = "To rise from a bed, chair or the floor and start standing.",
@@ -120,8 +67,6 @@ object WordDataEnglishPhrasalVerbsL1 {
             pos = "phrase", semanticGroup = "phrasal_l1_movement", fillInBlankExclusions = listOf(41001L, 41002L, 41003L, 41004L, 41014L),
             fillInBlankDistractors = listOf("fall asleep", "grow up", "wake up", "give up", "eat out", "call back", "show off", "get dressed", "catch up", "log in", "dress up", "settle down", "calm down", "get married", "cheer up", "work out", "move out", "sleep in"),
             quizConflicts = listOf(41014L)),
-
-        // ── phrasal_l1_daily_routines (5) ─────────────────────────────────
 
         WordEntity(id = 41006, setId = 410, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "tidy up", transliteration = "[ˈtaɪdi ʌp]", translation = "прибираться",
@@ -173,8 +118,6 @@ object WordDataEnglishPhrasalVerbsL1 {
             fillInBlankDistractors = listOf("turn on", "turn up", "switch on", "fill in", "write down", "tidy up", "try on", "put on", "run into", "eat up", "cut up", "pay for", "get on", "warm up", "wait for", "look up"),
             quizConflicts = listOf(41009L)),
 
-        // ── phrasal_l1_relationships (5) ──────────────────────────────────
-
         WordEntity(id = 41011, setId = 410, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "get together", transliteration = "[ɡɛt təˈɡɛðər]", translation = "собраться вместе",
             definition = "To meet with friends or relatives and spend time with them.",
@@ -224,8 +167,6 @@ object WordDataEnglishPhrasalVerbsL1 {
             pos = "phrase", semanticGroup = "phrasal_l1_relationships", fillInBlankExclusions = listOf(41011L, 41012L, 41013L, 41014L, 41016L, 41019L),
             fillInBlankDistractors = listOf("calm down", "wake up", "grow up", "give up", "fall asleep", "log in", "drop out", "break down", "run away", "slow down", "tidy up", "lie down", "get lost", "hurry up", "show off", "speak up", "fall over", "queue up"),
             quizConflicts = listOf(41011L, 41012L, 41014L)),
-
-        // ── phrasal_l1_actions_simple (5) ─────────────────────────────────
 
         WordEntity(id = 41016, setId = 410, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "pick up", transliteration = "[pɪk ʌp]", translation = "поднимать, забирать",
@@ -277,8 +218,6 @@ object WordDataEnglishPhrasalVerbsL1 {
             pos = "phrase", semanticGroup = "phrasal_l1_actions_simple", fillInBlankExclusions = listOf(41016L, 41017L, 41018L, 41019L),
             fillInBlankDistractors = listOf("put on", "turn off", "turn on", "fill in", "write down", "give up", "put off", "call back", "run into", "look after", "hand in", "pay for", "tidy up", "try on", "throw away", "listen to", "eat up"),
             quizConflicts = listOf(41023L)),
-
-        // ── phrasal_l1_communication (5) ──────────────────────────────────
 
         WordEntity(id = 41021, setId = 410, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "call back", transliteration = "[kɔl bæk]", translation = "перезвонить",

@@ -3,36 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Природа и экология (level 5, носитель языка).
- *
- * Set 333: «Природа и экология» — литературная и архаичная природная
- * лексика: поэтические образы, редкие термины, романтические описания
- * (C2+ / EPIC + LEGENDARY, преобладает LEGENDARY).
- *
- * Дополняет уже существующие сеты темы «Природа и экология»:
- *   - Set 281 (WordDataEnglishBatch12.kt)    — L1 COMMON/UNCOMMON.
- *   - Set 232 (WordDataEnglishExpanded.kt)   — L2 (copse, fjord, tundra…).
- *   - Set 233 (WordDataEnglishExpanded.kt)   — L3 (canopy, symbiosis, ecotone…).
- *   - Set 332 (WordDataEnglishNatureL4.kt)   — L4 (biome, biota, fauna, stewardship…).
- *
- * Слова setId=333 не пересекаются ни с одним из перечисленных setId
- * (проверено grep по `original = "..."` и по теме).
- *
- * Распределение редкости: 5 EPIC + 20 LEGENDARY — два смежных уровня шкалы.
- *
- * SemanticGroups (5 × 5):
- *   nature_archaic_winds      — zephyr, mistral, foehn, harmattan, chinook
- *   nature_archaic_landscape  — glade, dell, glen, moor, heath
- *   nature_archaic_flora      — bramble, thicket, undergrowth, foliage, verdure
- *   nature_archaic_phenomena  — aurora, mirage, halo, alpenglow, petrichor
- *   nature_archaic_water      — tarn, firth, freshet, rill, slough
- *
- * Word IDs: 33301..33325 (setId × 100 + position).
- *
- * Регистрация в WordRegistry.kt — отложена (отдельный коммит вместе с bump
- * WordDataVersion); этот файл — только данные.
- */
 object WordDataEnglishNatureL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -44,9 +14,6 @@ object WordDataEnglishNatureL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── nature_archaic_winds (5) ──────────────────────────────────────
-
         WordEntity(id = 33301, setId = 333, languagePair = "en-ru", rarity = "EPIC",
             original = "glade", transliteration = "[gleɪd]", translation = "поляна, прогалина",
             definition = "A small open space among trees where sunlight reaches the ground.",
@@ -96,8 +63,6 @@ object WordDataEnglishNatureL5 {
             pos = "noun", semanticGroup = "nature_animals",
             quizConflicts = listOf(33302L),
             fillInBlankDistractors = listOf("geyser", "lagoon", "estuary", "fjord", "strait", "tributary", "moat", "rapids", "inlet", "rill", "plumage", "beak", "downpour", "torrent", "cyclone")),
-
-        // ── nature_archaic_landscape (5) ──────────────────────────────────
 
         WordEntity(id = 33306, setId = 333, languagePair = "en-ru", rarity = "EPIC",
             original = "gully", transliteration = "[ˈgʌli]", translation = "промоина, рытвина",
@@ -149,8 +114,6 @@ object WordDataEnglishNatureL5 {
             quizConflicts = listOf(33301L, 33309L, 33315L, 33320L, 33321L),
             fillInBlankDistractors = listOf("copse", "thicket", "undergrowth", "taiga", "mangrove", "tarn", "floe", "strait", "geyser", "foliage", "canopy", "torrent", "orchard", "reef", "iceberg")),
 
-        // ── nature_archaic_flora (5) ──────────────────────────────────────
-
         WordEntity(id = 33311, setId = 333, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "bramble", transliteration = "[ˈbræmbəl]", translation = "ежевика (куст)",
             definition = "A wild, trailing shrub with sharp thorns and dark, sweet berries.",
@@ -201,8 +164,6 @@ object WordDataEnglishNatureL5 {
             quizConflicts = listOf(33306L, 33307L, 33308L, 33309L, 33310L, 33313L),
             fillInBlankDistractors = listOf("crag", "outcrop", "granite", "parapet", "jetty", "viaduct", "turret", "gable", "obelisk", "canopy", "wharf", "basalt", "boulder", "iceberg", "quay")),
 
-        // ── nature_archaic_phenomena (5) ──────────────────────────────────
-
         WordEntity(id = 33316, setId = 333, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "freshet", transliteration = "[ˈfrɛʃɪt]", translation = "паводок, половодье",
             definition = "A sudden rise of a river caused by melting snow or heavy spring rain.",
@@ -251,8 +212,6 @@ object WordDataEnglishNatureL5 {
             pos = "noun", semanticGroup = "nature_highlands",
             quizConflicts = listOf(33310L, 33317L, 33321L),
             fillInBlankDistractors = listOf("tarn", "rill", "estuary", "canopy", "burrow", "bog", "freshet", "tributary", "bramble", "inlet", "torrent", "moat", "marsh", "swamp", "creek")),
-
-        // ── nature_archaic_water (5) ──────────────────────────────────────
 
         WordEntity(id = 33321, setId = 333, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "knoll", transliteration = "[noʊl]", translation = "пригорок, бугор",

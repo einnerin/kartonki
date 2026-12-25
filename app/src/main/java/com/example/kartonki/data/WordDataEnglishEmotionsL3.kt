@@ -3,35 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Эмоции и чувства (level 3, углублённый).
- *
- * Set 362: «Эмоции и чувства: углублённый» — B2/C1-лексика тонких эмоциональных
- * состояний: тревожность, ностальгия, амбивалентные чувства, гордость и стыд,
- * субтильные оттенки переживаний.
- *
- * Распределение редкости: 13 RARE + 12 EPIC — два смежных уровня шкалы (B2→C1).
- *
- * Дополняет уже существующие L1 (set 360) и L2 (set 361) той же темы
- * «Эмоции и чувства» (создаются параллельно). Не пересекается с темой
- * «Психология» (set 28, 35, 36, 45, 53, 64, 70, 71, 81, 215, 334).
- *
- * Слова из этого сета не дублируют ни «Психология», ни L1/L2 «Эмоции и чувства»
- * (проверено grep по `original = "..."`). Кросс-темные пересечения с другими
- * темами (Повседневная жизнь, Философия) допустимы по политике проекта.
- *
- * SemanticGroups (5 × 5):
- *   emotions_anxiety       — trepidation, dread, apprehension, unease, jitters
- *   emotions_nostalgia     — homesickness, yearning, sentimental, wistful, reminisce
- *   emotions_pride_shame   — pride, humiliation, dignity, vanity, mortified
- *   emotions_complex       — bittersweet, ambivalent, conflicted, torn, inner peace
- *   emotions_subtle        — awe, contentment, serenity, restless, fidgety
- *
- * Все слова помечены `isFillInBlankSafe = false` — эмоции легко взаимозаменяемы
- * в произвольных контекстах, FILL_IN_BLANK pipeline покроет позже.
- *
- * Word IDs: 36201..36225 (setId × 100 + position).
- */
 object WordDataEnglishEmotionsL3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -43,9 +14,6 @@ object WordDataEnglishEmotionsL3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── emotions_anxiety (5) ─────────────────────────────────────────
-
         WordEntity(id = 36201, setId = 362, languagePair = "en-ru", rarity = "EPIC",
             original = "trepidation", transliteration = "[ˌtrɛpɪˈdeɪʃən]", translation = "трепет, боязливое волнение",
             definition = "A nervous fluttering feeling before something difficult or unknown.",
@@ -95,8 +63,6 @@ object WordDataEnglishEmotionsL3 {
             pos = "noun", semanticGroup = "emotions_anxiety", fillInBlankExclusions = listOf(36201L, 36202L, 36203L, 36204L),
             fillInBlankDistractors = listOf("regrets", "memories", "ambitions", "beliefs", "talents", "compliments", "achievements", "habits", "virtues", "promises", "manners", "gestures", "freckles", "wrinkles", "reviews", "costumes", "lyrics", "speeches"),
             quizConflicts = listOf(36224L, 36225L, 36201L, 36202L, 36203L, 36204L)),
-
-        // ── emotions_nostalgia (5) ────────────────────────────────────────
 
         WordEntity(id = 36206, setId = 362, languagePair = "en-ru", rarity = "RARE",
             original = "homesickness", transliteration = "[ˈhoʊmsɪknəs]", translation = "тоска по дому",
@@ -148,8 +114,6 @@ object WordDataEnglishEmotionsL3 {
             fillInBlankDistractors = listOf("complain", "worry", "panic", "apologise", "grumble", "moan", "whine", "fret", "protest", "enquire", "bicker", "quarrel", "negotiate", "sulk", "theorise", "hesitate", "dither"),
             quizConflicts = listOf(36208L, 36209L)),
 
-        // ── emotions_pride_shame (5) ──────────────────────────────────────
-
         WordEntity(id = 36211, setId = 362, languagePair = "en-ru", rarity = "RARE",
             original = "pride", transliteration = "[praɪd]", translation = "гордость",
             definition = "A warm feeling of pleasure when you or your family did something good.",
@@ -200,8 +164,6 @@ object WordDataEnglishEmotionsL3 {
             fillInBlankDistractors = listOf("delighted", "proud", "relieved", "flattered", "thrilled", "overjoyed", "triumphant", "nostalgic", "bored", "jealous", "hungry", "sleepy", "grateful", "confident", "lazy", "optimistic", "sceptical", "impressed"),
             quizConflicts = listOf(36212L)),
 
-        // ── emotions_complex (5) ──────────────────────────────────────────
-
         WordEntity(id = 36216, setId = 362, languagePair = "en-ru", rarity = "EPIC",
             original = "bittersweet", transliteration = "[ˌbɪtərˈswiːt]", translation = "горько-сладкий",
             definition = "Mixing happiness and sadness at once — like a graduation or a farewell.",
@@ -251,8 +213,6 @@ object WordDataEnglishEmotionsL3 {
             pos = "phrase", semanticGroup = "emotions_complex", fillInBlankExclusions = listOf(36223L),
             fillInBlankDistractors = listOf("deep shame", "bitter envy", "blind rage", "endless boredom", "painful regret", "silent contempt", "mutual hatred", "political power", "easy money", "public transport", "cheap accommodation", "instant fame", "hidden treasure", "lost property", "heavy traffic", "bad luck", "material wealth"),
             quizConflicts = listOf(36222L, 36223L)),
-
-        // ── emotions_subtle (5) ───────────────────────────────────────────
 
         WordEntity(id = 36221, setId = 362, languagePair = "en-ru", rarity = "RARE",
             original = "awe", transliteration = "[ɔː]", translation = "благоговение, восторг",

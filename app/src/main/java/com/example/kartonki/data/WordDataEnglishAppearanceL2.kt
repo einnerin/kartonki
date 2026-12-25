@@ -3,45 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Внешность и тело (L2, продвинутый / A2-B1).
- *
- * Set 381: «Внешность и тело» — стрижки, мимика, фигура и черты.
- *          Более тонкая лексика: типы причёсок, выражения лица,
- *          телосложение и осанка, тонкие черты лица и отметины.
- *
- * Параллельный сет того же топика — set 380 «Внешность и тело» (level 1, основы).
- * L1 уже занял: cheek, chin, forehead, eyebrow, eyelash, blonde, curly,
- * bald, beard, ponytail, freckle, wrinkle, mole, dimple, sunburn,
- * slim, plump, skinny, muscular, slender, lips, teeth, palm, ankle, toe.
- * В L2 повтора нет (проверено grep'ом по `original`).
- *
- * Cross-topic совпадения (избегнуты):
- *   - frown — занят в EmotionsL1 (как глагол «хмуриться», pos=verb).
- *   - posture — занят в Sport/HealthFitness.
- *   - scar — занят в first_aid.
- *   - slouch — занят в EverydayL3.
- *   - nod — занят в Batch11.
- *   - pale — занят в colours (set 5).
- *
- * Распределение редкости: 18 UNCOMMON + 7 RARE — два смежных уровня A2/B1.
- *
- * SemanticGroups (5 × 5):
- *   appearance_hairstyles      — bun, braid, fringe, sideburns, stubble
- *   appearance_expressions     — grin, smirk, scowl, glare, wink
- *   appearance_build_extra     — burly, stocky, chubby, scrawny, brawny
- *   appearance_face_extra      — whisker, nape, blush, cleft, gap
- *   appearance_skin_marks_extra — tattoo, piercing, crease, birthmark, wart
- *
- * Замены при ревалидации (set 382 параллельно занял часть кандидатов):
- *   lanky→burly, cheekbone→whisker, jawline→nape, complexion→blush,
- *   earlobe→gap, blemish→wart.
- *
- * Word IDs: setId × 100 + position (38101..38125).
- *
- * fillInBlankExclusions / isFillInBlankSafe не выставлены — заполнятся
- * через FILL_IN_BLANK pipeline (см. `docs/claude/fill-in-blank-pipeline.md`).
- */
 object WordDataEnglishAppearanceL2 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -57,13 +18,6 @@ object WordDataEnglishAppearanceL2 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 381 — Внешность и тело: стрижки, мимика, фигура (L2)         ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── appearance_hairstyles (5) ─────────────────────────────────────
-
         WordEntity(id = 38101, setId = 381, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "slim", transliteration = "[slɪm]", translation = "стройный",
             definition = "Thin in a healthy and good-looking way.",
@@ -114,8 +68,6 @@ object WordDataEnglishAppearanceL2 {
             quizConflicts = listOf(38104L),
             fillInBlankDistractors = listOf("skinny", "bony", "weak", "flabby", "wrinkled", "freckled", "pale", "slender", "delicate", "feeble", "narrow", "short", "curly", "crooked", "tiny")),
 
-        // ── appearance_expressions (5) ────────────────────────────────────
-
         WordEntity(id = 38106, setId = 381, languagePair = "en-ru", rarity = "RARE",
             original = "petite", transliteration = "[pəˈtit]", translation = "миниатюрная",
             definition = "Small and delicate in build, usually said about a woman.",
@@ -164,8 +116,6 @@ object WordDataEnglishAppearanceL2 {
             pos = "noun", semanticGroup = "looks_expressions",
             quizConflicts = listOf(38112L),
             fillInBlankDistractors = listOf("scowl", "frown", "glare", "wink", "sneer", "yawn", "wrinkle", "beard", "freckle", "tattoo", "scar", "bruise", "sigh", "shout", "cough")),
-
-        // ── appearance_build_extra (5) ────────────────────────────────────
 
         WordEntity(id = 38111, setId = 381, languagePair = "en-ru", rarity = "RARE",
             original = "glare", transliteration = "[glɛr]", translation = "сердитый взгляд",
@@ -216,8 +166,6 @@ object WordDataEnglishAppearanceL2 {
             quizConflicts = listOf(38103L, 38116L),
             fillInBlankDistractors = listOf("skinny", "thin", "hungry", "healthy", "bony", "slim", "friendly", "fluffy", "shy", "sleepy", "playful", "clever", "deaf", "blind", "young")),
 
-        // ── appearance_face_extra (5) ─────────────────────────────────────
-
         WordEntity(id = 38116, setId = 381, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "elderly", transliteration = "[ˈɛldərli]", translation = "пожилой",
             definition = "Old; a more polite word, used about people.",
@@ -266,8 +214,6 @@ object WordDataEnglishAppearanceL2 {
             pos = "adjective", semanticGroup = "looks_style",
             quizConflicts = listOf(38113L, 38114L, 38123L),
             fillInBlankDistractors = listOf("shabby", "naked", "dirty", "messy", "homeless", "sweaty", "muddy", "bald", "scruffy", "sick", "freckled", "bearded", "teenage", "hairy", "poor")),
-
-        // ── appearance_skin_marks_extra (5) ───────────────────────────────
 
         WordEntity(id = 38121, setId = 381, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "bearded", transliteration = "[ˈbɪrdəd]", translation = "бородатый",

@@ -18,8 +18,6 @@ object WordDataEnglishBatch8 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── Set 265: Месяцы и сезоны ──────────────────────────────────────
         WordEntity(id = 26501, setId = 265, languagePair = "en-ru", rarity = "COMMON",
             original = "January", transliteration = "[ˈʤænjuˌɛri]", translation = "январь",
             definition = "The first month of the year, right after New Year's Eve.",
@@ -243,7 +241,6 @@ object WordDataEnglishBatch8 {
             quizConflicts = listOf(26521L),
             fillInBlankDistractors = listOf("next", "future", "daily", "weekly", "annual", "monthly", "hourly", "huge", "enormous", "spacious", "sleepy", "thirsty", "nervous", "polite", "hungry")),
 
-        // ── Set 266: Простые прилагательные ──────────────────────────────
         WordEntity(id = 26601, setId = 266, languagePair = "en-ru", rarity = "COMMON",
             original = "heavy", transliteration = "[ˈhɛvi]", translation = "тяжёлый",
             definition = "Hard to lift because it weighs a lot — like a full suitcase.",
@@ -460,7 +457,6 @@ object WordDataEnglishBatch8 {
             pos = "adjective", semanticGroup = "adj_character", fillInBlankExclusions = listOf(26610L, 26614L, 26615L, 26622L, 26623L, 26624L),
             fillInBlankDistractors = listOf("active", "tidy", "helpful", "careful", "strong", "polite", "kind", "healthy", "funny", "brave", "friendly", "clever", "handsome", "interesting", "loud", "cute", "thin", "honest")),
 
-        // ── Set 267: Глаголы действия ─────────────────────────────────────
         WordEntity(id = 26701, setId = 267, languagePair = "en-ru", rarity = "COMMON",
             original = "jump", transliteration = "[ʤʌmp]", translation = "прыгать",
             definition = "Push off the ground and fly up for a short moment.",

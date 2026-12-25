@@ -3,20 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary: AI и ML, level 4 (1 set, 25 words).
- * Профессиональная MLOps-лексика для C1: продакшн-метрики (throughput,
- * latency, perplexity), оптимизация моделей (quantization, pruning,
- * distillation), проблемы продакшна (drift, hallucination, catastrophic
- * forgetting), alignment-стек (RLHF, instruction tuning, alignment),
- * интерпретируемость (interpretability, explainability, fairness).
- *
- * Set 418 — профессиональный уровень темы AI и ML.
- * Распределение редкостей: 12 RARE + 13 EPIC.
- *
- * NOTE: skeleton — definition/example/pos/semanticGroup заполняются
- * через text-author + metadata-filler subagents.
- */
 object WordDataEnglishAiMlL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -32,8 +18,6 @@ object WordDataEnglishAiMlL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── ai_ml_perf (3) ────────────────────────────────────────────────
         WordEntity(id = 41801, setId = 418, languagePair = "en-ru", rarity = "RARE",
             original = "throughput", transliteration = "[ˈθruːpʊt]", translation = "пропускная способность",
             definition = "How many requests or tokens a model handles per second under load.",
@@ -62,7 +46,6 @@ object WordDataEnglishAiMlL4 {
             fillInBlankDistractors = listOf("interpretability", "explainability", "fairness", "perplexity", "provenance", "lineage", "hallucination", "transparency", "privacy", "politeness", "honesty", "humour", "popularity", "logo", "colour scheme", "font", "spelling", "title"),
             quizConflicts = listOf(41801L)),
 
-        // ── ai_ml_optimization (3) ────────────────────────────────────────
         WordEntity(id = 41804, setId = 418, languagePair = "en-ru", rarity = "RARE",
             original = "distillation", transliteration = "[ˌdɪstɪˈleɪʃən]", translation = "дистилляция",
             definition = "Training a small model to copy the answers of a much bigger one.",
@@ -91,7 +74,6 @@ object WordDataEnglishAiMlL4 {
             fillInBlankDistractors = listOf("quantization", "distillation", "tokenization", "retrieval", "sampling", "data collection", "labelling", "prompting", "padding", "overfitting", "hallucination", "benchmarking", "shuffling", "scraping", "logging", "encryption", "transcription", "translation", "cloning"),
             quizConflicts = listOf(41804L, 41805L)),
 
-        // ── ai_ml_problems (5) ────────────────────────────────────────────
         WordEntity(id = 41807, setId = 418, languagePair = "en-ru", rarity = "RARE",
             original = "hallucination", transliteration = "[həˌluːsɪˈneɪʃən]", translation = "галлюцинация",
             definition = "When a chatbot confidently invents facts that simply aren't true.",
@@ -135,7 +117,6 @@ object WordDataEnglishAiMlL4 {
             fillInBlankDistractors = listOf("instruction tuning", "continual learning", "federated learning", "reward hacking", "prompt injection", "model distillation", "data augmentation", "gradient descent", "anomaly detection", "sentiment analysis", "machine translation", "speech recognition", "image recognition", "code generation", "content moderation", "data encryption", "load balancing", "identity theft"),
             quizConflicts = listOf(41808L)),
 
-        // ── ai_ml_alignment (5) ───────────────────────────────────────────
         WordEntity(id = 41812, setId = 418, languagePair = "en-ru", rarity = "RARE",
             original = "alignment", transliteration = "[əˈlaɪnmənt]", translation = "выравнивание, элайнмент",
             definition = "Making sure a model behaves the way humans actually want it to.",
@@ -182,7 +163,6 @@ object WordDataEnglishAiMlL4 {
             fillInBlankDistractors = listOf("perplexity", "throughput", "latency", "scalability", "hallucination", "randomness", "complexity", "opacity", "unpredictability", "creativity", "originality", "flexibility", "confidentiality", "secrecy", "portability", "durability", "mobility", "profitability"),
             quizConflicts = listOf(41819L)),
 
-        // ── ai_ml_metrics_inference (4) ───────────────────────────────────
         WordEntity(id = 41817, setId = 418, languagePair = "en-ru", rarity = "RARE",
             original = "perplexity", transliteration = "[pərˈpleksɪti]", translation = "перплексия",
             definition = "How surprised a language model is by the next word — lower is better.",
@@ -217,7 +197,6 @@ object WordDataEnglishAiMlL4 {
             pos = "noun", semanticGroup = "ai_ml_metrics_inference",
             fillInBlankDistractors = listOf("decision tree", "random forest", "recurrent network", "chain of thought", "context window", "loss function", "learning curve", "learning rate", "confusion matrix", "support vector machine", "training set", "test set", "feature map", "vector database", "knowledge graph", "search engine", "chat history", "password manager")),
 
-        // ── ai_ml_deployment (3) ──────────────────────────────────────────
         WordEntity(id = 41821, setId = 418, languagePair = "en-ru", rarity = "RARE",
             original = "rollout", transliteration = "[ˈroʊlaʊt]", translation = "выкатка, раскатка",
             definition = "Releasing a new model gradually so you can spot issues early.",
@@ -245,7 +224,6 @@ object WordDataEnglishAiMlL4 {
             pos = "adjective", semanticGroup = "ai_ml_deployment",
             fillInBlankDistractors = listOf("adversarial", "centralised", "server-side", "lifelong", "bilingual", "adult", "vocational", "outdoor", "rote", "emotional", "compulsory", "preschool", "academic", "musical", "blended", "experiential")),
 
-        // ── ai_ml_data_governance (2) → expand to 3 ───────────────────────
         WordEntity(id = 41824, setId = 418, languagePair = "en-ru", rarity = "EPIC",
             original = "lineage", transliteration = "[ˈlɪniɪdʒ]", translation = "родословная данных",
             definition = "The full chain of every transformation a dataset went through to reach the model.",

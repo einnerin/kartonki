@@ -3,14 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Погода и климат, set 377 (level 3, RARE+EPIC).
- * Содержание: метеорология, фронты и климатические зоны.
- *
- * Тема целиком: 21 (L1) · 375 (L2) · 376, 377 (L3) · 378 (L4) · 379, 226 (L5).
- * Наборы 21 и 226 перенесены из «Природа и экология»; слова распределены по темам
- * после калибровки редкости 2026-12-24 (редкость = сложность самого слова).
- */
 object WordDataEnglishWeatherL3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -26,18 +18,13 @@ object WordDataEnglishWeatherL3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 377 — Погода и климат (L3, RARE+EPIC)                        ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
         WordEntity(id = 37701, setId = 377, languagePair = "en-ru", rarity = "RARE",
             original = "meteorologist", transliteration = "[ˌmitiərˈɑləʤɪst]", translation = "метеоролог",
             definition = "A scientist who studies the air and predicts what the sky will do.",
             definitionNative = "Учёный, который изучает воздух и предсказывает, что произойдёт на небе.",
             example = "The meteorologist studied storm clouds and wind data to predict the weather.",
             exampleNative = "Чтобы предсказать погоду, meteorologist изучил грозовые тучи и данные о ветре.",
-            pos = "noun", semanticGroup = "weather_l3_meteorology", fillInBlankExclusions = listOf(37704L, 37705L),
+            pos = "noun", semanticGroup = "weather_l3_meteorology",
             fillInBlankDistractors = listOf("geologist", "astronomer", "biologist", "chemist", "botanist", "zoologist", "archaeologist", "dentist", "historian", "surgeon", "lawyer", "architect", "economist", "linguist", "psychologist", "pharmacist", "accountant")),
 
         WordEntity(id = 37702, setId = 377, languagePair = "en-ru", rarity = "RARE",
@@ -65,7 +52,7 @@ object WordDataEnglishWeatherL3 {
             definitionNative = "Огромная часть атмосферы с почти одинаковой температурой и влажностью по всей толще.",
             example = "A cold air mass from the Arctic brought frost to the whole country.",
             exampleNative = "Холодная air mass из Арктики принесла морозы во все уголки страны.",
-            pos = "noun", semanticGroup = "weather_l3_meteorology", fillInBlankExclusions = listOf(37701L, 37705L, 37706L),
+            pos = "noun", semanticGroup = "weather_l3_meteorology",
             fillInBlankDistractors = listOf("raindrop", "hailstone", "heatwave", "drought", "monsoon", "rainbow", "forecast", "sunbeam", "thermometer", "altimeter", "puddle", "tide", "sunset", "river", "satellite", "waterfall"),
             quizConflicts = listOf(37703L, 37706L, 37707L)),
 
@@ -75,7 +62,7 @@ object WordDataEnglishWeatherL3 {
             definitionNative = "Официальное сообщение о том, что на местность надвигается опасная стихия.",
             example = "The weather service issued a storm advisory and told boats to stay in port.",
             exampleNative = "Метеослужба выпустила advisory о шторме и велела судам оставаться в порту.",
-            pos = "noun", semanticGroup = "weather_l3_meteorology", fillInBlankExclusions = listOf(37701L, 37704L),
+            pos = "noun", semanticGroup = "weather_l3_meteorology",
             fillInBlankDistractors = listOf("certificate", "license", "permit", "ticket", "invoice", "voucher", "receipt", "passport", "visa", "stamp", "coin", "medal", "prescription", "banknote", "diploma", "refund", "check")),
 
         WordEntity(id = 37706, setId = 377, languagePair = "en-ru", rarity = "RARE",
@@ -84,7 +71,7 @@ object WordDataEnglishWeatherL3 {
             definitionNative = "Граница, где тёплый воздух встречается с холодным и небо часто меняется.",
             example = "The weather map shows a cold front moving in from the west with heavy rain.",
             exampleNative = "На карте погоды видно, что с запада идёт холодный front с сильным дождём.",
-            pos = "noun", semanticGroup = "weather_l3_systems", fillInBlankExclusions = listOf(37704L, 37707L, 37708L, 37710L),
+            pos = "noun", semanticGroup = "weather_l3_systems",
             fillInBlankDistractors = listOf("rainbow", "forecast", "temperature", "drought", "icicle", "degree", "puddle", "thermometer", "altimeter", "horizon", "sunset", "satellite", "sunbeam", "barometer", "glacier", "lake", "island"),
             quizConflicts = listOf(37703L, 37704L, 37710L)),
 
@@ -94,7 +81,7 @@ object WordDataEnglishWeatherL3 {
             definitionNative = "Узкая река быстрого ветра высоко в небе, по которой часто летят самолёты.",
             example = "High above the Atlantic, the plane rode the jet stream and landed early.",
             exampleNative = "Высоко над Атлантикой самолёт поймал jet stream и приземлился раньше времени.",
-            pos = "noun", semanticGroup = "weather_l3_systems", fillInBlankExclusions = listOf(37706L, 37708L, 37710L),
+            pos = "noun", semanticGroup = "weather_l3_systems",
             fillInBlankDistractors = listOf("heatwave", "flash flood", "ground frost", "sea fog", "high tide", "rip current", "coral reef", "sand dune", "ice sheet", "full moon", "traffic jam", "storm drain", "weather map", "rain gauge", "weather balloon", "mountain range"),
             quizConflicts = listOf(37704L, 37708L, 37710L)),
 
@@ -104,7 +91,7 @@ object WordDataEnglishWeatherL3 {
             definitionNative = "Резкое изменение скорости или направления потока воздуха на коротком отрезке.",
             example = "Sudden wind shear just above the runway threw the landing plane off balance.",
             exampleNative = "Внезапный wind shear прямо над полосой вывел заходящий на посадку самолёт из равновесия.",
-            pos = "noun", semanticGroup = "weather_l3_systems", fillInBlankExclusions = listOf(37706L, 37707L, 37710L),
+            pos = "noun", semanticGroup = "weather_l3_systems",
             quizConflicts = listOf(37707L),
             fillInBlankDistractors = listOf("drizzle", "haze", "dew", "moisture", "petrichor", "hoarfrost", "alpenglow", "gossamer", "dampness", "albedo", "gloaming", "humidity", "twilight", "condensation", "serenity")),
 
@@ -126,7 +113,7 @@ object WordDataEnglishWeatherL3 {
             definitionNative = "Длинная цепочка яростных гроз, которая движется вместе над территорией.",
             example = "A long squall line of violent thunderstorms swept across the country from west to east.",
             exampleNative = "Длинная squall line из яростных гроз пронеслась через страну с запада на восток.",
-            pos = "noun", semanticGroup = "weather_l3_systems", fillInBlankExclusions = listOf(37706L, 37707L, 37708L),
+            pos = "noun", semanticGroup = "weather_l3_systems",
             quizConflicts = listOf(37703L, 37706L, 37707L, 37709L),
             fillInBlankDistractors = listOf("mirage", "icicle", "barometer", "hygrometer", "dew point", "isotherm", "isobar", "parhelion", "contrail", "radiosonde", "zephyr", "microclimate", "lull", "halo", "weather vane")),
 
@@ -143,7 +130,7 @@ object WordDataEnglishWeatherL3 {
             definitionNative = "Относящийся к самому северному краю планеты, где круглый год лежат льды.",
             example = "Seals and walruses rest on the arctic ice in freezing seas.",
             exampleNative = "В студёных морях тюлени и моржи отдыхают на arctic льду.",
-            pos = "adjective", semanticGroup = "weather_l3_climate", fillInBlankExclusions = listOf(37714L, 37715L),
+            pos = "adjective", semanticGroup = "weather_l3_climate",
             fillInBlankDistractors = listOf("tropical", "equatorial", "subtropical", "temperate", "desert", "balmy", "jungle", "sandy", "sweltering", "scorching", "torrid", "summery", "sultry", "muggy", "humid", "steamy"),
             quizConflicts = listOf(37723L)),
 
@@ -162,7 +149,7 @@ object WordDataEnglishWeatherL3 {
             definitionNative = "Относящийся к жаркому влажному поясу вдоль срединной линии планеты.",
             example = "Hot, wet equatorial forests grow along the middle line of the Earth.",
             exampleNative = "Жаркие и влажные equatorial леса растут вдоль срединной линии Земли.",
-            pos = "adjective", semanticGroup = "weather_l3_climate", fillInBlankExclusions = listOf(37712L, 37715L),
+            pos = "adjective", semanticGroup = "weather_l3_climate",
             quizConflicts = listOf(37715L, 37722L, 37724L),
             fillInBlankDistractors = listOf("boreal", "subarctic", "arctic", "polar", "arid", "frigid", "gelid", "parched", "wintry", "hyperborean", "brumal", "temperate", "hyemal", "alpine", "Mediterranean")),
 
@@ -192,7 +179,7 @@ object WordDataEnglishWeatherL3 {
             definitionNative = "Медленно угасать и распадаться — как туман, когда солнце прогревает землю.",
             example = "As the sun warmed the valley, the fog began to dissipate and the hills reappeared.",
             exampleNative = "Когда солнце прогрело долину, туман начал dissipate и холмы показались снова.",
-            pos = "verb", semanticGroup = "weather_l3_processes", fillInBlankExclusions = listOf(37718L, 37719L, 37720L),
+            pos = "verb", semanticGroup = "weather_l3_processes",
             quizConflicts = listOf(37718L),
             fillInBlankDistractors = listOf("loom", "escalate", "proliferate", "coalesce", "linger", "burgeon", "ferment", "ossify", "persist", "flourish", "aggregate", "prevail", "thicken", "intensify", "encroach")),
 
@@ -202,7 +189,7 @@ object WordDataEnglishWeatherL3 {
             definitionNative = "Слабеть и успокаиваться после разгула — о ветре, дожде или шуме.",
             example = "By morning the storm began to subside, and at last we could go outside.",
             exampleNative = "К утру буря начала subside, и мы наконец смогли выйти на улицу.",
-            pos = "verb", semanticGroup = "weather_l3_processes", fillInBlankExclusions = listOf(37717L, 37719L, 37720L),
+            pos = "verb", semanticGroup = "weather_l3_processes",
             fillInBlankDistractors = listOf("intensify", "strengthen", "worsen", "rage", "howl", "loom", "gather", "grow", "roar", "thicken", "approach", "pour", "escalate", "accelerate", "freeze", "spread", "deepen"),
             quizConflicts = listOf(37717L)),
 
@@ -212,7 +199,7 @@ object WordDataEnglishWeatherL3 {
             definitionNative = "Тревожно проступать большим и тёмным — как чёрная туча неподалёку.",
             example = "As we sailed closer, the dark cliffs began to loom above our small boat.",
             exampleNative = "Когда мы подплыли ближе, тёмные скалы начали loom над нашей маленькой лодкой.",
-            pos = "verb", semanticGroup = "weather_l3_processes", fillInBlankExclusions = listOf(37717L, 37718L, 37720L),
+            pos = "verb", semanticGroup = "weather_l3_processes",
             quizConflicts = listOf(37720L),
             fillInBlankDistractors = listOf("dissipate", "dwindle", "wane", "ferment", "simmer", "stagnate", "embark", "migrate", "fluctuate", "oscillate", "deviate", "abscond", "evaporate", "recede", "abate")),
 
@@ -222,7 +209,7 @@ object WordDataEnglishWeatherL3 {
             definitionNative = "Полностью и внезапно скрывать под собой — как туман, накрывший город.",
             example = "The flames spread fast and began to engulf the whole building.",
             exampleNative = "Пламя быстро распространялось и начало engulf всё здание.",
-            pos = "verb", semanticGroup = "weather_l3_processes", fillInBlankExclusions = listOf(37717L, 37718L, 37719L),
+            pos = "verb", semanticGroup = "weather_l3_processes",
             quizConflicts = listOf(37719L),
             fillInBlankDistractors = listOf("freeze", "soak", "drench", "chill", "cool", "moisten", "decorate", "polish", "repair", "rent", "measure", "rebuild", "admire", "clean", "protect", "visit")),
 
@@ -232,7 +219,7 @@ object WordDataEnglishWeatherL3 {
             definitionNative = "Обрушивающийся с неба в огромном количестве — о дожде, что превращает улицы в реки.",
             example = "Hours of torrential rain flooded the streets and the subway.",
             exampleNative = "Несколько часов torrential дождя затопили улицы и метро.",
-            pos = "adjective", semanticGroup = "weather_l3_severity", fillInBlankExclusions = listOf(37723L, 37725L),
+            pos = "adjective", semanticGroup = "weather_l3_severity",
             quizConflicts = listOf(37725L),
             fillInBlankDistractors = listOf("arid", "parched", "clement", "fleeting", "ephemeral", "transient", "transitory", "evanescent", "semi-arid", "diaphanous", "weightless", "scant", "sparse", "negligible", "imperceptible")),
 
@@ -243,7 +230,7 @@ object WordDataEnglishWeatherL3 {
             example = "The night was hot and muggy, and our clothes felt wet.",
             exampleNative = "Ночь была жаркой и muggy, и одежда казалась мокрой.",
             pos = "adjective", semanticGroup = "weather_l3_severity",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37724L),
+            isFillInBlankSafe = true,
             quizConflicts = listOf(37714L, 37715L, 37724L),
             fillInBlankDistractors = listOf("crisp", "frigid", "gelid", "wintry", "bracing", "brisk", "nippy", "frosty", "glacial", "arctic", "brumal", "hyemal", "hyperborean", "subarctic", "polar")),
 
@@ -253,7 +240,7 @@ object WordDataEnglishWeatherL3 {
             definitionNative = "Прохладный, но приятный — сразу прогоняет сон, как морской ветер весной.",
             example = "After hours in a stuffy office, the bracing sea air woke me up at once.",
             exampleNative = "После долгих часов в душном офисе bracing морской воздух сразу меня взбодрил.",
-            pos = "adjective", semanticGroup = "weather_l3_severity", fillInBlankExclusions = listOf(37721L),
+            pos = "adjective", semanticGroup = "weather_l3_severity",
             quizConflicts = listOf(37712L, 37716L),
             fillInBlankDistractors = listOf("sultry", "oppressive", "stifling", "muggy", "sweltering", "leaden", "languid", "listless", "sluggish", "parched", "torrid", "stale", "stagnant", "soporific", "lethargic")),
 
@@ -264,7 +251,7 @@ object WordDataEnglishWeatherL3 {
             example = "At forty degrees Celsius, it was another scorching afternoon in the desert.",
             exampleNative = "При сорока градусах Цельсия это был ещё один scorching день в пустыне.",
             pos = "adjective", semanticGroup = "weather_l3_severity",
-            isFillInBlankSafe = true, fillInBlankExclusions = listOf(37722L),
+            isFillInBlankSafe = true,
             quizConflicts = listOf(37714L, 37722L),
             fillInBlankDistractors = listOf("frigid", "gelid", "wintry", "nippy", "polar", "glacial", "brumal", "arctic", "crisp", "bracing", "subarctic", "frosty", "temperate", "boreal", "hyemal")),
 
@@ -274,7 +261,7 @@ object WordDataEnglishWeatherL3 {
             definitionNative = "Суровый и неприятный за окном — с холодным ветром, дождём или снегом разом.",
             example = "With strong wind and heavy rain, the match was canceled due to inclement weather.",
             exampleNative = "При сильном ветре и ливне матч отменили из-за inclement погоды.",
-            pos = "adjective", semanticGroup = "weather_l3_severity", fillInBlankExclusions = listOf(37712L, 37721L, 37723L),
+            pos = "adjective", semanticGroup = "weather_l3_severity",
             quizConflicts = listOf(37721L),
             fillInBlankDistractors = listOf("clement", "balmy", "temperate", "arid", "idyllic", "halcyon", "mellow", "pristine", "stellar", "soothing", "serene", "tranquil", "placid", "cloudless", "benign")),
     )

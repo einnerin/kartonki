@@ -3,37 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Праздники и традиции (level 3, углублённый / B2).
- *
- * Set 372: «Праздники и традиции: углублённый» — конкретные праздники
- * (Рождество, Хэллоуин, Пасха, Благодарение, день рождения), обряды и
- * жизненные вехи (свадьба, выпускной, baby shower, новоселье),
- * традиционные обычаи (тост, фейерверк, парад, семейная встреча).
- *
- * Распределение редкости: 13 RARE + 12 EPIC — два смежных уровня (B2→C1).
- *
- * Дополняет существующие сеты темы «Праздники и традиции»:
- *   - Set 370 (WordDataEnglishHolidaysL1.kt) — L1 COMMON/UNCOMMON (параллельная разработка).
- *   - Set 371 (WordDataEnglishHolidaysL2.kt) — L2 UNCOMMON/RARE (параллельная разработка).
- *
- * Слова выбраны так, чтобы не пересекаться со всем corpus'ом по теме
- * (parade/toast/fireworks/costume/wedding/graduation/reunion есть в других
- * темах — set 202 «Культура и искусство», set 285 «Семья» — но это разные
- * темы, политика проекта это разрешает).
- *
- * SemanticGroups (5 × 5):
- *   holidays_christmas   — Christmas, Christmas Eve, mistletoe, carol, advent
- *   holidays_halloween   — Halloween, costume, jack-o'-lantern, trick-or-treat, haunted house
- *   holidays_seasonal    — Easter, Thanksgiving, New Year's Eve, Valentine's Day, Independence Day
- *   holidays_milestones  — wedding, graduation, baby shower, retirement party, housewarming
- *   holidays_traditions  — toast, fireworks, parade, family reunion, white elephant gift
- *
- * Все слова помечены isFillInBlankSafe = false: FILL_IN_BLANK для них отключён,
- * пока LLM-pipeline не пройдёт по набору и не проставит fillInBlankExclusions.
- *
- * Word IDs: 37201..37225 (setId × 100 + position).
- */
 object WordDataEnglishHolidaysL3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -46,9 +15,6 @@ object WordDataEnglishHolidaysL3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── holidays_christmas (5) — Рождество и сопутствующие реалии ──────
-
         WordEntity(id = 37201, setId = 372, languagePair = "en-ru", rarity = "RARE",
             original = "Christmas", transliteration = "[ˈkrɪsməs]", translation = "Рождество",
             definition = "The big winter celebration on December 25 with a tree, gifts and family dinner.",
@@ -96,8 +62,6 @@ object WordDataEnglishHolidaysL3 {
             pos = "noun", semanticGroup = "holidays_christmas", fillInBlankExclusions = listOf(37201L, 37202L, 37203L, 37204L, 37206L, 37211L),
             fillInBlankDistractors = listOf("wedding", "harvest", "school", "exam", "desk", "football", "fashion", "garden", "racing", "concert", "fishing", "university", "theatre", "tax", "pocket", "sports", "moon"),
             quizConflicts = listOf(37201L, 37202L)),
-
-        // ── holidays_halloween (5) — Хэллоуин и его атрибуты ───────────────
 
         WordEntity(id = 37206, setId = 372, languagePair = "en-ru", rarity = "RARE",
             original = "Halloween", transliteration = "[ˌhæloʊˈin]", translation = "Хэллоуин",
@@ -149,8 +113,6 @@ object WordDataEnglishHolidaysL3 {
             fillInBlankDistractors = listOf("bouncy castle", "petting zoo", "ticket office", "food court", "ice rink", "gift shop", "flower market", "beer tent", "toy shop", "art gallery", "first-aid tent", "coffee shop", "swimming pool", "car park", "shooting gallery", "bakery stall", "tea room"),
             quizConflicts = listOf(37206L)),
 
-        // ── holidays_seasonal (5) — Сезонные праздники ─────────────────────
-
         WordEntity(id = 37211, setId = 372, languagePair = "en-ru", rarity = "RARE",
             original = "Easter", transliteration = "[ˈistər]", translation = "Пасха",
             definition = "A spring holiday with painted eggs, chocolate bunnies and baskets for children.",
@@ -198,8 +160,6 @@ object WordDataEnglishHolidaysL3 {
             pos = "noun", semanticGroup = "holidays_seasonal", fillInBlankExclusions = listOf(37201L, 37202L, 37206L, 37211L, 37212L, 37213L, 37214L),
             fillInBlankDistractors = listOf("Christmas Eve", "New Year's Eve", "Halloween", "Thanksgiving", "Valentine's Day", "Easter Sunday", "May Day", "Good Friday", "Boxing Day", "St Patrick's Day", "Mother's Day", "Father's Day", "April Fools' Day", "Palm Sunday", "Labour Day", "Memorial Day"),
             quizConflicts = listOf(37212L, 37222L, 37223L)),
-
-        // ── holidays_milestones (5) — Жизненные вехи и торжества ───────────
 
         WordEntity(id = 37216, setId = 372, languagePair = "en-ru", rarity = "RARE",
             original = "banquet", transliteration = "[ˈbæŋkwət]", translation = "банкет",
@@ -250,8 +210,6 @@ object WordDataEnglishHolidaysL3 {
             pos = "noun", semanticGroup = "holidays_milestones", fillInBlankExclusions = listOf(37216L, 37217L, 37218L, 37219L, 37224L),
             fillInBlankDistractors = listOf("graduation", "baptism", "coronation", "parade", "concert", "regatta", "picnic", "prom", "lecture", "auction", "match", "trial", "seminar", "marathon", "audition", "rehearsal", "exam"),
             quizConflicts = listOf(37218L, 37219L)),
-
-        // ── holidays_traditions (5) — Традиционные обычаи и обряды ─────────
 
         WordEntity(id = 37221, setId = 372, languagePair = "en-ru", rarity = "RARE",
             original = "salutation", transliteration = "[ˌsæljəˈteɪʃən]", translation = "обращение / официальное приветствие",

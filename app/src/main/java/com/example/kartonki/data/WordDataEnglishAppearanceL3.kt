@@ -3,45 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Внешность и тело (L3, RARE+EPIC).
- *
- * Set 382: «Внешность и тело» — углублённый уровень.
- *          Анатомия лица, видимые детали скелета, типы фигуры,
- *          качество кожи и стиль/ухоженность.
- *
- * L1 (set 380) занял: cheek, chin, forehead, eyebrow, eyelash, blonde,
- *   curly, bald, beard, ponytail, freckle, wrinkle, mole, dimple,
- *   sunburn, slim, plump, skinny, muscular, slender, lips, teeth,
- *   palm, ankle, toe.
- *
- * L3-фокус (углублённый): тонкая анатомия лица (hairline/lobe/eyelid/
- * nostril/brow), кости и суставы (collarbone/knuckle/temple/jaw/
- * biceps), типы фигуры (hourglass/athletic/petite/wiry/curvaceous),
- * детали кожи (freckled/acne/tanned/olive/ruddy), стиль (groomed/
- * dishevelled/polished/scruffy/dapper).
- *
- * L2 (set 381) занял: bun, braid, fringe, sideburns, stubble, grin,
- * smirk, scowl, glare, wink, burly, stocky, chubby, scrawny, brawny,
- * gum, iris, blush, cleft, gap, tattoo, piercing, crease, birthmark,
- * pimple — повтора нет (свериться выше).
- *
- * Cross-topic совпадений нет — grep по WordData*.kt чистый.
- *
- * Распределение редкости: 18 RARE + 7 EPIC — два смежных уровня B2/C1.
- *
- * SemanticGroups (5 × 5):
- *   appearance_face_anatomy     — hairline, lobe, eyelid, nostril, brow
- *   appearance_skeletal         — collarbone, knuckle, temple, jaw, biceps
- *   appearance_body_shape       — hourglass, athletic, petite, wiry, curvaceous
- *   appearance_skin_quality     — freckled, acne, tanned, olive, ruddy
- *   appearance_grooming_style   — groomed, dishevelled, polished, scruffy, dapper
- *
- * Word IDs: setId × 100 + position (38201..38225).
- *
- * isFillInBlankSafe / fillInBlankExclusions — не задаём, defaults
- * сработают, FILL_IN_BLANK pipeline зальёт сам.
- */
 object WordDataEnglishAppearanceL3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -57,13 +18,6 @@ object WordDataEnglishAppearanceL3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 382 — Внешность и тело: углублённый (L3, RARE+EPIC)         ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── appearance_face_anatomy (5) ───────────────────────────────────
-
         WordEntity(id = 38201, setId = 382, languagePair = "en-ru", rarity = "RARE",
             original = "wrinkle", transliteration = "[ˈrɪŋkəl]", translation = "морщина",
             definition = "A small line or fold in the skin that comes with age.",
@@ -114,8 +68,6 @@ object WordDataEnglishAppearanceL3 {
             quizConflicts = listOf(38217L, 38223L),
             fillInBlankDistractors = listOf("eyelashes", "eyebrows", "nostrils", "gums", "lips", "fingernails", "palms", "ankles", "elbows", "knuckles", "heels", "eyelids", "kneecaps", "toes", "shoulders")),
 
-        // ── appearance_skeletal (5) ───────────────────────────────────────
-
         WordEntity(id = 38206, setId = 382, languagePair = "en-ru", rarity = "RARE",
             original = "smirk", transliteration = "[smɜrk]", translation = "ухмылка",
             definition = "A small smile that shows you feel smarter or better than others.",
@@ -165,8 +117,6 @@ object WordDataEnglishAppearanceL3 {
             quizConflicts = listOf(38219L),
             fillInBlankDistractors = listOf("jaw", "kneecap", "knuckle", "elbow", "ankle", "hip", "wrist", "thigh", "shin", "heel", "thumb", "skull", "toe", "cheekbone", "tooth")),
 
-        // ── appearance_body_shape (5) ─────────────────────────────────────
-
         WordEntity(id = 38211, setId = 382, languagePair = "en-ru", rarity = "RARE",
             original = "knuckle", transliteration = "[ˈnʌkəl]", translation = "костяшка пальца",
             definition = "One of the finger joints that stick out when you make a fist.",
@@ -214,8 +164,6 @@ object WordDataEnglishAppearanceL3 {
             pos = "noun", semanticGroup = "look_skin",
             quizConflicts = listOf(38202L, 38216L, 38217L, 38220L),
             fillInBlankDistractors = listOf("asthma", "insomnia", "arthritis", "heartburn", "dandruff", "diabetes", "pneumonia", "amnesia", "bronchitis", "anemia", "dementia", "scoliosis", "tuberculosis", "appendicitis", "epilepsy")),
-
-        // ── appearance_skin_quality (5) ───────────────────────────────────
 
         WordEntity(id = 38216, setId = 382, languagePair = "en-ru", rarity = "RARE",
             original = "freckle", transliteration = "[ˈfrɛkəl]", translation = "веснушка",
@@ -266,8 +214,6 @@ object WordDataEnglishAppearanceL3 {
             pos = "noun", semanticGroup = "look_skin",
             quizConflicts = listOf(38202L, 38212L, 38215L, 38216L),
             fillInBlankDistractors = listOf("nostril", "eyelid", "earlobe", "dimple", "kneecap", "armpit", "collarbone", "jaw", "nape", "smirk", "shin", "cheekbone", "eyebrow", "eyelash", "navel")),
-
-        // ── appearance_grooming_style (5) ─────────────────────────────────
 
         WordEntity(id = 38221, setId = 382, languagePair = "en-ru", rarity = "RARE",
             original = "thigh", transliteration = "[θaɪ]", translation = "бедро (верх ноги)",

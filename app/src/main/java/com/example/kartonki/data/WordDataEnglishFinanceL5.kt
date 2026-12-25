@@ -3,40 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Финансы (level 5, носитель языка).
- *
- * Set 344: «Финансы» — высокая финансовая лексика: деривативы, корпоративные
- * действия, концепции платёжеспособности, архаика биржевой жизни (C2+).
- *
- * Распределение редкости: 18 LEGENDARY + 7 EPIC — два смежных уровня шкалы;
- * LEGENDARY преобладает (level 5 = носитель/архаика).
- *
- * Дополняет уже существующие сеты темы «Финансы»:
- *   - Set 24  (WordDataEnglish.kt)         — L2 UNCOMMON, базовый бизнес.
- *   - Set 26  (WordDataEnglish.kt)         — L2 UNCOMMON, экономика и налоги.
- *   - Set 46  (WordDataEnglish.kt)         — L3 RARE, бизнес-стратегия.
- *   - Set 61  (WordDataEnglish.kt)         — L4 EPIC, корпоративные термины
- *     (merger, acquisition, dividend, audit, fiduciary, yield, arbitrage и т. д.).
- *   - Set 214 (WordDataEnglishExpanded.kt) — L3 RARE, отчётность
- *     (futures, debenture, hedging, mezzanine finance, valuation и т. д.).
- *   - Set 251 (WordDataEnglishBatch3.kt)   — L2 UNCOMMON, банковская лексика.
- *
- * Параллельно создаётся L1 (343) — базовая бытовая финансовая лексика
- * (money, cash, salary, debt, account, bank, card …); в L5 эта лексика
- * сознательно не используется.
- *
- * Слова setId=344 не пересекаются ни с одним из этих наборов (проверено grep).
- *
- * SemanticGroups (5 × 5):
- *   finance_derivatives        — derivative, swap, warrant, tranche, fungible
- *   finance_corporate_actions  — spinoff, recapitalization, underwrite, covenant, moratorium
- *   finance_risk_metrics       — liquidity, solvency, volatility, drawdown, indemnity
- *   finance_archaic            — usury, bullion, specie, scrip, escrow
- *   finance_markets            — bear market, bull market, hedge fund, blue-chip, bourse
- *
- * Word IDs: 34401..34425 (setId × 100 + position).
- */
 object WordDataEnglishFinanceL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -48,9 +14,6 @@ object WordDataEnglishFinanceL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── finance_derivatives (5) ───────────────────────────────────────
-
         WordEntity(id = 34401, setId = 344, languagePair = "en-ru", rarity = "EPIC",
             original = "derivative", transliteration = "[dɪˈrɪvətɪv]", translation = "дериватив (производный финансовый инструмент)",
             definition = "A contract whose price depends on the value of another asset.",
@@ -99,8 +62,6 @@ object WordDataEnglishFinanceL5 {
             exampleNative = "Банкноты fungible: любая купюра в десять фунтов ничем не хуже другой.",
             pos = "adjective", semanticGroup = "finance_derivatives",
             fillInBlankDistractors = listOf("taxable", "overdue", "bankrupt", "deductible", "volatile", "solvent", "insured", "unpaid", "mortgaged", "profitable", "lucrative", "obsolete", "scarce", "overpriced", "foreign", "illegal", "unique")),
-
-        // ── finance_corporate_actions (5) ─────────────────────────────────
 
         WordEntity(id = 34406, setId = 344, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "spin-off", transliteration = "[ˈspɪnˌɔf]", translation = "спин-офф (выделение дочерней компании)",
@@ -152,8 +113,6 @@ object WordDataEnglishFinanceL5 {
             fillInBlankDistractors = listOf("dividend", "mortgage", "monopoly", "merger", "takeover", "bid", "recession", "pension", "salary", "warranty", "boycott", "patent", "vacancy", "bet", "lecture", "competition"),
             quizConflicts = listOf(34409L)),
 
-        // ── finance_risk_metrics (5) ──────────────────────────────────────
-
         WordEntity(id = 34411, setId = 344, languagePair = "en-ru", rarity = "EPIC",
             original = "liquidity", transliteration = "[lɪˈkwɪdɪti]", translation = "ликвидность",
             definition = "How easily an asset can be turned into cash without losing value.",
@@ -204,8 +163,6 @@ object WordDataEnglishFinanceL5 {
             fillInBlankDistractors = listOf("solvency", "liquidity", "inflation", "taxation", "bankruptcy", "depreciation", "expenditure", "ownership", "usury", "custody", "employment", "membership", "accommodation", "citizenship", "advertising", "publicity", "retirement"),
             quizConflicts = listOf(34408L, 34409L)),
 
-        // ── finance_archaic (5) ───────────────────────────────────────────
-
         WordEntity(id = 34416, setId = 344, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "usury", transliteration = "[ˈjuʒəri]", translation = "ростовщичество (грабительский процент)",
             definition = "The old sin of lending money at a cruelly high rate of return.",
@@ -253,8 +210,6 @@ object WordDataEnglishFinanceL5 {
             exampleNative = "Задаток покупателя остаётся в escrow у юриста, пока продажа дома не завершится.",
             pos = "noun", semanticGroup = "finance_archaic", fillInBlankExclusions = listOf(34416L, 34417L, 34418L, 34419L),
             fillInBlankDistractors = listOf("debt", "default", "arrears", "circulation", "bankruptcy", "liquidation", "deficit", "profit", "shares", "bullion", "inflation", "recession", "transit", "retirement", "production", "demand", "business", "fashion")),
-
-        // ── finance_markets (5) ───────────────────────────────────────────
 
         WordEntity(id = 34421, setId = 344, languagePair = "en-ru", rarity = "EPIC",
             original = "bear market", transliteration = "[bɛr ˈmɑrkɪt]", translation = "медвежий рынок (падение цен)",

@@ -18,8 +18,6 @@ object WordDataEnglishBatch9 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── Set 268: Вопросы и базовые слова ─────────────────────────────
         WordEntity(id = 26801, setId = 268, languagePair = "en-ru", rarity = "COMMON",
             original = "who", transliteration = "[hu]", translation = "кто",
             definition = "The question word you use when asking about a person.",
@@ -231,7 +229,6 @@ object WordDataEnglishBatch9 {
             pos = "pronoun", semanticGroup = "basic_question_pronoun", fillInBlankExclusions = listOf(26801L, 26802L, 26807L),
             fillInBlankDistractors = listOf("who", "whom", "where", "when", "why", "how", "how much", "how many", "how long", "how old", "how big", "how far", "how often", "what time", "how fast", "how soon")),
 
-        // ── Set 269: Предлоги места ───────────────────────────────────────
         WordEntity(id = 26901, setId = 269, languagePair = "en-ru", rarity = "COMMON",
             original = "in", transliteration = "[ɪn]", translation = "в (внутри)",
             definition = "Shows something is placed inside a space or container.",
@@ -453,7 +450,6 @@ object WordDataEnglishBatch9 {
             pos = "preposition", semanticGroup = "prep_accompaniment", fillInBlankExclusions = listOf(26906L),
             fillInBlankDistractors = listOf("with", "from", "to", "at", "between", "behind", "above", "below", "through", "across", "along", "around", "over", "inside", "opposite", "during", "until")),
 
-        // ── Set 270: Дом — комнаты и предметы ────────────────────────────
         WordEntity(id = 27001, setId = 270, languagePair = "en-ru", rarity = "COMMON",
             original = "garden", transliteration = "[ˈgɑrdən]", translation = "сад, огород",
             definition = "A piece of land where people plant flowers, fruit, and vegetables.",

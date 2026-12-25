@@ -3,32 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Путешествия (level 3, углублённый / B2).
- *
- * Set 335: «Путешествия: углублённый» — бронирование, особенности маршрутов,
- * опыт путешественника. Лексика B2 для свободного общения о поездках.
- *
- * Распределение редкости: 22 RARE + 3 UNCOMMON — два смежных уровня шкалы,
- * с преобладанием RARE.
- *
- * Дополняет уже существующие сеты темы «Путешествия»:
- *   - Set 20  (WordDataEnglish.kt)        — L1 COMMON/UNCOMMON, основы.
- *   - Set 40  (WordDataEnglish.kt)        — L2 UNCOMMON, планирование и бронирование.
- *   - Set 261 (WordDataEnglishBatch6.kt)  — L2 COMMON/UNCOMMON, активный отдых на природе.
- *
- * Словарные пересечения с set 20/40/261/252 проверены grep — ни одно слово не повторяется.
- * Самые редкие литературные слова (peregrination, sojourn, peripatetic) оставлены для L4/L5.
- *
- * SemanticGroups (5 × 5):
- *   travel_planning       — booking, round-trip, one-way, off-season, peak season
- *   travel_documents      — declaration, consulate, travel insurance, landing card, roaming
- *   travel_routes         — bypass, shortcut, expedition, voyage, getaway
- *   travel_accommodation  — lodging, guesthouse, upgrade, all-inclusive, self-catering
- *   travel_experience     — scenic, breathtaking, memorable, trekker, nomad
- *
- * Word IDs: 33501..33525 (setId × 100 + position).
- */
 object WordDataEnglishTravelL3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -40,9 +14,6 @@ object WordDataEnglishTravelL3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── travel_planning (5) ───────────────────────────────────────────
-
         WordEntity(id = 33501, setId = 335, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "round-trip", transliteration = "[ˈraʊndˈtrɪp]", translation = "туда-обратно (билет)",
             definition = "Taking you to a place and then back home again.",
@@ -91,8 +62,6 @@ object WordDataEnglishTravelL3 {
             pos = "adjective", semanticGroup = "travel_views",
             quizConflicts = listOf(33504L, 33506L, 33509L, 33510L),
             fillInBlankDistractors = listOf("punctual", "hygienic", "affordable", "edible", "polite", "outdated", "portable", "talkative", "legible", "courteous", "frugal", "fluent", "stubborn", "bilingual", "nutritious")),
-
-        // ── travel_documents (5) ──────────────────────────────────────────
 
         WordEntity(id = 33506, setId = 335, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "memorable", transliteration = "[ˈmɛmərəbəl]", translation = "запоминающийся, незабываемый",
@@ -143,8 +112,6 @@ object WordDataEnglishTravelL3 {
             quizConflicts = listOf(33504L, 33505L, 33506L, 33507L, 33509L),
             fillInBlankDistractors = listOf("familiar", "stubborn", "fluent", "bilingual", "portable", "punctual", "hospitable", "talkative", "barefoot", "seasick", "handwritten", "spacious", "sleepless", "inflatable", "courteous")),
 
-        // ── travel_routes (5) ─────────────────────────────────────────────
-
         WordEntity(id = 33511, setId = 335, languagePair = "en-ru", rarity = "RARE",
             original = "off-season", transliteration = "[ˈɔfˌsizən]", translation = "низкий сезон (мало туристов)",
             definition = "The quiet part of the year when few tourists come and prices drop.",
@@ -190,8 +157,6 @@ object WordDataEnglishTravelL3 {
             pos = "noun", semanticGroup = "travel_trips",
             quizConflicts = listOf(33519L, 33520L, 33523L),
             fillInBlankDistractors = listOf("commute", "conference", "deadline", "lecture", "exam", "timetable", "seminar", "audit", "interview", "delivery", "renovation", "rehearsal", "guidebook", "departure", "detour")),
-
-        // ── travel_accommodation (5) ──────────────────────────────────────
 
         WordEntity(id = 33516, setId = 335, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "guesthouse", transliteration = "[ˈgɛstˌhaʊs]", translation = "гостевой дом, пансион",
@@ -240,8 +205,6 @@ object WordDataEnglishTravelL3 {
             pos = "noun", semanticGroup = "travel_trips",
             quizConflicts = listOf(33515L, 33523L),
             fillInBlankDistractors = listOf("mistake", "speech", "passport", "suitcase", "souvenir", "backpack", "landmark", "commute", "runway", "elevator", "guidebook", "postcard", "airline", "currency", "terminal")),
-
-        // ── travel_experience (5) ─────────────────────────────────────────
 
         WordEntity(id = 33521, setId = 335, languagePair = "en-ru", rarity = "RARE",
             original = "suite", transliteration = "[swit]", translation = "люкс (номер из нескольких комнат)",

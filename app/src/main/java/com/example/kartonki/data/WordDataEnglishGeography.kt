@@ -3,40 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary: География и страны, levels 1-5 (5 sets, 125 words).
- *
- * Тема покрывает физическую карту мира, рельеф, географические объекты,
- * страны и их характеристики, климатические зоны, геологические процессы.
- *
- * Cross-topic справка (что покрывают соседние темы):
- *   • «Природа и экология» — фокус на экосистемах, флоре/фауне (sea, ocean,
- *     river, mountain, forest, valley, climate, glacier, atmosphere и т.п.).
- *   • «Путешествия» — туристические понятия (consulate, hinterland, badlands).
- *   • «История» — события и эпохи (stratigraphy, suzerainty).
- *   • «Политика» — государственное устройство (country, capital, border, nation,
- *     embassy, sovereignty).
- *   География — это карта, рельеф, геополитические единицы, климат как
- *   зональная система, геология как наука о Земле.
- *
- * Sets 440..444:
- *   440 — L1 (COMMON+UNCOMMON): простые элементы рельефа, побережье, базовые
- *         типы поселений, страна как родина.
- *   441 — L2 (UNCOMMON+RARE): продвинутые формы рельефа, координатная сетка,
- *         тектоника, политические границы и формы зависимости.
- *   442 — L3 (RARE+EPIC): редкие формы рельефа, вулканика, биомы, ледниковая
- *         морфология, осколочные политические образования.
- *   443 — L4 (EPIC+LEGENDARY): геоморфологические процессы, специальная
- *         климатическая зональность, политические переустройства, древняя
- *         геология ландшафта, ветви наук о Земле.
- *   444 — L5 (LEGENDARY): орогенез и метаморфизм, геоматика и картография,
- *         палеоклиматология, специализированные ветви географии, тонкие
- *         геополитические термины.
- *
- * fillInBlankExclusions: внутрисетовые соседи по semanticGroup (4 на каждое
- * слово), добавлены минимально-консервативно (соседи внутри группы).
- * Финальную полировку даст FILL_IN_BLANK pipeline (--apply + --flip-safety-flag).
- */
 object WordDataEnglishGeography {
 
     val sets: List<WordSetEntity> = listOf(
@@ -73,12 +39,6 @@ object WordDataEnglishGeography {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 440 — L1 (COMMON+UNCOMMON)                                   ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── geography_landforms (5) ───────────────────────────────────────
         WordEntity(id = 44001, setId = 440, languagePair = "en-ru", rarity = "COMMON",
             original = "peak", transliteration = "[piːk]", translation = "вершина",
             definition = "The pointed top of a mountain — the highest part you can see.",
@@ -125,7 +85,6 @@ object WordDataEnglishGeography {
             fillInBlankDistractors = listOf("peak", "hilltop", "cliff", "ridge", "volcano", "summit", "gorge", "hillside", "slope", "hill", "waterfall", "cave", "crater", "iceberg", "harbour", "tunnel", "dune"),
             quizConflicts = listOf(44021L)),
 
-        // ── geography_water (5) ───────────────────────────────────────────
         WordEntity(id = 44006, setId = 440, languagePair = "en-ru", rarity = "COMMON",
             original = "pond", transliteration = "[pɑnd]", translation = "пруд",
             definition = "A small body of still water — smaller than a lake, often near a house or park.",
@@ -171,7 +130,6 @@ object WordDataEnglishGeography {
             pos = "noun", semanticGroup = "geography_water", fillInBlankExclusions = listOf(44006L, 44007L, 44008L, 44009L),
             fillInBlankDistractors = listOf("lagoon", "harbour", "waterfall", "bay", "lake", "pond", "canal", "volcano", "valley", "forest", "desert", "field", "meadow", "village", "farm", "bridge", "tunnel")),
 
-        // ── geography_coast (5) ───────────────────────────────────────────
         WordEntity(id = 44011, setId = 440, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "mainland", transliteration = "[ˈmeɪnlənd]", translation = "материк",
             definition = "The largest part of a country or continent, without the small isles around it.",
@@ -218,7 +176,6 @@ object WordDataEnglishGeography {
             fillInBlankDistractors = listOf("beach", "island", "ridge", "peak", "hilltop", "hillside", "meadow", "desert", "forest", "iceberg", "field", "path", "road", "street", "bridge", "railway", "lane"),
             quizConflicts = listOf(44008L, 44014L, 44007L)),
 
-        // ── geography_country_basics (5) ──────────────────────────────────
         WordEntity(id = 44016, setId = 440, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "homeland", transliteration = "[ˈhoʊmlænd]", translation = "родина",
             definition = "The country where a person was born and which they feel deeply connected to.",
@@ -265,7 +222,6 @@ object WordDataEnglishGeography {
             fillInBlankDistractors = listOf("ocean", "seabed", "glacier", "volcano", "lagoon", "harbour", "canal", "iceberg", "waterfall", "peak", "hemisphere", "pond", "motorway", "runway", "bridge", "pier", "pavement", "roof"),
             quizConflicts = listOf(44025L, 44018L, 44021L)),
 
-        // ── geography_settlement (5) ──────────────────────────────────────
         WordEntity(id = 44021, setId = 440, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "countryside", transliteration = "[ˈkʌntrisaɪd]", translation = "сельская местность",
             definition = "Land outside cities — fields, small villages and quiet open spaces.",
@@ -312,11 +268,6 @@ object WordDataEnglishGeography {
             fillInBlankDistractors = listOf("farm", "castle", "palace", "capital", "vineyard", "meadow", "canal", "pond", "market", "zoo", "stadium", "supermarket", "cinema", "university", "nightclub", "theatre", "museum", "bakery"),
             quizConflicts = listOf(44024L, 44020L, 44023L)),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 441 — L2 (UNCOMMON+RARE)                                     ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── geography_landforms_advanced (5) ──────────────────────────────
         WordEntity(id = 44101, setId = 441, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "cape", transliteration = "[keɪp]", translation = "мыс",
             definition = "A pointed piece of land that sticks far out into the sea.",
@@ -362,7 +313,6 @@ object WordDataEnglishGeography {
             fillInBlankDistractors = listOf("lowland", "coast", "beach", "shore", "riverbank", "delta", "swamp", "island", "seabed", "lagoon", "harbour", "bay", "canal", "lake", "river", "pier", "pavement"),
             quizConflicts = listOf(44104L, 44103L)),
 
-        // ── geography_water_advanced (5) ──────────────────────────────────
         WordEntity(id = 44106, setId = 441, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "delta", transliteration = "[ˈdɛltə]", translation = "дельта",
             definition = "The flat triangle of land where a big river splits into many small ones at the sea.",
@@ -409,7 +359,6 @@ object WordDataEnglishGeography {
             fillInBlankDistractors = listOf("waterfall", "island", "cape", "headland", "beach", "harbour", "meadow", "forest", "desert", "cliff", "peak", "hilltop", "mountain", "volcano", "iceberg", "continent", "hemisphere", "equator"),
             quizConflicts = listOf(44106L, 44107L, 44108L, 44109L)),
 
-        // ── geography_coordinates (5) ─────────────────────────────────────
         WordEntity(id = 44111, setId = 441, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "hemisphere", transliteration = "[ˈhɛməˌsfɪr]", translation = "полушарие",
             definition = "One half of the round Earth — usually north or south, east or west.",
@@ -456,7 +405,6 @@ object WordDataEnglishGeography {
             fillInBlankDistractors = listOf("deserts", "glaciers", "oceans", "seas", "rapids", "lagoons", "gulfs", "rivers", "peaks", "craters", "icebergs", "caves", "canals", "harbours", "suburbs", "tunnels", "basements", "streets"),
             quizConflicts = listOf(44114L, 44111L)),
 
-        // ── geography_geological (5) ──────────────────────────────────────
         WordEntity(id = 44116, setId = 441, languagePair = "en-ru", rarity = "RARE",
             original = "tectonic", transliteration = "[tɛkˈtɑnɪk]", translation = "тектонический",
             definition = "Related to the movement of huge slow plates that make up the surface of the Earth.",
@@ -502,7 +450,6 @@ object WordDataEnglishGeography {
             quizConflicts = listOf(44119L),
             fillInBlankDistractors = listOf("cape", "headland", "gulf", "delta", "upland", "lagoon", "brook", "bay", "ocean", "swamp", "beach", "harbour", "canal", "pond", "forest", "cave")),
 
-        // ── geography_political (5) ───────────────────────────────────────
         WordEntity(id = 44121, setId = 441, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "boundary", transliteration = "[ˈbaʊndəri]", translation = "граница",
             definition = "A line that shows where one country, region or piece of land ends and another begins.",
@@ -549,11 +496,6 @@ object WordDataEnglishGeography {
             fillInBlankDistractors = listOf("boundary", "hemisphere", "basin", "delta", "gulf", "peninsula", "headland", "desert", "valley", "canyon", "volcano", "peak", "lagoon", "glacier", "harbour", "waterfall", "brook"),
             quizConflicts = listOf(44124L)),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 442 — L3 (RARE+EPIC)                                         ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── geography_water_advanced2 (5) ─────────────────────────────────
         WordEntity(id = 44201, setId = 442, languagePair = "en-ru", rarity = "RARE",
             original = "headwaters", transliteration = "[ˈhɛdˌwɔtərz]", translation = "верховья",
             definition = "The small streams, often high in the hills, where a river begins.",
@@ -597,7 +539,6 @@ object WordDataEnglishGeography {
             pos = "noun", semanticGroup = "geography_water_advanced2", fillInBlankExclusions = listOf(44201L, 44202L, 44203L, 44204L),
             fillInBlankDistractors = listOf("glacier", "waterfall", "lagoon", "volcano", "swamp", "savannah", "marsh", "iceberg", "forest", "peninsula", "geyser", "jungle", "meadow", "river", "rainforest", "coral reef", "pine forest", "hot spring", "mountain peak", "river delta")),
 
-        // ── geography_landforms_volcanic (5) ──────────────────────────────
         WordEntity(id = 44206, setId = 442, languagePair = "en-ru", rarity = "EPIC",
             original = "caldera", transliteration = "[kælˈdɛrə]", translation = "кальдера",
             definition = "A huge round dip left after the top of a big volcano sinks or blows away.",
@@ -644,7 +585,6 @@ object WordDataEnglishGeography {
             fillInBlankDistractors = listOf("dune", "geyser", "waterfall", "valley", "cave", "drumlin", "delta", "lighthouse", "dome", "tent", "wave", "lagoon", "oasis", "swamp", "beach", "fjord"),
             quizConflicts = listOf(44209L, 44222L)),
 
-        // ── geography_climate_biomes (5) ──────────────────────────────────
         WordEntity(id = 44211, setId = 442, languagePair = "en-ru", rarity = "RARE",
             original = "permafrost", transliteration = "[ˈpɜrməˌfrɔst]", translation = "вечная мерзлота",
             definition = "Ground in the far north that never thaws, even when summer comes.",
@@ -691,7 +631,6 @@ object WordDataEnglishGeography {
             fillInBlankDistractors = listOf("humid", "swampy", "marshy", "monsoonal", "flooded", "lush", "boggy", "underwater", "waterlogged", "rainy", "wet", "drenched", "submerged", "soggy", "rain-soaked", "muddy"),
             quizConflicts = listOf(44212L)),
 
-        // ── geography_political_advanced (5) ──────────────────────────────
         WordEntity(id = 44216, setId = 442, languagePair = "en-ru", rarity = "EPIC",
             original = "exclave", transliteration = "[ˈɛkskleɪv]", translation = "эксклав",
             definition = "A piece of a country that is cut off from the main land by another country around it.",
@@ -736,7 +675,6 @@ object WordDataEnglishGeography {
             fillInBlankDistractors = listOf("coastal", "maritime", "tropical", "low-lying", "subarctic", "volcanic", "polar", "seafaring", "desert", "sun-scorched", "nomadic", "bankrupt", "lawless", "colonial", "barren", "waterless", "treeless"),
             quizConflicts = listOf(44216L)),
 
-        // ── geography_glacial (5) ─────────────────────────────────────────
         WordEntity(id = 44221, setId = 442, languagePair = "en-ru", rarity = "EPIC",
             original = "moraine", transliteration = "[məˈreɪn]", translation = "морена",
             definition = "A long pile of stones and dirt left behind by a glacier as it slowly melts.",
@@ -783,11 +721,6 @@ object WordDataEnglishGeography {
             fillInBlankDistractors = listOf("lava", "permafrost", "ice", "snow", "ash", "peat", "salt", "coal", "mud", "seaweed", "moss", "timber", "straw", "hay", "driftwood", "firewood", "manure", "compost"),
             quizConflicts = listOf(44224L, 44221L)),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 443 — L4 (EPIC+LEGENDARY)                                    ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── geography_geological_processes (5) ────────────────────────────
         WordEntity(id = 44301, setId = 443, languagePair = "en-ru", rarity = "EPIC",
             original = "orogeny", transliteration = "[ɔˈrɑʤəni]", translation = "горообразование",
             definition = "The slow process of building tall mountains as plates push together over millions of years.",
@@ -833,7 +766,6 @@ object WordDataEnglishGeography {
             pos = "adjective", semanticGroup = "geography_geological_processes", fillInBlankExclusions = listOf(44301L, 44302L, 44303L, 44304L),
             fillInBlankDistractors = listOf("solar", "nuclear", "wind", "tidal", "hydroelectric", "atomic", "fossil", "kinetic", "chemical", "lunar", "coal", "offshore", "muscular", "magnetic", "gravitational", "mechanical", "radioactive", "acoustic")),
 
-        // ── geography_political_changes (5) ───────────────────────────────
         WordEntity(id = 44306, setId = 443, languagePair = "en-ru", rarity = "EPIC",
             original = "annexation", transliteration = "[ˌænɛkˈseɪʃən]", translation = "аннексия",
             definition = "The act of one country taking over land that used to belong to another, often by force.",
@@ -880,7 +812,6 @@ object WordDataEnglishGeography {
             fillInBlankDistractors = listOf("republic", "dictatorship", "sultanate", "duchy", "county", "megacity", "metropolis", "continent", "subcontinent", "peninsula", "hemisphere", "battlefield", "wasteland", "monastery", "tribe", "village", "rainforest", "lagoon"),
             quizConflicts = listOf(44309L)),
 
-        // ── geography_climate_advanced (5) ────────────────────────────────
         WordEntity(id = 44311, setId = 443, languagePair = "en-ru", rarity = "EPIC",
             original = "continental", transliteration = "[ˌkɑntəˈnɛntəl]", translation = "континентальный",
             definition = "Having hot summers and very cold winters because the sea is far away.",
@@ -924,7 +855,6 @@ object WordDataEnglishGeography {
             pos = "adjective", semanticGroup = "geography_climate_advanced", fillInBlankExclusions = listOf(44311L, 44312L, 44313L, 44314L),
             fillInBlankDistractors = listOf("humid", "swampy", "marshy", "monsoonal", "flooded", "alluvial", "aquatic", "boggy", "waterlogged", "rainy", "soggy", "underwater", "damp", "wet", "muddy", "lush", "oceanic")),
 
-        // ── geography_water_glacial (5) ───────────────────────────────────
         WordEntity(id = 44316, setId = 443, languagePair = "en-ru", rarity = "EPIC",
             original = "alluvial", transliteration = "[əˈluviəl]", translation = "аллювиальный",
             definition = "Made of soil and stones brought and dropped by a river over many years.",
@@ -970,7 +900,6 @@ object WordDataEnglishGeography {
             pos = "noun", semanticGroup = "geography_water_glacial", fillInBlankExclusions = listOf(44316L, 44317L, 44318L, 44319L),
             fillInBlankDistractors = listOf("quicksand", "lava", "coral", "permafrost", "mud", "water", "seaweed", "driftwood", "fog", "stage", "moss", "glass", "foam", "sawdust", "ash")),
 
-        // ── geography_branches (5) ────────────────────────────────────────
         WordEntity(id = 44321, setId = 443, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "geodesy", transliteration = "[ʤiˈɑdəsi]", translation = "геодезия",
             definition = "The exact science of measuring the size and shape of the Earth and its surface.",
@@ -1016,11 +945,6 @@ object WordDataEnglishGeography {
             quizConflicts = listOf(44302L, 44318L, 44319L),
             fillInBlankDistractors = listOf("volcanology", "mineralogy", "seismology", "botany", "zoology", "archaeology", "linguistics", "psychology", "economics", "medicine", "law", "philosophy", "anatomy", "genetics", "literature", "architecture", "sociology")),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 444 — L5 (LEGENDARY)                                         ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── geography_geological_processes_advanced (5) ───────────────────
         WordEntity(id = 44401, setId = 444, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "orogenesis", transliteration = "[ˌɔrəˈʤɛnəsəs]", translation = "орогенез",
             definition = "The slow making of mountain ranges as plates of the Earth crash and fold.",
@@ -1066,7 +990,6 @@ object WordDataEnglishGeography {
             fillInBlankDistractors = listOf("volcano", "canyon", "glacier", "ridge", "gorge", "summit", "cliff", "crater", "ravine", "fjord", "waterfall", "headland", "peninsula", "moraine", "geyser", "reef", "lagoon"),
             quizConflicts = listOf(44401L, 44404L, 44407L)),
 
-        // ── geography_geomatics (5) ───────────────────────────────────────
         WordEntity(id = 44406, setId = 444, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "geomatics", transliteration = "[ˌʤiəˈmætɪks]", translation = "геоматика",
             definition = "The modern field that gathers and studies data about the Earth with the help of satellites and computers.",
@@ -1112,7 +1035,6 @@ object WordDataEnglishGeography {
             pos = "noun", semanticGroup = "geography_geomatics", fillInBlankExclusions = listOf(44406L, 44407L, 44408L, 44409L),
             fillInBlankDistractors = listOf("meridian", "continent", "island", "mountain", "glacier", "peninsula", "volcano", "desert", "valley", "canyon", "province", "lake", "forest", "harbour", "lighthouse", "compass", "title", "caption")),
 
-        // ── geography_climate_paleo (5) ───────────────────────────────────
         WordEntity(id = 44411, setId = 444, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "palaeoclimatology", transliteration = "[ˌpeɪlioʊklaɪməˈtɑləʤi]", translation = "палеоклиматология",
             definition = "The study of how warm, cold, wet or dry the Earth was in the distant past.",
@@ -1159,7 +1081,6 @@ object WordDataEnglishGeography {
             quizConflicts = listOf(44412L, 44413L),
             fillInBlankDistractors = listOf("Miocene", "Pliocene", "Palaeogene", "Jurassic", "Cretaceous", "Triassic", "Permian", "Devonian", "Carboniferous", "Cambrian", "Silurian", "Ordovician", "Eocene", "Oligocene", "Palaeocene", "Precambrian", "Mesozoic", "Palaeozoic", "Archaean", "Hadean")),
 
-        // ── geography_specialized_branches (5) ────────────────────────────
         WordEntity(id = 44416, setId = 444, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "bathymetry", transliteration = "[bəˈθɪmətri]", translation = "батиметрия",
             definition = "The careful measurement of how deep the water is across seas, lakes and oceans.",
@@ -1206,7 +1127,6 @@ object WordDataEnglishGeography {
             fillInBlankDistractors = listOf("phytogeography", "bathymetry", "cartography", "demography", "meteorology", "seismology", "volcanology", "mineralogy", "botany", "entomology", "astronomy", "linguistics", "psychology", "optics", "economics", "chemistry", "sociology", "architecture", "acoustics"),
             quizConflicts = listOf(44419L)),
 
-        // ── geography_specialized_terms (5) ───────────────────────────────
         WordEntity(id = 44421, setId = 444, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "geostrategic", transliteration = "[ˌʤioʊstrəˈtiʤɪk]", translation = "геостратегический",
             definition = "Important for the long-term plans of a country because of where it sits on the map.",

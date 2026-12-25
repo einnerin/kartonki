@@ -3,23 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary: AI и ML, level 1 (1 set, 25 words).
- * Базовая лексика искусственного интеллекта и машинного обучения для уровня
- * A1-A2/B1: основные понятия (data, model, algorithm), действия (learn,
- * training, generate), интерфейс (chatbot, prompt) и системы (computer, robot).
- *
- * Set 415 — основы темы AI и ML на английском.
- * Распределение редкостей: 12 COMMON + 13 UNCOMMON.
- *
- * Шесть подгрупп по 3-5 слов:
- *   ai_ml_data         — что подаётся на вход (data, number, word, picture)
- *   ai_ml_models       — структурные элементы (model, algorithm, neural, network)
- *   ai_ml_actions      — что делает система (learn, training, classify, ...)
- *   ai_ml_metrics      — измерение и разметка (accuracy, feature, label)
- *   ai_ml_interaction  — общение с моделью (AI, chatbot, prompt, answer)
- *   ai_ml_systems      — устройства и проверка (smart, computer, robot, ...)
- */
 object WordDataEnglishAiMlL1 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -35,13 +18,6 @@ object WordDataEnglishAiMlL1 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 415 — AI и ML: основы (L1, COMMON+UNCOMMON)                  ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── ai_ml_data (4) ────────────────────────────────────────────────
-
         WordEntity(id = 41501, setId = 415, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "data", transliteration = "[ˈdeɪtə]", translation = "данные",
             definition = "Information that a computer collects, stores or processes.",
@@ -82,8 +58,6 @@ object WordDataEnglishAiMlL1 {
             quizConflicts = listOf(41501L),
             fillInBlankDistractors = listOf("mirror", "clock", "lamp", "shelf", "carpet", "song", "word", "number", "test", "computer", "coat", "key", "game", "towel", "bell")),
 
-        // ── ai_ml_models (4) ──────────────────────────────────────────────
-
         WordEntity(id = 41505, setId = 415, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "model", transliteration = "[ˈmɒdl]", translation = "модель",
             definition = "A program trained on examples that gives replies or makes decisions.",
@@ -123,8 +97,6 @@ object WordDataEnglishAiMlL1 {
             pos = "noun", semanticGroup = "ai_ml_models",
             fillInBlankDistractors = listOf("printer", "monitor", "keyboard", "charger", "battery", "folder", "camera", "password", "message", "button", "prediction", "picture", "engine", "car", "lift", "train", "answer", "test"),
             quizConflicts = listOf(41505L, 41507L, 41517L)),
-
-        // ── ai_ml_actions (5) ─────────────────────────────────────────────
 
         WordEntity(id = 41509, setId = 415, languagePair = "en-ru", rarity = "COMMON",
             original = "learn", transliteration = "[lɜːrn]", translation = "учить, учиться",
@@ -175,8 +147,6 @@ object WordDataEnglishAiMlL1 {
             fillInBlankDistractors = listOf("answer", "question", "opinion", "decision", "explanation", "advice", "complaint", "apology", "memory", "address", "password", "recipe", "hobby", "medicine", "picture", "label", "training"),
             quizConflicts = listOf(41520L)),
 
-        // ── ai_ml_metrics (3) ─────────────────────────────────────────────
-
         WordEntity(id = 41514, setId = 415, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "accuracy", transliteration = "[ˈækjərəsi]", translation = "точность",
             definition = "How close to the correct result something turns out to be.",
@@ -206,8 +176,6 @@ object WordDataEnglishAiMlL1 {
             pos = "noun", semanticGroup = "ai_ml_metrics",
             fillInBlankDistractors = listOf("letter", "email", "prompt", "menu", "story", "novel", "poem", "newspaper", "magazine", "map", "diary", "calendar", "password", "ticket", "contract", "chapter", "timetable", "postcard"),
             quizConflicts = listOf(41515L, 41503L, 41511L)),
-
-        // ── ai_ml_interaction (4) ─────────────────────────────────────────
 
         WordEntity(id = 41517, setId = 415, languagePair = "en-ru", rarity = "COMMON",
             original = "AI", transliteration = "[eɪ aɪ]", translation = "искусственный интеллект (ИИ)",
@@ -248,8 +216,6 @@ object WordDataEnglishAiMlL1 {
             pos = "noun", semanticGroup = "ai_ml_interaction",
             quizConflicts = listOf(41513L, 41519L),
             fillInBlankDistractors = listOf("exam", "notebook", "picture", "pencil", "desk", "school", "computer", "robot", "machine", "window", "chair", "door", "bag", "weather", "break")),
-
-        // ── ai_ml_systems (5) ─────────────────────────────────────────────
 
         WordEntity(id = 41521, setId = 415, languagePair = "en-ru", rarity = "COMMON",
             original = "smart", transliteration = "[smɑːrt]", translation = "умный",

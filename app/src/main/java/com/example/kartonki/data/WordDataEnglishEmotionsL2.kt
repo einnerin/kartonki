@@ -3,29 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Эмоции и чувства (level 2, продвинутый / A2-B1).
- *
- * Set 361: «Эмоции и чувства» — социальные и средние состояния:
- * смущение, благодарность, надежда, разочарование, поддержка близких.
- * Распределение редкости: 13 UNCOMMON + 12 RARE (спред 2, как требует level 2).
- *
- * Параллельный сет того же топика — set 360 «Эмоции и чувства» (level 1, основы).
- * Темы «Психология» (set 28, 35, 36, 45, 52, 53, 54, 64, 71, 81, 215, 334) —
- * другие темы en-ru, слова не пересекаются (проверено grep'ом по `original`).
- *
- * SemanticGroups (5 × 5):
- *   emotions_social      — awkward, shy, envy, insecure, isolated
- *   emotions_gratitude   — thankful, kindness, considerate, generosity, appreciative
- *   emotions_hope        — eager, wish, expectation, anticipation, longing
- *   emotions_disappoint  — upset, regret, disheartened, let down, remorse
- *   emotions_relations   — care, sympathy, soothe, reassure, uplift
- *
- * Word IDs: 36101..36125 (setId × 100 + position).
- *
- * Все слова помечены `isFillInBlankSafe = false` — exclusions добавит pipeline
- * после фиксации сета (см. `docs/claude/fill-in-blank-pipeline.md`).
- */
 object WordDataEnglishEmotionsL2 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -37,9 +14,6 @@ object WordDataEnglishEmotionsL2 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── emotions_social (5) ───────────────────────────────────────────
-
         WordEntity(id = 36101, setId = 361, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "awkward", transliteration = "[ˈɔːkwərd]", translation = "неловкий",
             definition = "Making people feel uneasy — like the moment you spill coffee on a stranger.",
@@ -89,8 +63,6 @@ object WordDataEnglishEmotionsL2 {
             pos = "adjective", semanticGroup = "emotions_social", fillInBlankExclusions = listOf(36101L, 36102L, 36104L, 36116L, 36118L),
             quizConflicts = listOf(36102L, 36104L, 36115L, 36116L, 36118L),
             fillInBlankDistractors = listOf("popular", "sociable", "welcome", "included", "connected", "supported", "surrounded", "crowded", "guilty", "thankful", "flattered", "amused", "generous", "considerate", "famous")),
-
-        // ── emotions_gratitude (5) ────────────────────────────────────────
 
         WordEntity(id = 36106, setId = 361, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "thankful", transliteration = "[ˈθæŋkfəl]", translation = "благодарный",
@@ -142,8 +114,6 @@ object WordDataEnglishEmotionsL2 {
             fillInBlankDistractors = listOf("bored", "disappointed", "indifferent", "hostile", "unhappy", "annoyed", "angry", "furious", "upset", "impatient", "silent", "sleepy", "empty", "jealous", "rude", "lonely", "shy", "nervous", "unfriendly"),
             quizConflicts = listOf(36106L, 36108L)),
 
-        // ── emotions_hope (5) ─────────────────────────────────────────────
-
         WordEntity(id = 36111, setId = 361, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "eager", transliteration = "[ˈigər]", translation = "горящий желанием",
             definition = "Excited and ready — can hardly wait for something good to happen.",
@@ -194,8 +164,6 @@ object WordDataEnglishEmotionsL2 {
             fillInBlankDistractors = listOf("boredom", "indifference", "disgust", "envy", "anger", "fear", "hatred", "jealousy", "horror", "confusion", "greed", "suspicion", "contempt", "terror", "relief", "embarrassment", "shyness", "generosity"),
             quizConflicts = listOf(36103L, 36105L, 36111L, 36112L, 36113L, 36114L, 36117L)),
 
-        // ── emotions_disappoint (5) ───────────────────────────────────────
-
         WordEntity(id = 36116, setId = 361, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "upset", transliteration = "[ʌpˈsɛt]", translation = "расстроенный",
             definition = "Feeling bad after something wrong happened — your voice may even shake a little.",
@@ -245,8 +213,6 @@ object WordDataEnglishEmotionsL2 {
             pos = "noun", semanticGroup = "emotions_disappoint", fillInBlankExclusions = listOf(36117L),
             quizConflicts = listOf(36122L, 36116L, 36117L),
             fillInBlankDistractors = listOf("joy", "pride", "envy", "satisfaction", "hatred", "greed", "anger", "jealousy", "relief", "boredom", "excitement", "amusement", "happiness", "hope", "contempt", "confidence", "anticipation")),
-
-        // ── emotions_relations (5) ────────────────────────────────────────
 
         WordEntity(id = 36121, setId = 361, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "care", transliteration = "[kɛr]", translation = "заботиться",

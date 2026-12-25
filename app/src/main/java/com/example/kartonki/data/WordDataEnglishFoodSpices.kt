@@ -3,24 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — set 461.
- * Еда и кулинария: специи, пряности и ароматические травы (L3 / RARE + EPIC).
- *
- * Расширение темы «Еда и кулинария». Дополняет:
- *   - 9, 10 (L1) — базовые продукты и напитки
- *   - 230, 250, 263, 273 (L1-L2) — продукты, овощи, рестораны, завтрак
- *   - 207, 231 (L3) — готовка и профессиональная кухня
- *   - 319, 320 (L4-L5) — гастрономия высокого уровня
- *
- * Подтема — узкоспециальная лексика про специи и пряные травы:
- * семена (cumin, peppercorn), тёплые ноты (clove, star anise),
- * зелёные травы (basil, thyme, sage), редкие/экзотические
- * (fenugreek, sumac, lemongrass, garam masala).
- *
- * Слова saffron, cardamom, turmeric, paprika, cinnamon, nutmeg,
- * coriander, dill, bay leaf уже заняты setId=230, parsley — setId=263.
- */
 object WordDataEnglishFoodSpices {
 
     val sets = listOf(
@@ -36,8 +18,6 @@ object WordDataEnglishFoodSpices {
     )
 
     val words = listOf(
-
-        // ── food_spices_seeds (семенные специи) ───────────────────────────────
         WordEntity(id = 46101, setId = 461, languagePair = "en-ru", rarity = "EPIC",
             original = "cardamom", transliteration = "[ˈkɑrdəməm]", translation = "кардамон",
             definition = "A warm, sweet spice: black seeds inside small green pods, often put in chai or coffee.",
@@ -75,7 +55,6 @@ object WordDataEnglishFoodSpices {
             quizConflicts = listOf(46105L, 46107L, 46113L, 46114L),
             fillInBlankDistractors = listOf("mustard seed", "bay leaf", "passion fruit", "foie gras", "bok choy", "nutmeg", "cumin", "oregano", "sumac", "turmeric", "horseradish", "sage", "paprika", "black pepper", "garlic powder")),
 
-        // ── food_spices_warm (тёплые/древесные ноты) ──────────────────────────
         WordEntity(id = 46105, setId = 461, languagePair = "en-ru", rarity = "EPIC",
             original = "star anise", transliteration = "[ˌstɑr ˈænəs]", translation = "бадьян",
             definition = "A dark brown spice with eight woody points, often used whole in Vietnamese pho.",
@@ -122,7 +101,6 @@ object WordDataEnglishFoodSpices {
             quizConflicts = listOf(46111L),
             fillInBlankDistractors = listOf("papaya", "guava", "mace", "lentil", "squid", "cumin", "paprika", "allspice", "veal", "trout", "zest", "nectarine", "pomegranate", "coconut", "shrimp")),
 
-        // ── food_spices_herbs_green (зелёные ароматические травы) ─────────────
         WordEntity(id = 46110, setId = 461, languagePair = "en-ru", rarity = "EPIC",
             original = "garam masala", transliteration = "[ˌgɑrəm məˈsɑlə]", translation = "гарам масала",
             definition = "An Indian mix of warm ground spices, often added at the end of cooking.",
@@ -177,7 +155,6 @@ object WordDataEnglishFoodSpices {
             pos = "noun", semanticGroup = "food_spices",
             fillInBlankDistractors = listOf("garam masala", "fennel seed", "star anise", "chervil", "fenugreek", "saffron", "ganache", "anise", "charcuterie", "roux", "foie gras", "paprika", "cinnamon", "cocoa", "chili powder")),
 
-        // ── food_spices_herbs_special (редкие травы) ──────────────────────────
         WordEntity(id = 46116, setId = 461, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "kohlrabi", transliteration = "[ˌkoʊlˈrɑbi]", translation = "кольраби",
             definition = "A round, pale green vegetable: a swollen stem that looks like a turnip.",
@@ -214,7 +191,6 @@ object WordDataEnglishFoodSpices {
             quizConflicts = listOf(46120L),
             fillInBlankDistractors = listOf("kernel", "stem", "petal", "sap", "sprout", "foliage", "twig", "thorn", "bud", "texture", "vine", "broth", "pulp", "core", "juice")),
 
-        // ── food_spices_exotic (восточные и экзотические) ─────────────────────
         WordEntity(id = 46120, setId = 461, languagePair = "en-ru", rarity = "EPIC",
             original = "rind", transliteration = "[raɪnd]", translation = "корка, кожура",
             definition = "The thick, hard outside of a melon, a cheese or a piece of bacon.",

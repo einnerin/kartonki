@@ -3,35 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Философия (level 2, продвинутый).
- *
- * Set 342: «Философия» — продвинутая лексика философских разговоров:
- * этика и мораль, концепты сознания, базовые течения мысли, моральные дилеммы.
- *
- * Распределение редкости: 20 UNCOMMON + 5 RARE — два смежных уровня шкалы;
- * UNCOMMON преобладает (level 2 = продвинутый, A2-B1).
- *
- * Дополняет уже существующие сеты темы «Философия»:
- *   - Set 87  (WordDataEnglish.kt + WordDataEnglishExpanded.kt) — L3 UNCOMMON/RARE,
- *     логика и аргументация (fallacy, syllogism, ad hominem, ...).
- *   - Set 258 (WordDataEnglishBatch5.kt)                       — L4 RARE/EPIC,
- *     профессиональная философия (ontology, deontology, hermeneutics, ...).
- *   - Set 83  (WordDataEnglish.kt)                             — L5 EPIC/LEGENDARY,
- *     "Влияние, рост и изменения" (burgeon, proliferate, ramify, ...).
- *
- * Параллельный сет уровня 1 — set 341 — берёт на себя A1: truth, lie, life,
- * death, mind, heart, soul, dream — поэтому в L2 эти слова не использованы.
- *
- * SemanticGroups (5 × 5):
- *   philosophy_ethics          — morality, justice, duty, dignity, conscience
- *   philosophy_consciousness   — logic, wisdom, awareness, identity, purpose
- *   philosophy_directions      — religion, faith, freedom, equality, belief
- *   philosophy_reasoning       — reflect, interpret, ponder, debate, analyze
- *   philosophy_concepts        — meaning, value, ignorance, integrity, honesty
- *
- * Word IDs: 34201..34225 (setId × 100 + position).
- */
 object WordDataEnglishPhilosophyL2 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -43,9 +14,6 @@ object WordDataEnglishPhilosophyL2 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── philosophy_ethics (5) ─────────────────────────────────────────
-
         WordEntity(id = 34201, setId = 342, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "morality", transliteration = "[məˈræləti]", translation = "мораль / нравственность",
             definition = "A set of ideas about what is right or wrong in how people behave.",
@@ -95,8 +63,6 @@ object WordDataEnglishPhilosophyL2 {
             pos = "noun", semanticGroup = "philosophy_ethics", fillInBlankExclusions = listOf(34201L, 34202L, 34203L, 34204L, 34212L, 34215L, 34224L, 34225L),
             quizConflicts = listOf(34208L, 34224L, 34225L, 34201L, 34203L),
             fillInBlankDistractors = listOf("logic", "wisdom", "freedom", "ignorance", "courage", "equality", "appetite", "laziness", "beauty", "talent", "luck", "humour", "vocabulary", "fame", "intelligence", "elegance", "handwriting", "politeness")),
-
-        // ── philosophy_consciousness (5) ──────────────────────────────────
 
         WordEntity(id = 34206, setId = 342, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "logic", transliteration = "[ˈlɒʤɪk]", translation = "логика",
@@ -148,8 +114,6 @@ object WordDataEnglishPhilosophyL2 {
             fillInBlankDistractors = listOf("cause", "origin", "belief", "wisdom", "freedom", "identity", "mistake", "colour", "owner", "inventor", "shape", "price", "enemy", "temperature", "size", "buyer", "weight"),
             quizConflicts = listOf(34203L, 34221L, 34222L)),
 
-        // ── philosophy_directions (5) ─────────────────────────────────────
-
         WordEntity(id = 34211, setId = 342, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "religion", transliteration = "[rɪˈlɪʤən]", translation = "религия",
             definition = "A system of beliefs and rituals built around a god or sacred power.",
@@ -200,8 +164,6 @@ object WordDataEnglishPhilosophyL2 {
             quizConflicts = listOf(34201L, 34211L, 34212L, 34222L),
             fillInBlankDistractors = listOf("regret", "doubt", "decision", "demand", "agreement", "excuse", "order", "threat", "request", "confession", "apology", "achievement", "command", "recipe", "joke")),
 
-        // ── philosophy_reasoning (5) ──────────────────────────────────────
-
         WordEntity(id = 34216, setId = 342, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "reflect", transliteration = "[rɪˈflɛkt]", translation = "размышлять (над вопросом)",
             definition = "To think calmly and deeply about something for a long time.",
@@ -251,8 +213,6 @@ object WordDataEnglishPhilosophyL2 {
             pos = "verb", semanticGroup = "philosophy_reasoning", fillInBlankExclusions = listOf(34216L, 34217L, 34218L, 34219L),
             fillInBlankDistractors = listOf("ignore", "forget", "avoid", "deny", "refuse", "erase", "invent", "destroy", "hide", "burn", "borrow", "steal", "decorate", "celebrate", "punish", "forgive", "sell", "worship", "cancel"),
             quizConflicts = listOf(34216L, 34217L, 34218L, 34219L)),
-
-        // ── philosophy_concepts (5) ───────────────────────────────────────
 
         WordEntity(id = 34221, setId = 342, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "meaning", transliteration = "[ˈmiːnɪŋ]", translation = "смысл / значение",

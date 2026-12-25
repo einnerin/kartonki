@@ -738,7 +738,7 @@ autophagy	аутофагия (самоочищение клеток)	LEGENDARY	4
 autoregressive	авторегрессионный	EPIC	4,3,4	calib-2026-12
 autumn	осень	COMMON	0,1,0	calib-2026-12
 autumn of life	осень жизни (поэт.)	UNCOMMON	1,1,1	calib-2026-12
-autumnal	осенний (книжн./поэт.)	EPIC	3,2,3	weather
+autumnal	осенний (книжн., поэт.)	EPIC	3,2,3	weather
 availability	занятость, доступность (по времени)	RARE	2,2,2	n1
 availability heuristic	эвристика доступности	EPIC	4,4,4	calib-2026-12
 available	доступный, свободный (для связи)	UNCOMMON	1,0,1	n1
@@ -1392,7 +1392,7 @@ browse	просматривать, разглядывать товары (без
 browse	разглядывать товары (без цели)	UNCOMMON	1,2,1	calib-2026-12
 browser	браузер	UNCOMMON	1,1,1	calib-2026-12
 bruise	синяк, ушиб	UNCOMMON	1,2,1	calib-2026-12
-brumal	зимний (поэтич./арх.)	LEGENDARY	4,4,4	weather
+brumal	зимний (поэтич., арх.)	LEGENDARY	4,4,4	weather
 brunch	бранч	UNCOMMON	2,2,1	calib-2026-12
 brunoise	брюнуаз (мелкие кубики)	LEGENDARY	4,4,4	calib-2026-12
 brush	кисть	UNCOMMON	1,1,1	calib-2026-12
@@ -1884,7 +1884,7 @@ child support	алименты на ребёнка	RARE	1,2,2	n6
 childhood	детство	UNCOMMON	1,0,1	batch10
 chili	острый перец чили	UNCOMMON	1,2,1	batch50
 chill	холодок, прохлада	RARE	2,2,2	weather
-chilly	прохладный/холодноватый	UNCOMMON	1,2,1	weather
+chilly	прохладный, холодноватый	UNCOMMON	1,2,1	weather
 chimera	химера/иллюзия	LEGENDARY	4,4,4	calib-2026-12
 chimney	труба / дымоход	UNCOMMON	2,2,1	calib-2026-12
 chimpanzee	шимпанзе	RARE	2,2,2	batch50
@@ -3833,7 +3833,7 @@ essay	эссе/сочинение	UNCOMMON	1,1,1	calib-2026-12
 essence	суть, сущность	RARE	2,2,2	n5
 establishing shot	адресный план (вводный)	EPIC	3,3,3	calib-2026-12
 estate	имущество (наследуемое) / поместье	RARE	2,2,2	calib-2026-12
-estival	летний (поэтич./книжн.)	LEGENDARY	4,4,4	weather
+estival	летний (поэтич., книжн.)	LEGENDARY	4,4,4	weather
 estoppel	эстоппель (запрет противоречить себе)	LEGENDARY	4,4,4	calib-2026-12
 estrangement	отчуждение / разрыв отношений	EPIC	3,3,3	calib-2026-12
 estuary	эстуарий/устье	EPIC	4,3,3	calib-2026-12
@@ -4334,7 +4334,7 @@ flu shot	прививка от гриппа	UNCOMMON	1,2,1	n1
 fluctuate	колебаться	RARE	2,2,2	calib-2026-12
 fluent	свободный/беглый (о речи)	UNCOMMON	1,1,1	calib-2026-12
 fluff	флафф (текст ради атмосферы)	EPIC	2,3,3	calib-2026-12
-flurry	лёгкий снегопад / снежный вихрь	EPIC	3,3,3	weather
+flurry	лёгкий снегопад, снежный вихрь	EPIC	3,3,3	weather
 flush	краснеть	EPIC	3,3,3	calib-2026-12
 flustered	растерянный, взволнованный	EPIC	3,3,2	n2
 flute	флейта	UNCOMMON	1,2,1	calib-2026-12
@@ -4537,7 +4537,7 @@ front page	первая полоса	UNCOMMON	1,1,1	calib-2026-12
 front-runner	лидер гонки, фаворит	RARE	2,2,2	n6
 frontier	пограничье	RARE	2,2,2	calib-2026-12
 frontman	фронтмен (главный солист группы)	RARE	2,3,2	calib-2026-12
-frost	иней / мороз	UNCOMMON	2,2,1	weather
+frost	иней	UNCOMMON	2,2,1	weather
 frostbite	обморожение	RARE	3,2,2	n2
 frosty	морозный	UNCOMMON	1,2,1	weather
 frown	хмуриться	UNCOMMON	2,2,1	calib-2026-12
@@ -4852,7 +4852,7 @@ gorge	ущелье	RARE	2,3,2	calib-2026-12
 gorgeous	великолепный, потрясающе красивый	UNCOMMON	1,2,1	batch10
 gorilla	горилла	UNCOMMON	1,2,1	batch50
 gospel	госпел	EPIC	3,3,2	calib-2026-12
-gossamer	паутинка / нечто тончайшее	EPIC	4,4,3	weather
+gossamer	паутинка, нечто тончайшее	EPIC	4,4,3	weather
 gossip	сплетни	UNCOMMON	2,2,1	n5
 Gothic	готический	RARE	3,2,3	calib-2026-12
 gouache	гуашь	LEGENDARY	3,4,4	calib-2026-12
@@ -5169,7 +5169,7 @@ hearthside	место у домашнего очага	EPIC	3,3,3	calib-2026-12
 heartland	центральная часть страны	EPIC	3,2,3	n4
 heartthrob	кумир, сердцеед	EPIC	3,3,2	n3
 heartwarming	трогательный, согревающий душу	RARE	2,2,2	n3
-heat	жара / тепло	COMMON	0,1,1	weather
+heat	жара	COMMON	0,1,1	weather
 heat map	тепловая карта (зон активности покупателей)	RARE	2,2,2	calib-2026-12
 heat shield	теплозащитный экран	RARE	2,2,2	n4
 heat wave	волна жары	UNCOMMON	1,2,1	batch50
@@ -5377,7 +5377,7 @@ hostelry	старинная гостиница, постоялый двор	LEGE
 hostile	враждебный	RARE	2,2,2	n4
 hostile takeover	недружественное поглощение	RARE	2,2,2	calib-2026-12
 hosting	хостинг	RARE	2,2,2	calib-2026-12
-hot	жаркий/горячий	COMMON	0,0,0	weather
+hot	жаркий, горячий	COMMON	0,0,0	weather
 hot dog	хот-дог	COMMON	0,0,0	batch50
 hot sauce	острый соус	UNCOMMON	1,1,1	batch50
 hot spring	горячий источник	RARE	2,2,1	n4
@@ -5417,7 +5417,7 @@ human rights	права человека	UNCOMMON	1,1,2	calib-2026-12
 humanism	гуманизм	RARE	3,2,3	calib-2026-12
 humanitarian	гуманитарный	RARE	2,2,2	calib-2026-12
 humanity	человечность	RARE	2,2,2	n5
-humid	влажный (о климате/воздухе)	UNCOMMON	2,2,1	weather
+humid	влажный (о климате, воздухе)	UNCOMMON	2,2,1	weather
 humidity	влажность	UNCOMMON	1,2,1	weather
 humidor	ящик для хранения сигар	LEGENDARY	4,4,4	batch50
 humiliate	унижать	RARE	2,2,2	n5
@@ -8800,7 +8800,7 @@ pull	тянуть	COMMON	1,1,0	calib-2026-12
 pull off	провернуть, успешно осуществить	RARE	2,3,2	calib-2026-12
 pull over	съехать на обочину	UNCOMMON	2,2,1	calib-2026-12
 pull yourself together	взять себя в руки	RARE	2,2,1	calib-2026-12
-pull-up	подтягивание	UNCOMMON	1,2,2	calib-2026-12
+pull-up	подтягивание	RARE	1,2,2;2,2,2	calib-2026-12; переоценка exercises
 pulsar	пульсар	LEGENDARY	4,3,4	calib-2026-12
 pulse	пульс	RARE	2,2,2	calib-2026-12
 puma	пума	RARE	2,2,2	calib-2026-12
@@ -9776,7 +9776,7 @@ sear	обжаривать на сильном огне (для корочки)	E
 search	искать	UNCOMMON	1,1,1	calib-2026-12
 search bar	строка поиска	UNCOMMON	1,1,1	calib-2026-12
 seaside	морское побережье, взморье	UNCOMMON	1,2,1	n4
-season	сезон/время года	COMMON	0,0,0	weather
+season	сезон, время года	COMMON	0,0,0	weather
 season pass	сезонный пропуск	UNCOMMON	1,2,1	calib-2026-12
 season ticket	абонемент / долгосрочный проездной	RARE	1,2,1	calib-2026-12
 season's greetings	с праздниками! (на открытке)	UNCOMMON	1,2,1	n3
@@ -10110,7 +10110,7 @@ sirocco	сирокко	LEGENDARY	4,4,4	weather
 sister	сестра	COMMON	0,0,0	calib-2026-12
 sit	сидеть	COMMON	0,0,0	calib-2026-12
 sit down	садиться	COMMON	0,0,0	calib-2026-12
-sit-up	подъём туловища (упражнение на пресс)	UNCOMMON	1,2,1	n2
+sit-up	подъём туловища (упражнение на пресс)	RARE	1,2,1;2,2,2	n2; переоценка exercises
 sitar	ситар	EPIC	4,3,3	n3
 sitcom	ситком (комедийный сериал)	UNCOMMON	1,1,1	calib-2026-12
 site	сайт	UNCOMMON	1,1,1	calib-2026-12
@@ -10171,7 +10171,7 @@ sleep on it	переспать с этой мыслью / подумать до 
 sleeping bag	спальный мешок	UNCOMMON	1,1,1	calib-2026-12
 sleepover	ночёвка у друзей	UNCOMMON	1,2,1	calib-2026-12
 sleepy	сонный	UNCOMMON	1,1,1	n2
-sleet	мокрый снег / снег с дождём	EPIC	3,3,2	weather
+sleet	мокрый снег, снег с дождём	EPIC	3,3,2	weather
 sleeve	рукав	UNCOMMON	1,2,1	calib-2026-12
 sleight of hand	ловкость рук	EPIC	4,3,3	n3
 slender	тонкий, изящный	RARE	2,2,2	calib-2026-12
@@ -10680,7 +10680,7 @@ storeroom	подсобка	UNCOMMON	1,2,1	calib-2026-12
 storge	сторге (семейная любовь)	LEGENDARY	4,4,4	calib-2026-12
 stories	сторис, истории	UNCOMMON	1,1,1	calib-2026-12
 stork	аист	RARE	2,2,2	batch50
-storm	гроза/буря	UNCOMMON	1,1,1	weather
+storm	гроза, буря	UNCOMMON	1,1,1	weather
 stormy	штормовой / грозовой	UNCOMMON	1,1,1	calib-2026-12
 story	история, рассказ	COMMON	0,0,0	calib-2026-12
 story	история/рассказ	COMMON	0,0,0	calib-2026-12
@@ -11165,7 +11165,7 @@ telomere	теломера (концевой участок ДНК)	LEGENDARY	4,4
 temper	темперировать (стабилизировать структуру)	EPIC	4,4,4	calib-2026-12
 temperate	умеренный (о климате)	EPIC	3,3,3	weather
 temperature	температура	COMMON	0,0,0	weather
-tempest	шторм / буря	EPIC	3,3,3	weather
+tempest	шторм, буря	EPIC	3,3,3	weather
 tempestuous	бурный, неистовый (о погоде или нраве)	EPIC	4,3,3	weather
 template	шаблон	RARE	2,2,2	n1
 temple	висок	RARE	3,3,2	calib-2026-12

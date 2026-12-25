@@ -3,34 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — set 467.
- * Транспорт: морской и водный транспорт (L3 / UNCOMMON + RARE).
- *
- * Расширение темы «Транспорт». Дополняет существующие сеты:
- *   - 19         (L1) — базовые виды транспорта (WordDataEnglish).
- *   - 228, 229   (L2-L4) — авиация, ж/д, морская терминология (WordDataEnglishTransport2).
- *   - 252        (L5) — устаревшие экипажи, парусники, ж/д (WordDataEnglishTransportL5).
- *
- * Подтема — морской и водный транспорт: суда, части корабля, порт и
- * инфраструктура, навигация и плавание. НЕ авиация, НЕ авто, НЕ ж/д.
- *
- * Четыре семантические группы:
- *   transport_maritime_vessels   — freighter, tanker, yacht, sailboat,
- *                                  tugboat, kayak, catamaran
- *   transport_maritime_parts     — hull, stern, mast, sail, propeller, porthole
- *   transport_maritime_port      — dock, wharf, lighthouse, marina, shipyard, buoy
- *   transport_maritime_navigation — navigation, knot, mooring, fleet,
- *                                   nautical, maritime
- *
- * Исключены из набора кандидатов (уже есть в других сетах):
- *   - schooner (252), barge, ferry, bow, rudder, keel, bridge, gangway,
- *     helm, harbor, pier, quay, anchor, voyage, tide, current, wake, berth,
- *     draft, buoyancy, deck, aboard, cargo, crew, captain, sailor,
- *     starboard, stem.
- *
- * Word IDs: 46701..46725 (setId × 100 + position).
- */
 object WordDataEnglishTransportMaritime {
 
     val sets = listOf(
@@ -46,8 +18,6 @@ object WordDataEnglishTransportMaritime {
     )
 
     val words = listOf(
-
-        // ── transport_maritime_vessels (типы судов и плавсредств) ─────────────
         WordEntity(id = 46701, setId = 467, languagePair = "en-ru", rarity = "RARE",
             original = "tanker", transliteration = "[ˈtæŋkər]", translation = "танкер",
             definition = "A huge ship that carries oil or other liquids across the ocean.",
@@ -111,7 +81,6 @@ object WordDataEnglishTransportMaritime {
             quizConflicts = listOf(46703L, 46704L, 46715L, 46716L, 46721L),
             fillInBlankDistractors = listOf("rudder", "propeller", "horizon", "compass", "tide", "seagull", "breeze", "whirlpool", "shark", "jellyfish", "sunset", "octopus", "seaweed", "sail", "foam")),
 
-        // ── transport_maritime_parts (части корабля) ──────────────────────────
         WordEntity(id = 46708, setId = 467, languagePair = "en-ru", rarity = "RARE",
             original = "cargo", transliteration = "[ˈkɑrˌgoʊ]", translation = "груз",
             definition = "The goods that a ship or plane carries from one place to another.",
@@ -167,7 +136,6 @@ object WordDataEnglishTransportMaritime {
             quizConflicts = listOf(46724L),
             fillInBlankDistractors = listOf("porthole", "propeller", "buoy", "rudder", "lagoon", "coral", "barometer", "reef", "hammock", "lantern", "chandelier", "compass", "telescope", "thermometer", "horizon")),
 
-        // ── transport_maritime_port (порт и инфраструктура) ──────────────────
         WordEntity(id = 46714, setId = 467, languagePair = "en-ru", rarity = "EPIC",
             original = "porthole", transliteration = "[ˈpɔrtˌhoʊl]", translation = "иллюминатор",
             definition = "A small round window in the side of a ship.",
@@ -223,7 +191,6 @@ object WordDataEnglishTransportMaritime {
             quizConflicts = listOf(46706L, 46711L, 46712L, 46718L, 46724L),
             fillInBlankDistractors = listOf("porthole", "hammock", "mast", "lantern", "railing", "awning", "gangway", "faucet", "barometer", "chandelier", "radio", "freezer", "thermometer", "mattress", "siren")),
 
-        // ── transport_maritime_navigation (навигация и плавание) ──────────────
         WordEntity(id = 46720, setId = 467, languagePair = "en-ru", rarity = "EPIC",
             original = "starboard", transliteration = "[ˈstɑrbərd]", translation = "правый борт",
             definition = "The right side of a ship when you face forward.",

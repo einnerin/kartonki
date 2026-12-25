@@ -3,19 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — История (level 4).
- *
- * Set 312: «История» — профессиональная историография: источники,
- * методология, археология (L4 / EPIC+LEGENDARY).
- *
- * Дополняет уже существующие сеты этой темы:
- *   - Set 31  (WordDataEnglish.kt)          — L2 UNCOMMON (ancient, century, empire…).
- *   - Set 217 (WordDataEnglishExpanded.kt)  — L2-L3 UNCOMMON/RARE (crusade, reformation…).
- *   - Set 306 (WordDataEnglishHistory2.kt)  — L1 COMMON/UNCOMMON (king, queen, castle…).
- *
- * Слова этого сета не пересекаются ни с одним из перечисленных setId.
- */
 object WordDataEnglishHistoryL4 {
 
     val sets = listOf(
@@ -28,9 +15,6 @@ object WordDataEnglishHistoryL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── history_historiography (5) ────────────────────────────────────
-
         WordEntity(id = 31201, setId = 312, languagePair = "en-ru", rarity = "EPIC",
             original = "historiography", transliteration = "[hɪˌstɔriˈɑɡrəfi]", translation = "историография",
             definition = "The academic study of how scholars research, interpret and write about the past.",
@@ -79,8 +63,6 @@ object WordDataEnglishHistoryL4 {
             pos = "noun", semanticGroup = "history_historiography", fillInBlankExclusions = listOf(31201L, 31202L, 31203L, 31207L),
             fillInBlankDistractors = listOf("excavation", "restoration", "coronation", "conquest", "colonisation", "migration", "demolition", "evacuation", "navigation", "cultivation", "negotiation", "ratification", "renovation", "invasion", "assassination", "occupation", "vaccination"),
             quizConflicts = listOf(31201L, 31202L)),
-
-        // ── history_archaeology (6) ───────────────────────────────────────
 
         WordEntity(id = 31206, setId = 312, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "stratigraphy", transliteration = "[strəˈtɪɡrəfi]", translation = "стратиграфия",
@@ -140,8 +122,6 @@ object WordDataEnglishHistoryL4 {
             pos = "noun", semanticGroup = "history_archaeology", fillInBlankExclusions = listOf(31206L, 31207L, 31208L, 31209L, 31210L),
             fillInBlankDistractors = listOf("flint", "quartz", "granite", "jade", "slate", "marble", "limestone", "amber", "ivory", "bronze", "copper", "clay", "sandstone", "oak", "bone", "chalk", "coral", "turquoise", "iron")),
 
-        // ── history_monuments (4) ─────────────────────────────────────────
-
         WordEntity(id = 31212, setId = 312, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "tumulus", transliteration = "[ˈtjuːmjələs]", translation = "курган",
             definition = "A round earthen mound raised over a grave of a chief or warrior in olden days.",
@@ -180,8 +160,6 @@ object WordDataEnglishHistoryL4 {
             exampleNative = "В древней Месопотамии жрецы поднимались на ступенчатый ziggurat, чтобы почтить бога луны.",
             pos = "noun", semanticGroup = "history_monuments", fillInBlankExclusions = listOf(31212L, 31213L, 31214L),
             fillInBlankDistractors = listOf("aqueduct", "granary", "courtyard", "moat", "canal", "bathhouse", "harbour", "vineyard", "chariot", "furnace", "marketplace", "drawbridge", "windmill", "lighthouse", "dungeon", "cellar", "barge", "orchard", "warehouse")),
-
-        // ── history_ancient_civs (6) ──────────────────────────────────────
 
         WordEntity(id = 31216, setId = 312, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "Akkadian", transliteration = "[əˈkeɪdiən]", translation = "аккадский",
@@ -240,8 +218,6 @@ object WordDataEnglishHistoryL4 {
             exampleNative = "Мы знаем protohistoric народы лишь по текстам их соседей, ведь сами они текстов не оставили.",
             pos = "adjective", semanticGroup = "history_ancient_civs", fillInBlankExclusions = listOf(31216L, 31217L, 31218L, 31219L, 31220L),
             fillInBlankDistractors = listOf("medieval", "feudal", "imperial", "colonial", "literate", "monastic", "modern", "urban", "industrial", "contemporary", "digital", "bourgeois", "suburban", "futuristic", "postwar", "bilingual", "democratic", "academic")),
-
-        // ── history_polity_high (4) ───────────────────────────────────────
 
         WordEntity(id = 31222, setId = 312, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "suzerainty", transliteration = "[ˈsuːzərənti]", translation = "сюзеренитет",

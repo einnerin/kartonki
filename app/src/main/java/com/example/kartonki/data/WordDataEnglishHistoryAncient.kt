@@ -3,33 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — История (level 3, древние цивилизации).
- *
- * Set 455: «История» — углублённый уровень, фокус на древних цивилизациях:
- * Шумер, Египет, Греция, Рим, Майя/Ацтеки, Персия. Лексика про эпохи,
- * артефакты, государственные институты, повседневную жизнь древнего мира.
- * Распределение редкости: 15 RARE + 10 EPIC.
- *
- * Дополняет уже существующие сеты темы «История»:
- *   - Set 31  (WordDataEnglish.kt)          — L2 UNCOMMON (ancient, century, empire…).
- *   - Set 217 (WordDataEnglishExpanded.kt)  — L3 UNCOMMON/RARE (crusade, reformation…).
- *   - Set 306 (WordDataEnglishHistory2.kt)  — L1 COMMON/UNCOMMON (king, queen, castle…).
- *   - Set 312 (WordDataEnglishHistoryL4.kt) — L4 EPIC/LEGENDARY (historiography, ziggurat…).
- *   - Set 313 (WordDataEnglishHistoryL5.kt) — L5 LEGENDARY (merovingian, jacquerie…).
- *
- * Слова setId=455 не пересекаются ни с одним из перечисленных setId (проверено grep).
- *
- * SemanticGroups:
- *   history_ancient_egypt        — pharaoh, hieroglyph, papyrus, obelisk, mummy
- *   history_ancient_mesopotamia  — cuneiform, scribe, satrap
- *   history_ancient_greece       — polis, agora, hoplite, oracle
- *   history_ancient_rome         — aqueduct, gladiator, centurion, senator, legion, emperor
- *   history_ancient_americas     — conquistador, pyramid, codex
- *   history_ancient_objects      — chariot, citadel, amphora, antiquity
- *
- * Word IDs: 45501..45525 (setId × 100 + position).
- */
 object WordDataEnglishHistoryAncient {
 
     val sets: List<WordSetEntity> = listOf(
@@ -42,9 +15,6 @@ object WordDataEnglishHistoryAncient {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── history_ancient_egypt (5) ─────────────────────────────────────
-
         WordEntity(id = 45501, setId = 455, languagePair = "en-ru", rarity = "RARE",
             original = "pharaoh", transliteration = "[ˈfɛroʊ]", translation = "фараон",
             definition = "The supreme ruler of ancient Egypt, worshipped as a living god on earth.",
@@ -95,8 +65,6 @@ object WordDataEnglishHistoryAncient {
             fillInBlankDistractors = listOf("amphora", "obelisk", "chariot", "coin", "helmet", "shield", "vase", "dagger", "necklace", "sword", "crown", "mosaic", "spear", "sandal", "codex", "mirror", "comb"),
             quizConflicts = listOf(45501L)),
 
-        // ── history_ancient_mesopotamia (3) ───────────────────────────────
-
         WordEntity(id = 45506, setId = 455, languagePair = "en-ru", rarity = "EPIC",
             original = "cuneiform", transliteration = "[kjuˈniəˌfɔrm]", translation = "клинопись",
             definition = "An old wedge-shaped script pressed into wet clay tablets in Mesopotamia.",
@@ -125,8 +93,6 @@ object WordDataEnglishHistoryAncient {
             pos = "noun", semanticGroup = "history_ancient_mesopotamia", fillInBlankExclusions = listOf(45506L, 45507L),
             fillInBlankDistractors = listOf("gladiator", "scribe", "shepherd", "poet", "baker", "potter", "dancer", "slave", "sculptor", "musician", "cook", "doctor", "gardener", "jester", "carpenter", "fisherman", "blacksmith"),
             quizConflicts = listOf(45516L, 45501L, 45518L)),
-
-        // ── history_ancient_greece (4) ────────────────────────────────────
 
         WordEntity(id = 45509, setId = 455, languagePair = "en-ru", rarity = "EPIC",
             original = "polis", transliteration = "[ˈpɑlɪs]", translation = "полис, город-государство",
@@ -166,8 +132,6 @@ object WordDataEnglishHistoryAncient {
             exampleNative = "Греки ездили в Дельфы, чтобы спросить oracle о будущем.",
             pos = "noun", semanticGroup = "history_ancient_greece", fillInBlankExclusions = listOf(45509L, 45510L, 45511L),
             fillInBlankDistractors = listOf("gladiator", "centurion", "baker", "scribe", "hoplite", "blacksmith", "sculptor", "potter", "shepherd", "butcher", "athlete", "merchant", "sailor", "farmer", "conquistador", "weaver", "carpenter")),
-
-        // ── history_ancient_rome (6) ──────────────────────────────────────
 
         WordEntity(id = 45513, setId = 455, languagePair = "en-ru", rarity = "RARE",
             original = "aqueduct", transliteration = "[ˈækwəˌdʌkt]", translation = "акведук",
@@ -228,8 +192,6 @@ object WordDataEnglishHistoryAncient {
             fillInBlankDistractors = listOf("gladiator", "slave", "scribe", "baker", "tourist", "sculptor", "architect", "poet", "hoplite", "conquistador", "mummy", "shepherd", "philosopher", "actor", "barber", "cook", "potter"),
             quizConflicts = listOf(45516L, 45508L, 45501L)),
 
-        // ── history_ancient_americas (3) ──────────────────────────────────
-
         WordEntity(id = 45519, setId = 455, languagePair = "en-ru", rarity = "EPIC",
             original = "conquistador", transliteration = "[kɑnˈkistəˌdɔr]", translation = "конкистадор",
             definition = "A Spanish soldier who seized lands in the Americas about five hundred years ago.",
@@ -259,8 +221,6 @@ object WordDataEnglishHistoryAncient {
             pos = "noun", semanticGroup = "history_ancient_americas", fillInBlankExclusions = listOf(45519L, 45520L),
             fillInBlankDistractors = listOf("amphora", "obelisk", "statue", "mosaic", "newspaper", "magazine", "website", "passport", "brochure", "timetable", "crossword", "comic", "menu", "paperback", "leaflet", "cathedral"),
             quizConflicts = listOf(45502L, 45503L)),
-
-        // ── history_ancient_objects (4) ───────────────────────────────────
 
         WordEntity(id = 45522, setId = 455, languagePair = "en-ru", rarity = "RARE",
             original = "chariot", transliteration = "[ˈʧɛriət]", translation = "колесница",

@@ -3,54 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Музыка (L5, EPIC+LEGENDARY).
- *
- * Set 404: «Музыка» — носитель/архаика/музыковедение.
- *          Архаичные приёмы средневекового и ренессансного письма
- *          (ostinato, cantus firmus, hocket, organum, isorhythm),
- *          архаичные инструменты (sackbut, theorbo, hurdy-gurdy, shawm,
- *          virginal), академическое музыковедение (ethnomusicology,
- *          paleography, organology, musicology, neume), литературные
- *          описания звучания (plangent, sepulchral, dulcet, sonorous,
- *          elegiac) и редчайшие мировые жанры (gagaku, mbira, qanun,
- *          didgeridoo, throat singing).
- *
- * Тема «Музыка» — продолжение L1 (set 400), L2 (set 401), L3 (set 402).
- * L4 (set 403) — соседний уровень (B2-C1), создаётся в той же волне
- * параллельным агентом. Чтобы избежать дублей с L4, этот сет строго
- * придерживается LEGENDARY-уровня — устаревшие приёмы и инструменты,
- * академические дисциплины о музыке, литературные описания звучания,
- * редчайшие мировые традиции, — а не базовые/индустриальные термины.
- *
- * Все 25 слов этого сета не пересекаются ни с одним существующим
- * английским словом в базе (проверено grep по `original = "..."`).
- * В частности обойдены уже занятые слова: leitmotif (set 80, L5
- * EntertainmentL5), prosody (set 66), hermeneutics (Batch5),
- * hermeneutic (EducationL5), lugubrious/stentorian/mellifluous
- * (set 76), quotidian-производные (через esoteric/ineffable там же),
- * mellow (MusicL2), saudade (EmotionsL5), polyphony (set 239),
- * minimalism (Batch15), aleatory (set 78), atonal/fugue/cadenza/
- * virtuoso/maestro (MusicL3), dissonance/cadence/counterpoint/
- * vibrato/symphony/crescendo/timbre (set 205), composer/orchestra/
- * rhythm/opera/concert/conductor (set 23/205), gossamer (WeatherL5),
- * sibilance (Expanded), exegesis/hermeneutic (EducationL5).
- *
- * Распределение редкости: 17 LEGENDARY + 8 EPIC — два смежных уровня (C1 + C2+).
- *
- * SemanticGroups (5 × 5):
- *   music_l5_theory_advanced     — ostinato, cantus firmus, hocket, organum, isorhythm
- *   music_l5_archaic_instruments — sackbut, theorbo, hurdy-gurdy, shawm, virginal
- *   music_l5_musicology          — ethnomusicology, paleography, organology, musicology, neume
- *   music_l5_critic_advanced     — plangent, sepulchral, dulcet, sonorous, elegiac
- *   music_l5_obscure_genres      — gagaku, mbira, qanun, didgeridoo, throat singing
- *
- * Word IDs: setId × 100 + position (40401..40425).
- *
- * fillInBlankExclusions / isFillInBlankSafe — НЕ задаются здесь. Заполнятся
- * через FILL_IN_BLANK pipeline централизованно после wave (известный баг:
- * если выставить заранее, pipeline пропустит запись).
- */
 object WordDataEnglishMusicL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -66,13 +18,6 @@ object WordDataEnglishMusicL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 404 — Музыка: носитель/архаика (L5, EPIC+LEGENDARY)          ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── music_l5_theory_advanced (5) ──────────────────────────────────
-
         WordEntity(id = 40401, setId = 404, languagePair = "en-ru", rarity = "EPIC",
             original = "ostinato",
             transliteration = "[ˌɑstɪˈnɑtoʊ]",
@@ -132,8 +77,6 @@ object WordDataEnglishMusicL5 {
             pos = "noun", semanticGroup = "music_l5_theory_advanced", fillInBlankExclusions = listOf(40401L, 40402L, 40403L, 40404L),
             fillInBlankDistractors = listOf("harmony", "melody", "dissonance", "improvisation", "vibrato", "falsetto", "staccato", "legato", "pizzicato", "rubato", "silence", "humming", "whistling", "applause", "birdsong", "laughter", "poetry"),
             quizConflicts = listOf(40401L, 40402L, 40403L, 40404L)),
-
-        // ── music_l5_archaic_instruments (5) ──────────────────────────────
 
         WordEntity(id = 40406, setId = 404, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "sackbut",
@@ -195,8 +138,6 @@ object WordDataEnglishMusicL5 {
             fillInBlankDistractors = listOf("lute", "harp", "violin", "cello", "guitar", "banjo", "flute", "oboe", "recorder", "clarinet", "trumpet", "trombone", "tuba", "saxophone", "tambourine", "drum", "xylophone", "double bass"),
             quizConflicts = listOf(40408L, 40407L, 40423L)),
 
-        // ── music_l5_musicology (5) ───────────────────────────────────────
-
         WordEntity(id = 40411, setId = 404, languagePair = "en-ru", rarity = "EPIC",
             original = "ethnomusicology",
             transliteration = "[ˌɛθnoʊˌmjuzɪˈkɑləʤi]",
@@ -257,8 +198,6 @@ object WordDataEnglishMusicL5 {
             fillInBlankDistractors = listOf("key signature", "time signature", "treble clef", "bass clef", "bar line", "metronome", "tuning fork", "comma", "full stop", "semicolon", "question mark", "hyphen", "capital letter", "page number", "footnote", "bookmark", "barcode"),
             quizConflicts = listOf(40402L, 40412L)),
 
-        // ── music_l5_critic_advanced (5) ──────────────────────────────────
-
         WordEntity(id = 40416, setId = 404, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "plangent",
             transliteration = "[ˈplænʤənt]",
@@ -318,8 +257,6 @@ object WordDataEnglishMusicL5 {
             pos = "adjective", semanticGroup = "music_l5_critic_advanced",
             fillInBlankDistractors = listOf("cheerful", "playful", "lively", "jolly", "merry", "upbeat", "festive", "jubilant", "triumphant", "celebratory", "light-hearted", "comic", "humorous", "witty", "sarcastic", "mocking", "flirtatious", "boastful"),
             quizConflicts = listOf(40416L, 40417L)),
-
-        // ── music_l5_obscure_genres (5) ───────────────────────────────────
 
         WordEntity(id = 40421, setId = 404, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "gagaku",

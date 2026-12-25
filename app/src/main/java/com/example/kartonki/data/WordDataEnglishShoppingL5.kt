@@ -3,46 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Шоппинг и покупки (level 5, носитель языка).
- *
- * Set 357: «Шоппинг и покупки» — экспертная лексика на стыке маркетинга,
- * потребительского права и международной торговли: brand equity, consumer
- * protection, behavioral economics, business strategy, global trade.
- * (L5 / EPIC + LEGENDARY).
- *
- * Распределение редкости: 13 EPIC + 12 LEGENDARY — два смежных уровня шкалы,
- * EPIC преобладает (узкоспециальная терминология бизнес-стратегии и права).
- *
- * Дополняет уже существующие сеты темы «Шоппинг и покупки»:
- *   - Set 348 (WordDataEnglishShoppingL1L2L3.kt) — L1, COMMON+UNCOMMON, базовая
- *                                                 лексика магазинов и оплаты.
- *   - Set 349 (WordDataEnglishShoppingL1L2L3.kt) — L2, UNCOMMON+RARE, бренды,
- *                                                 скидки, гарантии, онлайн-заказы.
- *   - Set 350 (WordDataEnglishShoppingL1L2L3.kt) — L3, RARE+EPIC, маркетинг,
- *                                                 лояльность, поведенческая экономика.
- *   - Set 356 (WordDataEnglishShoppingL4.kt)     — L4, RARE+EPIC, идёт параллельно.
- *
- * Слова setId=357 не пересекаются с setId=348/349/350. Кросс-топиковые
- * пересечения (consumer/equity/bias/cognitive/tariff/embargo с "Бизнес/
- * Политика/Право/Наука") допустимы по политике 2026-04-20.
- *
- * Все original — многословные термины (кроме `tariff`, `embargo`, `salience`,
- * `disintermediation`), что естественно для C2-уровня деловой лексики.
- *
- * isFillInBlankSafe = false — многословные термины часто дают form mismatch
- * или generic example; пометка снимает их с рассмотрения в FILL_IN_BLANK
- * до отдельного pipeline-прохода.
- *
- * SemanticGroups (5 × 5):
- *   shopping_brand_equity     — brand equity, share of voice, halo effect, top-of-mind, salience
- *   shopping_consumer_law     — consumer protection act, liability waiver, statutory right, recall notice, class action
- *   shopping_marketing_psych  — cognitive bias, loss aversion, social proof, reciprocity rule, choice paralysis
- *   shopping_strategy         — competitive positioning, blue ocean strategy, vertical integration, disintermediation, dynamic pricing
- *   shopping_global_trade     — tariff, customs duty, harmonized code, free trade agreement, embargo
- *
- * Word IDs: 35701..35725 (setId × 100 + position).
- */
 object WordDataEnglishShoppingL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -54,9 +14,6 @@ object WordDataEnglishShoppingL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── shopping_brand_equity (5) ─────────────────────────────────────
-
         WordEntity(id = 35701, setId = 357, languagePair = "en-ru", rarity = "EPIC",
             original = "lavish", transliteration = "[ˈlævɪʃ]", translation = "пышный, щедрый",
             definition = "Given or done in very generous, almost excessive amounts.",
@@ -106,8 +63,6 @@ object WordDataEnglishShoppingL5 {
             pos = "adjective", semanticGroup = "shopping_showy",
             quizConflicts = listOf(35701L, 35702L, 35704L, 35707L, 35708L),
             fillInBlankDistractors = listOf("nocturnal", "sedentary", "deciduous", "perishable", "posthumous", "aquatic", "stagnant", "biodegradable", "respiratory", "arid", "barefoot", "landlocked", "inflatable", "rectangular", "carnivorous")),
-
-        // ── shopping_consumer_law (5) ─────────────────────────────────────
 
         WordEntity(id = 35706, setId = 357, languagePair = "en-ru", rarity = "EPIC",
             original = "miserly", transliteration = "[ˈmaɪzərli]", translation = "скупой, скаредный",
@@ -159,8 +114,6 @@ object WordDataEnglishShoppingL5 {
             quizConflicts = listOf(35709L, 35711L, 35712L),
             fillInBlankDistractors = listOf("stowaway", "undertaker", "castaway", "lexicographer", "coroner", "vagabond", "neurologist", "midwife", "recluse", "misanthrope", "paleontologist", "metallurgist", "centurion", "heretic", "parishioner")),
 
-        // ── shopping_marketing_psych (5) ──────────────────────────────────
-
         WordEntity(id = 35711, setId = 357, languagePair = "en-ru", rarity = "EPIC",
             original = "hawker", transliteration = "[ˈhɔkər]", translation = "уличный торговец, лоточник",
             definition = "A person who shouts to sell cheap things to people passing by.",
@@ -211,8 +164,6 @@ object WordDataEnglishShoppingL5 {
             fillInBlankDistractors = listOf("philanthropist", "spendthrift", "virtuoso", "workaholic", "prodigy", "connoisseur", "pessimist", "polymath", "bibliophile", "cinephile", "gourmand", "gadabout", "luminary", "chatterbox", "bookworm"),
             quizConflicts = listOf(35706L, 35714L, 35719L, 35725L)),
 
-        // ── shopping_strategy (5) ─────────────────────────────────────────
-
         WordEntity(id = 35716, setId = 357, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "knickknack", transliteration = "[ˈnɪkˌnæk]", translation = "безделушка",
             definition = "A small decorative object that has little value.",
@@ -262,8 +213,6 @@ object WordDataEnglishShoppingL5 {
             pos = "verb", semanticGroup = "shopping_waste",
             quizConflicts = listOf(35701L, 35714L),
             fillInBlankDistractors = listOf("salvage", "marinate", "accumulate", "safeguard", "proofread", "interrogate", "impersonate", "pollinate", "caramelize", "appease", "illustrate", "replenish", "embroider", "amputate", "vaccinate")),
-
-        // ── shopping_global_trade (5) ─────────────────────────────────────
 
         WordEntity(id = 35721, setId = 357, languagePair = "en-ru", rarity = "EPIC",
             original = "peddle", transliteration = "[ˈpɛdəl]", translation = "торговать вразнос",

@@ -3,42 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Кино и сериалы (L3, RARE+EPIC).
- *
- * Set 397: «Кино и сериалы» — углублённый.
- *          Техники съёмки профи, нарративные приёмы, авторское кино, продвинутые
- *          жанры и язык кинокритики уровня B2-C1. Лексика рецензий, фестивальных
- *          обзоров и серьёзных статей о киноязыке.
- *
- * Тема — продолжение L1 (set 395) и L2 (set 396, создаётся параллельно).
- * L1 покрывает базовую лексику A1-A2 (flick, horror, fantasy, sci-fi, actress,
- * villain, series, rating, remake, dubbed). L2 — повседневные понятия B1.
- * L3 строго придерживается B2/C1 — терминология кинопроизводства и критики.
- *
- * Все 25 слов этого сета не пересекаются с уже существующими английскими
- * словами в базе (проверено grep'ом по `original = "..."`). Обойдены, в
- * частности: montage, cinematography, tracking shot, auteur, mise-en-scène,
- * chiaroscuro (set 245/239/Batch15/EntertainmentL5), foreshadowing, subplot,
- * denouement, foil, diegesis, fourth wall, in medias res, mockumentary,
- * antihero, fandom, binge-watch, finale, prequel, sequel, cliffhanger,
- * spoiler, framing — все они уже есть в других наборах.
- *
- * Распределение редкости: 18 RARE + 7 EPIC — два смежных уровня (B2 + C1).
- *
- * SemanticGroups (5 × 5):
- *   cinema_l3_techniques_pro    — jump cut, dolly shot, crane shot, deep focus, smash cut
- *   cinema_l3_narrative         — red herring, exposition, character arc, subtext, MacGuffin
- *   cinema_l3_industry_pro      — ensemble cast, indie, art-house, B-movie, biopic
- *   cinema_l3_genres_advanced   — neo-noir, found-footage, body horror, kitchen-sink drama, slow cinema
- *   cinema_l3_critique          — cinephile, panning, accolade, breakthrough role, critical darling
- *
- * Word IDs: setId × 100 + position (39701..39725).
- *
- * fillInBlankExclusions / isFillInBlankSafe — не выставлены здесь (defaults в
- * WordEntity). FILL_IN_BLANK pipeline инжектит их централизованно после wave;
- * если поставить их заранее, pipeline пропустит запись (известный баг).
- */
 object WordDataEnglishCinemaL3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -54,13 +18,6 @@ object WordDataEnglishCinemaL3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 397 — Кино и сериалы: углублённый (L3, RARE+EPIC)            ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── cinema_l3_techniques_pro (5) ──────────────────────────────────
-
         WordEntity(id = 39701, setId = 397, languagePair = "en-ru", rarity = "RARE",
             original = "jump cut", transliteration = "[ʤʌmp kʌt]", translation = "джамп-кат (резкий монтажный скачок)",
             definition = "An abrupt edit within one scene, as if a few seconds of film had vanished.",
@@ -109,8 +66,6 @@ object WordDataEnglishCinemaL3 {
             pos = "noun", semanticGroup = "cinema_l3_techniques_pro", fillInBlankExclusions = listOf(39701L, 39702L, 39703L, 39704L),
             quizConflicts = listOf(39701L),
             fillInBlankDistractors = listOf("slow fade", "slow dissolve", "long take", "freeze frame", "camera angle", "character arc", "red herring", "plot hole", "subtitle", "stunt double", "film poster", "biopic", "costume", "film critic", "long pause", "happy ending")),
-
-        // ── cinema_l3_narrative (5) ───────────────────────────────────────
 
         WordEntity(id = 39706, setId = 397, languagePair = "en-ru", rarity = "RARE",
             original = "red herring", transliteration = "[rɛd ˈhɛrɪŋ]", translation = "ложный след (в сюжете)",
@@ -161,8 +116,6 @@ object WordDataEnglishCinemaL3 {
             quizConflicts = listOf(39706L),
             fillInBlankDistractors = listOf("Bond villain", "Hollywood ending", "Shakespeare play", "Disney cartoon", "Greek tragedy", "Broadway musical", "Bollywood film", "French farce", "Hitchcock film", "Netflix series", "BBC documentary", "Spielberg film", "Victorian novel", "Marvel film", "Viking saga")),
 
-        // ── cinema_l3_industry_pro (5) ────────────────────────────────────
-
         WordEntity(id = 39711, setId = 397, languagePair = "en-ru", rarity = "RARE",
             original = "ensemble cast", transliteration = "[ɑnˈsɑmbəl kæst]", translation = "ансамблевый актёрский состав",
             definition = "A group of leading actors who share the screen instead of one star carrying the film.",
@@ -211,8 +164,6 @@ object WordDataEnglishCinemaL3 {
             pos = "noun", semanticGroup = "cinema_l3_industry_pro", fillInBlankExclusions = listOf(39711L, 39712L, 39713L, 39714L, 39716L, 39719L),
             fillInBlankDistractors = listOf("neo-noir", "slasher", "rom-com", "western", "heist film", "spy thriller", "disaster film", "zombie film", "monster film", "superhero film", "sci-fi film", "space opera", "sitcom", "fairy tale", "nature documentary", "quiz show", "cookery show", "travel show")),
 
-        // ── cinema_l3_genres_advanced (5) ─────────────────────────────────
-
         WordEntity(id = 39716, setId = 397, languagePair = "en-ru", rarity = "RARE",
             original = "neo-noir", transliteration = "[ˌnioʊ ˈnwɑr]", translation = "неонуар",
             definition = "A modern film in the cynical, shadowy style of 1940s detective stories.",
@@ -260,8 +211,6 @@ object WordDataEnglishCinemaL3 {
             pos = "noun", semanticGroup = "cinema_l3_genres_advanced", fillInBlankExclusions = listOf(39712L, 39713L, 39714L, 39715L, 39716L, 39718L, 39719L),
             fillInBlankDistractors = listOf("action cinema", "action films", "superhero films", "teen comedies", "film trailers", "slapstick", "body horror", "music videos", "TV advertising", "sitcoms", "children's cartoons", "stand-up comedy", "radio drama", "news bulletins", "breaking news", "sports coverage", "quiz shows", "game shows"),
             quizConflicts = listOf(39713L)),
-
-        // ── cinema_l3_critique (5) ────────────────────────────────────────
 
         WordEntity(id = 39721, setId = 397, languagePair = "en-ru", rarity = "RARE",
             original = "cinephile", transliteration = "[ˈsɪnəfaɪl]", translation = "киноман",

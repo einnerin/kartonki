@@ -3,53 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Идиомы и устойчивые выражения (L4, EPIC+RARE).
- *
- * Set 408: «Идиомы и устойчивые выражения» — профессиональный уровень.
- *          Продолжение L1 (set 405), L2 (set 406) и L3 (set 407).
- *          Идиомы продвинутого регистра — сложные эмоциональные
- *          состояния, стратегическое поведение, социальная динамика,
- *          тонкая коммуникация и оценка последствий. Эти выражения
- *          встречаются в качественной прессе, литературе и речи
- *          образованных носителей.
- *
- * Распределение редкости: 17 EPIC (C1) + 8 RARE (B2). Это два смежных
- * уровня — правило разброса соблюдено.
- *
- * Дублей с L1/L2/L3 нет — все 25 фраз новые. Проверено grep'ом по
- * `original = "..."` для всех ключевых идиом. Заметка: "off the cuff"
- * (вместо "take it with a grain of salt") — последний пересекался с
- * "take with a pinch of salt" из L3 (синоним → нельзя). Заменили на
- * "not mince words" в группе communication_advanced.
- *
- * SemanticGroups (5 × 5):
- *   idioms_l4_complex_emotions      — pour your heart out, wear your
- *                                     heart on your sleeve, beside
- *                                     yourself, head over heels,
- *                                     fish out of water
- *   idioms_l4_strategic             — play your cards right, hedge
- *                                     your bets, burn your bridges,
- *                                     leave no stone unturned, throw
- *                                     caution to the wind
- *   idioms_l4_social_dynamics       — the elephant in the room,
- *                                     preaching to the choir, devil's
- *                                     advocate, sour grapes, ivory
- *                                     tower
- *   idioms_l4_communication_advanced — read between the lines, hit
- *                                     below the belt, on the tip of
- *                                     my tongue, off the cuff, not
- *                                     mince words
- *   idioms_l4_outcomes              — backfire spectacularly, come
- *                                     full circle, blow up in your
- *                                     face, set in stone, water under
- *                                     the bridge
- *
- * Word IDs: setId × 100 + position (40801..40825).
- *
- * Все слова — pos = "phrase". fillInBlankExclusions пустые — заполнятся
- * через FILL_IN_BLANK pipeline централизованно после wave.
- */
 object WordDataEnglishIdiomsL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -65,13 +18,6 @@ object WordDataEnglishIdiomsL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 408 — Идиомы: профессиональный уровень (L4, EPIC+RARE)       ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── idioms_l4_complex_emotions (5) ────────────────────────────────
-
         WordEntity(id = 40801, setId = 408, languagePair = "en-ru", rarity = "EPIC",
             original = "pour your heart out", transliteration = "[pɔr jər hɑrt aʊt]", translation = "излить душу",
             definition = "To tell someone all your deepest feelings and private worries openly.",
@@ -121,8 +67,6 @@ object WordDataEnglishIdiomsL4 {
             pos = "phrase", semanticGroup = "idioms_l4_complex_emotions", fillInBlankExclusions = listOf(40801L, 40802L, 40803L, 40804L),
             fillInBlankDistractors = listOf("dog with two tails", "bear with a sore head", "cat that got the cream", "piece of cake", "storm in a teacup", "blessing in disguise", "needle in a haystack", "flash in the pan", "slap in the face", "shot in the dark", "bed of roses", "bolt from the blue", "pot of gold", "household name", "feather in your cap", "safe pair of hands"),
             quizConflicts = listOf(40803L, 40815L)),
-
-        // ── idioms_l4_strategic (5) ───────────────────────────────────────
 
         WordEntity(id = 40806, setId = 408, languagePair = "en-ru", rarity = "EPIC",
             original = "play your cards right", transliteration = "[pleɪ jər kɑrdz raɪt]", translation = "умело разыграть свои карты",
@@ -174,8 +118,6 @@ object WordDataEnglishIdiomsL4 {
             fillInBlankDistractors = listOf("sit on the fence", "let sleeping dogs lie", "beat about the bush", "pass the buck", "turn a blind eye", "call a spade a spade", "break the ice", "bury the hatchet", "agree to disagree", "spill the beans", "cook the books", "mend our ways", "cross that bridge when we come to it", "cry over spilt milk", "get our wires crossed", "face the music", "keep a low profile", "read the small print"),
             quizConflicts = listOf(40808L, 40821L, 40823L)),
 
-        // ── idioms_l4_social_dynamics (5) ─────────────────────────────────
-
         WordEntity(id = 40811, setId = 408, languagePair = "en-ru", rarity = "EPIC",
             original = "the elephant in the room", transliteration = "[ði ˈɛləfənt ɪn ðə rum]", translation = "очевидное, о чём все молчат",
             definition = "An obvious problem that everyone notices but nobody wants to talk about.",
@@ -225,8 +167,6 @@ object WordDataEnglishIdiomsL4 {
             quizConflicts = listOf(40805L),
             fillInBlankDistractors = listOf("lucky number", "guinea pig", "poker face", "second wind", "sweet tooth", "green fingers", "claim to fame", "hidden agenda", "swan song", "sixth sense", "Midas touch", "trump card", "cold feet", "white lie", "two left feet", "gut feeling", "party piece", "golden handshake")),
 
-        // ── idioms_l4_communication_advanced (5) ──────────────────────────
-
         WordEntity(id = 40816, setId = 408, languagePair = "en-ru", rarity = "RARE",
             original = "read between the lines", transliteration = "[rid bɪˈtwin ðə laɪnz]", translation = "читать между строк",
             definition = "To understand the hidden meaning behind what someone actually says or writes.",
@@ -275,8 +215,6 @@ object WordDataEnglishIdiomsL4 {
             pos = "phrase", semanticGroup = "idioms_l4_communication_advanced", fillInBlankExclusions = listOf(40816L, 40817L, 40818L, 40819L),
             quizConflicts = listOf(40801L, 40802L, 40819L, 40817L),
             fillInBlankDistractors = listOf("not see eye to eye", "not lift a finger", "not pull his weight", "not move a muscle", "not sleep a wink", "not ring a bell", "not have a clue", "not hold water", "not make ends meet", "not cut the mustard", "not have a leg to stand on", "not hurt a fly", "not stand a chance", "not get a word in", "not break the bank", "not miss the boat", "not win the lottery")),
-
-        // ── idioms_l4_outcomes (5) ────────────────────────────────────────
 
         WordEntity(id = 40821, setId = 408, languagePair = "en-ru", rarity = "EPIC",
             original = "backfire spectacularly", transliteration = "[ˈbækˌfaɪər spɛkˈtækjələrli]", translation = "обернуться громким провалом",

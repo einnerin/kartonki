@@ -3,56 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — set 470.
- * Работа и карьера: удалёнка, фриланс и agile (L3 / UNCOMMON + RARE).
- *
- * Расширение темы «Работа и карьера». Дополняет существующие сеты:
- *   - 22, 41    — базовая офисная лексика (job, office, career, deadline, overtime).
- *   - 69        — корпоративная иерархия (hierarchy, bureaucracy, workflow, induction).
- *   - 203, 243  — профессии (chef, plumber, prosecutor, actuary).
- *   - 255       — поиск работы и HR (CV, applicant, recruiter, probation, onboarding).
- *   - 260       — деловая переписка (subject line, follow-up, memo).
- *   - 338 (L3)  — углублённая лексика (onboard, mentor, telecommute, retainer, backlog,
- *                 milestone, sabbatical, kickoff, micromanager).
- *   - 339 (L5)  — редкая корпоративная лексика (sinecure, doyen, factotum).
- *
- * Подтема — современные практики цифровой работы (середина 2020-х):
- *   удалёнка и гибрид (remote work, hybrid, digital nomad, co-working, time zone),
- *   фриланс и gig economy (freelance, contractor, hourly rate, side hustle,
- *     scope creep, gig economy),
- *   agile / scrum-практики (kanban, scrum, MVP, demo, async),
- *   культура и баланс (work-life balance, deep work, flexible hours, offboarding,
- *     productivity hack),
- *   распределённые команды и форматы (focus block, output-driven,
- *     decentralized team, all-hands).
- *
- * НЕ дубли с другими en-ru сетами (проверено grep по всем WordDataEnglish*.kt):
- *   telecommute, backlog, milestone, onboard, retainer (все в 338),
- *   onboarding (255), agile/standup/deliverable (422 Бизнес — namespace бизнеса,
- *   а не remote-work), invoice (214 Финансы), portfolio (61 — инвестпортфель),
- *   burnout (354 — выгорание), iteration (303 — итерация дизайна),
- *   sprint (210/346 — бег), retrospective (358 — ретроспектива в кино),
- *   gig (317 — концерт музыкальный) — взято gig economy как отдельное phrase.
- *
- * Распределение редкости (2 смежных уровня по `validate_rarity_spread`):
- *   UNCOMMON — 11 слов (вошедшие в мейнстрим к 2026: remote work, hybrid,
- *              freelance, contractor, time zone, work-life balance, deep work,
- *              flexible hours, demo, scrum, MVP).
- *   RARE     — 14 слов (отраслевой жаргон: digital nomad, co-working, async,
- *              kanban, hourly rate, side hustle, scope creep, gig economy,
- *              offboarding, productivity hack, focus block, output-driven,
- *              decentralized team, all-hands).
- *
- * Пять семантических подгрупп:
- *   work_remote_setup        — формат и инфраструктура удалёнки (5 слов)
- *   work_remote_freelance    — фриланс и подработка (6 слов)
- *   work_remote_agile        — agile/scrum практики (5 слов)
- *   work_remote_culture      — культура труда и баланс (5 слов)
- *   work_remote_deliverables — распределённые команды и форматы работы (4 слова)
- *
- * Word IDs: 47001..47025 (setId × 100 + position).
- */
 object WordDataEnglishWorkRemote {
 
     val sets: List<WordSetEntity> = listOf(
@@ -68,8 +18,6 @@ object WordDataEnglishWorkRemote {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── work_remote_setup (формат и инфраструктура удалёнки) ──────────────
         WordEntity(id = 47001, setId = 470, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "remote work", transliteration = "[rɪˈmoʊt ˈwɜrk]", translation = "удалённая работа",
             definition = "An arrangement where staff do their job from home, not at the company's office.",
@@ -114,7 +62,6 @@ object WordDataEnglishWorkRemote {
             quizConflicts = listOf(47006L, 47015L, 47019L, 47020L),
             fillInBlankDistractors = listOf("job title", "lunch break", "dress code", "homework", "commute", "pension", "sick leave", "job interview", "notice period", "tax return", "blood type", "paycheck", "office party", "maternity leave", "signature")),
 
-        // ── work_remote_freelance (фриланс и подработка) ──────────────────────
         WordEntity(id = 47006, setId = 470, languagePair = "en-ru", rarity = "RARE",
             original = "gig economy", transliteration = "[ˈgɪg ɪˌkɑnəmi]", translation = "гиг-экономика",
             definition = "A job market based on short one-time tasks instead of steady full-time jobs.",
@@ -170,7 +117,6 @@ object WordDataEnglishWorkRemote {
             quizConflicts = listOf(47002L, 47006L, 47015L, 47020L),
             fillInBlankDistractors = listOf("intern", "receptionist", "cashier", "shareholder", "customer", "tenant", "passenger", "referee", "janitor", "retiree", "burglar", "nurse", "judge", "tourist", "toddler")),
 
-        // ── work_remote_agile (agile/scrum практики) ──────────────────────────
         WordEntity(id = 47012, setId = 470, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "demo", transliteration = "[ˈdɛmoʊ]", translation = "демонстрация продукта",
             definition = "A short presentation that shows people how something new works.",
@@ -215,7 +161,6 @@ object WordDataEnglishWorkRemote {
             quizConflicts = listOf(47015L, 47017L, 47019L),
             fillInBlankDistractors = listOf("dance", "sing", "paint", "snore", "bake", "sneeze", "ski", "shave", "nap", "swim", "yawn", "sleep", "whistle", "jog", "giggle")),
 
-        // ── work_remote_culture (культура труда и баланс) ─────────────────────
         WordEntity(id = 47017, setId = 470, languagePair = "en-ru", rarity = "RARE",
             original = "relocate", transliteration = "[ˌriˈloʊkeɪt]", translation = "переезжать (по работе)",
             definition = "To move to another city or country, usually for a job.",
@@ -262,7 +207,6 @@ object WordDataEnglishWorkRemote {
             quizConflicts = listOf(47022L),
             fillInBlankDistractors = listOf("forgetful", "confused", "helpless", "homesick", "seasick", "frightened", "embarrassed", "dishonest", "superstitious", "jealous", "ashamed", "disappointed", "absent-minded", "indecisive", "ungrateful")),
 
-        // ── work_remote_deliverables (распределённые команды и форматы) ───────
         WordEntity(id = 47022, setId = 470, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "available", transliteration = "[əˈveɪləbəl]", translation = "свободный, доступный (для связи)",
             definition = "Free to talk or meet because you are not busy.",

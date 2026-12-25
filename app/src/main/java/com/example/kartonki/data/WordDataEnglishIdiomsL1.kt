@@ -3,50 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Идиомы и устойчивые выражения (L1, UNCOMMON+RARE).
- *
- * Set 405: «Идиомы и устойчивые выражения» — основы.
- *          Базовые англоязычные идиомы уровня B1-B2: фразы, у которых
- *          смысл не складывается из значений отдельных слов. Это первый
- *          сет совершенно новой темы в репо — идиомы как класс лексики
- *          никогда раньше не выделялись отдельным набором.
- *
- * ⚠️ Идиомы по определению редко бывают COMMON по объективному CEFR —
- * даже самые «детские» piece of cake и break a leg это уже B1+, потому
- * что требуют понимания переносного смысла. Поэтому на L1 этой темы
- * COMMON-слов нет: 17 UNCOMMON (B1) + 8 RARE (B2). Это два смежных
- * уровня, правило разброса соблюдено.
- *
- * Дублей с существующими английскими наборами нет — идиомы как
- * многословные phrase-формы в базе раньше не встречались, проверено
- * grep'ом по `original = "..."` для всех 25 фраз. Базовая лексика типа
- * «leg», «cake», «boat», «road» живёт в других сетах как отдельные
- * существительные — наши же фразы — это самостоятельные единицы.
- *
- * Распределение редкости: 17 UNCOMMON (B1) + 8 RARE (B2).
- *
- * SemanticGroups (5 × 5):
- *   idioms_l1_money         — cost an arm and a leg, break the bank,
- *                             pay through the nose, on a tight budget,
- *                             foot the bill
- *   idioms_l1_emotions      — over the moon, on cloud nine, down in
- *                             the dumps, get cold feet, butterflies
- *                             in the stomach
- *   idioms_l1_communication — beat around the bush, cut to the chase,
- *                             spill the beans, on the same page,
- *                             hit the nail on the head
- *   idioms_l1_situations    — piece of cake, in hot water, kill two
- *                             birds with one stone, miss the boat,
- *                             under the weather
- *   idioms_l1_actions       — call it a day, hit the road, break a leg,
- *                             pull yourself together, bite the bullet
- *
- * Word IDs: setId × 100 + position (40501..40525).
- *
- * Все слова — pos = "phrase". fillInBlankExclusions пустые — заполнятся
- * через FILL_IN_BLANK pipeline централизованно после wave.
- */
 object WordDataEnglishIdiomsL1 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -62,13 +18,6 @@ object WordDataEnglishIdiomsL1 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 405 — Идиомы: основы (L1, UNCOMMON+RARE)                     ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── idioms_l1_money (5) ───────────────────────────────────────────
-
         WordEntity(id = 40501, setId = 405, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "cost an arm and a leg", transliteration = "[kɔst ən ɑrm ənd ə lɛɡ]", translation = "стоить бешеных денег",
             definition = "To be extremely expensive, much more than most people can easily afford.",
@@ -118,8 +67,6 @@ object WordDataEnglishIdiomsL1 {
             pos = "phrase", semanticGroup = "idioms_l1_money", fillInBlankExclusions = listOf(40501L, 40502L, 40503L, 40504L),
             fillInBlankDistractors = listOf("hit the road", "miss the boat", "spill the beans", "get cold feet", "call it a day", "beat around the bush", "cut to the chase", "turn over a new leaf", "burn the midnight oil", "let the cat out of the bag", "learn the ropes", "jump the queue", "lose face", "keep a secret", "change its name", "move house", "take a break", "close its doors"),
             quizConflicts = listOf(40501L, 40502L, 40503L)),
-
-        // ── idioms_l1_emotions (5) ────────────────────────────────────────
 
         WordEntity(id = 40506, setId = 405, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "over the moon", transliteration = "[ˈoʊvər ðə mun]", translation = "вне себя от счастья",
@@ -171,8 +118,6 @@ object WordDataEnglishIdiomsL1 {
             fillInBlankDistractors = listOf("food for thought", "a pat on the back", "the green light", "the upper hand", "the last laugh", "the cold shoulder", "a head start", "a slap on the wrist", "a new lease of life", "a round of applause", "a bird's-eye view", "a good night's sleep", "peace and quiet", "plenty of fresh air", "top marks", "good news", "birthday cards", "a day off"),
             quizConflicts = listOf(40509L)),
 
-        // ── idioms_l1_communication (5) ───────────────────────────────────
-
         WordEntity(id = 40511, setId = 405, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "beat around the bush", transliteration = "[bit əˈraʊnd ðə bʊʃ]", translation = "ходить вокруг да около",
             definition = "To talk for a long time without saying what you really mean.",
@@ -223,8 +168,6 @@ object WordDataEnglishIdiomsL1 {
             fillInBlankDistractors = listOf("miss the boat", "hit the road", "foot the bill", "call it a day", "bite the bullet", "spill the beans", "get cold feet", "pay through the nose", "turn over a new leaf", "burn the midnight oil", "kill two birds with one stone", "tie the knot", "jump the queue", "jump for joy", "break a leg", "fall asleep", "catch a cold", "lose weight"),
             quizConflicts = listOf(40512L, 40514L)),
 
-        // ── idioms_l1_situations (5) ──────────────────────────────────────
-
         WordEntity(id = 40516, setId = 405, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "piece of cake", transliteration = "[pis əv keɪk]", translation = "проще простого / пара пустяков",
             definition = "Something that is very easy to do.",
@@ -272,8 +215,6 @@ object WordDataEnglishIdiomsL1 {
             pos = "phrase", semanticGroup = "idioms_l1_situations", fillInBlankExclusions = listOf(40508L, 40516L, 40517L, 40518L, 40519L),
             fillInBlankDistractors = listOf("over the moon", "on cloud nine", "on top of the world", "in seventh heaven", "in high spirits", "on the same page", "in hot water", "on a tight budget", "on the fence", "on the ball", "full of beans", "as fit as a fiddle", "as right as rain", "as strong as an ox", "in perfect health", "in great shape", "up to date", "out of petrol"),
             quizConflicts = listOf(40508L)),
-
-        // ── idioms_l1_actions (5) ─────────────────────────────────────────
 
         WordEntity(id = 40521, setId = 405, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "call it a day", transliteration = "[kɔl ɪt ə deɪ]", translation = "закончить на сегодня",

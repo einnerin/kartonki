@@ -3,40 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Музыка (L2, UNCOMMON+RARE).
- *
- * Set 401: «Музыка» — продвинутый уровень.
- *          Теория (scale, key, octave, notation, interval), техники
- *          (improvise, accompany, compose, arrange, conduct), настроение
- *          трека (uplifting, energetic, soothing, dreamy, mellow), индустрия
- *          (record label, studio, agent, royalties, gigging) и стили
- *          (electronic, instrumental, vocal, ambient, ensemble) уровня
- *          A2-B2 (UNCOMMON+RARE). Не пересекается с L1 (set 400) и со
- *          старыми «music/arts» сетами (23 «Искусство» — concert/opera/
- *          rhythm/stage/composer/orchestra/rehearse/score, 205 «Music»
- *          Expanded — melody/chord/harmony/lyrics/conductor/solo/cello/
- *          duet/tempo/acoustic/symphony/percussion/crescendo/timbre/
- *          dissonance/cadence/counterpoint/vibrato/syncopation/overture/
- *          soprano/trombone/rehearsal, CultureL1 — guitar/piano/violin/
- *          drum/flute/album/vinyl/chorus, 60 — haunting, EmotionsL4 —
- *          melancholy, set 22 — manager).
- *
- * Распределение редкости: 17 UNCOMMON + 8 RARE — два смежных уровня
- * (A2-B1 + B2).
- *
- * SemanticGroups (5 × 5):
- *   music_l2_theory     — scale, key, octave, notation, interval
- *   music_l2_techniques — improvise, accompany, compose, arrange, conduct
- *   music_l2_mood       — uplifting, energetic, soothing, dreamy, mellow
- *   music_l2_industry   — record label, studio, agent, royalties, gigging
- *   music_l2_styles     — electronic, instrumental, vocal, ambient, ensemble
- *
- * Word IDs: setId × 100 + position (40101..40125).
- *
- * fillInBlankExclusions / isFillInBlankSafe не задаются — заполнятся через
- * FILL_IN_BLANK pipeline централизованно после wave.
- */
 object WordDataEnglishMusicL2 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -52,13 +18,6 @@ object WordDataEnglishMusicL2 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 401 — Музыка: продвинутый (L2, UNCOMMON+RARE)                ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── music_l2_theory (5) ───────────────────────────────────────────
-
         WordEntity(id = 40101, setId = 401, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "scale", transliteration = "[skeɪl]", translation = "гамма (звукоряд)", senseNote = "в музыке",
             definition = "A row of notes that go up or down step by step inside one key.",
@@ -108,8 +67,6 @@ object WordDataEnglishMusicL2 {
             pos = "noun", semanticGroup = "music_l2_theory", fillInBlankExclusions = listOf(40101L, 40102L, 40103L, 40104L),
             fillInBlankDistractors = listOf("melody", "song", "tune", "chorus", "verse", "lyric", "tempo", "instrument", "album", "singer", "composer", "conductor", "pianist", "drum", "audience", "stage", "concert"),
             quizConflicts = listOf(40101L, 40102L, 40103L)),
-
-        // ── music_l2_techniques (5) ───────────────────────────────────────
 
         WordEntity(id = 40106, setId = 401, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "improvise", transliteration = "[ˈɪmprəˌvaɪz]", translation = "импровизировать",
@@ -161,8 +118,6 @@ object WordDataEnglishMusicL2 {
             fillInBlankDistractors = listOf("compose", "hum", "strum", "whistle", "sing", "dance", "write", "film", "paint", "photograph", "hire", "feed", "interview", "translate", "draw", "dress", "rent", "arrest"),
             quizConflicts = listOf(40125L)),
 
-        // ── music_l2_mood (5) ─────────────────────────────────────────────
-
         WordEntity(id = 40111, setId = 401, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "uplifting", transliteration = "[ˌʌpˈlɪftɪŋ]", translation = "воодушевляющий",
             definition = "Making you feel happier and full of hope while you listen.",
@@ -213,8 +168,6 @@ object WordDataEnglishMusicL2 {
             fillInBlankDistractors = listOf("noisy", "aggressive", "energetic", "harsh", "frantic", "deafening", "lively", "thunderous", "shrill", "heavy", "furious", "wild", "hectic", "angry", "tense", "powerful"),
             quizConflicts = listOf(40113L, 40114L, 40124L)),
 
-        // ── music_l2_industry (5) ─────────────────────────────────────────
-
         WordEntity(id = 40116, setId = 401, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "record label", transliteration = "[ˈrɛkərd ˈleɪbəl]", translation = "звукозаписывающая компания",
             definition = "A company that pays artists to make songs and then sells those songs.",
@@ -262,8 +215,6 @@ object WordDataEnglishMusicL2 {
             exampleNative = "После многих лет gigging в крошечных пабах группа наконец собрала стадион.",
             pos = "noun", semanticGroup = "music_l2_industry", fillInBlankExclusions = listOf(40116L, 40117L, 40118L, 40119L),
             fillInBlankDistractors = listOf("conducting", "filming", "sculpting", "directing", "lecturing", "broadcasting", "painting", "farming", "sailing", "skiing", "gardening", "fishing", "hiking", "swimming", "camping", "hunting", "cycling", "sewing")),
-
-        // ── music_l2_styles (5) ───────────────────────────────────────────
 
         WordEntity(id = 40121, setId = 401, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "electronic", transliteration = "[ɪˌlɛkˈtrɑnɪk]", translation = "электронный (стиль)",

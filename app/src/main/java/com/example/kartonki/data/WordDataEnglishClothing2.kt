@@ -13,10 +13,6 @@ object WordDataEnglishClothing2 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── Set 307: Мода высокого уровня (EPIC / LEGENDARY) ──────────────
-
-        // Группа fashion_couture — высокое шитьё и мастерские
         WordEntity(id = 30701, setId = 307, languagePair = "en-ru", rarity = "EPIC",
             original = "satin", transliteration = "[ˈsætən]", translation = "атлас (ткань)",
             definition = "A smooth, glossy fabric with a shiny front and a dull back.",
@@ -72,7 +68,6 @@ object WordDataEnglishClothing2 {
             quizConflicts = listOf(30701L, 30703L, 30705L, 30707L),
             fillInBlankDistractors = listOf("corduroy", "ermine", "tartan", "crinoline", "papyrus", "petticoat", "earthenware", "smocking", "upholstery", "grosgrain", "selvage", "suede", "fleece", "leather", "felt")),
 
-        // Группа textile_advanced — редкие и благородные ткани
         WordEntity(id = 30707, setId = 307, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "jacquard", transliteration = "[ˈʤækɑrd]", translation = "жаккард",
             definition = "A fabric with a complex pattern woven by a machine that controls each thread.",
@@ -119,7 +114,6 @@ object WordDataEnglishClothing2 {
             quizConflicts = listOf(30714L),
             fillInBlankDistractors = listOf("pleat", "lapel", "tassel", "gusset", "bodice", "bobbin", "epaulet", "smocking", "peplum", "jabot", "heddle", "embroidery", "lining", "buttonhole", "pocket")),
 
-        // Группа fashion_historical_garments — исторические одежды
         WordEntity(id = 30712, setId = 307, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "gusset", transliteration = "[ˈgʌsɪt]", translation = "ластовица, клин (в одежде)",
             definition = "A small extra piece of fabric sewn into clothes to add room or strength.",
@@ -175,7 +169,6 @@ object WordDataEnglishClothing2 {
             quizConflicts = listOf(30712L, 30716L, 30724L),
             fillInBlankDistractors = listOf("hem", "pleat", "hemline", "bodice", "peplum", "selvage", "ruching", "ruff", "decolletage", "bustle", "jabot", "lining", "sleeve", "zipper", "collar")),
 
-        // Группа fashion_garment_structure — конструкция и декор костюма
         WordEntity(id = 30718, setId = 307, languagePair = "en-ru", rarity = "EPIC",
             original = "macrame", transliteration = "[ˈmækrəˌmeɪ]", translation = "макраме",
             definition = "The craft of knotting cord into wall hangings, belts and plant holders.",

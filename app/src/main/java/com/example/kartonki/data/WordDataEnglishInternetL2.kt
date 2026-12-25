@@ -3,31 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Интернет и соцсети (L2, UNCOMMON+RARE).
- *
- * Set 391: «Интернет и соцсети» — продвинутый уровень.
- *          Engagement-метрики, продвинутый контент-формат, кибербезопасность,
- *          инфлюенсер-маркетинг и модерация сообществ уровня A2-B2
- *          (UNCOMMON+RARE). Не пересекается с L1 (set 390) и со старыми
- *          наборами по теме «Интернет/соцсети» (Batch5 «social_media_*»,
- *          set 209 «Internet/Социальные сети», set 247 «Cybersecurity»,
- *          set 51 «Media business»).
- *
- * Распределение редкости: 18 UNCOMMON + 7 RARE — два смежных уровня (A2-B1 + B2).
- *
- * SemanticGroups (5 × 5):
- *   internet_l2_engagement   — retweet, mention, pinned, click-through, virality
- *   internet_l2_content_pro  — livestream, admin, geotag, deepfake, growth hack
- *   internet_l2_security     — antivirus, two-factor, biometric, scam, catfish
- *   internet_l2_marketing    — sponsor, ad-block, sponsorship, opt-out, tip jar
- *   internet_l2_community    — moderator, harassment, hoax, takedown, gaslighting
- *
- * Word IDs: setId × 100 + position (39101..39125).
- *
- * fillInBlankExclusions / isFillInBlankSafe не задаются — заполнятся через
- * FILL_IN_BLANK pipeline централизованно после wave.
- */
 object WordDataEnglishInternetL2 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -43,13 +18,6 @@ object WordDataEnglishInternetL2 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 391 — Интернет и соцсети: продвинутый (L2, UNCOMMON+RARE)    ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── internet_l2_engagement (5) ────────────────────────────────────
-
         WordEntity(id = 39101, setId = 391, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "repost", transliteration = "[ˈriˌpoʊst]", translation = "репост",
             definition = "Another person's post that you share again on your own page.",
@@ -97,8 +65,6 @@ object WordDataEnglishInternetL2 {
             pos = "noun", semanticGroup = "internet_l2_engagement", fillInBlankExclusions = listOf(39101L, 39102L, 39104L, 39108L, 39116L, 39118L, 39124L),
             fillInBlankDistractors = listOf("privacy", "silence", "accuracy", "secrecy", "honesty", "boredom", "loneliness", "security", "anonymity", "length", "spelling", "politeness", "resolution", "darkness", "modesty", "brevity", "obscurity"),
             quizConflicts = listOf(39101L, 39110L)),
-
-        // ── internet_l2_content_pro (5) ───────────────────────────────────
 
         WordEntity(id = 39106, setId = 391, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "livestream", transliteration = "[ˈlaɪvˌstrim]", translation = "прямая трансляция",
@@ -148,8 +114,6 @@ object WordDataEnglishInternetL2 {
             pos = "noun", semanticGroup = "internet_l2_content_pro", fillInBlankExclusions = listOf(39106L, 39107L, 39108L, 39109L),
             fillInBlankDistractors = listOf("password reset", "privacy setting", "computer virus", "software bug", "power cut", "login page", "search bar", "memory card", "phone case", "voice message", "news feed", "data leak", "video chat", "customer complaint", "browser tab", "keyboard shortcut", "contact list"),
             quizConflicts = listOf(39105L)),
-
-        // ── internet_l2_security (5) ──────────────────────────────────────
 
         WordEntity(id = 39111, setId = 391, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "antivirus", transliteration = "[ˌæntiˈvaɪrəs]", translation = "антивирус",
@@ -201,8 +165,6 @@ object WordDataEnglishInternetL2 {
             fillInBlankDistractors = listOf("password", "hashtag", "livestream", "browser", "username", "newsletter", "webcam", "forum", "geotag", "podcast", "bookmark", "login", "hyperlink", "keyboard", "ringtone", "refund", "playlist"),
             quizConflicts = listOf(39114L, 39123L, 39109L)),
 
-        // ── internet_l2_marketing (5) ─────────────────────────────────────
-
         WordEntity(id = 39116, setId = 391, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "sponsor", transliteration = "[ˈspɑnsər]", translation = "спонсор (поста, канала)",
             definition = "A company that pays a creator to mention its product in a post or video.",
@@ -252,8 +214,6 @@ object WordDataEnglishInternetL2 {
             pos = "noun", semanticGroup = "internet_l2_marketing", fillInBlankExclusions = listOf(39102L, 39104L, 39106L, 39116L, 39118L),
             fillInBlankDistractors = listOf("search bar", "news feed", "group chat", "login page", "voice message", "contact list", "web address", "browser tab", "phone case", "profile picture", "hashtag", "comment section", "photo filter", "spam folder", "video player", "error message", "playlist"),
             quizConflicts = listOf(39116L, 39118L)),
-
-        // ── internet_l2_community (5) ─────────────────────────────────────
 
         WordEntity(id = 39121, setId = 391, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "moderator", transliteration = "[ˈmɑdəˌreɪtər]", translation = "модератор",

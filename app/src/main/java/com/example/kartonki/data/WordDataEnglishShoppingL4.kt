@@ -3,39 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Шоппинг и покупки (L4, профессиональный уровень).
- *
- * Set:
- *   - 356 (L4, EPIC + LEGENDARY) — углублённая профессиональная лексика:
- *       e-commerce, supply chain, retail analytics, потребительское поведение,
- *       премиум-сегмент.
- *
- * Тема «Шоппинг и покупки» уже представлена сетами 348 (L1), 349 (L2), 350 (L3).
- * В этом сете слова более узкоспециализированные — термины из retail,
- * e-commerce и поведенческой экономики.
- *
- * Кросс-топиковые пересечения (politика «между темами разрешено»):
- *   - "procurement" есть в setId=61 (Финансы)
- *   - "planogram" есть в setId=240 (Дом и быт)
- *   - "distributor" есть в setId=240 (Дом и быт)
- *   - "bespoke" есть в setId=223 (Одежда)
- * Внутри темы «Шоппинг и покупки» все original'ы уникальны.
- *
- * SemanticGroups (5 × 5):
- *   shopping_ecommerce        — e-commerce-механики
- *   shopping_supply_chain     — снабжение и склады
- *   shopping_retail_analytics — аналитика розницы
- *   shopping_consumer_behavior — поведение покупателя
- *   shopping_premium          — премиум-сегмент
- *
- * Word IDs: setId * 100 + position (35601..35625).
- *
- * isFillInBlankSafe = false для всех 25 слов: многие термины — многословные
- * фразы (checkout-funnel, customer-lifetime-value, click-and-collect-style),
- * где FILL_IN_BLANK pipeline ещё не размечен. Будет переведено в safe после
- * Phase 3 FILL_IN_BLANK exclusions.
- */
 object WordDataEnglishShoppingL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -47,13 +14,6 @@ object WordDataEnglishShoppingL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ═══════════════════════════════════════════════════════════════════
-        // Set 356 — L4, EPIC + LEGENDARY
-        // ═══════════════════════════════════════════════════════════════════
-
-        // ── shopping_ecommerce (5) ────────────────────────────────────────
-
         WordEntity(id = 35601, setId = 356, languagePair = "en-ru", rarity = "EPIC",
             original = "markup", transliteration = "[ˈmɑrˌkʌp]", translation = "наценка (надбавка к закупочной цене)",
             definition = "The extra amount a store adds on top of what it paid for an item.",
@@ -102,8 +62,6 @@ object WordDataEnglishShoppingL4 {
             pos = "noun", semanticGroup = "selling_tactics",
             quizConflicts = listOf(35606L, 35607L, 35615L, 35616L, 35620L, 35625L),
             fillInBlankDistractors = listOf("dividend", "tariff", "mortgage", "subsidy", "pension", "warranty", "lawsuit", "grievance", "verdict", "vacancy", "patent", "franchise", "shareholder", "bankruptcy", "trademark")),
-
-        // ── shopping_supply_chain (5) ─────────────────────────────────────
 
         WordEntity(id = 35606, setId = 356, languagePair = "en-ru", rarity = "RARE",
             original = "hype", transliteration = "[haɪp]", translation = "ажиотаж, шумиха (вокруг товара)",
@@ -155,8 +113,6 @@ object WordDataEnglishShoppingL4 {
             quizConflicts = listOf(35608L, 35609L),
             fillInBlankDistractors = listOf("placebo effect", "data breach", "power outage", "moral hazard", "conflict of interest", "trade deficit", "language barrier", "housing shortage", "food desert", "greenhouse effect", "conspiracy theory", "carbon footprint", "class action", "miscarriage of justice", "race condition")),
 
-        // ── shopping_retail_analytics (5) ─────────────────────────────────
-
         WordEntity(id = 35611, setId = 356, languagePair = "en-ru", rarity = "RARE",
             original = "fine print", transliteration = "[ˈfaɪn ˈprɪnt]", translation = "мелкий шрифт (в договоре, рекламе)",
             definition = "The part of a contract with important details that few people bother to read.",
@@ -206,8 +162,6 @@ object WordDataEnglishShoppingL4 {
             quizConflicts = listOf(35602L, 35605L, 35607L, 35618L),
             fillInBlankDistractors = listOf("bulk buying", "market research", "customer service", "product placement", "money laundering", "tax evasion", "insider trading", "online banking", "debt collection", "word of mouth", "jury selection", "shoplifting", "quality control", "home delivery", "identity theft")),
 
-        // ── shopping_consumer_behavior (5) ────────────────────────────────
-
         WordEntity(id = 35616, setId = 356, languagePair = "en-ru", rarity = "RARE",
             original = "social proof", transliteration = "[ˈsoʊʃəl ˈpruf]", translation = "социальное доказательство",
             definition = "A sign that many other people already chose this thing, so it must be good.",
@@ -256,8 +210,6 @@ object WordDataEnglishShoppingL4 {
             pos = "noun", semanticGroup = "selling_psychology",
             quizConflicts = listOf(35604L, 35605L, 35606L, 35612L),
             fillInBlankDistractors = listOf("abundance", "generosity", "boredom", "calm", "privacy", "nostalgia", "equality", "friendship", "gratitude", "justice", "laziness", "pride", "comfort", "relaxation", "indifference")),
-
-        // ── shopping_premium (5) ──────────────────────────────────────────
 
         WordEntity(id = 35621, setId = 356, languagePair = "en-ru", rarity = "RARE",
             original = "abandoned cart", transliteration = "[əˈbændənd ˈkɑrt]", translation = "брошенная корзина",

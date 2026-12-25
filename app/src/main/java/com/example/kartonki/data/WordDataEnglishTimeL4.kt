@@ -3,41 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Время и календарь (L4, RARE+EPIC).
- *
- * Set 388: «Время и календарь» — профессиональный.
- *          Продвинутая хронология, специальные календарные системы (Gregorian,
- *          Julian, lunisolar, paschal), темпоральные явления (perihelion,
- *          aphelion, precession), формальные ориентиры (heretofore, hitherto,
- *          hereinafter), продвинутые фазы (perpetuity, transience, ephemerality)
- *          — лексика уровня B2-C1, какой пользуются юристы, астрономы,
- *          историки, философы.
- *
- * Тема «Время и календарь» — продолжение L1 (set 385), L2 (set 386), L3 (set 387).
- * Все 25 слов проверены на отсутствие в наборах 31, 63, 70, 72, 76, 77, 80, 82,
- * 216, 233, 242, 385-387 и других файлах WordData*.kt (grep по `original = "..."`).
- * В частности обойдены anachronism (Expanded), retrospective (EntertainmentL4),
- * solstice (Expanded), posterity (Batch13), chronicle (WordDataEnglish),
- * imminent / transient / perennial / interim / ephemeral / nascent / incipient
- * (WordDataEnglish), antiquated (TimeL3), hourly (TimeL2), antiquarian (HistoryL4),
- * jubilee (Expanded) и crepuscular / gloaming (WeatherL5) — все они уже есть.
- *
- * Распределение редкости: 17 EPIC + 8 RARE — два смежных уровня (B2 + C1).
- *
- * SemanticGroups (5 × 5):
- *   time_l4_chronology_pro    — anachronistic, chronicler, posthumous, antedate, postdate
- *   time_l4_calendar_advanced — gregorian, julian, lunisolar, intercalary, paschal
- *   time_l4_temporal_phenomena — precession, analemma, perihelion, aphelion, sidereal
- *   time_l4_relative_formal   — heretofore, hitherto, hereinafter, forthwith, henceforward
- *   time_l4_phases_pro        — recurrence, perpetuity, transience, fleetingness, ephemerality
- *
- * Word IDs: setId × 100 + position (38801..38825).
- *
- * fillInBlankExclusions / isFillInBlankSafe — не выставлены здесь (defaults в
- * WordEntity). FILL_IN_BLANK pipeline инжектит их централизованно после wave;
- * если поставить их заранее, pipeline пропустит запись (известный баг).
- */
 object WordDataEnglishTimeL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -53,13 +18,6 @@ object WordDataEnglishTimeL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 388 — Время и календарь: профессиональный (L4, RARE+EPIC)    ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── time_l4_chronology_pro (5) ────────────────────────────────────
-
         WordEntity(id = 38801, setId = 388, languagePair = "en-ru", rarity = "EPIC",
             original = "anachronistic", transliteration = "[əˌnækrəˈnɪstɪk]", translation = "анахроничный, не соответствующий эпохе",
             definition = "Out of place in time — like a wristwatch worn by a Roman soldier in a film.",
@@ -104,8 +62,6 @@ object WordDataEnglishTimeL4 {
             exampleNative = "Он попросил меня postdate чек, чтобы его нельзя было обналичить до пятницы.",
             pos = "verb", semanticGroup = "time_l4_chronology_pro", fillInBlankExclusions = listOf(38804L),
             fillInBlankDistractors = listOf("refund", "memorise", "commemorate", "prolong", "adjourn", "rewind", "rehearse", "recite", "interrupt", "recharge", "inflate", "unpack", "harvest", "overtake", "translate", "punctuate")),
-
-        // ── time_l4_calendar_advanced (5) ─────────────────────────────────
 
         WordEntity(id = 38806, setId = 388, languagePair = "en-ru", rarity = "EPIC",
             original = "Gregorian", transliteration = "[ɡrɪˈɡɔriən]", translation = "григорианский",
@@ -152,8 +108,6 @@ object WordDataEnglishTimeL4 {
             pos = "adjective", semanticGroup = "time_l4_calendar_advanced", fillInBlankExclusions = listOf(38806L, 38807L, 38808L, 38809L),
             fillInBlankDistractors = listOf("pagan", "heathen", "secular", "nuptial", "bridal", "funeral", "harvest", "midsummer", "autumnal", "birthday", "anniversary", "wartime", "patriotic", "nautical", "culinary", "lunar", "lunisolar", "edible")),
 
-        // ── time_l4_temporal_phenomena (5) ────────────────────────────────
-
         WordEntity(id = 38811, setId = 388, languagePair = "en-ru", rarity = "EPIC",
             original = "precession", transliteration = "[priˈsɛʃən]", translation = "прецессия",
             definition = "The very slow wobble of the Earth's axis, like a dying spinning top, over many centuries.",
@@ -198,8 +152,6 @@ object WordDataEnglishTimeL4 {
             exampleNative = "Астрономы пользуются sidereal временем, которое отсчитывают по звёздам, а не по Солнцу.",
             pos = "adjective", semanticGroup = "time_l4_temporal_phenomena", fillInBlankExclusions = listOf(38807L),
             fillInBlankDistractors = listOf("seasonal", "lunar", "summer", "prime", "peak", "spare", "leisure", "holiday", "closing", "opening", "waiting", "office", "lunch", "injury", "rehearsal", "quality", "cooking", "travel")),
-
-        // ── time_l4_relative_formal (5) ───────────────────────────────────
 
         WordEntity(id = 38816, setId = 388, languagePair = "en-ru", rarity = "EPIC",
             original = "heretofore", transliteration = "[ˌhɪrtuˈfɔːr]", translation = "до сих пор, ранее",
@@ -250,8 +202,6 @@ object WordDataEnglishTimeL4 {
             pos = "adverb", semanticGroup = "time_l4_relative_formal", fillInBlankExclusions = listOf(38816L, 38817L, 38818L, 38819L),
             quizConflicts = listOf(38818L, 38819L),
             fillInBlankDistractors = listOf("hitherto", "heretofore", "beforehand", "previously", "yesterday", "tomorrow", "tonight", "seldom", "hourly", "weekly", "simultaneously", "instantly", "formerly", "yet", "lately", "overnight")),
-
-        // ── time_l4_phases_pro (5) ────────────────────────────────────────
 
         WordEntity(id = 38821, setId = 388, languagePair = "en-ru", rarity = "EPIC",
             original = "recurrence", transliteration = "[rɪˈkɜːrəns]", translation = "повторение, рецидив",

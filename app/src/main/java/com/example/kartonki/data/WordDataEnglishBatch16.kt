@@ -3,10 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — batch 16.
- * Sets 296–298: Право L1, L4, L5 (дополнение к L2 set 220 и L3 set 221).
- */
 object WordDataEnglishBatch16 {
 
     val sets = listOf(
@@ -25,7 +21,6 @@ object WordDataEnglishBatch16 {
     )
 
     val words = listOf(
-        // ── Set 296 — Право: основы (L1: COMMON + UNCOMMON) ─────────────
         WordEntity(id = 29601, setId = 296, languagePair = "en-ru", rarity = "COMMON",
             original = "law", transliteration = "[lɔː]", translation = "закон / право",
             definition = "Official rules that everyone in a country must follow.",
@@ -248,7 +243,6 @@ object WordDataEnglishBatch16 {
             exampleNative = "Ночью thief разбил окно и унёс наш телевизор и ноутбук.",
             fillInBlankDistractors = listOf("teacher", "doctor", "baker", "singer", "nurse", "waiter", "farmer", "pilot", "dentist", "writer", "painter", "dancer", "chef", "tourist", "lawyer")),
 
-        // ── Set 297 — Право: профессиональный (L4: RARE + EPIC) ──────────
         WordEntity(id = 29701, setId = 297, languagePair = "en-ru", rarity = "RARE",
             original = "appellate court", transliteration = "[əˈpelət kɔːrt]", translation = "апелляционный суд",
             definition = "Higher judges who check whether an earlier ruling was fair.",
@@ -470,7 +464,6 @@ object WordDataEnglishBatch16 {
             fillInBlankDistractors = listOf("organised crime", "forensic science", "witness protection", "private property", "community service", "criminal damage", "petty crime", "house arrest", "identity theft", "tax evasion", "folk music", "landscape painting", "country life", "garden design", "football", "poetry"),
             quizConflicts = listOf(29723L, 29724L)),
 
-        // ── Set 298 — Право: носитель языка (L5: EPIC + LEGENDARY) ───────
         WordEntity(id = 29801, setId = 298, languagePair = "en-ru", rarity = "EPIC",
             original = "ultra vires", transliteration = "[ˌʌltrə ˈvaɪriːz]", translation = "за пределами полномочий",
             definition = "Beyond the power that the law gives to an official or a company.",

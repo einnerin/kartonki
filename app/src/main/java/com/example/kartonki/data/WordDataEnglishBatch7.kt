@@ -18,8 +18,6 @@ object WordDataEnglishBatch7 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── Set 262: Фрукты и ягоды ───────────────────────────────────────
         WordEntity(id = 26201, setId = 262, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "peanut", transliteration = "[ˈpiˌnʌt]", translation = "арахис",
             definition = "It grows under the ground in a thin shell, and people make soft butter from it.",
@@ -243,7 +241,6 @@ object WordDataEnglishBatch7 {
             quizConflicts = listOf(26201L, 26219L),
             fillInBlankDistractors = listOf("cookie", "carrot", "tomato", "banana", "lemon", "potato", "mushroom", "pear", "strawberry", "cucumber", "plum", "peach", "radish", "grape", "cherry")),
 
-        // ── Set 263: Овощи ────────────────────────────────────────────────
         WordEntity(id = 26301, setId = 263, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "cabbage", transliteration = "[ˈkæbɪʤ]", translation = "капуста",
             definition = "A big round vegetable made of many thick leaves, one over another.",
@@ -468,7 +465,6 @@ object WordDataEnglishBatch7 {
             quizConflicts = listOf(26322L, 26323L, 26324L),
             fillInBlankDistractors = listOf("grape", "cherry", "coconut", "peach", "blueberry", "banana", "onion", "cabbage", "potato", "carrot", "radish", "cucumber", "mushroom", "pineapple", "pear")),
 
-        // ── Set 264: Дни и время ──────────────────────────────────────────
         WordEntity(id = 26401, setId = 264, languagePair = "en-ru", rarity = "COMMON",
             original = "Monday", transliteration = "[ˈmʌnˌdeɪ]", translation = "понедельник",
             definition = "The day when people go back to work or school after the weekend.",

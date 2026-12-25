@@ -3,28 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary: Космос и астрономия, levels 1-5 (5 sets, 125 words).
- *
- * Тема покрывает астрономию (планеты, звёзды, галактики, явления) и
- * космонавтику (ракеты, корабли, миссии, скафандры) — без пересечений с
- * темами «Наука» (общая лаборатория) и «Природа и экология» (Земля,
- * погода). Все ключевые astronomy-слова из set 216 (orbit, galaxy, comet,
- * eclipse, telescope, supernova, nebula и т.д.) сознательно НЕ включены —
- * они уже живут под темой «Наука» и каждое проверено grep'ом.
- *
- * Sets 425..429:
- *   425 — L1 (COMMON+UNCOMMON): планеты Солнечной системы, базовые объекты
- *         космоса, простая астрономия, ракеты и космонавты как явление.
- *   426 — L2 (UNCOMMON+RARE): Солнечная система целиком, созвездия,
- *         фазы Луны, орбитальная механика, посадочные аппараты.
- *   427 — L3 (RARE+EPIC): экстремальные звёзды, экзопланеты,
- *         космонавтика дальнего полёта, миссии и катастрофы.
- *   428 — L4 (EPIC+LEGENDARY): физика магнитосфер, тёмная материя,
- *         релятивистские эффекты, барионы и спектральные сдвиги.
- *   429 — L5 (LEGENDARY): академическая космология и астробиология —
- *         теория струн, многомирие, точки Лагранжа, панспермия.
- */
 object WordDataEnglishSpace {
 
     val sets: List<WordSetEntity> = listOf(
@@ -61,12 +39,6 @@ object WordDataEnglishSpace {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 425 — L1 (COMMON+UNCOMMON): базовая астрономия               ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── space_inner_planets (4) ───────────────────────────────────────
         WordEntity(id = 42501, setId = 425, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "Mercury", transliteration = "[ˈmɜːrkjəri]", translation = "Меркурий",
             definition = "The smallest world of the local family, closest to its bright central star.",
@@ -100,7 +72,6 @@ object WordDataEnglishSpace {
             pos = "noun", semanticGroup = "space_inner_planets", fillInBlankExclusions = listOf(42501L, 42502L, 42503L),
             fillInBlankDistractors = listOf("Mercury", "Venus", "Mars", "Saturn", "Uranus", "Neptune", "Pluto", "Earth", "Titan", "Sirius", "Orion", "Polaris", "Andromeda", "Apollo", "Athena", "Hercules", "Poseidon")),
 
-        // ── space_outer_planets (4) ───────────────────────────────────────
         WordEntity(id = 42505, setId = 425, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "Saturn", transliteration = "[ˈsætərn]", translation = "Сатурн",
             definition = "The famous ringed giant — a huge gas world wrapped in wide bright bands.",
@@ -137,7 +108,6 @@ object WordDataEnglishSpace {
             fillInBlankDistractors = listOf("Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Earth", "Titan", "Sirius", "Orion", "Polaris", "Andromeda", "Apollo", "Zeus", "Athena", "Hercules"),
             quizConflicts = listOf(42507L)),
 
-        // ── space_objects_l1 (4) ──────────────────────────────────────────
         WordEntity(id = 42509, setId = 425, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "starlight", transliteration = "[ˈstɑːrlaɪt]", translation = "звёздный свет",
             definition = "The faint glow that reaches our eyes from very distant suns.",
@@ -172,7 +142,6 @@ object WordDataEnglishSpace {
             pos = "noun", semanticGroup = "space_objects_l1", fillInBlankExclusions = listOf(42509L, 42510L, 42511L, 42525L),
             fillInBlankDistractors = listOf("telescope", "comet", "meteorite", "satellite", "rocket", "spacecraft", "antenna", "galaxy", "observatory", "planetarium", "constellation", "crater", "lighthouse", "bicycle", "tractor", "suitcase", "piano", "umbrella")),
 
-        // ── space_observation_l1 (4) ──────────────────────────────────────
         WordEntity(id = 42513, setId = 425, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "astronomer", transliteration = "[əˈstrɒnəmər]", translation = "астроном",
             definition = "A scientist who studies the night sky and bodies far beyond our world.",
@@ -208,7 +177,6 @@ object WordDataEnglishSpace {
             pos = "noun", semanticGroup = "space_observation_l1", fillInBlankExclusions = listOf(42513L, 42514L, 42515L),
             fillInBlankDistractors = listOf("telescope", "rocket", "chimney", "gutter", "ladder", "pipe", "railing", "staircase", "fence", "gate", "lamp", "bell", "bench", "statue", "shelf", "bucket", "hammer", "chair")),
 
-        // ── space_vehicles_l1 (5) ─────────────────────────────────────────
         WordEntity(id = 42517, setId = 425, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "rocket", transliteration = "[ˈrɒkɪt]", translation = "ракета",
             definition = "A long pointed vehicle that pushes itself up by burning fuel very fast.",
@@ -253,7 +221,6 @@ object WordDataEnglishSpace {
             pos = "adjective", semanticGroup = "space_vehicles_l1",
             fillInBlankDistractors = listOf("heavy", "solid", "frozen", "fragile", "dusty", "dark", "hot", "wet", "expensive", "cheap", "wooden", "broken", "dirty", "poisonous", "sticky", "rusty", "noisy", "ancient")),
 
-        // ── space_journey_l1 (4) ──────────────────────────────────────────
         WordEntity(id = 42522, setId = 425, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "liftoff", transliteration = "[ˈlɪftɔːf]", translation = "старт ракеты",
             definition = "The moment a rocket leaves its tower and rises into the bright sky.",
@@ -287,11 +254,6 @@ object WordDataEnglishSpace {
             pos = "noun", semanticGroup = "space_objects_l1", fillInBlankExclusions = listOf(42509L, 42510L, 42511L, 42512L),
             fillInBlankDistractors = listOf("space station", "rocket engine", "solar panel", "launch pad", "weather balloon", "moon rock", "space suit", "telescope lens", "radio tower", "radio signal", "control room", "traffic light", "street lamp", "water tank", "night train", "garden path", "football stadium")),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 426 — L2 (UNCOMMON+RARE): Солнечная система и миссии         ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── space_sky_objects_l2 (5) ──────────────────────────────────────
         WordEntity(id = 42601, setId = 426, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "solar system", transliteration = "[ˈsoʊlər ˈsɪstəm]", translation = "Солнечная система",
             definition = "Eight planets and many smaller worlds, all circling the same star.",
@@ -338,7 +300,6 @@ object WordDataEnglishSpace {
             fillInBlankDistractors = listOf("Orion's Belt", "Barnard's Star", "Ursa Major", "Ursa Minor", "Venus", "Mars", "Jupiter", "Saturn", "Sirius", "Polaris", "Orion", "Mercury", "Cassiopeia", "Andromeda", "Betelgeuse", "Titan"),
             quizConflicts = listOf(42604L, 42623L)),
 
-        // ── space_constellations_l2 (5) ───────────────────────────────────
         WordEntity(id = 42606, setId = 426, languagePair = "en-ru", rarity = "RARE",
             original = "Big Dipper", transliteration = "[bɪɡ ˈdɪpər]", translation = "ковш Большой Медведицы",
             definition = "A famous group of seven bright stars that together look like a kitchen ladle.",
@@ -385,7 +346,6 @@ object WordDataEnglishSpace {
             fillInBlankDistractors = listOf("stardust", "gravity", "solar wind", "docking", "lift-off", "splashdown", "touchdown", "radiation", "weightlessness", "stargazing", "re-entry", "midnight", "high tide", "thunder", "snowfall", "rainfall"),
             quizConflicts = listOf(42609L)),
 
-        // ── space_orbital_mechanics_l2 (5) ────────────────────────────────
         WordEntity(id = 42611, setId = 426, languagePair = "en-ru", rarity = "RARE",
             original = "orbital", transliteration = "[ˈɔːrbɪtl]", translation = "орбитальный",
             definition = "Going around a body in a closed loop instead of moving in straight lines.",
@@ -432,7 +392,6 @@ object WordDataEnglishSpace {
             fillInBlankDistractors = listOf("cockpit", "antenna", "nose cone", "heat shield", "solar panel", "control panel", "landing gear", "parachute", "cabin", "window", "wing", "ladder", "computer", "radio", "camera", "compass", "seat", "battery"),
             quizConflicts = listOf(42613L, 42614L)),
 
-        // ── space_robotic_missions_l2 (5) ─────────────────────────────────
         WordEntity(id = 42616, setId = 426, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "rover", transliteration = "[ˈroʊvər]", translation = "марсоход; планетоход",
             definition = "A small wheeled robot sent to drive across the surface of another world.",
@@ -479,7 +438,6 @@ object WordDataEnglishSpace {
             fillInBlankDistractors = listOf("launch pad", "space station", "control room", "telescope", "comet", "asteroid", "observatory", "antenna", "spacesuit", "hangar", "runway", "crater", "control tower", "submarine", "lighthouse", "minibus", "tram", "lift"),
             quizConflicts = listOf(42617L, 42618L, 42619L)),
 
-        // ── space_big_picture_l2 (5) ──────────────────────────────────────
         WordEntity(id = 42621, setId = 426, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "cosmos", transliteration = "[ˈkɒzmɒs]", translation = "космос; вселенная",
             definition = "Everything that exists — every star, world and empty stretch between them.",
@@ -526,11 +484,6 @@ object WordDataEnglishSpace {
             fillInBlankDistractors = listOf("galaxy", "orbit", "eclipse", "comet", "asteroid", "telescope", "planetarium", "observatory", "atmosphere", "horizon", "equator", "compass", "crater", "alphabet", "tide", "sunset", "weather"),
             quizConflicts = listOf(42606L)),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 427 — L3 (RARE+EPIC): экстремальная астрономия и ЕВА         ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── space_extreme_stars (5) ───────────────────────────────────────
         WordEntity(id = 42701, setId = 427, languagePair = "en-ru", rarity = "RARE",
             original = "pulsar", transliteration = "[ˈpʌlsɑːr]", translation = "пульсар",
             definition = "A spinning dead star that flashes radio waves toward us at a steady beat.",
@@ -577,7 +530,6 @@ object WordDataEnglishSpace {
             fillInBlankDistractors = listOf("comet", "shooting star", "rocky planet", "dwarf planet", "constellation", "galaxy", "meteorite", "full moon", "solar eclipse", "satellite", "space station", "lunar module", "moonscape", "crater", "launch pad", "solar panel", "zodiac sign"),
             quizConflicts = listOf(42704L, 42709L, 42703L)),
 
-        // ── space_far_planets (4) ─────────────────────────────────────────
         WordEntity(id = 42706, setId = 427, languagePair = "en-ru", rarity = "RARE",
             original = "exoplanet", transliteration = "[ˈeksoʊplænət]", translation = "экзопланета",
             definition = "A world that travels around a different star, far outside our local system.",
@@ -615,7 +567,6 @@ object WordDataEnglishSpace {
             fillInBlankDistractors = listOf("comet", "moon", "shooting star", "constellation", "black hole", "neutron star", "white dwarf", "dwarf planet", "nebula", "galaxy", "meteorite", "satellite", "space station", "lunar crater", "launch pad", "solar flare", "sunspot", "telescope"),
             quizConflicts = listOf(42705L, 42706L, 42708L)),
 
-        // ── space_eva_gear (5) ────────────────────────────────────────────
         WordEntity(id = 42710, setId = 427, languagePair = "en-ru", rarity = "RARE",
             original = "spacewalk", transliteration = "[ˈspeɪswɔːk]", translation = "выход в открытый космос",
             definition = "A trip outside the craft into open vacuum, attached only by a thin safety line.",
@@ -662,7 +613,6 @@ object WordDataEnglishSpace {
             fillInBlankDistractors = listOf("countdown", "docking", "splashdown", "touchdown", "refuelling", "spacewalking", "weightlessness", "stargazing", "training", "assembly", "maintenance", "inspection", "loading", "storage", "construction", "cleaning", "parking"),
             quizConflicts = listOf(42717L)),
 
-        // ── space_mission_ops (5) ─────────────────────────────────────────
         WordEntity(id = 42715, setId = 427, languagePair = "en-ru", rarity = "RARE",
             original = "mission control", transliteration = "[ˈmɪʃn kənˈtroʊl]", translation = "центр управления полётами",
             definition = "The room of engineers on the ground who guide every flight from start to landing.",
@@ -709,7 +659,6 @@ object WordDataEnglishSpace {
             fillInBlankDistractors = listOf("ice", "snow", "lava", "magma", "plasma", "helium", "hydrogen", "oxygen", "mud", "salt", "moss", "grass", "seaweed", "coral", "fog", "foam", "asphalt", "concrete"),
             quizConflicts = listOf(42718L)),
 
-        // ── space_phenomena_l3 (6) ────────────────────────────────────────
         WordEntity(id = 42720, setId = 427, languagePair = "en-ru", rarity = "RARE",
             original = "solar wind", transliteration = "[ˈsoʊlər wɪnd]", translation = "солнечный ветер",
             definition = "A steady stream of tiny charged bits flowing outward from our nearest star.",
@@ -765,11 +714,6 @@ object WordDataEnglishSpace {
             fillInBlankDistractors = listOf("comet", "planet", "moon", "galaxy", "nebula", "constellation", "gas giant", "pulsar", "supernova", "sunspot", "satellite", "spacecraft", "dust cloud", "meteorite", "crater", "launch pad", "telescope", "moonscape"),
             quizConflicts = listOf(42724L, 42702L, 42703L)),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 428 — L4 (EPIC+LEGENDARY): продвинутая физика и космология   ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── space_magnetospheres (5) ──────────────────────────────────────
         WordEntity(id = 42801, setId = 428, languagePair = "en-ru", rarity = "EPIC",
             original = "heliosphere", transliteration = "[ˈhiːliəsfɪər]", translation = "гелиосфера",
             definition = "The huge bubble around our sun where its wind pushes back on the rest of space.",
@@ -816,7 +760,6 @@ object WordDataEnglishSpace {
             fillInBlankDistractors = listOf("photosphere", "heliosphere", "magnetosphere", "heliopause", "ergosphere", "event horizon", "asteroid belt", "ionosphere", "ozone layer", "stratosphere", "troposphere", "Milky Way", "equator", "sunspot", "comet", "meteor shower", "constellation"),
             quizConflicts = listOf(42818L, 42819L, 42820L, 42801L, 42803L)),
 
-        // ── space_relativistic (5) ────────────────────────────────────────
         WordEntity(id = 42806, setId = 428, languagePair = "en-ru", rarity = "EPIC",
             original = "redshift", transliteration = "[ˈredʃɪft]", translation = "красное смещение",
             definition = "The stretching of light to longer waves when its source is moving away from us.",
@@ -863,7 +806,6 @@ object WordDataEnglishSpace {
             quizConflicts = listOf(42809L, 42822L),
             fillInBlankDistractors = listOf("photosphere", "chromosphere", "heliosphere", "heliopause", "ionosphere", "mesosphere", "asteroid belt", "troposphere", "stratosphere", "mantle", "crust", "tail", "lithosphere", "biosphere", "hydrosphere", "ozone layer")),
 
-        // ── space_particles (5) ───────────────────────────────────────────
         WordEntity(id = 42811, setId = 428, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "baryon", transliteration = "[ˈbæriɒn]", translation = "барион",
             definition = "A particle made of three quarks, such as a proton or a neutron.",
@@ -910,7 +852,6 @@ object WordDataEnglishSpace {
             fillInBlankDistractors = listOf("dark matter", "antimatter", "nuclear fusion", "plasma", "redshift", "parallax", "solar wind", "accretion", "cosmic radiation", "scintillation", "gravity", "magnetism", "starlight", "static electricity", "solar energy", "nuclear energy"),
             quizConflicts = listOf(42814L)),
 
-        // ── space_cosmology_l4 (5) ────────────────────────────────────────
         WordEntity(id = 42816, setId = 428, languagePair = "en-ru", rarity = "EPIC",
             original = "Big Bang", transliteration = "[bɪɡ bæŋ]", translation = "Большой взрыв",
             definition = "The hot dense beginning that started everything we now see, billions of years ago.",
@@ -956,7 +897,6 @@ object WordDataEnglishSpace {
             fillInBlankDistractors = listOf("heliosphere", "heliopause", "magnetosphere", "ergosphere", "event horizon", "ionosphere", "mesosphere", "asteroid belt", "troposphere", "stratosphere", "ozone layer", "lithosphere", "hydrosphere", "biosphere", "mantle", "equator"),
             quizConflicts = listOf(42801L, 42818L, 42819L, 42805L)),
 
-        // ── space_geometry_l4 (5) ─────────────────────────────────────────
         WordEntity(id = 42821, setId = 428, languagePair = "en-ru", rarity = "EPIC",
             original = "tidal force", transliteration = "[ˈtaɪdl fɔːrs]", translation = "приливная сила",
             definition = "The stretching pull on a body when one side feels more gravity than the other.",
@@ -1002,11 +942,6 @@ object WordDataEnglishSpace {
             fillInBlankDistractors = listOf("Kuiper belt", "Oort cloud", "Milky Way", "Andromeda Galaxy", "Orion Nebula", "Crab Nebula", "Horsehead Nebula", "Solar System", "Great Red Spot", "Big Dipper", "Big Bang", "North Star", "Southern Cross", "Northern Lights", "Arctic Circle", "Sea of Tranquillity"),
             quizConflicts = listOf(42809L, 42821L)),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 429 — L5 (LEGENDARY): академическая космология               ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── space_astrobiology (5) ────────────────────────────────────────
         WordEntity(id = 42901, setId = 429, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "astrobiology", transliteration = "[ˌæstroʊbaɪˈɒlədʒi]", translation = "астробиология",
             definition = "The young science that asks whether living things might exist beyond our world.",
@@ -1053,7 +988,6 @@ object WordDataEnglishSpace {
             fillInBlankDistractors = listOf("magnetosphere", "neutrino", "supernova", "redshift", "syzygy", "geodesic", "solar flare", "black hole", "white hole", "sunspot", "crater", "satellite", "comet", "meteorite", "telescope", "galaxy", "coronagraph"),
             quizConflicts = listOf(42904L, 42901L)),
 
-        // ── space_lagrange_dynamics (5) ───────────────────────────────────
         WordEntity(id = 42906, setId = 429, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "Lagrangian point", transliteration = "[ləˈɡreɪndʒiən pɔɪnt]", translation = "точка Лагранжа",
             definition = "A special parking spot in space where small objects stay still relative to two heavier ones.",
@@ -1100,7 +1034,6 @@ object WordDataEnglishSpace {
             fillInBlankDistractors = listOf("nuclear fusion", "scintillation", "libration", "panspermia", "solar flares", "sunspots", "moonquakes", "meteor showers", "northern lights", "static electricity", "lightning", "global warming", "photosynthesis", "evaporation", "erosion", "continental drift", "acid rain"),
             quizConflicts = listOf(42924L, 42919L)),
 
-        // ── space_mapping_l5 (5) ──────────────────────────────────────────
         WordEntity(id = 42911, setId = 429, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "selenography", transliteration = "[ˌselɪˈnɒɡrəfi]", translation = "селенография",
             definition = "The careful study and mapping of the moon's surface — its seas, craters and mountains.",
@@ -1147,7 +1080,6 @@ object WordDataEnglishSpace {
             fillInBlankDistractors = listOf("Asteroid Belt", "Van Allen belt", "Great Red Spot", "Roche limit", "Andromeda Galaxy", "Sombrero Galaxy", "Orion Nebula", "Crab Nebula", "Horsehead Nebula", "Big Dipper", "Southern Cross", "Northern Lights", "Sea of Tranquillity", "Arctic Circle", "Arctic Ocean", "Mariana Trench"),
             quizConflicts = listOf(42918L)),
 
-        // ── space_speculation_l5 (5) ──────────────────────────────────────
         WordEntity(id = 42916, setId = 429, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "multiverse", transliteration = "[ˈmʌltivɜːrs]", translation = "мультивселенная",
             definition = "The bold idea that our cosmos is just one of countless others, hidden from view.",
@@ -1192,7 +1124,6 @@ object WordDataEnglishSpace {
             pos = "noun", semanticGroup = "space_speculation_l5", fillInBlankExclusions = listOf(42916L, 42917L, 42918L, 42919L),
             fillInBlankDistractors = listOf("proton", "neutron", "baryon", "hadron", "positron", "nucleus", "molecule", "hydrogen atom", "helium atom", "crystal", "virus", "bacterium", "meteorite", "comet", "snowflake", "raindrop", "satellite")),
 
-        // ── space_observation_l5 (5) ──────────────────────────────────────
         WordEntity(id = 42921, setId = 429, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "interferometry", transliteration = "[ˌɪntərfɪˈrɒmətri]", translation = "интерферометрия",
             definition = "A clever method that links many small dishes to act as one giant eye on the sky.",

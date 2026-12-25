@@ -3,33 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Транспорт, Level 5 (носитель/архаика).
- * Set 317 — старинные кареты, парусные суда XVIII–XIX вв.,
- * исторические железнодорожные термины и архаичные части корабля.
- *
- * Rarity strategy: pure LEGENDARY (C2+) — все 25 слов либо исторические,
- * либо узкоспециализированные термины, которые носитель встречает разве
- * что в Patrick O'Brian, у Конрада или в музеях.
- *
- * Не пересекается с уже существующими сетами Транспорт:
- *   set 19  (L1 базовые: bus, train, car, ferry…)
- *   set 228 (L2 базовая транспортная лексика)
- *   set 229 (L3 логистика: cargo, freight, manifest…)
- *   set 252 (L2 аэропорт: gate, runway, boarding pass…)
- *   set 309 (L4 профессиональный: fuselage, keel, pantograph,
- *           viaduct, embankment, abutment, turnout…)
- *
- * SemanticGroups (5 × 5 = optimum 3-8):
- *   transport_archaic_carriages    — brougham, barouche, landau, phaeton, cabriolet
- *   transport_horse_drawn_light    — hansom, surrey, gig, sulky, droshky
- *   transport_archaic_sail         — schooner, clipper, galleon, brigantine, barque
- *   transport_archaic_rail         — wagonway, footplate, funicular, handcar, trestle
- *   transport_ship_parts_archaic   — mizzenmast, bowsprit, forecastle, binnacle, capstan
- *
- * Word IDs: 31701..31725 (setId × 100 + position).
- * NOT ALL_EXCLUSIVE — слова можно встретить в разных колодах.
- */
 object WordDataEnglishTransportL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -45,8 +18,6 @@ object WordDataEnglishTransportL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── Архаичные кареты (4-колёсные) ──────────────────────────────────
         WordEntity(id = 31701, setId = 317, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "landau", transliteration = "[ˈlændaʊ]", translation = "ландо (карета с двумя верхами)",
             definition = "An elegant horse carriage whose soft roof opens in two halves, front and back.",
@@ -97,7 +68,6 @@ object WordDataEnglishTransportL5 {
             quizConflicts = listOf(31703L, 31704L),
             fillInBlankDistractors = listOf("locomotive", "freighter", "schooner", "galleon", "funicular", "tugboat", "barge", "submarine", "helicopter", "caboose", "clipper", "bulldozer", "hovercraft", "brigantine", "limousine")),
 
-        // ── Лёгкие конные экипажи / наёмные ────────────────────────────────
         WordEntity(id = 31706, setId = 317, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "postilion", transliteration = "[poʊˈstɪljən]", translation = "форейтор",
             definition = "A man who rides one of a carriage's front horses to guide the team.",
@@ -147,7 +117,6 @@ object WordDataEnglishTransportL5 {
             quizConflicts = listOf(31708L, 31709L, 31711L),
             fillInBlankDistractors = listOf("handcar", "brougham", "velocipede", "caboose", "barouche", "hansom", "landau", "boxcar", "rickshaw", "wheelbarrow", "sulky", "funicular", "tractor", "snowmobile", "streetcar")),
 
-        // ── Архаичные парусные суда ────────────────────────────────────────
         WordEntity(id = 31711, setId = 317, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "brigantine", transliteration = "[ˈbrɪgənˌtin]", translation = "бригантина",
             definition = "A two-masted ship with square sails only on the front mast.",
@@ -198,7 +167,6 @@ object WordDataEnglishTransportL5 {
             quizConflicts = listOf(31712L, 31714L, 31717L, 31725L),
             fillInBlankDistractors = listOf("capstan", "rudder", "keel", "ballast", "oar", "mooring", "bowsprit", "epaulet", "trestle", "bollard", "hawser", "propeller", "spindle", "buoy", "hammock")),
 
-        // ── Старая железная дорога ─────────────────────────────────────────
         WordEntity(id = 31716, setId = 317, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "capstan", transliteration = "[ˈkæpstən]", translation = "шпиль (якорная лебёдка)",
             definition = "A big upright drum on deck that sailors push around to pull in heavy ropes.",
@@ -248,7 +216,6 @@ object WordDataEnglishTransportL5 {
             quizConflicts = listOf(31719L, 31722L),
             fillInBlankDistractors = listOf("schooner", "stagecoach", "galleon", "hansom", "rickshaw", "barge", "palanquin", "frigate", "wheelbarrow", "tugboat", "landau", "brigantine", "chariot", "submarine", "sailboat")),
 
-        // ── Архаичные части парусника ──────────────────────────────────────
         WordEntity(id = 31721, setId = 317, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "trestle", transliteration = "[ˈtrɛsəl]", translation = "эстакада (деревянный мост)",
             definition = "A high bridge for trains, held up by many crossed wooden beams.",

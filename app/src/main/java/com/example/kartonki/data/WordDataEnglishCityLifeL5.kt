@@ -3,42 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Городская жизнь и услуги (level 5, носитель языка).
- *
- * Set 369: «Городская жизнь и услуги» — высокая лексика уровня носителя:
- * governance, public administration, юридическая лексика, urban planning
- * advanced terms, муниципальные финансы.
- *
- * Распределение редкости: 13 EPIC + 12 LEGENDARY — два смежных уровня шкалы.
- *
- * Параллельно создаются L1–L4 (365–368) — базовая, продвинутая, углублённая
- * и профессиональная лексика. Слова setId=369 не пересекаются ни с L1–L4
- * темы «Городская жизнь и услуги», ни с темами «Финансы» (344, 214),
- * «Право» (220–221), «Политика» (236, 237, 363).
- *
- * Замены при подготовке (объявленные конфликты):
- *   - escrow      → home rule       (escrow в Финансы L5, set 344)
- *   - due process → civic engagement (due process в Право, set 221)
- *   - fiscal year → general fund    (fiscal year в Финансы L3, set 214)
- *
- * SemanticGroups (5 × 5):
- *   city_governance         — ombudsman, civic engagement, separation of powers,
- *                             procurement law, public-private partnership
- *   city_advanced_legal     — eminent domain, easement, encumbrance, home rule, lien
- *   city_admin              — adjudication, statutory body, regulatory framework,
- *                             comptroller, audit trail
- *   city_planning_advanced  — transit-oriented development, smart city,
- *                             green infrastructure, walkability index, place-making
- *   city_advanced_finance   — municipal bond, property tax assessment,
- *                             cost-of-living index, general fund, levy
- *
- * isFillInBlankSafe = false на всех 25 словах: лексика governance/legal —
- * многие термины формально подходят в чужие пропуски (regulatory framework
- * vs. statutory body и т.п.). FILL_IN_BLANK pipeline решит точечно.
- *
- * Word IDs: 36901..36925 (setId × 100 + position).
- */
 object WordDataEnglishCityLifeL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -50,9 +14,6 @@ object WordDataEnglishCityLifeL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── city_governance (5) ───────────────────────────────────────────
-
         WordEntity(id = 36901, setId = 369, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "easement", transliteration = "[ˈizmənt]", translation = "сервитут (право пользования чужим участком)",
             definition = "A legal right to use part of someone else's land for a set purpose.",
@@ -102,8 +63,6 @@ object WordDataEnglishCityLifeL5 {
             pos = "noun", semanticGroup = "city_law_control",
             fillInBlankDistractors = listOf("germination", "precipitation", "embroidery", "distillation", "upholstery", "afforestation", "infatuation", "oxidation", "haulage", "photosynthesis", "exuberance", "solubility", "insulation", "choreography", "refrigeration"),
             quizConflicts = listOf(36903L, 36904L, 36907L, 36909L, 36910L, 36914L)),
-
-        // ── city_advanced_legal (5) ────────────────────────────────────────
 
         WordEntity(id = 36906, setId = 369, languagePair = "en-ru", rarity = "EPIC",
             original = "home rule", transliteration = "[ˌhoʊm ˈrul]", translation = "местное самоуправление",
@@ -155,8 +114,6 @@ object WordDataEnglishCityLifeL5 {
             quizConflicts = listOf(36905L),
             fillInBlankDistractors = listOf("fire hydrant", "steering wheel", "jet stream", "profit margin", "greenhouse gas", "asteroid belt", "speed bump", "flea market", "carbon footprint", "life jacket", "neutron star", "placebo effect", "golden parachute", "dish rack", "trailer park")),
 
-        // ── city_admin (5) ─────────────────────────────────────────────────
-
         WordEntity(id = 36911, setId = 369, languagePair = "en-ru", rarity = "EPIC",
             original = "levy", transliteration = "[ˈlɛvi]", translation = "сбор, налог",
             definition = "Money that a government makes people pay for a public purpose.",
@@ -207,8 +164,6 @@ object WordDataEnglishCityLifeL5 {
             quizConflicts = listOf(36901L, 36906L, 36909L, 36911L, 36912L, 36918L, 36925L),
             fillInBlankDistractors = listOf("skyscraper", "aphorism", "silhouette", "pendant", "sonata", "curvature", "geyser", "tenement", "cartilage", "monologue", "freighter", "conjecture", "aquifer", "embroidery", "fuselage")),
 
-        // ── city_planning_advanced (5) ─────────────────────────────────────
-
         WordEntity(id = 36916, setId = 369, languagePair = "en-ru", rarity = "EPIC",
             original = "foreclosure", transliteration = "[fɔrˈkloʊʒər]", translation = "изъятие заложенного жилья за долги",
             definition = "When a bank takes a home because the owner stopped paying the loan.",
@@ -258,8 +213,6 @@ object WordDataEnglishCityLifeL5 {
             pos = "noun", semanticGroup = "city_law_abuse",
             quizConflicts = listOf(36908L, 36911L, 36917L),
             fillInBlankDistractors = listOf("curvature", "sonata", "monologue", "silhouette", "metabolism", "latitude", "pedestal", "fallacy", "hypothesis", "plateau", "geyser", "pseudonym", "labyrinth", "turbine", "tenement")),
-
-        // ── city_advanced_finance (5) ──────────────────────────────────────
 
         WordEntity(id = 36921, setId = 369, languagePair = "en-ru", rarity = "EPIC",
             original = "assessor", transliteration = "[əˈsɛsər]", translation = "оценщик (имущества)",

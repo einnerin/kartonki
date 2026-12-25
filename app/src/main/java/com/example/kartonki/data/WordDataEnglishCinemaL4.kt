@@ -3,57 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Кино и сериалы (L4, RARE+EPIC).
- *
- * Set 398: «Кино и сериалы» — профессиональный.
- *          Продвинутые операторские/монтажные техники (depth of field, rack focus,
- *          match cut, long take, shallow focus), теория жанров (genre conventions,
- *          monomyth, narratology, stock character, world-building), углублённая
- *          индустрия (greenlight, in development, principal photography, theatrical
- *          run, residuals), история кино (silent era, New Hollywood, French New Wave,
- *          Italian neorealism, Soviet Montage), критическая теория (reception theory,
- *          gaze theory, formalism, structuralism, spectatorship) — лексика B2-C1
- *          для разговоров о фильмах на уровне статьи в Sight & Sound или Cahiers
- *          du Cinéma.
- *
- * Тема «Кино и сериалы» — продолжение L1 (set 395), L2 (set 396), L3 (set 397).
- * Все 25 слов проверены grep'ом по `original = "..."` против WordDataEnglish*.kt:
- *   - Кандидаты, оказавшиеся занятыми и заменённые: tracking shot (Expanded),
- *     post-production (EntertainmentL4), mise-en-scène (EntertainmentL5),
- *     ideology (Abstract set 42 — иной топик, но во избежание путаницы),
- *     paradigm (set 59 academic), nouvelle vague (Expanded), premiere (Expanded),
- *     archetypal (есть archetype в set 225), tropes (есть trope в EntL1L2L3),
- *     narrative tradition (есть narrative arc в set 245), cinephilia
- *     (есть cinephile в CinemaL3 — однокоренное в смежном сете темы), semiotics
- *     (есть semiotic reading в EntertainmentL5).
- *   - Принятые: depth of field, rack focus, match cut, long take, shallow focus,
- *     genre conventions, monomyth, narratology, stock character, world-building,
- *     greenlight, in development, principal photography, theatrical run, residuals,
- *     silent era, New Hollywood, French New Wave, Italian neorealism, Soviet Montage,
- *     reception theory, gaze theory, formalism, structuralism, spectatorship.
- *
- * Распределение редкости: 17 EPIC + 8 RARE — два смежных уровня (B2 + C1).
- *
- * SemanticGroups (5 × 5):
- *   cinema_l4_techniques_advanced — depth of field, rack focus, match cut,
- *                                   long take, shallow focus
- *   cinema_l4_genre_studies       — genre conventions, monomyth, narratology,
- *                                   stock character, world-building
- *   cinema_l4_industry_advanced   — greenlight, in development,
- *                                   principal photography, theatrical run,
- *                                   residuals
- *   cinema_l4_history             — silent era, New Hollywood, French New Wave,
- *                                   Italian neorealism, Soviet Montage
- *   cinema_l4_critique_advanced   — reception theory, gaze theory, formalism,
- *                                   structuralism, spectatorship
- *
- * Word IDs: setId × 100 + position (39801..39825).
- *
- * fillInBlankExclusions / isFillInBlankSafe — не выставлены здесь (defaults в
- * WordEntity). FILL_IN_BLANK pipeline инжектит их централизованно после wave;
- * если поставить их заранее, pipeline пропустит запись (известный баг).
- */
 object WordDataEnglishCinemaL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -69,13 +18,6 @@ object WordDataEnglishCinemaL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 398 — Кино и сериалы: профессиональный (L4, RARE+EPIC)       ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── cinema_l4_techniques_advanced (5) ─────────────────────────────
-
         WordEntity(id = 39801, setId = 398, languagePair = "en-ru", rarity = "RARE",
             original = "depth of field", transliteration = "[dɛpθ əv fild]", translation = "глубина резкости",
             definition = "The range of distance within which things in a shot look sharp, not blurred.",
@@ -126,8 +68,6 @@ object WordDataEnglishCinemaL4 {
             fillInBlankDistractors = listOf("deep focus", "slow motion", "stop motion", "fast cutting", "method acting", "surround sound", "background music", "voice acting", "stunt work", "product placement", "dubbing", "improvisation", "clever dialogue", "motion capture", "choreography", "comic relief"),
             quizConflicts = listOf(39801L, 39802L)),
 
-        // ── cinema_l4_genre_studies (5) ───────────────────────────────────
-
         WordEntity(id = 39806, setId = 398, languagePair = "en-ru", rarity = "RARE",
             original = "genre conventions", transliteration = "[ˈʒɑnrə kənˈvɛnʃənz]", translation = "жанровые условности",
             definition = "The unwritten rules an audience expects a certain kind of film to follow.",
@@ -176,8 +116,6 @@ object WordDataEnglishCinemaL4 {
             exampleNative = "Толкин знаменит своим world-building с его придуманными языками, картами и легендами.",
             pos = "noun", semanticGroup = "cinema_l4_genre_studies", fillInBlankExclusions = listOf(39806L, 39807L, 39808L, 39809L),
             fillInBlankDistractors = listOf("camerawork", "stunt work", "slapstick", "acting", "tap dancing", "film-making", "voice acting", "stand-up comedy", "choreography", "costume design", "set design", "stage lighting", "puppetry", "proofreading", "sculpture", "juggling", "portrait painting", "improvisation")),
-
-        // ── cinema_l4_industry_advanced (5) ───────────────────────────────
 
         WordEntity(id = 39811, setId = 398, languagePair = "en-ru", rarity = "RARE",
             original = "green light", transliteration = "[ˈɡrinˌlaɪt]", translation = "зелёный свет (одобрение проекта)",
@@ -228,8 +166,6 @@ object WordDataEnglishCinemaL4 {
             pos = "noun", semanticGroup = "cinema_l4_industry_advanced", fillInBlankExclusions = listOf(39811L, 39813L, 39814L),
             fillInBlankDistractors = listOf("refunds", "loans", "subtitles", "auditions", "costumes", "rehearsals", "trailers", "props", "taxes", "invoices", "stuntmen", "sequels", "microphones", "spotlights", "parking fines", "understudies", "cinema tickets", "scripts")),
 
-        // ── cinema_l4_history (5) ─────────────────────────────────────────
-
         WordEntity(id = 39816, setId = 398, languagePair = "en-ru", rarity = "RARE",
             original = "silent era", transliteration = "[ˈsaɪlənt ˈɪrə]", translation = "эпоха немого кино",
             definition = "The early decades of cinema before sound, when titles carried the dialogue.",
@@ -275,8 +211,6 @@ object WordDataEnglishCinemaL4 {
             pos = "noun", semanticGroup = "cinema_l4_history", fillInBlankExclusions = listOf(39816L, 39817L, 39818L, 39819L),
             quizConflicts = listOf(39803L),
             fillInBlankDistractors = listOf("Italian neorealism", "German expressionism", "French surrealism", "American slapstick", "Japanese anime", "Indian melodrama", "French impressionism", "American film noir", "Chinese opera", "Victorian melodrama", "British science fiction", "Gothic horror", "Hollywood glamour", "Swedish pop", "Spanish flamenco", "Greek tragedy")),
-
-        // ── cinema_l4_critique_advanced (5) ───────────────────────────────
 
         WordEntity(id = 39821, setId = 398, languagePair = "en-ru", rarity = "RARE",
             original = "reception theory", transliteration = "[rɪˈsɛpʃən ˈθɪri]", translation = "теория рецепции (восприятия)",

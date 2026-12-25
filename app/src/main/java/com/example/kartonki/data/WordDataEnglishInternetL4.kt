@@ -3,55 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Интернет и соцсети (L4, RARE+EPIC).
- *
- * Set 393: «Интернет и соцсети» — профессиональный.
- *          Сетевые протоколы (HTTPS, TLS, DNS, CDN, API gateway), профильная
- *          безопасность (spear-phishing, sandbox escape, exfiltration, hashing,
- *          cipher suite), работа с данными (telemetry pipeline, anonymization,
- *          aggregation, cookie consent, data minimization), регулирование (GDPR,
- *          takedown notice, content policy, right to erasure, safe harbor) и
- *          продвинутый бизнес-маркетинг (LTV, CAC, retention curve, attribution
- *          model, stickiness) — лексика B2-C1, какой пользуются инженеры,
- *          юристы и продакты в IT.
- *
- * Тема «Интернет и соцсети» — продолжение L1 (set 390), L2 (set 391), L3 (set 392).
- * Все 25 слов проверены grep'ом по `original = "..."` против WordDataEnglish*.kt:
- *   - HTTPS, TLS, DNS, CDN, "API gateway"     — отсутствуют
- *   - "spear-phishing", "sandbox escape"      — отсутствуют (sandbox занят, но фраза свободна)
- *   - exfiltration, "cipher suite", hashing   — отсутствуют
- *   - "telemetry pipeline", anonymization, aggregation, "cookie consent",
- *     "data minimization" — отсутствуют (telemetry есть в TechL5, "cookie" есть в food
- *     наборе, но составные фразы "telemetry pipeline" и "cookie consent" уникальны)
- *   - GDPR, "takedown notice", "content policy", "right to erasure", "safe harbor" —
- *     отсутствуют (takedown один в L2, "takedown notice" — отдельная лексема)
- *   - LTV, CAC, "retention curve", "attribution model", stickiness — отсутствуют
- *
- * Т.к. одиночные слова "telemetry", "takedown", "retention", "attribution", "sandbox",
- * "consent", "policy" заняты в других сетах, в L4 используются составные термины
- * ("telemetry pipeline", "takedown notice", "retention curve", "attribution model",
- * "sandbox escape", "cookie consent", "content policy"), которые в базе ещё нет.
- *
- * Распределение редкости: 17 EPIC + 8 RARE — два смежных уровня (B2 + C1).
- *
- * SemanticGroups (5 × 5):
- *   internet_l4_protocols       — HTTPS, TLS, DNS, CDN, "API gateway"
- *   internet_l4_security_pro    — "spear-phishing", "sandbox escape", exfiltration,
- *                                 hashing, "cipher suite"
- *   internet_l4_data            — "telemetry pipeline", anonymization, aggregation,
- *                                 "cookie consent", "data minimization"
- *   internet_l4_governance      — GDPR, "takedown notice", "content policy",
- *                                 "right to erasure", "safe harbor"
- *   internet_l4_business_pro    — LTV, CAC, "retention curve", "attribution model",
- *                                 stickiness
- *
- * Word IDs: setId × 100 + position (39301..39325).
- *
- * fillInBlankExclusions / isFillInBlankSafe — не выставлены здесь (defaults в
- * WordEntity). FILL_IN_BLANK pipeline инжектит их централизованно после wave;
- * если поставить их заранее, pipeline пропустит запись (известный баг).
- */
 object WordDataEnglishInternetL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -67,13 +18,6 @@ object WordDataEnglishInternetL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 393 — Интернет и соцсети: профессиональный (L4, RARE+EPIC)   ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── internet_l4_protocols (5) ─────────────────────────────────────
-
         WordEntity(id = 39301, setId = 393, languagePair = "en-ru", rarity = "RARE",
             original = "HTTPS", transliteration = "[ˌeɪʧ ti ti pi ˈɛs]", translation = "защищённый веб-протокол",
             definition = "The secure way your browser exchanges pages with a site so outsiders can't read them.",
@@ -123,8 +67,6 @@ object WordDataEnglishInternetL4 {
             pos = "noun", semanticGroup = "internet_l4_protocols", fillInBlankExclusions = listOf(39301L, 39302L, 39303L, 39304L),
             quizConflicts = listOf(39304L, 39303L),
             fillInBlankDistractors = listOf("search bar", "loading screen", "video player", "cookie banner", "user profile", "chat window", "status bar", "app icon", "user manual", "recycling bin", "privacy policy", "photo gallery", "backup disk", "comment section", "colour palette", "help page", "battery pack")),
-
-        // ── internet_l4_security_pro (5) ──────────────────────────────────
 
         WordEntity(id = 39306, setId = 393, languagePair = "en-ru", rarity = "EPIC",
             original = "spear-phishing", transliteration = "[ˈspɪr ˈfɪʃɪŋ]", translation = "целевой фишинг",
@@ -176,8 +118,6 @@ object WordDataEnglishInternetL4 {
             fillInBlankDistractors = listOf("screen resolution", "search engine", "domain name", "font size", "file name", "browser theme", "cookie banner", "profile picture", "price tag", "colour scheme", "payment plan", "job title", "meeting room", "delivery date", "wedding venue", "dress code", "sales target", "marketing plan"),
             quizConflicts = listOf(39309L, 39301L, 39302L)),
 
-        // ── internet_l4_data (5) ──────────────────────────────────────────
-
         WordEntity(id = 39311, setId = 393, languagePair = "en-ru", rarity = "EPIC",
             original = "telemetry pipeline", transliteration = "[təˈlɛmətri ˈpaɪpˌlaɪn]", translation = "конвейер телеметрии",
             definition = "The chain of tools that gathers raw signals from apps, cleans them and stores them for analysis.",
@@ -228,8 +168,6 @@ object WordDataEnglishInternetL4 {
             fillInBlankDistractors = listOf("data mining", "file sharing", "content creation", "video streaming", "brand awareness", "network speed", "search ranking", "web design", "public transport", "healthy eating", "product innovation", "sound quality", "animal welfare", "road safety", "online gaming", "screen resolution", "battery life", "team building"),
             quizConflicts = listOf(39312L, 39313L, 39316L)),
 
-        // ── internet_l4_governance (5) ────────────────────────────────────
-
         WordEntity(id = 39316, setId = 393, languagePair = "en-ru", rarity = "RARE",
             original = "GDPR", transliteration = "[ˌʤi di pi ˈɑr]", translation = "европейский закон о защите данных",
             definition = "The EU's main set of rules on how companies may handle people's personal information.",
@@ -279,8 +217,6 @@ object WordDataEnglishInternetL4 {
             pos = "noun", semanticGroup = "internet_l4_governance", fillInBlankExclusions = listOf(39316L, 39317L, 39318L, 39319L),
             fillInBlankDistractors = listOf("mobile data", "cloud storage", "online advertising", "web design", "video streaming", "search traffic", "technical support", "social media", "public transport", "customer loyalty", "free delivery", "solar power", "word of mouth", "market research", "venture capital", "remote work", "brand awareness", "product placement", "cheap labour"),
             quizConflicts = listOf(39316L, 39317L, 39318L)),
-
-        // ── internet_l4_business_pro (5) ──────────────────────────────────
 
         WordEntity(id = 39321, setId = 393, languagePair = "en-ru", rarity = "EPIC",
             original = "LTV", transliteration = "[ˌɛl ti ˈvi]", translation = "пожизненная ценность клиента",

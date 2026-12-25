@@ -3,31 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Природа и экология (level 4, профессиональный).
- *
- * Set 332: «Природа и экология» — профессиональная экологическая
- * и природоведческая терминология (L4 / RARE+EPIC, преобладает EPIC).
- *
- * Дополняет уже существующие сеты темы «Природа и экология»:
- *   - Set 281 (WordDataEnglishBatch12.kt)    — L1 COMMON/UNCOMMON (sky, sand, jungle…).
- *   - Set 232 (WordDataEnglishExpanded.kt)   — L2 (copse, fjord, tundra…).
- *   - Set 233 (WordDataEnglishExpanded.kt)   — L3 (canopy, symbiosis, ecotone…).
- *
- * Слова setId=332 не пересекаются ни с одним из перечисленных setId
- * (а также с set 49 environment_ecology в WordDataEnglish.kt — проверено grep).
- *
- * Распределение редкости: 8 RARE + 17 EPIC — два смежных уровня шкалы.
- *
- * SemanticGroups (5 × 5):
- *   nature_biomes       — biome, watershed, biosphere, hydrosphere, peatland
- *   nature_evolution    — speciation, refugia, phenology, biota, fauna
- *   nature_processes    — bioaccumulation, eutrophication, sequestration, acidification, salinization
- *   nature_conservation — stewardship, preservation, remediation, restoration, afforestation
- *   nature_diversity    — invasive, threatened, extirpated, fragmented, pristine
- *
- * Word IDs: 33201..33225 (setId × 100 + position).
- */
 object WordDataEnglishNatureL4 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -39,9 +14,6 @@ object WordDataEnglishNatureL4 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── nature_biomes (5) ─────────────────────────────────────────────
-
         WordEntity(id = 33201, setId = 332, languagePair = "en-ru", rarity = "EPIC",
             original = "biome", transliteration = "[ˈbaɪˌoʊm]", translation = "биом (крупная природная зона)",
             definition = "A large region of the planet defined by its climate, plants and animals.",
@@ -92,8 +64,6 @@ object WordDataEnglishNatureL4 {
             quizConflicts = listOf(33214L),
             fillInBlankDistractors = listOf("hibernation", "extinction", "pollination", "photosynthesis", "erosion", "farming", "deforestation", "pollution", "overfishing", "poaching", "irrigation", "camouflage", "tourism", "logging", "navigation")),
 
-        // ── nature_evolution (5) ──────────────────────────────────────────
-
         WordEntity(id = 33206, setId = 332, languagePair = "en-ru", rarity = "EPIC",
             original = "stewardship", transliteration = "[ˈstuərdˌʃɪp]", translation = "ответственное управление (природой)",
             definition = "The responsible, long-term protection and management of land, forests and water.",
@@ -141,8 +111,6 @@ object WordDataEnglishNatureL4 {
             exampleNative = "Всю зиму семена остаются в dormancy, а с приходом весны начинают расти.",
             pos = "noun", semanticGroup = "eco_processes",
             fillInBlankDistractors = listOf("pollination", "photosynthesis", "combustion", "decomposition", "speciation", "foraging", "condensation", "evaporation", "transpiration", "migration", "irrigation", "eruption", "bioluminescence", "efflorescence", "courtship")),
-
-        // ── nature_processes (5) ──────────────────────────────────────────
 
         WordEntity(id = 33211, setId = 332, languagePair = "en-ru", rarity = "EPIC",
             original = "biomass", transliteration = "[ˈbaɪəˌmæs]", translation = "биомасса",
@@ -193,8 +161,6 @@ object WordDataEnglishNatureL4 {
             pos = "noun", semanticGroup = "eco_relations",
             fillInBlankDistractors = listOf("amphibian", "arthropod", "arachnid", "invertebrate", "echidna", "ocelot", "ibex", "okapi", "aardvark", "opossum", "anchovy", "axolotl", "anglerfish", "octopus", "albatross")),
 
-        // ── nature_conservation (5) ───────────────────────────────────────
-
         WordEntity(id = 33216, setId = 332, languagePair = "en-ru", rarity = "EPIC",
             original = "bog", transliteration = "[bɔg]", translation = "торфяное болото, трясина",
             definition = "Soft, wet, spongy ground with moss, too weak to walk on safely.",
@@ -243,8 +209,6 @@ object WordDataEnglishNatureL4 {
             pos = "noun", semanticGroup = "eco_big_picture",
             fillInBlankDistractors = listOf("Pleistocene", "Reformation", "Enlightenment", "Regency", "Interregnum", "Inquisition", "Hegira", "Jubilee", "Crusades", "Renaissance", "Jurassic", "Cretaceous", "Triassic", "Bronze Age", "Exodus")),
 
-        // ── nature_diversity (5) ──────────────────────────────────────────
-
         WordEntity(id = 33221, setId = 332, languagePair = "en-ru", rarity = "EPIC",
             original = "terrestrial", transliteration = "[təˈrɛstriəl]", translation = "наземный, сухопутный",
             definition = "Living on land rather than in water or in the air.",
@@ -271,7 +235,7 @@ object WordDataEnglishNatureL4 {
             example = "The wolf is an extirpated species here, but it still lives up north.",
             exampleNative = "Волк здесь — extirpated вид, но на севере он всё ещё живёт.",
             pos = "adjective", semanticGroup = "eco_damage",
-            fillInBlankDistractors = listOf("oceanic", "inorganic", "alluvial", "embryonic", "anaerobic", "invertebrate", "ungulate", "amphibian", "aquatic", "evergreen", "edible", "ornamental")),
+            fillInBlankDistractors = listOf("oceanic", "inorganic", "alluvial", "embryonic", "anaerobic", "invertebrate", "ungulate", "amphibian", "aquatic", "ornamental", "arable", "avian")),
 
         WordEntity(id = 33224, setId = 332, languagePair = "en-ru", rarity = "EPIC",
             original = "degradation", transliteration = "[ˌdɛgrəˈdeɪʃən]", translation = "деградация, ухудшение (почвы, среды)",

@@ -3,14 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — batch 17.
- * Set 299: Город: углублённый 2 (L3 / RARE-centered).
- *
- * Тема — элементы городского пейзажа, типы жилья и улиц.
- * Дополняет setId 289 (urban planning / infrastructure / governance),
- * который покрывает "Город: углублённый" с другой стороны.
- */
 object WordDataEnglishBatch17 {
 
     val sets = listOf(
@@ -21,9 +13,6 @@ object WordDataEnglishBatch17 {
     )
 
     val words = listOf(
-
-        // ── Set 299 — Город: углублённый 2 (RARE-центрированный: UNCOMMON + RARE) ─
-
         WordEntity(id = 29901, setId = 299, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "fountain", transliteration = "[ˈfaʊntən]", translation = "фонтан",
             definition = "A decoration in a park or square that shoots water into the air.",

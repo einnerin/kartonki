@@ -3,34 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — set 463.
- * Природа и экология: геология — горные породы, минералы и процессы Земли
- * (L3 / RARE + EPIC).
- *
- * Расширение темы «Природа и экология». Дополняет:
- *   - 1, 11, 21        (L1) — животные, страны, погода.
- *   - 29, 34, 226, 232 (L2) — экология, окружающий мир, погода, ландшафты.
- *   - 49, 213, 227, 233 (L3) — климат, природная среда, метеорология, экопроцессы.
- *   - 234              (L4) — биомы, охрана, инвазивные виды.
- *   - 235              (L5) — поэтическая и редкая природная лексика.
- *
- * Подтема — геология Земли: какие бывают горные породы, что такое минералы,
- * как двигается кора и какие процессы её формируют. Пять семантических групп:
- *   nature_geology_rocks      — granite, basalt, limestone, sandstone, slate, pumice, shale, schist
- *   nature_geology_minerals   — quartz, mica, amethyst, jade, pyrite, sulfur
- *   nature_geology_processes  — lava, weathering, stratum, mantle, crust
- *   nature_geology_landforms  — outcrop, bedrock, fissure
- *   nature_geology_mining     — fossil, ore, tremor
- *
- * Дубли magma/fault/geyser/tectonic заняты setId=234 (geography);
- * marble — setId 154, obsidian — setId 220 (history ancient),
- * conglomerate — setId 213+, sediment — setId 213, vein — setId 462 (анатомия),
- * volcano/crater — setId 121, erosion — setId 49, earthquake — setId 29,
- * mineral — setId 37. Всё это исключено.
- *
- * Word IDs: 46301..46325 (setId × 100 + position).
- */
 object WordDataEnglishNatureGeology {
 
     val sets = listOf(
@@ -46,8 +18,6 @@ object WordDataEnglishNatureGeology {
     )
 
     val words = listOf(
-
-        // ── nature_geology_rocks (горные породы) ──────────────────────────────
         WordEntity(id = 46301, setId = 463, languagePair = "en-ru", rarity = "RARE",
             original = "granite", transliteration = "[ˈgrænət]", translation = "гранит",
             definition = "A very hard speckled rock formed deep underground, used for monuments and counters.",
@@ -120,7 +90,6 @@ object WordDataEnglishNatureGeology {
             fillInBlankDistractors = listOf("leaf", "feather", "blanket", "pillow", "sock", "cloud", "boulder", "sweater", "napkin", "mattress", "snowflake", "ribbon", "bench", "ladder", "letter"),
             quizConflicts = listOf(46318L, 46322L)),
 
-        // ── nature_geology_minerals (минералы и кристаллы) ────────────────────
         WordEntity(id = 46309, setId = 463, languagePair = "en-ru", rarity = "RARE",
             original = "crater", transliteration = "[ˈkreɪtər]", translation = "кратер",
             definition = "A big round hole in the ground left by an explosion or a meteorite.",
@@ -176,7 +145,6 @@ object WordDataEnglishNatureGeology {
             quizConflicts = listOf(46304L, 46313L),
             fillInBlankDistractors = listOf("emerald", "brooch", "epaulet", "thimble", "buckle", "cravat", "garter", "bonnet", "bobbin", "hinge", "goblet", "corset", "turban", "petticoat", "amphora")),
 
-        // ── nature_geology_processes (процессы и слои Земли) ──────────────────
         WordEntity(id = 46315, setId = 463, languagePair = "en-ru", rarity = "EPIC",
             original = "weathering", transliteration = "[ˈwɛðərɪŋ]", translation = "выветривание",
             definition = "The slow breaking down of rocks by rain, frost, and wind.",
@@ -222,7 +190,6 @@ object WordDataEnglishNatureGeology {
             quizConflicts = listOf(46301L, 46302L, 46303L, 46305L, 46306L, 46310L, 46311L, 46316L, 46318L, 46323L, 46324L),
             fillInBlankDistractors = listOf("marble", "methane", "pyrite", "jade", "amethyst", "sulfur", "obsidian", "alabaster", "mercury", "bullion", "pumice", "topaz", "magnesium", "charcoal", "coral")),
 
-        // ── nature_geology_landforms (формы рельефа и трещины) ────────────────
         WordEntity(id = 46320, setId = 463, languagePair = "en-ru", rarity = "EPIC",
             original = "fissure", transliteration = "[ˈfɪʃər]", translation = "трещина",
             definition = "A long, narrow crack in rock or in the ground.",
@@ -250,7 +217,6 @@ object WordDataEnglishNatureGeology {
             fillInBlankDistractors = listOf("cave", "cliff", "valley", "gorge", "lake", "forest", "swamp", "beach", "meadow", "desert", "tunnel", "bridge", "crater", "pebble", "island"),
             quizConflicts = listOf(46308L)),
 
-        // ── nature_geology_mining (полевая лексика геолога) ───────────────────
         WordEntity(id = 46323, setId = 463, languagePair = "en-ru", rarity = "EPIC",
             original = "sediment", transliteration = "[ˈsɛdəmənt]", translation = "осадок (на дне), отложения",
             definition = "Solid bits that slowly settle at the bottom of a liquid.",

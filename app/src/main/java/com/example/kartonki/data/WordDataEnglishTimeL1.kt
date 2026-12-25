@@ -3,36 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Время и календарь (L1, COMMON+UNCOMMON).
- *
- * Set 385: «Время и календарь» — основы.
- *          Базовые понятия о времени и календаре: периоды, ориентиры в сутках,
- *          относительные слова и частотность. Без дней недели и месяцев —
- *          они уже покрыты старой темой «Повседневная жизнь» (set 264).
- *
- * Тема «Время и календарь» — отдельная от старой темы «Повседневная жизнь»
- * (set 264 «Дни недели, время суток и слова о времени»). Все 25 слов этого
- * сета не пересекаются с уже существующими английскими словами в базе
- * (проверено grep'ом по `original = "..."`). Поэтому пришлось обойти
- * базовые лексемы (hour, minute, day, week, month, year, today, tomorrow,
- * morning, evening, night, midnight, noon, dawn, dusk, weekend, always,
- * often, never, sometimes, now) и взять смежные понятия того же уровня.
- *
- * Распределение редкости: 18 COMMON + 7 UNCOMMON — два смежных уровня (A1 + A2).
- *
- * SemanticGroups (5 × 5):
- *   time_l1_units    — time, moment, period, age, timer
- *   time_l1_calendar — calendar, vacation, event, weekday, midweek
- *   time_l1_dayparts — midday, tonight, daytime, daylight, twilight
- *   time_l1_relative — soon, later, ago, still, recent
- *   time_l1_freq     — usually, rarely, regular, monthly, yearly
- *
- * Word IDs: setId × 100 + position (38501..38525).
- *
- * isFillInBlankSafe = false на всех словах. fillInBlankExclusions пустые —
- * заполнятся через FILL_IN_BLANK pipeline централизованно после wave.
- */
 object WordDataEnglishTimeL1 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -48,13 +18,6 @@ object WordDataEnglishTimeL1 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 385 — Время и календарь: основы (L1, COMMON+UNCOMMON)        ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── time_l1_units (5) ─────────────────────────────────────────────
-
         WordEntity(id = 38501, setId = 385, languagePair = "en-ru", rarity = "COMMON",
             original = "time", transliteration = "[taɪm]", translation = "время",
             definition = "What clocks measure — the steady flow of seconds, minutes and hours.",
@@ -104,8 +67,6 @@ object WordDataEnglishTimeL1 {
             pos = "noun", semanticGroup = "time_l1_units", fillInBlankExclusions = listOf(38501L, 38502L, 38503L),
             fillInBlankDistractors = listOf("calendar", "kettle", "fridge", "freezer", "scale", "lamp", "diary", "table", "tap", "sink", "plate", "knife", "spoon", "cupboard", "chair", "shelf", "bowl", "drawer")),
 
-        // ── time_l1_calendar (5) ──────────────────────────────────────────
-
         WordEntity(id = 38506, setId = 385, languagePair = "en-ru", rarity = "COMMON",
             original = "calendar", transliteration = "[ˈkæləndər]", translation = "календарь",
             definition = "A grid of days and months that helps you plan the whole year.",
@@ -154,8 +115,6 @@ object WordDataEnglishTimeL1 {
             pos = "adverb", semanticGroup = "time_l1_calendar", fillInBlankExclusions = listOf(38511L, 38512L, 38516L, 38517L),
             fillInBlankDistractors = listOf("tonight", "tomorrow", "yesterday", "today", "monthly", "yearly", "annually", "hourly", "overnight", "soon", "lately", "recently", "once", "forever", "instantly", "afterwards"),
             quizConflicts = listOf(38509L, 38511L)),
-
-        // ── time_l1_dayparts (5) ──────────────────────────────────────────
 
         WordEntity(id = 38511, setId = 385, languagePair = "en-ru", rarity = "COMMON",
             original = "midday", transliteration = "[ˌmɪdˈdeɪ]", translation = "полдень",
@@ -207,8 +166,6 @@ object WordDataEnglishTimeL1 {
             fillInBlankDistractors = listOf("sunshine", "daylight", "sunlight", "daytime", "midday", "noon", "sunrise", "morning", "afternoon", "lightning", "rainbow", "weekday", "calendar", "carpet", "pillow", "blanket", "cushion"),
             quizConflicts = listOf(38512L, 38514L)),
 
-        // ── time_l1_relative (5) ──────────────────────────────────────────
-
         WordEntity(id = 38516, setId = 385, languagePair = "en-ru", rarity = "COMMON",
             original = "soon", transliteration = "[sun]", translation = "скоро",
             definition = "After a short bit of time — not right now, but very close.",
@@ -256,8 +213,6 @@ object WordDataEnglishTimeL1 {
             pos = "adjective", semanticGroup = "time_l1_relative", fillInBlankExclusions = listOf(38523L, 38524L, 38525L),
             fillInBlankDistractors = listOf("old", "ancient", "historic", "future", "childhood", "outdated", "antique", "yearly", "monthly", "annual", "hourly", "former", "medieval", "prehistoric", "Victorian", "wartime"),
             quizConflicts = listOf(38518L)),
-
-        // ── time_l1_freq (5) ──────────────────────────────────────────────
 
         WordEntity(id = 38521, setId = 385, languagePair = "en-ru", rarity = "COMMON",
             original = "usually", transliteration = "[ˈjuʒəwəli]", translation = "обычно",

@@ -3,33 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Повседневная жизнь (level 5, носитель языка).
- *
- * Set 329: «Повседневная жизнь: носитель языка» — архаичная и поэтическая
- * лексика повседневности: устаревшие глаголы, литературные прилагательные,
- * редкие заимствованные концепции и архаизмы (C2+).
- *
- * Распределение редкости: 22 LEGENDARY + 3 EPIC — два смежных уровня шкалы.
- *
- * Дополняет уже существующие сеты темы «Повседневная жизнь»:
- *   - Set 25  (WordDataEnglish.kt)         — L2 UNCOMMON (привычки, расписание).
- *   - Set 256 (WordDataEnglishBatch5.kt)   — L2 COMMON/UNCOMMON (распорядок дня).
- *   - Set 265 (WordDataEnglishBatch8.kt)   — L1 COMMON/UNCOMMON (месяцы, сезоны, погода).
- *   - Set 327 (WordDataEnglishEverydayL3.kt) — L3 UNCOMMON/RARE (тонкая бытовая лексика).
- *   - Set 328 (параллельно) — L4 RARE/EPIC (более «земная» C1-лексика быта).
- *
- * Слова setId=329 не пересекаются ни с одним из этих наборов (проверено grep).
- *
- * SemanticGroups (5 × 5):
- *   everyday_archaic_wandering — gallivant, perambulate, peregrinate, wend, meander
- *   everyday_archaic_repose    — repose, slumber, drowse, reverie, torpor
- *   everyday_archaic_moods     — languid, listless, rueful, melancholic, dour
- *   everyday_borrowed_concepts — ennui, weltschmerz, schadenfreude, sangfroid, savoir-faire
- *   everyday_archaic_quirks    — cantankerous, doddery, dotty, twee, finicky
- *
- * Word IDs: 32901..32925 (setId × 100 + position).
- */
 object WordDataEnglishEverydayL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -41,9 +14,6 @@ object WordDataEnglishEverydayL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── everyday_archaic_wandering (5) ────────────────────────────────
-
         WordEntity(id = 32901, setId = 329, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "gallivant", transliteration = "[ˈgæləˌvænt]", translation = "шляться (ради развлечений)",
             definition = "To go around having fun in many places — without any serious purpose.",
@@ -93,8 +63,6 @@ object WordDataEnglishEverydayL5 {
             pos = "adjective", semanticGroup = "people_mood",
             quizConflicts = listOf(32921L),
             fillInBlankDistractors = listOf("disgruntled", "antagonized", "aggravated", "castigated", "vilified", "denounced", "discredited", "subjugated", "impersonated", "impeached", "menaced", "intimidated", "insulted", "outraged", "harassed")),
-
-        // ── everyday_archaic_repose (5) ───────────────────────────────────
 
         WordEntity(id = 32906, setId = 329, languagePair = "en-ru", rarity = "EPIC",
             original = "melancholic", transliteration = "[ˌmɛlənˈkɑlɪk]", translation = "меланхоличный (грустно-задумчивый)",
@@ -146,8 +114,6 @@ object WordDataEnglishEverydayL5 {
             quizConflicts = listOf(32904L, 32909L),
             fillInBlankDistractors = listOf("placid", "magnanimous", "benign", "demure", "agreeable", "altruistic", "timid", "compliant", "unflappable", "taciturn", "stoic", "easygoing", "courteous", "tolerant", "bashful")),
 
-        // ── everyday_archaic_moods (5) ────────────────────────────────────
-
         WordEntity(id = 32911, setId = 329, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "twee", transliteration = "[twi]", translation = "приторно-милый, слащавый",
             definition = "Cute in a way that tries too hard — pink ribbons and tiny porcelain cats.",
@@ -196,8 +162,6 @@ object WordDataEnglishEverydayL5 {
             pos = "noun", semanticGroup = "people_rest",
             quizConflicts = listOf(32903L, 32914L, 32916L),
             fillInBlankDistractors = listOf("eulogy", "manifesto", "couplet", "anthology", "dissertation", "recital", "soliloquy", "affidavit", "elegy", "aphorism", "prospectus", "brochure", "postcard", "questionnaire", "leaflet")),
-
-        // ── everyday_borrowed_concepts (5) ────────────────────────────────
 
         WordEntity(id = 32916, setId = 329, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "torpor", transliteration = "[ˈtɔrpər]", translation = "оцепенение, сонная вялость",
@@ -248,8 +212,6 @@ object WordDataEnglishEverydayL5 {
             pos = "verb", semanticGroup = "people_movement",
             quizConflicts = listOf(32901L),
             fillInBlankDistractors = listOf("reminisce", "ruminate", "extrapolate", "litigate", "burgeon", "metamorphose", "crystallize", "dither", "cohabit", "ossify", "stagnate", "dawdle", "linger", "snore", "yodel")),
-
-        // ── everyday_archaic_quirks (5) ───────────────────────────────────
 
         WordEntity(id = 32921, setId = 329, languagePair = "en-ru", rarity = "EPIC",
             original = "nonchalant", transliteration = "[ˌnɑnʃəˈlɑnt]", translation = "невозмутимый, небрежно-спокойный",

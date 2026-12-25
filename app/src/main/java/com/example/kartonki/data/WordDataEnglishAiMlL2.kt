@@ -3,20 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary: AI и ML, level 2 (1 set, 25 words).
- * Продвинутая ML-лексика для уровня A2-B1: тренировочные единицы (epoch,
- * batch, checkpoint), оптимизация (gradient, optimizer, loss), параметры
- * модели (parameter, bias, hyperparameter), слои (layer, activation,
- * softmax), архитектура (transformer, encoder, embedding), workflow
- * (fine-tune, regression, metric, validation).
- *
- * Set 416 — продвинутый уровень темы AI и ML.
- * Распределение редкостей: 12 UNCOMMON + 13 RARE.
- *
- * NOTE: текстовые поля (definition/example/pos/semanticGroup) заполняются
- * через text-author + metadata-filler subagents — здесь skeleton.
- */
 object WordDataEnglishAiMlL2 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -32,12 +18,6 @@ object WordDataEnglishAiMlL2 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 416 — AI и ML: продвинутый (L2, UNCOMMON+RARE)               ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── ai_l2_training_units (4) ──────────────────────────────────────
         WordEntity(id = 41601, setId = 416, languagePair = "en-ru", rarity = "RARE",
             original = "epoch", transliteration = "[ˈiːpɒk]", translation = "эпоха обучения",
             definition = "One full pass of the model through the whole training dataset.",
@@ -74,7 +54,6 @@ object WordDataEnglishAiMlL2 {
             fillInBlankDistractors = listOf("convergence", "dropout", "regularization", "backpropagation", "attention", "overfitting", "boosting", "reinforcement", "softmax", "activation", "gravity", "inflation", "navigation", "encryption", "evaporation", "gratitude", "punctuation"),
             quizConflicts = listOf(41612L)),
 
-        // ── ai_l2_optimization (4) ────────────────────────────────────────
         WordEntity(id = 41605, setId = 416, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "gradient", transliteration = "[ˈɡreɪdiənt]", translation = "градиент",
             definition = "The slope that tells the model which way to nudge its weights.",
@@ -111,7 +90,6 @@ object WordDataEnglishAiMlL2 {
             pos = "noun", semanticGroup = "ai_ml_optimization",
             fillInBlankDistractors = listOf("dropout", "clustering", "regression", "tokenization", "activation", "reinforcement", "backpropagation", "regularization", "attention", "diffusion", "boosting", "encryption", "gravity", "electricity", "punctuation", "inflation", "photography")),
 
-        // ── ai_l2_params (4) ──────────────────────────────────────────────
         WordEntity(id = 41609, setId = 416, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "parameter", transliteration = "[pəˈræmɪtər]", translation = "параметр",
             definition = "Any number inside the model that is learned from data, not set by hand.",
@@ -149,7 +127,6 @@ object WordDataEnglishAiMlL2 {
             fillInBlankDistractors = listOf("checkpoint", "layer", "batch", "tokenizer", "gradient", "neuron", "encoder", "transformer", "optimizer", "hyperparameter", "corpus", "label", "epoch", "embedding", "password", "keyboard", "folder", "recipe"),
             quizConflicts = listOf(41625L, 41604L, 41607L)),
 
-        // ── ai_l2_layers (5) ──────────────────────────────────────────────
         WordEntity(id = 41613, setId = 416, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "layer", transliteration = "[ˈleɪər]", translation = "слой",
             definition = "One level of neurons that processes its input and passes the result on.",
@@ -195,7 +172,6 @@ object WordDataEnglishAiMlL2 {
             quizConflicts = listOf(41618L),
             fillInBlankDistractors = listOf("dropout", "overfitting", "validation", "clustering", "convergence", "regression", "diffusion", "regularization", "bias", "boosting", "encryption", "compression", "gravity", "electricity", "inflation", "photography")),
 
-        // ── ai_l2_architecture (4) ────────────────────────────────────────
         WordEntity(id = 41618, setId = 416, languagePair = "en-ru", rarity = "RARE",
             original = "transformer", transliteration = "[trænsˈfɔːrmər]", translation = "трансформер",
             definition = "A network design that compares every word of a text with all the others at once.",
@@ -233,7 +209,6 @@ object WordDataEnglishAiMlL2 {
             fillInBlankDistractors = listOf("optimizer", "metric", "gradient", "discriminator", "checkpoint", "epoch", "loss", "neuron", "label", "benchmark", "corpus", "printer", "keyboard", "camera", "microphone", "calendar", "password"),
             quizConflicts = listOf(41619L, 41620L)),
 
-        // ── ai_l2_workflow (4) ────────────────────────────────────────────
         WordEntity(id = 41622, setId = 416, languagePair = "en-ru", rarity = "RARE",
             original = "fine-tune", transliteration = "[ˌfaɪn ˈtuːn]", translation = "дообучить",
             definition = "To take a pretrained model and train it briefly on your own data.",

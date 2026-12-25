@@ -3,47 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Интернет и соцсети (L5, EPIC+LEGENDARY).
- *
- * Set 394: «Интернет и соцсети» — носитель/архаика индустрии/философия/
- *          продвинутая культура. Архаика индустрии (BBS, USENET, Geocities,
- *          dial-up, webring), философия сети (cyberspace, panopticon,
- *          surveillance capitalism, attention economy, technosphere),
- *          продвинутая безопасность (cypherpunk, end-to-end, threat model,
- *          onion routing, air gap), продвинутая культура (Web3, metaverse,
- *          posthuman, parasocial, hyperreality), литературные описания
- *          (digerati, neo-Luddite, algorithmic, datafication, platformization).
- *
- * Тема «Интернет и соцсети» — продолжение L1 (set 390), L2 (set 391),
- * L3 (set 392). L4 (set 393) — соседний уровень (B2-C1), создаётся в той
- * же волне параллельным агентом. Чтобы избежать дублей с L4, этот сет
- * строго придерживается LEGENDARY-уровня — устаревшие термины индустрии,
- * философские категории, литературные описания, — а не базовые
- * технические термины.
- *
- * Все 25 слов этого сета не пересекаются ни с одним существующим английским
- * словом в базе (проверено grep по `original = "..."`). В частности обойдены
- * уже занятые слова: blockchain, steganography, cryptography, zero-day, VPN,
- * honeypot (set 235/247 Expanded), encryption (set 39), zeitgeist (set 77),
- * surveillance (set 69), technocracy (Expanded), hyperlink (set 51), sandbox
- * (Expanded/EntertainmentL1L2L3), deplatforming (set 392 InternetL3).
- *
- * Распределение редкости: 18 LEGENDARY + 7 EPIC — два смежных уровня (C1 + C2+).
- *
- * SemanticGroups (5 × 5):
- *   internet_l5_archaic_tech         — BBS, USENET, Geocities, dial-up, webring
- *   internet_l5_philosophy           — cyberspace, panopticon, surveillance capitalism, attention economy, technosphere
- *   internet_l5_advanced_security    — cypherpunk, end-to-end, threat model, onion routing, air gap
- *   internet_l5_culture_advanced     — Web3, metaverse, posthuman, parasocial, hyperreality
- *   internet_l5_descriptive          — digerati, neo-Luddite, algorithmic, datafication, platformization
- *
- * Word IDs: setId × 100 + position (39401..39425).
- *
- * fillInBlankExclusions / isFillInBlankSafe — НЕ задаются здесь. Заполнятся
- * через FILL_IN_BLANK pipeline централизованно после wave (известный баг:
- * если выставить заранее, pipeline пропустит запись).
- */
 object WordDataEnglishInternetL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -59,13 +18,6 @@ object WordDataEnglishInternetL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 394 — Интернет и соцсети: носитель/архаика (L5, EPIC+LEGENDARY) ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── internet_l5_archaic_tech (5) ──────────────────────────────────
-
         WordEntity(id = 39401, setId = 394, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "BBS",
             transliteration = "[ˌbi bi ˈɛs]",
@@ -125,8 +77,6 @@ object WordDataEnglishInternetL5 {
             pos = "noun", semanticGroup = "internet_l5_archaic_tech", fillInBlankExclusions = listOf(39401L, 39402L, 39403L, 39404L),
             fillInBlankDistractors = listOf("inbox", "password", "hashtag", "ringtone", "keyboard", "chatroom", "username", "selfie", "firewall", "webcam", "podcast", "emoji", "livestream", "antivirus", "screenshot", "voicemail", "cursor"),
             quizConflicts = listOf(39403L)),
-
-        // ── internet_l5_philosophy (5) ────────────────────────────────────
 
         WordEntity(id = 39406, setId = 394, languagePair = "en-ru", rarity = "EPIC",
             original = "cyberspace",
@@ -188,8 +138,6 @@ object WordDataEnglishInternetL5 {
             fillInBlankDistractors = listOf("biosphere", "atmosphere", "hydrosphere", "stratosphere", "rainforest", "coastline", "wilderness", "climate", "countryside", "solar system", "ozone layer", "food chain", "permafrost", "seabed", "tundra", "equator", "savannah"),
             quizConflicts = listOf(39425L, 39406L)),
 
-        // ── internet_l5_advanced_security (5) ─────────────────────────────
-
         WordEntity(id = 39411, setId = 394, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "cypherpunk",
             transliteration = "[ˈsaɪfərˌpʌŋk]",
@@ -248,8 +196,6 @@ object WordDataEnglishInternetL5 {
             fillInBlankDistractors = listOf("touch screen", "web browser", "fast modem", "search engine", "spam filter", "email client", "video card", "sound card", "network cable", "mouse pad", "chat app", "home page", "cloud storage", "mobile data", "satellite dish", "carrying case", "glossy cover"),
             quizConflicts = listOf(39412L, 39414L)),
 
-        // ── internet_l5_culture_advanced (5) ──────────────────────────────
-
         WordEntity(id = 39416, setId = 394, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "Web3",
             transliteration = "[wɛb θri]",
@@ -307,8 +253,6 @@ object WordDataEnglishInternetL5 {
             pos = "noun", semanticGroup = "internet_l5_culture_advanced", fillInBlankExclusions = listOf(39416L, 39417L),
             fillInBlankDistractors = listOf("stoicism", "scepticism", "optimism", "nihilism", "materialism", "free will", "logic", "virtue", "humanism", "hedonism", "determinism", "atheism", "pacifism", "morality", "immortality", "altruism", "justice"),
             quizConflicts = listOf(39417L, 39406L)),
-
-        // ── internet_l5_descriptive (5) ───────────────────────────────────
 
         WordEntity(id = 39421, setId = 394, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "digerati",

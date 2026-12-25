@@ -3,41 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — set 466.
- * Психология: когнитивные искажения и предубеждения (cognitive biases)
- * по работам Канемана/Тверски и поведенческой экономики (L4 / RARE + EPIC).
- *
- * Расширение темы «Психология». Дополняет:
- *   - 28, 35, 36   (L2) — чувства, рост, отношения.
- *   - 45, 52, 53, 54 (L3) — поведение, черты, процессы, риски.
- *   - 64, 71       (L4) — опыт и ценности.
- *   - 81           (L5) — описание ума и характера.
- *   - 215          (L2) — терминология психологии (WordDataEnglishExpanded).
- *   - 334          (L1) — основы (WordDataEnglishPsychologyL1).
- *
- * Подтема — конкретные именованные когнитивные искажения: confirmation bias,
- * anchoring, sunk cost fallacy, dunning-kruger effect, endowment effect и др.
- * Терминология поведенческой экономики и социальной психологии.
- *
- * Пять семантических групп:
- *   psy_bias_judgment — confirmation bias, anchoring, availability heuristic,
- *                       base rate fallacy, gambler's fallacy
- *   psy_bias_memory   — recency bias, hindsight bias, primacy effect,
- *                       peak-end rule, negativity bias
- *   psy_bias_social   — attribution error, self-serving bias, in-group bias,
- *                       out-group homogeneity, false consensus effect
- *   psy_bias_decision — sunk cost fallacy, status quo bias, endowment effect,
- *                       IKEA effect, ostrich effect
- *   psy_bias_self     — dunning-kruger effect, optimism bias, planning fallacy,
- *                       illusory correlation, survivorship bias
- *
- * Исключены из набора кандидатов (уже есть в других сетах):
- *   - halo effect, framing effect, loss aversion — set 287 (ShoppingL5).
- *   - bandwagon-effect, decoy-effect — set 286 (ShoppingL4).
- *
- * Word IDs: 46601..46625 (setId × 100 + position).
- */
 object WordDataEnglishPsychologyBiases {
 
     val sets = listOf(
@@ -53,8 +18,6 @@ object WordDataEnglishPsychologyBiases {
     )
 
     val words = listOf(
-
-        // ── psy_bias_judgment (суждение и оценка вероятности) ─────────────────
         WordEntity(
             id = 46601, original = "confirmation bias", transliteration = "[ˌkɑːnfərˈmeɪʃən ˈbaɪəs]", translation = "склонность к подтверждению",
             definition = "The habit of noticing evidence that backs your view and skipping anything that quietly argues against it.",
@@ -106,7 +69,6 @@ object WordDataEnglishPsychologyBiases {
             fillInBlankDistractors = listOf("primacy effect", "peak-end rule", "false consensus effect", "sunk cost fallacy", "endowment effect", "IKEA effect", "ostrich effect", "Dunning-Kruger effect", "planning fallacy", "placebo effect", "bystander effect", "greenhouse effect", "spotlight effect", "halo effect", "butterfly effect", "generation gap", "survival instinct", "Doppler effect"),
             quizConflicts = listOf(46624L, 46604L)),
 
-        // ── psy_bias_memory (искажения памяти и впечатления) ──────────────────
         WordEntity(
             id = 46606, original = "recency bias", transliteration = "[ˈriːsənsi ˈbaɪəs]", translation = "эффект недавности",
             definition = "Giving the last thing you saw or heard far more weight than older, equally important facts.",
@@ -158,7 +120,6 @@ object WordDataEnglishPsychologyBiases {
             fillInBlankDistractors = listOf("anchoring", "hindsight bias", "attribution error", "self-serving bias", "in-group bias", "out-group homogeneity", "status quo bias", "optimism bias", "illusory correlation", "survivorship bias", "stage fright", "peer pressure", "reverse psychology", "muscle memory", "culture shock", "burnout", "separation anxiety", "claustrophobia"),
             quizConflicts = listOf(46603L)),
 
-        // ── psy_bias_social (социальные искажения и группы) ───────────────────
         WordEntity(
             id = 46611, original = "attribution error", transliteration = "[ˌætrɪˈbjuːʃən ˈerər]", translation = "ошибка атрибуции",
             definition = "Blaming others' bad acts on their character while excusing your own by circumstances around you.",
@@ -210,7 +171,6 @@ object WordDataEnglishPsychologyBiases {
             fillInBlankDistractors = listOf("base rate fallacy", "gambler's fallacy", "primacy effect", "peak-end rule", "sunk cost fallacy", "endowment effect", "IKEA effect", "ostrich effect", "Dunning-Kruger effect", "planning fallacy", "placebo effect", "bystander effect", "greenhouse effect", "spotlight effect", "butterfly effect", "domino effect", "snowball effect", "generation gap"),
             quizConflicts = listOf(46601L, 46613L)),
 
-        // ── psy_bias_decision (искажения принятия решений) ────────────────────
         WordEntity(
             id = 46616, original = "sunk cost fallacy", transliteration = "[sʌŋk kɒst ˈfæləsi]", translation = "ошибка невозвратных затрат",
             definition = "Sticking with a losing project because of money or time already spent, not because the future looks good.",
@@ -262,7 +222,6 @@ object WordDataEnglishPsychologyBiases {
             fillInBlankDistractors = listOf("availability heuristic", "base rate fallacy", "gambler's fallacy", "primacy effect", "peak-end rule", "false consensus effect", "sunk cost fallacy", "endowment effect", "IKEA effect", "Dunning-Kruger effect", "planning fallacy", "placebo effect", "bystander effect", "greenhouse effect", "spotlight effect", "halo effect", "butterfly effect", "domino effect"),
             quizConflicts = listOf(46601L, 46617L, 46622L)),
 
-        // ── psy_bias_self (искажения самооценки и прогнозов) ──────────────────
         WordEntity(
             id = 46621, original = "Dunning-Kruger effect", transliteration = "[ˈdʌnɪŋ ˈkruːɡər ɪˈfekt]", translation = "эффект Даннинга — Крюгера",
             definition = "Beginners feel like experts because they lack the knowledge to see how much they actually do not know.",

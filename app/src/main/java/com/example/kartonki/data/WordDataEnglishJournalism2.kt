@@ -3,19 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Journalism (set 305, level 1).
- *
- * Set 305: Журналистика: основы (L1) — базовая лексика A1-B1 про газеты,
- * репортёров, телевидение, интервью, блоги и пресс-релизы.
- * Распределение редкости для L1 (основы): 10 COMMON + 15 UNCOMMON —
- * строго два смежных уровня по шкале валидатора.
- *
- * Существующие соседи по теме «Журналистика»:
- *  - Set 33 — UNCOMMON лексика (commentary, headline, editor, source, ...).
- *  - Set 51 — RARE лексика (broadcast, media, bias, censorship, ...).
- * Слова из этих наборов не дублируются здесь.
- */
 object WordDataEnglishJournalism2 {
 
     val sets = listOf(
@@ -31,10 +18,6 @@ object WordDataEnglishJournalism2 {
     )
 
     val words = listOf(
-
-        // ── Set 305 — Журналистика: основы ─────────────────────────────────────
-
-        // COMMON — press_content_text (что публикуют: новости, истории, интервью)
         WordEntity(
             id = 30501, original = "news", transliteration = "[nuz]", translation = "новости",
             rarity = "COMMON", setId = 305, languagePair = "en-ru", pos = "noun",
@@ -69,7 +52,6 @@ object WordDataEnglishJournalism2 {
             fillInBlankDistractors = listOf("photo", "title", "camera", "cover", "microphone", "picture", "deadline", "weather forecast", "menu", "map", "mirror", "recipe", "dictionary", "calendar", "painting", "ticket", "timetable"),
             quizConflicts = listOf(30502L)),
 
-        // COMMON — press_people (кто пишет/читает)
         WordEntity(
             id = 30504, original = "writer", transliteration = "[ˈraɪtər]", translation = "автор, писатель",
             rarity = "COMMON", setId = 305, languagePair = "en-ru", pos = "noun",
@@ -93,7 +75,6 @@ object WordDataEnglishJournalism2 {
             fillInBlankDistractors = listOf("reporter", "photographer", "singer", "dancer", "painter", "player", "driver", "runner", "swimmer", "cook", "cyclist", "waiter", "skier", "farmer", "baker", "cleaner", "tennis player"),
             quizConflicts = listOf(30521L)),
 
-        // COMMON — press_broadcast (эфир: ТВ, радио)
         WordEntity(
             id = 30506, original = "TV", transliteration = "[ˌtiˈvi]", translation = "телевизор, телевидение",
             rarity = "COMMON", setId = 305, languagePair = "en-ru", pos = "noun",
@@ -117,7 +98,6 @@ object WordDataEnglishJournalism2 {
             fillInBlankDistractors = listOf("newspaper", "magazine", "camera", "photo", "front page", "cover", "poster", "map", "ticket", "calendar", "postcard", "mirror", "shelf", "keyboard", "timetable", "menu", "stamp"),
             quizConflicts = listOf(30506L, 30517L, 30501L)),
 
-        // COMMON — press_visual (визуальная часть: фото, страница)
         WordEntity(
             id = 30508, original = "photo", transliteration = "[ˈfoʊˌtoʊ]", translation = "фотография",
             rarity = "COMMON", setId = 305, languagePair = "en-ru", pos = "noun",
@@ -141,7 +121,6 @@ object WordDataEnglishJournalism2 {
             fillInBlankDistractors = listOf("writer", "reader", "camera", "radio", "microphone", "pen", "map", "key", "wheel", "handle", "cake", "door", "chair", "lamp", "bottle", "plate", "tap"),
             quizConflicts = listOf(30523L, 30516L)),
 
-        // COMMON — press_outlet (где публикуется: газета)
         WordEntity(
             id = 30510, original = "newspaper", transliteration = "[ˈnuzˌpeɪpər]", translation = "газета",
             rarity = "COMMON", setId = 305, languagePair = "en-ru", pos = "noun",
@@ -154,7 +133,6 @@ object WordDataEnglishJournalism2 {
             fillInBlankDistractors = listOf("radio", "camera", "microphone", "photo", "writer", "reporter", "reader", "film", "picture", "deadline", "song", "clock", "sandwich", "lamp", "spoon", "painting", "piano"),
             quizConflicts = listOf(30501L, 30511L, 30512L, 30513L, 30523L, 30524L)),
 
-        // UNCOMMON — press_outlet (магазины, периодика)
         WordEntity(
             id = 30511, original = "magazine", transliteration = "[ˌmæɡəˈzin]", translation = "журнал",
             rarity = "UNCOMMON", setId = 305, languagePair = "en-ru", pos = "noun",
@@ -189,7 +167,6 @@ object WordDataEnglishJournalism2 {
             fillInBlankDistractors = listOf("daily", "interview", "deadline", "photo", "email", "camera", "meeting", "trip", "lunch", "suit", "card", "partner", "plan", "phone", "course", "office"),
             quizConflicts = listOf(30512L, 30524L, 30510L, 30511L)),
 
-        // UNCOMMON — press_people (репортёр)
         WordEntity(
             id = 30514, original = "reporter", transliteration = "[rɪˈpɔrtər]", translation = "репортёр, корреспондент",
             rarity = "UNCOMMON", setId = 305, languagePair = "en-ru", pos = "noun",
@@ -202,7 +179,6 @@ object WordDataEnglishJournalism2 {
             fillInBlankDistractors = listOf("reader", "microphone", "camera", "pilot", "singer", "lawyer", "judge", "doctor", "plumber", "farmer", "dentist", "waiter", "tourist", "hairdresser", "nurse", "baker", "gardener"),
             quizConflicts = listOf(30504L, 30521L, 30522L)),
 
-        // UNCOMMON — press_visual (камера, обложка)
         WordEntity(
             id = 30515, original = "camera", transliteration = "[ˈkæmərə]", translation = "камера, фотоаппарат",
             rarity = "UNCOMMON", setId = 305, languagePair = "en-ru", pos = "noun",
@@ -226,7 +202,6 @@ object WordDataEnglishJournalism2 {
             fillInBlankDistractors = listOf("microphone", "radio", "camera", "deadline", "interview", "reporter", "reader", "ticket", "keyboard", "floor", "roof", "ceiling", "bottle", "desk", "shelf", "menu", "fridge"),
             quizConflicts = listOf(30523L, 30508L, 30509L, 30518L)),
 
-        // UNCOMMON — press_broadcast (микрофон)
         WordEntity(
             id = 30517, original = "microphone", transliteration = "[ˈmaɪkrəˌfoʊn]", translation = "микрофон",
             rarity = "UNCOMMON", setId = 305, languagePair = "en-ru", pos = "noun",
@@ -239,7 +214,6 @@ object WordDataEnglishJournalism2 {
             quizConflicts = listOf(30507L),
             fillInBlankDistractors = listOf("newspaper", "magazine", "page", "photo", "keyboard", "screen", "printer", "blog", "mirror", "cup", "notebook", "lamp", "calendar", "bottle", "envelope", "drawer")),
 
-        // UNCOMMON — press_content_text (название материала)
         WordEntity(
             id = 30518, original = "title", transliteration = "[ˈtaɪtəl]", translation = "название, заголовок",
             rarity = "UNCOMMON", setId = 305, languagePair = "en-ru", pos = "noun",
@@ -252,7 +226,6 @@ object WordDataEnglishJournalism2 {
             fillInBlankDistractors = listOf("writer", "reader", "photo", "cover", "deadline", "reporter", "blogger", "camera", "microphone", "newspaper", "magazine", "radio", "price", "colour", "printer", "date", "map"),
             quizConflicts = listOf(30523L, 30516L, 30502L)),
 
-        // UNCOMMON — press_content_text (блог и пресс-релиз — новые форматы материала)
         WordEntity(
             id = 30519, original = "blog", transliteration = "[blɑg]", translation = "блог",
             rarity = "UNCOMMON", setId = 305, languagePair = "en-ru", pos = "noun",
@@ -276,7 +249,6 @@ object WordDataEnglishJournalism2 {
             fillInBlankDistractors = listOf("front page", "deadline", "camera", "microphone", "reader", "radio", "blog", "cover", "weather forecast", "phone bill", "shopping list", "birthday card", "love letter", "receipt", "timetable", "recipe", "boarding pass"),
             quizConflicts = listOf(30501L, 30502L)),
 
-        // UNCOMMON — press_people (ведущий новостей и автор блога)
         WordEntity(
             id = 30521, original = "anchor", transliteration = "[ˈæŋkər]", translation = "ведущий новостей",
             rarity = "UNCOMMON", setId = 305, languagePair = "en-ru", pos = "noun",
@@ -300,7 +272,6 @@ object WordDataEnglishJournalism2 {
             fillInBlankDistractors = listOf("cameraman", "singer", "dancer", "designer", "model", "lawyer", "judge", "pilot", "surgeon", "nurse", "dentist", "plumber", "farmer", "hairdresser", "mechanic", "bus driver", "police officer"),
             quizConflicts = listOf(30504L, 30514L, 30519L)),
 
-        // UNCOMMON — press_visual (первая полоса — главное визуальное место)
         WordEntity(
             id = 30523, original = "front page", transliteration = "[frʌnt peɪʤ]", translation = "первая полоса",
             rarity = "UNCOMMON", setId = 305, languagePair = "en-ru", pos = "noun",
@@ -313,7 +284,6 @@ object WordDataEnglishJournalism2 {
             fillInBlankDistractors = listOf("weather forecast", "crossword", "phone book", "price list", "shopping list", "microphone", "camera", "deadline", "birthday card", "business card", "train ticket", "bookshelf", "coffee table", "bus stop", "side street", "kitchen wall"),
             quizConflicts = listOf(30510L, 30516L, 30509L, 30518L)),
 
-        // UNCOMMON — press_outlet (выпуск и срок сдачи — цикл публикации)
         WordEntity(
             id = 30524, original = "edition", transliteration = "[ɪˈdɪʃən]", translation = "выпуск (номер)",
             rarity = "UNCOMMON", setId = 305, languagePair = "en-ru", pos = "noun",

@@ -3,14 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Погода и климат, set 379 (level 5, EPIC+LEGENDARY).
- * Содержание: литературная и архаичная погодная лексика.
- *
- * Тема целиком: 21 (L1) · 375 (L2) · 376, 377 (L3) · 378 (L4) · 379, 226 (L5).
- * Наборы 21 и 226 перенесены из «Природа и экология»; слова распределены по темам
- * после калибровки редкости 2026-12-24 (редкость = сложность самого слова).
- */
 object WordDataEnglishWeatherL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -26,11 +18,6 @@ object WordDataEnglishWeatherL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 379 — Погода и климат (L5, EPIC+LEGENDARY)                   ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
         WordEntity(id = 37901, setId = 379, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "bora",
             transliteration = "[ˈbɔrə]",
@@ -39,7 +26,7 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "Ледяной шквал, что срывается с гор на берега Хорватии и Триеста.",
             example = "Trieste is famous for the bora, an icy mountain wind that rushes down to the Adriatic.",
             exampleNative = "Триест знаменит своей bora — ледяным горным ветром, который обрушивается на Адриатику.",
-            pos = "noun", semanticGroup = "weather_l5_winds_archaic", fillInBlankExclusions = listOf(37902L, 37903L, 37904L, 37905L, 37925L),
+            pos = "noun", semanticGroup = "weather_l5_winds_archaic",
             quizConflicts = listOf(37902L, 37903L, 37904L, 37905L),
             fillInBlankDistractors = listOf("chinook", "haboob", "harmattan", "sirocco", "nimbostratus", "graupel", "petrichor", "alpenglow", "waterspout", "anticyclone", "thunderhead", "mesocyclone", "derecho", "jet stream", "monsoon")),
 
@@ -51,7 +38,7 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "Знойный поток пыли и песка из пустыни, что весной накрывает Египет на несколько дней.",
             example = "Every spring in Cairo, the hot khamsin blows dust in from the desert.",
             exampleNative = "Каждую весну в Каире горячий khamsin приносит пыль из пустыни.",
-            pos = "noun", semanticGroup = "weather_l5_winds_archaic", fillInBlankExclusions = listOf(37901L, 37903L, 37904L, 37905L),
+            pos = "noun", semanticGroup = "weather_l5_winds_archaic",
             quizConflicts = listOf(37901L, 37903L, 37904L, 37905L, 37923L),
             fillInBlankDistractors = listOf("chinook", "nor'easter", "mistral", "graupel", "petrichor", "alpenglow", "nimbostratus", "sleet", "whiteout", "parhelion", "maelstrom", "cirrus", "waterspout", "hoarfrost", "blizzard")),
 
@@ -63,7 +50,7 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "Жгучий песчаный вихрь Сахары и Аравии — душит и слепит путника.",
             example = "The travelers lay face down in the Sahara until the burning simoom had passed.",
             exampleNative = "Путники лежали ничком в Сахаре, пока не пронёсся обжигающий simoom.",
-            pos = "noun", semanticGroup = "weather_l5_winds_archaic", fillInBlankExclusions = listOf(37901L, 37902L, 37904L, 37905L),
+            pos = "noun", semanticGroup = "weather_l5_winds_archaic",
             quizConflicts = listOf(37901L, 37902L, 37904L, 37905L, 37923L),
             fillInBlankDistractors = listOf("nor'easter", "mistral", "graupel", "whiteout", "sleet", "hoarfrost", "maelstrom", "freshet", "cloudburst", "waterspout", "chinook", "nimbostratus", "blizzard", "tsunami", "typhoon")),
 
@@ -75,7 +62,7 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "Сильный влажный поток воздуха со стороны восхода — дует через Гибралтар.",
             example = "The levanter, a damp east wind, often brings cloud to the Rock of Gibraltar.",
             exampleNative = "Влажный восточный ветер levanter часто приносит облака к Гибралтарской скале.",
-            pos = "noun", semanticGroup = "weather_l5_winds_archaic", fillInBlankExclusions = listOf(37901L, 37902L, 37903L, 37905L),
+            pos = "noun", semanticGroup = "weather_l5_winds_archaic",
             quizConflicts = listOf(37901L, 37902L, 37903L, 37905L, 37923L),
             fillInBlankDistractors = listOf("chinook", "mistral", "haboob", "harmattan", "petrichor", "parhelion", "alpenglow", "isobar", "mesocyclone", "thunderhead", "waterspout", "graupel", "freshet", "monsoon", "whirlwind")),
 
@@ -87,19 +74,19 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "Сухой поток воздуха, что каждый июль и август остужает греческие острова.",
             example = "In July and August, the dry etesian cools the Greek islands in the Aegean.",
             exampleNative = "В июле и августе сухие etesian охлаждают греческие острова в Эгейском море.",
-            pos = "noun", semanticGroup = "weather_l5_winds_archaic", fillInBlankExclusions = listOf(37901L, 37902L, 37903L, 37904L),
+            pos = "noun", semanticGroup = "weather_l5_winds_archaic",
             quizConflicts = listOf(37901L, 37902L, 37903L, 37904L, 37923L),
             fillInBlankDistractors = listOf("chinook", "haboob", "harmattan", "nor'easter", "cloudburst", "sleet", "graupel", "hoarfrost", "maelstrom", "petrichor", "freshet", "deluge", "waterspout", "blizzard", "drizzle")),
 
         WordEntity(id = 37906, setId = 379, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "brumal",
             transliteration = "[ˈbruməl]",
-            translation = "зимний (поэтич./арх.)",
+            translation = "зимний (поэтич., арх.)",
             definition = "Belonging to the coldest, darkest time of the year — a literary word.",
             definitionNative = "Относящийся к холодному тёмному времени года — книжное слово об этой поре.",
             example = "Under deep snow and a pale low sun, the brumal landscape lay silent.",
             exampleNative = "Под глубоким снегом и бледным низким солнцем безмолвно лежал brumal пейзаж.",
-            pos = "adjective", semanticGroup = "weather_l5_seasons_archaic", fillInBlankExclusions = listOf(37907L, 37909L, 37911L, 37918L, 37919L),
+            pos = "adjective", semanticGroup = "weather_l5_seasons_archaic",
             quizConflicts = listOf(37907L, 37911L, 37918L, 37919L),
             fillInBlankDistractors = listOf("estival", "vernal", "sultry", "balmy", "sweltering", "parched", "scorching", "equatorial", "muggy", "monsoonal", "bustling", "nocturnal", "tropical", "verdant", "subtropical")),
 
@@ -111,19 +98,19 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "О самых холодных месяцах года — редкое слово, любимое поэтами и натуралистами.",
             example = "In January the naturalist studied the hyemal sleep of bears under the snow.",
             exampleNative = "В январе натуралист изучал hyemal сон медведей под снегом.",
-            pos = "adjective", semanticGroup = "weather_l5_seasons_archaic", fillInBlankExclusions = listOf(37906L, 37908L, 37909L, 37910L, 37911L, 37918L, 37919L),
+            pos = "adjective", semanticGroup = "weather_l5_seasons_archaic",
             quizConflicts = listOf(37906L, 37918L, 37919L),
             fillInBlankDistractors = listOf("estival", "vernal", "autumnal", "equatorial", "sultry", "monsoonal", "oceanic", "marsupial", "sweltering", "nautical", "muggy", "deciduous", "avian", "equine", "aquatic")),
 
         WordEntity(id = 37908, setId = 379, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "estival",
             transliteration = "[ˈɛstɪvəl]",
-            translation = "летний (поэтич./книжн.)",
+            translation = "летний (поэтич., книжн.)",
             definition = "Of the warmest part of the year, with its hot bright months — a literary word.",
             definitionNative = "О самой тёплой части года, о жарких ясных месяцах — редкое слово.",
             example = "Long July days of swimming and ice cream were his favorite estival pleasures.",
             exampleNative = "Долгие июльские дни с купанием и мороженым были его любимыми estival радостями.",
-            pos = "adjective", semanticGroup = "weather_l5_seasons_archaic", fillInBlankExclusions = listOf(37906L, 37907L, 37909L, 37910L, 37911L, 37913L, 37919L),
+            pos = "adjective", semanticGroup = "weather_l5_seasons_archaic",
             quizConflicts = listOf(37920L),
             fillInBlankDistractors = listOf("brumal", "hyemal", "vernal", "autumnal", "hyperborean", "crepuscular", "sartorial", "scholastic", "monastic", "subarctic", "epistolary", "nocturnal", "wintry", "equestrian", "literary")),
 
@@ -135,19 +122,19 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "О времени года, когда раскрываются почки и возвращаются птицы, — возвышенное слово.",
             example = "Bluebells, fresh leaves and birdsong are the vernal delights of the April woods.",
             exampleNative = "Колокольчики, свежая листва и пение птиц — vernal радости апрельского леса.",
-            pos = "adjective", semanticGroup = "weather_l5_seasons_archaic", fillInBlankExclusions = listOf(37906L, 37907L, 37911L, 37918L, 37919L),
+            pos = "adjective", semanticGroup = "weather_l5_seasons_archaic",
             quizConflicts = listOf(37920L),
             fillInBlankDistractors = listOf("brumal", "hyemal", "autumnal", "estival", "hyperborean", "sartorial", "nautical", "equatorial", "gustatory", "subarctic", "oceanic", "monsoonal", "wintry", "maritime", "leafless")),
 
         WordEntity(id = 37910, setId = 379, languagePair = "en-ru", rarity = "EPIC",
             original = "autumnal",
             transliteration = "[ɔˈtʌmnəl]",
-            translation = "осенний (книжн./поэт.)",
+            translation = "осенний (книжн., поэт.)",
             definition = "Of the season of falling leaves and shorter days — a literary word.",
             definitionNative = "О поре падающей листвы и коротких дней — возвышенное слово.",
             example = "Red and golden leaves, misty mornings and ripe apples give October its autumnal charm.",
             exampleNative = "Красные и золотые листья, туманы по утрам и спелые яблоки придают октябрю autumnal очарование.",
-            pos = "adjective", semanticGroup = "weather_l5_seasons_archaic", fillInBlankExclusions = listOf(37908L),
+            pos = "adjective", semanticGroup = "weather_l5_seasons_archaic",
             fillInBlankDistractors = listOf("vernal", "estival", "brumal", "hyemal", "hyperborean", "equatorial", "sultry", "sweltering", "monsoonal", "nautical", "subarctic", "glacial", "tropical", "springlike", "maritime")),
 
         WordEntity(id = 37911, setId = 379, languagePair = "en-ru", rarity = "LEGENDARY",
@@ -158,7 +145,7 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "О тусклом свете на заре или перед ночью — и о зверях, активных в эти часы.",
             example = "Rabbits are crepuscular: they come out to feed at dawn and dusk, not at midday.",
             exampleNative = "Кролики — crepuscular животные: они выходят кормиться на рассвете и под вечер, а не в полдень.",
-            pos = "adjective", semanticGroup = "weather_l5_light_dusk", fillInBlankExclusions = listOf(37908L, 37909L, 37910L, 37913L),
+            pos = "adjective", semanticGroup = "weather_l5_light_dusk",
             quizConflicts = listOf(37906L, 37912L, 37913L),
             fillInBlankDistractors = listOf("marsupial", "monogamous", "deciduous", "matrilineal", "biennial", "perennial", "hyperborean", "autumnal", "hyemal", "anaerobic", "itinerant", "landlocked", "diurnal", "aquatic", "venomous")),
 
@@ -170,7 +157,7 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "Тихий час после заката, когда краски тают, — старинное слово об этой поре.",
             example = "After sunset the children walked home in the gloaming, before full darkness fell.",
             exampleNative = "После заката дети шли домой в gloaming, ещё до наступления полной темноты.",
-            pos = "noun", semanticGroup = "weather_l5_light_dusk", fillInBlankExclusions = listOf(37914L, 37915L),
+            pos = "noun", semanticGroup = "weather_l5_light_dusk",
             quizConflicts = listOf(37911L),
             fillInBlankDistractors = listOf("empyrean", "firmament", "troposphere", "stratosphere", "ionosphere", "chromosphere", "tropopause", "solstice", "zenith", "parhelion", "aphelion", "tarn", "daybreak", "forenoon", "noontide")),
 
@@ -182,7 +169,7 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "Сияющий мягко и трепетно — как отблеск костра на холодной стене.",
             example = "Candles filled the chapel with a soft, lambent light that flickered on the walls.",
             exampleNative = "Свечи наполнили часовню мягким lambent светом, который дрожал на стенах.",
-            pos = "adjective", semanticGroup = "weather_l5_light_dusk", fillInBlankExclusions = listOf(37906L, 37907L, 37909L, 37911L, 37918L, 37919L),
+            pos = "adjective", semanticGroup = "weather_l5_light_dusk",
             quizConflicts = listOf(37911L),
             fillInBlankDistractors = listOf("searing", "scorching", "immutable", "steadfast", "torrential", "sonorous", "stentorian", "virulent", "sweltering", "geothermal", "blustery", "parched", "glaring", "blinding", "ultraviolet")),
 
@@ -194,7 +181,7 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "Самая верхняя, светлая высь над облаками — обитель богов у старинных авторов.",
             example = "Old poets imagined the empyrean as the highest heaven, filled with light and pure fire.",
             exampleNative = "Старые поэты представляли empyrean высшим небом, полным света и чистого огня.",
-            pos = "noun", semanticGroup = "weather_l5_light_dusk", fillInBlankExclusions = listOf(37912L, 37915L, 37922L),
+            pos = "noun", semanticGroup = "weather_l5_light_dusk",
             quizConflicts = listOf(37915L),
             fillInBlankDistractors = listOf("necropolis", "permafrost", "maelstrom", "tarn", "moraine", "gloaming", "sarcophagus", "hoarfrost", "taiga", "undergrowth", "burrow", "badlands", "netherworld", "catacomb", "abyss")),
 
@@ -206,7 +193,7 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "Купол над головой, где днём светит солнце, а ночью звёзды, — торжественное слово.",
             example = "On the clear night, countless stars glittered across the dark firmament.",
             exampleNative = "Ясной ночью бесчисленные звёзды сверкали на тёмном firmament.",
-            pos = "noun", semanticGroup = "weather_l5_light_dusk", fillInBlankExclusions = listOf(37912L, 37914L),
+            pos = "noun", semanticGroup = "weather_l5_light_dusk",
             quizConflicts = listOf(37914L),
             fillInBlankDistractors = listOf("sarcophagus", "undergrowth", "burrow", "scullery", "vestibule", "culvert", "inglenook", "anteroom", "thunderhead", "cumulonimbus", "bunker", "alluvium", "catacomb", "mineshaft", "cellar")),
 
@@ -218,7 +205,7 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "Покров из крошечных белых иголочек на холодных поверхностях ясной зимней ночью.",
             example = "After a clear, freezing night, feathery white hoarfrost covered every blade of grass.",
             exampleNative = "После ясной морозной ночи пушистый белый hoarfrost покрыл каждую травинку.",
-            pos = "noun", semanticGroup = "weather_l5_winter_archaic", fillInBlankExclusions = listOf(37917L, 37922L),
+            pos = "noun", semanticGroup = "weather_l5_winter_archaic",
             quizConflicts = listOf(37917L),
             fillInBlankDistractors = listOf("slush", "silt", "sediment", "loam", "humus", "alluvium", "petrichor", "mulch", "basalt", "obsidian", "grout", "scree", "verdigris", "lava", "algae")),
 
@@ -230,7 +217,7 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "Пушистая ледяная корка, которую холодный туман оставляет на ветках и проводах.",
             example = "Freezing fog left thick white rime on the branches, fences and telephone wires.",
             exampleNative = "Ледяной туман оставил густую белую rime на ветках, заборах и телефонных проводах.",
-            pos = "noun", semanticGroup = "weather_l5_winter_archaic", fillInBlankExclusions = listOf(37916L),
+            pos = "noun", semanticGroup = "weather_l5_winter_archaic",
             quizConflicts = listOf(37916L),
             fillInBlankDistractors = listOf("silt", "sediment", "loam", "humus", "alluvium", "mulch", "pumice", "basalt", "stucco", "putty", "grout", "permafrost", "lichen", "pollen", "gravel")),
 
@@ -242,7 +229,7 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "Такой студёный, что пробирает до костей, — о ветре, воде или безжизненном взгляде.",
             example = "Chunks of ice floated in the gelid water of the Arctic bay.",
             exampleNative = "Куски льда плавали в gelid воде арктического залива.",
-            pos = "adjective", semanticGroup = "weather_l5_winter_archaic", fillInBlankExclusions = listOf(37906L, 37907L, 37919L, 37924L),
+            pos = "adjective", semanticGroup = "weather_l5_winter_archaic",
             quizConflicts = listOf(37906L, 37907L, 37919L),
             fillInBlankDistractors = listOf("sultry", "sweltering", "scalding", "balmy", "estival", "muggy", "scorching", "searing", "equatorial", "geothermal", "arid", "parched", "tepid", "torrid", "simmering")),
 
@@ -254,7 +241,7 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "О далёких землях у самого полюса — очень холодных и пустынных.",
             example = "The explorers crossed a hyperborean land of endless ice, far beyond the Arctic Circle.",
             exampleNative = "Исследователи пересекли hyperborean край бесконечных льдов далеко за Полярным кругом.",
-            pos = "adjective", semanticGroup = "weather_l5_winter_archaic", fillInBlankExclusions = listOf(37906L, 37907L, 37911L, 37918L, 37924L),
+            pos = "adjective", semanticGroup = "weather_l5_winter_archaic",
             quizConflicts = listOf(37906L, 37907L, 37918L),
             fillInBlankDistractors = listOf("balmy", "sultry", "muggy", "scorching", "bucolic", "temperate", "vernal", "fecund", "sylvan", "pastoral", "bustling", "monsoonal", "tropical", "verdant", "subtropical")),
 
@@ -276,18 +263,18 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "Тихий, едва слышный звук — так говорят кроны деревьев или далёкий ручей ночью.",
             example = "A soft susurrus of leaves could be heard whenever the breeze stirred the birches.",
             exampleNative = "Тихий susurrus листьев слышался всякий раз, когда ветерок шевелил берёзы.",
-            pos = "noun", semanticGroup = "weather_l5_atmosphere_poetic", fillInBlankExclusions = listOf(37901L, 37904L, 37922L, 37925L),
+            pos = "noun", semanticGroup = "weather_l5_atmosphere_poetic",
             fillInBlankDistractors = listOf("tint", "canopy", "tapestry", "verdure", "whiff", "mulch", "brocade", "thicket", "topiary", "efflorescence", "brouhaha", "thunderclap", "clangor", "guffaw", "silhouette")),
 
         WordEntity(id = 37922, setId = 379, languagePair = "en-ru", rarity = "EPIC",
             original = "gossamer",
             transliteration = "[ˈgɑsəmər]",
-            translation = "паутинка / нечто тончайшее",
+            translation = "паутинка, нечто тончайшее",
             definition = "Thin floating spider threads carried on autumn air, used for anything delicate and weightless.",
             definitionNative = "Лёгкие нити, что плывут в осеннем воздухе, — образ всего нежного и невесомого.",
             example = "On autumn mornings, threads of gossamer spun by tiny spiders drift across the meadow.",
             exampleNative = "Осенним утром нити gossamer, сотканные крошечными пауками, плывут над лугом.",
-            pos = "noun", semanticGroup = "weather_l5_atmosphere_poetic", fillInBlankExclusions = listOf(37916L, 37917L, 37921L, 37925L),
+            pos = "noun", semanticGroup = "weather_l5_atmosphere_poetic",
             fillInBlankDistractors = listOf("corduroy", "burlap", "taffeta", "muslin", "brocade", "damask", "gabardine", "grosgrain", "macrame", "cashmere", "tweed", "denim", "suede", "flannel", "hemp")),
 
         WordEntity(
@@ -308,7 +295,7 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "Дико ненастный — полный воющего ветра, хлещущего дождя и рушащихся волн.",
             example = "Huge waves and howling winds sank three ships on that tempestuous night.",
             exampleNative = "Огромные волны и воющий ветер потопили три корабля в ту tempestuous ночь.",
-            pos = "adjective", semanticGroup = "weather_l5_atmosphere_poetic", fillInBlankExclusions = listOf(37906L, 37907L, 37910L, 37918L, 37919L),
+            pos = "adjective", semanticGroup = "weather_l5_atmosphere_poetic",
             quizConflicts = listOf(37925L),
             fillInBlankDistractors = listOf("halcyon", "languid", "clement", "balmy", "idyllic", "temperate", "prosaic", "mundane", "listless", "bucolic", "pristine", "placid", "tranquil", "windless", "serene")),
 
@@ -320,7 +307,7 @@ object WordDataEnglishWeatherL5 {
             definitionNative = "Крутящаяся морская бездна, что затягивает корабли, — или просто дикий хаос.",
             example = "The ship was caught in a maelstrom and dragged round and round to the bottom.",
             exampleNative = "Корабль попал в maelstrom, и его, кружа, утянуло на дно.",
-            pos = "noun", semanticGroup = "weather_l5_atmosphere_poetic", fillInBlankExclusions = listOf(37901L, 37904L, 37905L, 37921L, 37922L),
+            pos = "noun", semanticGroup = "weather_l5_atmosphere_poetic",
             quizConflicts = listOf(37924L),
             fillInBlankDistractors = listOf("fjord", "lagoon", "lull", "mirage", "tarn", "moraine", "jetty", "wharf", "headland", "parhelion", "whiteout", "tributary", "haboob", "quay", "sandbank")),
     )

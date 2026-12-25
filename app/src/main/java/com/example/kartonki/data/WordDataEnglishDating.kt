@@ -3,46 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — topic "Свидания и романтика", levels 1-5 (5 sets × 25 words).
- *
- * SetIds: 445 (L1) .. 449 (L5).  Word ID formula: setId * 100 + position.
- *
- * Распределение по уровням:
- *   445 L1 — основы: статус (single, dating), парень/девушка, простые чувства
- *            и нежность (kiss, cuddle, flirt, sweetheart). COMMON+UNCOMMON.
- *   446 L2 — продвинутый: ухаживание (woo, suitor, gallant), сильные чувства
- *            (smitten, enamored), современный сленг (fling, butterflies),
- *            драмы (cheater, heartbreak). UNCOMMON+RARE.
- *   447 L3 — углублённый: токсичные паттерны современного дейтинга (situationship,
- *            rebound, breadcrumbing, lovebomb), интенсивные состояния (pining,
- *            yearn, beguile), тонкая нежность (cherish, canoodle). RARE+EPIC.
- *   448 L4 — профессиональный: психология пары (limerence, codependency,
- *            polyamory, reciprocity, idealization), классическое ухаживание
- *            (courtship, courtier, philtre). EPIC+LEGENDARY.
- *   449 L5 — носитель: греческие виды любви (agape, eros, philia, storge, ludus,
- *            pragma), архаика (paramour, swain, dalliance, espouse, libertine).
- *            LEGENDARY.
- *
- * Соседние темы и их разграничение:
- *   - "Семья" — про семейные роли и брак (wife, husband, wedding, marriage,
- *     bride, groom, honeymoon, monogamy уже там). Здесь — фаза знакомства и
- *     романтической динамики, специфическая dating-культура.
- *   - "Эмоции и чувства" — общие чувства (love, joy, hug). Тут пересечение
- *     минимально: love/hug уже заняты в Emotions/Psychology — используем
- *     специфические dating-формы (kissing, cuddle, adore, fond, smitten,
- *     enamored, infatuated и т.д.).
- *   - "Психология" — академическая лексика (love как объект науки). Здесь —
- *     прикладная психология пары (codependency, limerence, idealization,
- *     reciprocity, attachment style разнесены: attachment уже в Psychology).
- *   - "Интернет и соцсети" — swipe и ghosting уже там, поэтому в L3 идут
- *     синонимы (catfishing, breadcrumbing, benching).
- *
- * pos: длинные формы (noun/verb/adjective/phrase). IPA для каждого слова.
- * semanticGroup: префикс dating_<подгруппа>, 5 подгрупп по 4-6 слов в каждом сете.
- *
- * Все слова получат fillInBlankExclusions через pipeline (--apply + --flip-safety-flag).
- */
 object WordDataEnglishDating {
 
     val sets: List<WordSetEntity> = listOf(
@@ -79,12 +39,6 @@ object WordDataEnglishDating {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 445 — Свидания: основы (L1, COMMON+UNCOMMON)                 ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── dating_status (5) — статус и роли в романтике ──
         WordEntity(id = 44501, setId = 445, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "single", transliteration = "[ˈsɪŋɡl]", translation = "одинокий, не в отношениях",
             definition = "Not in any romantic relationship right now — no partner, free.",
@@ -135,7 +89,6 @@ object WordDataEnglishDating {
             fillInBlankDistractors = listOf("brother", "father", "cousin", "uncle", "nephew", "grandfather", "son", "servant", "nurse", "teacher", "priest", "doctor", "tailor", "gardener", "cook", "guard", "barber", "landlord", "butler"),
             quizConflicts = listOf(44516L, 44517L, 44519L, 44520L, 44524L, 44503L, 44504L)),
 
-        // ── dating_basic_signs (5) — простые признаки симпатии и образ ──
         WordEntity(id = 44506, setId = 445, languagePair = "en-ru", rarity = "COMMON",
             original = "cute", transliteration = "[kjuːt]", translation = "милый, симпатичный",
             definition = "Pleasant to look at in a sweet, soft, friendly way — not stunning.",
@@ -186,7 +139,6 @@ object WordDataEnglishDating {
             fillInBlankDistractors = listOf("alone", "apart", "separately", "badly", "weakly", "lazily", "wrongly", "barely", "carelessly", "sadly", "seldom", "yesterday", "abroad", "overseas", "upstairs", "downstairs", "indoors", "online"),
             quizConflicts = listOf(44524L, 44502L)),
 
-        // ── dating_actions (5) — нежные действия и общение ──
         WordEntity(id = 44511, setId = 445, languagePair = "en-ru", rarity = "COMMON",
             original = "kiss", transliteration = "[kɪs]", translation = "поцелуй",
             definition = "A soft touch with the lips, usually as a sign of love or hello.",
@@ -236,7 +188,6 @@ object WordDataEnglishDating {
             pos = "noun", semanticGroup = "dating_actions", fillInBlankExclusions = listOf(44511L, 44514L),
             fillInBlankDistractors = listOf("whispering", "shouting", "singing", "listening", "sleeping", "dancing", "swimming", "cooking", "driving", "running", "skating", "cycling", "sewing", "ironing", "hiking", "skiing", "gardening", "boxing")),
 
-        // ── dating_l1_terms (5) — символы, праздники и роли ──
         WordEntity(id = 44516, setId = 445, languagePair = "en-ru", rarity = "COMMON",
             original = "sweetheart", transliteration = "[ˈswiːthɑːrt]", translation = "любимый, милый",
             definition = "A tender word for the person you love — used like a soft nickname.",
@@ -286,7 +237,6 @@ object WordDataEnglishDating {
             fillInBlankDistractors = listOf("brother", "cousin", "uncle", "father", "son", "nephew", "grandfather", "twin", "boss", "doctor", "teacher", "guest", "pupil", "patient", "hero", "waiter", "driver", "dentist"),
             quizConflicts = listOf(44519L, 44501L, 44503L, 44504L, 44505L)),
 
-        // ── dating_l1_states (5) — простые тёплые чувства и роли ──
         WordEntity(id = 44521, setId = 445, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "adore", transliteration = "[əˈdɔːr]", translation = "обожать, души не чаять",
             definition = "To care about someone with very warm, tender feelings.",
@@ -337,11 +287,6 @@ object WordDataEnglishDating {
             fillInBlankDistractors = listOf("liar", "bore", "snob", "bully", "grump", "cheat", "coward", "thief", "miser", "nuisance", "monster", "villain", "hermit", "loser", "moaner", "pessimist", "tyrant", "troublemaker", "stranger"),
             quizConflicts = listOf(44506L, 44508L, 44509L, 44516L)),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 446 — Свидания: ухаживание (L2, UNCOMMON+RARE)               ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── dating_courtship_l2 (5) — классическое ухаживание ──
         WordEntity(id = 44601, setId = 446, languagePair = "en-ru", rarity = "RARE",
             original = "woo", transliteration = "[wuː]", translation = "ухаживать, добиваться расположения",
             definition = "To try to win a person's heart with gifts, words and attention.",
@@ -392,7 +337,6 @@ object WordDataEnglishDating {
             fillInBlankDistractors = listOf("rude", "selfish", "hostile", "threatening", "cowardly", "cruel", "greedy", "mocking", "spiteful", "jealous", "lazy", "vulgar", "menacing", "disrespectful", "heartless", "boastful", "bitter", "vengeful"),
             quizConflicts = listOf(44604L)),
 
-        // ── dating_states_l2 (5) — сильная влюблённость ──
         WordEntity(id = 44606, setId = 446, languagePair = "en-ru", rarity = "RARE",
             original = "smitten", transliteration = "[ˈsmɪtən]", translation = "покорённый, сражённый любовью",
             definition = "Suddenly and strongly in love after a first meeting.",
@@ -443,7 +387,6 @@ object WordDataEnglishDating {
             fillInBlankDistractors = listOf("homesick", "seasick", "carsick", "airsick", "heartless", "indifferent", "cold-hearted", "sleepy", "hungry", "thirsty", "polite", "lazy", "greedy", "stingy", "wealthy", "sunburnt", "punctual", "cowardly"),
             quizConflicts = listOf(44608L, 44609L, 44621L, 44622L, 44606L, 44607L)),
 
-        // ── dating_modern_l2 (5) — современный сленг свиданий ──
         WordEntity(id = 44611, setId = 446, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "fling", transliteration = "[flɪŋ]", translation = "мимолётный роман, интрижка",
             definition = "A short, light romance without any plans for the future.",
@@ -494,7 +437,6 @@ object WordDataEnglishDating {
             fillInBlankDistractors = listOf("widow", "bridesmaid", "niece", "stranger", "enemy", "rival", "landlady", "neighbour", "stepmother", "granddaughter", "daughter", "opponent", "orphan", "aunt", "godmother", "colleague", "classmate", "client"),
             quizConflicts = listOf(44602L)),
 
-        // ── dating_drama_l2 (5) — измена, разрыв, ревность ──
         WordEntity(id = 44616, setId = 446, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "cheater", transliteration = "[ˈtʃiːtər]", translation = "изменник, изменница",
             definition = "A person who secretly dates someone else while in a relationship.",
@@ -544,7 +486,6 @@ object WordDataEnglishDating {
             pos = "verb", semanticGroup = "dating_drama_l2",
             fillInBlankDistractors = listOf("marry", "congratulate", "thank", "invite", "hug", "kiss", "compliment", "encourage", "praise", "greet", "visit", "help", "rescue", "trust", "amuse", "entertain")),
 
-        // ── dating_feels_l2 (5) — оттенки нежности и страсти ──
         WordEntity(id = 44621, setId = 446, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "clingy", transliteration = "[ˈklɪŋi]", translation = "прилипчивый, навязчивый",
             definition = "Always wanting your partner near and unable to be alone.",
@@ -595,11 +536,6 @@ object WordDataEnglishDating {
             fillInBlankDistractors = listOf("anger", "cruelty", "hatred", "contempt", "disgust", "rudeness", "greed", "impatience", "jealousy", "fury", "hostility", "irritation", "suspicion", "boredom", "bitterness", "laziness", "envy", "arrogance"),
             quizConflicts = listOf(44613L, 44623L)),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 447 — Свидания: современный дейтинг (L3, RARE+EPIC)          ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── dating_modern_l3 (5) — современные форматы и сценарии ──
         WordEntity(id = 44701, setId = 447, languagePair = "en-ru", rarity = "EPIC",
             original = "situationship", transliteration = "[ˌsɪtʃuˈeɪʃənʃɪp]", translation = "неопределённые отношения",
             definition = "A romance that is more than friendship but has no clear status.",
@@ -650,7 +586,6 @@ object WordDataEnglishDating {
             fillInBlankDistractors = listOf("commitment", "courtship", "loyalty", "romance", "devotion", "monogamy", "marriage", "proposing", "matchmaking", "harassment", "stalking", "mourning", "chivalry", "hospitality", "faithfulness", "honesty", "parenting", "bodybuilding"),
             quizConflicts = listOf(44704L, 44706L, 44701L, 44703L)),
 
-        // ── dating_red_flags_l3 (5) — токсичные паттерны ──
         WordEntity(id = 44706, setId = 447, languagePair = "en-ru", rarity = "EPIC",
             original = "breadcrumbing", transliteration = "[ˈbredˌkrʌmɪŋ]", translation = "пустые знаки внимания",
             definition = "Sending tiny bits of attention to keep someone interested without commitment.",
@@ -701,7 +636,6 @@ object WordDataEnglishDating {
             fillInBlankDistractors = listOf("ignore", "neglect", "forget", "abandon", "marry", "divorce", "reject", "avoid", "miss", "forgive", "trust", "thank", "feed", "hire", "mourn", "greet", "believe", "obey"),
             quizConflicts = listOf(44707L, 44717L)),
 
-        // ── dating_intensity_l3 (5) — томление и колдовство притяжения ──
         WordEntity(id = 44711, setId = 447, languagePair = "en-ru", rarity = "RARE",
             original = "pining", transliteration = "[ˈpaɪnɪŋ]", translation = "томление, тоска",
             definition = "Long, quiet sadness because the person you love is far away.",
@@ -752,7 +686,6 @@ object WordDataEnglishDating {
             fillInBlankDistractors = listOf("insult", "offend", "annoy", "bore", "scold", "disgust", "warn", "rescue", "punish", "ignore", "repay", "protect", "compensate", "educate", "avoid", "dismiss", "arrest", "mourn"),
             quizConflicts = listOf(44713L, 44714L, 44707L, 44716L)),
 
-        // ── dating_actions_l3 (5) — нежные и пылкие действия ──
         WordEntity(id = 44716, setId = 447, languagePair = "en-ru", rarity = "RARE",
             original = "seduce", transliteration = "[sɪˈduːs]", translation = "соблазнить",
             definition = "To use charm and sweet words to make someone desire you.",
@@ -803,7 +736,6 @@ object WordDataEnglishDating {
             fillInBlankDistractors = listOf("honeymoon", "divorce", "anniversary", "funeral", "auction", "lecture", "exam", "harvest", "parade", "interview", "trial", "conference", "election", "tournament", "marathon", "circus", "lawsuit"),
             quizConflicts = listOf(44701L, 44702L, 44725L)),
 
-        // ── dating_emotions_l3 (5) — внутренние состояния и связи ──
         WordEntity(id = 44721, setId = 447, languagePair = "en-ru", rarity = "RARE",
             original = "closeness", transliteration = "[ˈkloʊsnəs]", translation = "душевная близость",
             definition = "A deep warm bond where two people understand each other without words.",
@@ -854,11 +786,6 @@ object WordDataEnglishDating {
             fillInBlankDistractors = listOf("quarrel", "divorce", "heartbreak", "feud", "hatred", "indifference", "handshake", "duel", "treaty", "lawsuit", "truce", "contest", "collision", "dispute", "tournament", "disagreement", "trial"),
             quizConflicts = listOf(44720L, 44721L, 44701L, 44702L)),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 448 — Психология пары (L4, EPIC+LEGENDARY)                   ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── dating_psy_l4 (5) — паттерны и форматы ──
         WordEntity(id = 44801, setId = 448, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "limerence", transliteration = "[ˈlɪmərəns]", translation = "лимеренция, навязчивая влюблённость",
             definition = "An obsessive romantic longing when thoughts of one person never leave your mind.",
@@ -908,7 +835,6 @@ object WordDataEnglishDating {
             pos = "adjective", semanticGroup = "dating_psy_l4", fillInBlankExclusions = listOf(44804L),
             fillInBlankDistractors = listOf("polyamorous", "polygamous", "promiscuous", "unfaithful", "disloyal", "fickle", "flirtatious", "celibate", "unattached", "divorced", "widowed", "heartbroken", "indifferent", "detached", "heartless", "restless", "treacherous", "lonely")),
 
-        // ── dating_dynamics_l4 (5) — внутренняя динамика пары ──
         WordEntity(id = 44806, setId = 448, languagePair = "en-ru", rarity = "EPIC",
             original = "reciprocity", transliteration = "[ˌresəˈprɑːsəti]", translation = "взаимность",
             definition = "A fair balance where both people give and receive in roughly equal amounts.",
@@ -958,7 +884,6 @@ object WordDataEnglishDating {
             quizConflicts = listOf(44820L),
             fillInBlankDistractors = listOf("reciprocity", "courtship", "cohabitation", "monogamy", "adoration", "forgiveness", "chivalry", "loyalty", "honesty", "compassion", "self-sacrifice", "modesty", "generosity", "gratitude", "shyness", "nostalgia", "punctuality", "idealisation")),
 
-        // ── dating_states_l4 (5) — глубокие чувства и взаимность ──
         WordEntity(id = 44811, setId = 448, languagePair = "en-ru", rarity = "EPIC",
             original = "unrequited", transliteration = "[ˌʌnrɪˈkwaɪtɪd]", translation = "безответный, неразделённый",
             definition = "Felt by only one person and never returned by the other.",
@@ -1008,7 +933,6 @@ object WordDataEnglishDating {
             quizConflicts = listOf(44801L, 44808L, 44813L, 44820L, 44824L, 44825L),
             fillInBlankDistractors = listOf("betrayal", "divorce", "wedding", "proposal", "anniversary", "reunion", "farewell", "funeral", "curfew", "haircut", "diploma", "uniform", "bedroom", "biography", "vocabulary", "nickname", "allowance")),
 
-        // ── dating_court_l4 (5) — классическое и ритуальное ухаживание ──
         WordEntity(id = 44816, setId = 448, languagePair = "en-ru", rarity = "EPIC",
             original = "courtship", transliteration = "[ˈkɔːrtʃɪp]", translation = "ухаживание",
             definition = "The whole period when one person works to win another's heart.",
@@ -1058,7 +982,6 @@ object WordDataEnglishDating {
             quizConflicts = listOf(44802L, 44803L, 44810L, 44815L, 44823L, 44824L),
             fillInBlankDistractors = listOf("anniversary", "serenade", "bouquet", "compliment", "courtier", "philtre", "haircut", "kitchen", "wardrobe", "drawer", "garage", "notebook", "manuscript", "signature", "sandwich", "omelette", "barbecue")),
 
-        // ── dating_terms_l4 (5) — границы, союзы, прочие тонкие термины ──
         WordEntity(id = 44821, setId = 448, languagePair = "en-ru", rarity = "EPIC",
             original = "boundaries", transliteration = "[ˈbaʊndəriz]", translation = "личные границы",
             definition = "Limits you set to show what behaviour towards you is fine and what is not.",
@@ -1107,11 +1030,6 @@ object WordDataEnglishDating {
             quizConflicts = listOf(44801L, 44814L, 44815L),
             fillInBlankDistractors = listOf("indifferent", "heartless", "unfeeling", "cynical", "hostile", "disgusted", "ungrateful", "snobbish", "stingy", "seasick", "greedy", "lazy", "cowardly", "arrogant", "forgetful", "punctual", "selfish")),
 
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 449 — Философия любви (L5, LEGENDARY)                        ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── dating_greek_love (6) — греческие виды любви ──
         WordEntity(id = 44901, setId = 449, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "agape", transliteration = "[ˈɑːɡəpeɪ]", translation = "агапе (бескорыстная любовь)",
             definition = "Selfless love for all people that asks for nothing in return.",
@@ -1172,7 +1090,6 @@ object WordDataEnglishDating {
             fillInBlankDistractors = listOf("eros", "ludus", "limerence", "mania", "infatuation", "rapture", "hubris", "nemesis", "catharsis", "pathos", "nostalgia", "hysteria", "paranoia", "euphoria", "melancholia", "amnesia", "dogma", "charisma"),
             quizConflicts = listOf(44901L, 44902L, 44903L, 44904L, 44905L)),
 
-        // ── dating_archaic_lovers (5) — архаичные роли влюблённых ──
         WordEntity(id = 44907, setId = 449, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "paramour", transliteration = "[ˈpærəmʊr]", translation = "любовник, любовница",
             definition = "A secret romantic partner, especially of a married person.",
@@ -1223,7 +1140,6 @@ object WordDataEnglishDating {
             quizConflicts = listOf(44918L, 44907L, 44917L, 44910L),
             fillInBlankDistractors = listOf("widow", "nun", "queen", "princess", "witch", "grandmother", "toddler", "monk", "king", "bishop", "judge", "dragon", "giant", "mermaid", "fairy", "duchess")),
 
-        // ── dating_archaic_acts (5) — архаичные действия ──
         WordEntity(id = 44912, setId = 449, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "dalliance", transliteration = "[ˈdæliəns]", translation = "интрижка, флирт",
             definition = "A short, light romantic adventure done for play, not for love.",
@@ -1273,7 +1189,6 @@ object WordDataEnglishDating {
             pos = "verb", semanticGroup = "dating_archaic_acts", fillInBlankExclusions = listOf(44913L),
             fillInBlankDistractors = listOf("divorce", "abandon", "betray", "banish", "exile", "disinherit", "dethrone", "imprison", "kidnap", "adopt", "poison", "bury", "insult", "scold", "ridicule", "ignore", "outwit", "hire")),
 
-        // ── dating_archaic_states (5) — состояния и характеры ──
         WordEntity(id = 44917, setId = 449, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "amorous", transliteration = "[ˈæmərəs]", translation = "влюблённый, любовный",
             definition = "Full of romantic feelings and eager to show them with looks, words and kisses.",
@@ -1323,7 +1238,6 @@ object WordDataEnglishDating {
             fillInBlankDistractors = listOf("chivalric", "innocent", "fatherly", "modest", "respectful", "shy", "timid", "friendly", "polite", "gentle", "kind", "sincere", "honest", "grateful", "sympathetic", "reassuring", "welcoming", "heartfelt"),
             quizConflicts = listOf(44923L, 44917L, 44902L)),
 
-        // ── dating_archaic_misc (4) — прочие архаичные роли ──
         WordEntity(id = 44922, setId = 449, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "cuckold", transliteration = "[ˈkʌkəld]", translation = "рогоносец",
             definition = "An old word for a husband whose wife has a secret lover.",

@@ -3,29 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Время и календарь (L2, UNCOMMON+RARE).
- *
- * Set 386: «Время и календарь» — продвинутый уровень.
- *          Эпохи, расписания, дополнительные части суток и продвинутые
- *          ориентиры/частотные наречия уровня A2-B2 (UNCOMMON+RARE).
- *          Не пересекается с L1 (set 385) и старыми наборами по времени
- *          (Batch7 «Повседневная жизнь», Batch12/13, Holidays и др.).
- *
- * Распределение редкости: 18 UNCOMMON + 7 RARE — два смежных уровня (A2-B1 + B2).
- *
- * SemanticGroups (5 × 5):
- *   time_l2_periods         — lifetime, millennium, epoch, chronology, duration
- *   time_l2_calendar_pro    — countdown, reschedule, postpone, punctual, fortnightly
- *   time_l2_dayparts_extra  — nightfall, daybreak, midsummer, weeknight, workweek
- *   time_l2_relative_pro    — eventually, meanwhile, beforehand, afterward, henceforth
- *   time_l2_freq_pro        — frequently, seldom, occasionally, constantly, hourly
- *
- * Word IDs: setId × 100 + position (38601..38625).
- *
- * fillInBlankExclusions / isFillInBlankSafe не задаются — заполнятся через
- * FILL_IN_BLANK pipeline централизованно после wave.
- */
 object WordDataEnglishTimeL2 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -41,13 +18,6 @@ object WordDataEnglishTimeL2 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 386 — Время и календарь: продвинутый (L2, UNCOMMON+RARE)     ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── time_l2_periods (5) ───────────────────────────────────────────
-
         WordEntity(id = 38601, setId = 386, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "lifetime", transliteration = "[ˈlaɪfˌtaɪm]", translation = "вся жизнь, время жизни",
             definition = "All the years a person or thing exists — from birth to the very end.",
@@ -98,8 +68,6 @@ object WordDataEnglishTimeL2 {
             fillInBlankDistractors = listOf("duration", "length", "speed", "frequency", "deadline", "meaning", "purpose", "cost", "quality", "secret", "joy", "beauty", "goal", "danger", "value", "price", "comfort"),
             quizConflicts = listOf(38604L)),
 
-        // ── time_l2_calendar_pro (5) ──────────────────────────────────────
-
         WordEntity(id = 38606, setId = 386, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "countdown", transliteration = "[ˈkaʊntˌdaʊn]", translation = "обратный отсчёт",
             definition = "Saying numbers backwards — three, two, one — just before something big starts.",
@@ -147,8 +115,6 @@ object WordDataEnglishTimeL2 {
             pos = "adverb", semanticGroup = "time_l2_calendar_pro", fillInBlankExclusions = listOf(38621L, 38622L, 38623L, 38624L, 38625L),
             fillInBlankDistractors = listOf("daily", "weekly", "hourly", "monthly", "yearly", "nightly", "annually", "quarterly", "twice a week", "every morning", "every evening", "every weekend", "every hour", "every ten years", "non-stop", "continuously", "constantly"),
             quizConflicts = listOf(38623L)),
-
-        // ── time_l2_dayparts_extra (5) ────────────────────────────────────
 
         WordEntity(id = 38611, setId = 386, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "nightfall", transliteration = "[ˈnaɪtˌfɔl]", translation = "наступление ночи",
@@ -198,8 +164,6 @@ object WordDataEnglishTimeL2 {
             pos = "noun", semanticGroup = "time_l2_dayparts_extra", fillInBlankExclusions = listOf(38611L, 38612L, 38613L, 38614L),
             fillInBlankDistractors = listOf("midwinter", "Christmas", "New Year", "Halloween", "nightfall", "daybreak", "noon", "midday", "midnight", "dawn", "dusk", "sunrise", "sunset", "lunchtime", "breakfast", "bedtime", "teatime", "half-time")),
 
-        // ── time_l2_relative_pro (5) ──────────────────────────────────────
-
         WordEntity(id = 38616, setId = 386, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "eventually", transliteration = "[ɪˈvɛnʧuəli]", translation = "в конце концов",
             definition = "After a long while — when something finally happens after delays.",
@@ -248,8 +212,6 @@ object WordDataEnglishTimeL2 {
             pos = "adverb", semanticGroup = "time_l2_relative_pro", fillInBlankExclusions = listOf(38616L, 38617L, 38618L, 38619L, 38623L),
             quizConflicts = listOf(38618L),
             fillInBlankDistractors = listOf("formerly", "previously", "beforehand", "yesterday", "last year", "long ago", "lately", "recently", "earlier", "already", "just now", "so far", "in the past", "seldom", "rarely", "hourly", "constantly")),
-
-        // ── time_l2_freq_pro (5) ──────────────────────────────────────────
 
         WordEntity(id = 38621, setId = 386, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "frequently", transliteration = "[ˈfrikwəntli]", translation = "часто",

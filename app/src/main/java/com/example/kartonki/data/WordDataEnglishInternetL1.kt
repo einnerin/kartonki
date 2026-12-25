@@ -3,42 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Интернет и соцсети (L1, COMMON+UNCOMMON).
- *
- * Set 390: «Интернет и соцсети» — основы.
- *          Базовая лексика A1-A2 о соцсетях, мессенджерах и веб-сайтах.
- *          Кнопки и действия в любом приложении: подписаться, листать,
- *          заблокировать, отключить звук — всё, что делает каждый пользователь
- *          в первый день регистрации.
- *
- * Тема пересекается с двумя уже существующими наборами: set 18 «Технологии»
- * (где живут internet, website, app, email, password, share, link, message,
- * download, upload, search, click, screen, wifi, browser, keyboard, camera)
- * и set 209 «Internet/Социальные сети» (username, hashtag, profile, post,
- * comment, chat, account, feed, emoji, avatar, follower, notification, meme,
- * spam, screenshot — почти весь основной слой). Поэтому все 25 слов этого
- * сета не пересекаются с существующими английскими словами в базе
- * (проверено grep'ом по `original = "..."`). Пришлось обойти базовые лексемы
- * (online, offline, photo, video, friend, like, share, link, post, follow*er,
- * profile, feed, account, emoji, message, chat, comment, hashtag, story) и
- * взять смежные понятия того же уровня — webpage, homepage, scroll, swipe,
- * selfie, GIF, news feed, group chat, video chat и т.д.
- *
- * Распределение редкости: 18 COMMON + 7 UNCOMMON — два смежных уровня (A1 + A2).
- *
- * SemanticGroups (5 × 5):
- *   internet_l1_basic     — webpage, homepage, site, user, bookmark
- *   internet_l1_actions   — follow, scroll, swipe, block, mute
- *   internet_l1_social    — selfie, status, forum, smiley, login
- *   internet_l1_messaging — group chat, voice message, video chat, bot, signup
- *   internet_l1_content   — GIF, search bar, wallpaper, privacy, news feed
- *
- * Word IDs: setId × 100 + position (39001..39025).
- *
- * isFillInBlankSafe = false на всех словах. fillInBlankExclusions пустые —
- * заполнятся через FILL_IN_BLANK pipeline централизованно после wave.
- */
 object WordDataEnglishInternetL1 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -54,13 +18,6 @@ object WordDataEnglishInternetL1 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 390 — Интернет и соцсети: основы (L1, COMMON+UNCOMMON)       ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── internet_l1_basic (5) ─────────────────────────────────────────
-
         WordEntity(id = 39001, setId = 390, languagePair = "en-ru", rarity = "COMMON",
             original = "webpage", transliteration = "[ˈwɛbˌpeɪʤ]", translation = "веб-страница",
             definition = "One single document on the internet that you open in a browser.",
@@ -108,8 +65,6 @@ object WordDataEnglishInternetL1 {
             exampleNative = "Я сохранил страницу как bookmark, чтобы быстро находить её в браузере.",
             pos = "noun", semanticGroup = "internet_l1_basic", fillInBlankExclusions = listOf(39001L, 39002L, 39003L),
             fillInBlankDistractors = listOf("password", "username", "selfie", "smiley", "ringtone", "keyboard", "comment", "hashtag", "status", "printer", "speaker", "profile", "charger", "nickname", "signature", "microphone", "playlist")),
-
-        // ── internet_l1_actions (5) ───────────────────────────────────────
 
         WordEntity(id = 39006, setId = 390, languagePair = "en-ru", rarity = "COMMON",
             original = "follow", transliteration = "[ˈfɑloʊ]", translation = "подписываться (на кого-то)",
@@ -160,8 +115,6 @@ object WordDataEnglishInternetL1 {
             fillInBlankDistractors = listOf("install", "print", "download", "upload", "scan", "type", "translate", "borrow", "copy", "photograph", "decorate", "cook", "celebrate", "rent", "spell", "wear", "invite"),
             quizConflicts = listOf(39009L)),
 
-        // ── internet_l1_social (5) ────────────────────────────────────────
-
         WordEntity(id = 39011, setId = 390, languagePair = "en-ru", rarity = "COMMON",
             original = "selfie", transliteration = "[ˈsɛlfi]", translation = "селфи",
             definition = "A photo you take of yourself, usually at arm's length.",
@@ -211,8 +164,6 @@ object WordDataEnglishInternetL1 {
             fillInBlankDistractors = listOf("photo", "video", "music", "map", "gallery", "calendar", "weather", "recipe", "sports", "fashion", "joke", "horoscope", "history", "film", "menu", "cooking", "science"),
             quizConflicts = listOf(39020L)),
 
-        // ── internet_l1_messaging (5) ─────────────────────────────────────
-
         WordEntity(id = 39016, setId = 390, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "group chat", transliteration = "[ɡrup ʧæt]", translation = "групповой чат",
             definition = "An online place where three or more people send messages together.",
@@ -261,8 +212,6 @@ object WordDataEnglishInternetL1 {
             pos = "noun", semanticGroup = "internet_l1_messaging", fillInBlankExclusions = listOf(39001L, 39002L, 39015L, 39016L, 39017L, 39018L, 39019L),
             fillInBlankDistractors = listOf("feedback", "contact", "refund", "delivery", "complaint", "survey", "visa", "tax", "medical", "insurance", "donation", "repair", "divorce", "passport", "holiday", "exam", "lottery"),
             quizConflicts = listOf(39015L)),
-
-        // ── internet_l1_content (5) ───────────────────────────────────────
 
         WordEntity(id = 39021, setId = 390, languagePair = "en-ru", rarity = "COMMON",
             original = "GIF", transliteration = "[ʤɪf]", translation = "гифка",

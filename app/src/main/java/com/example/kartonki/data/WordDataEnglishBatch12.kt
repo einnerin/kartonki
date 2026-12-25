@@ -24,8 +24,6 @@ object WordDataEnglishBatch12 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── Set 279: Школа — предметы и принадлежности ────────────────────
         WordEntity(id = 27901, setId = 279, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "folder", transliteration = "[ˈfoʊldər]", translation = "папка",
             definition = "A thin cover of plastic or heavy paper for carrying loose pages.",
@@ -244,7 +242,6 @@ object WordDataEnglishBatch12 {
             pos = "noun", semanticGroup = "school_events",
             fillInBlankDistractors = listOf("diet", "lesson", "quiz", "rule", "grade", "desk", "subject", "classroom", "poster", "backpack", "hobby", "deadline", "textbook", "uniform", "semester")),
 
-        // ── Set 280: Профессии — базовые ──────────────────────────────────
         WordEntity(id = 28001, setId = 280, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "soldier", transliteration = "[ˈsoʊlʤər]", translation = "солдат",
             definition = "A person in an army who wears a uniform and fights for a country.",
@@ -466,7 +463,6 @@ object WordDataEnglishBatch12 {
             pos = "noun", semanticGroup = "jobs_trades",
             fillInBlankDistractors = listOf("butcher", "tutor", "dentist", "baker", "plumber", "lawyer", "gardener", "tailor", "manager", "florist", "mechanic", "accountant", "librarian", "photographer", "carpenter")),
 
-        // ── Set 281: Природа — базовые слова ─────────────────────────────
         WordEntity(id = 28101, setId = 281, languagePair = "en-ru", rarity = "COMMON",
             original = "moon", transliteration = "[mun]", translation = "луна",
             definition = "The big round light we see at night; it moves around the Earth.",
@@ -692,7 +688,6 @@ object WordDataEnglishBatch12 {
             pos = "noun", semanticGroup = "nature_land",
             fillInBlankDistractors = listOf("sky", "storm", "puddle", "nest", "moon", "star", "cloud", "bush", "kitchen", "ceiling", "elevator", "menu", "basement", "sandwich", "staircase")),
 
-        // ── Set 282: Самочувствие и тело ──────────────────────────────────
         WordEntity(id = 28201, setId = 282, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "sneeze", transliteration = "[sniz]", translation = "чихать",
             definition = "To suddenly and loudly blow air out of your nose, for example because of dust.",
@@ -919,7 +914,6 @@ object WordDataEnglishBatch12 {
             quizConflicts = listOf(28201L, 28203L, 28206L, 28212L, 28218L, 28220L, 28221L, 28223L),
             fillInBlankDistractors = listOf("paint", "burn", "sell", "borrow", "draw", "fold", "polish", "praise", "plant", "chop", "buy", "hire", "rent", "sweep", "decorate")),
 
-        // ── Set 283: Глаголы движения ─────────────────────────────────────
         WordEntity(id = 28301, setId = 283, languagePair = "en-ru", rarity = "COMMON",
             original = "bend", transliteration = "[bɛnd]", translation = "сгибать / наклоняться",
             definition = "To change shape by making a curve — like a wire or your back.",

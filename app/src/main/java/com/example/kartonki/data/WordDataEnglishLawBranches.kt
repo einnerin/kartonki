@@ -3,12 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Право: виды и отрасли права.
- * Set 458 (L3, RARE + EPIC): расширение к темам 296 (L1), 220 (L2), 221 (L3),
- * 297 (L4), 298 (L5). Фокус — отрасли права (criminal, civil, constitutional,
- * intellectual property, labour, family, environmental, international и т.д.).
- */
 object WordDataEnglishLawBranches {
 
     val sets = listOf(
@@ -24,7 +18,6 @@ object WordDataEnglishLawBranches {
     )
 
     val words = listOf(
-        // ── law_branches_criminal_civil (4) ─────────────────────────────
         WordEntity(
             id = 45801, setId = 458, languagePair = "en-ru", rarity = "RARE",
             original = "criminal law", transliteration = "[ˈkrɪmɪnəl lɔː]",
@@ -74,7 +67,6 @@ object WordDataEnglishLawBranches {
             fillInBlankDistractors = listOf("customary law", "canon law", "natural law", "Roman law", "tribal law", "moral law", "religious law", "divine law", "Murphy's law", "unwritten law", "legal advice", "legal theory", "public opinion", "folk wisdom", "local custom", "common sense", "court practice", "expert opinion"),
             quizConflicts = listOf(45801L, 45805L, 45806L)),
 
-        // ── law_branches_constitutional (4) ─────────────────────────────
         WordEntity(
             id = 45805, setId = 458, languagePair = "en-ru", rarity = "RARE",
             original = "constitutional law", transliteration = "[ˌkɑːnstɪˈtuːʃənəl lɔː]",
@@ -124,7 +116,6 @@ object WordDataEnglishLawBranches {
             fillInBlankDistractors = listOf("property rights", "film rights", "consumer rights", "publishing rights", "fishing rights", "parental rights", "shareholder rights", "visiting rights", "broadcasting rights", "mineral rights", "naming rights", "grazing rights", "trading rights", "tenants' rights", "table manners", "tax benefits", "safety checks"),
             quizConflicts = listOf(45825L, 45823L, 45805L, 45807L)),
 
-        // ── law_branches_corp_business (5) ──────────────────────────────
         WordEntity(
             id = 45809, setId = 458, languagePair = "en-ru", rarity = "RARE",
             original = "corporate law", transliteration = "[ˈkɔːrpərət lɔː]",
@@ -186,7 +177,6 @@ object WordDataEnglishLawBranches {
             fillInBlankDistractors = listOf("maritime law", "patent law", "family law", "labour law", "trademark law", "copyright law", "sports law", "inheritance law", "divorce law", "immigration law", "environmental law", "housing law", "military law", "traffic law", "media law", "criminal law", "constitutional law"),
             quizConflicts = listOf(45809L, 45802L)),
 
-        // ── law_branches_ip (5) ─────────────────────────────────────────
         WordEntity(
             id = 45814, setId = 458, languagePair = "en-ru", rarity = "RARE",
             original = "intellectual property", transliteration = "[ˌɪntəˈlektʃuəl ˈprɑːpərti]",
@@ -248,7 +238,6 @@ object WordDataEnglishLawBranches {
             fillInBlankDistractors = listOf("arson", "kidnapping", "smuggling", "perjury", "speeding", "bribery", "trespassing", "vandalism", "libel", "blackmail", "harassment", "tax evasion", "hijacking", "manslaughter", "assault", "burglary", "littering"),
             quizConflicts = listOf(45803L, 45814L, 45815L, 45816L, 45817L)),
 
-        // ── law_branches_specialty (4) ──────────────────────────────────
         WordEntity(
             id = 45819, setId = 458, languagePair = "en-ru", rarity = "RARE",
             original = "family law", transliteration = "[ˈfæməli lɔː]",
@@ -297,7 +286,6 @@ object WordDataEnglishLawBranches {
             fillInBlankDistractors = listOf("tax law", "patent law", "family law", "trademark law", "copyright law", "immigration law", "labour law", "constitutional law", "bankruptcy law", "securities law", "inheritance law", "housing law", "sports law", "divorce law", "media law", "antitrust law", "aviation law"),
             quizConflicts = listOf(45823L)),
 
-        // ── law_branches_intl_immigration (3) ───────────────────────────
         WordEntity(
             id = 45823, setId = 458, languagePair = "en-ru", rarity = "RARE",
             original = "international law", transliteration = "[ˌɪntərˈnæʃənəl lɔː]",

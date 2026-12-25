@@ -3,31 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Образование (level 5, носитель языка).
- *
- * Set 326: «Образование: носитель языка» — высокая академическая лексика
- * (педагогика, образовательная теория, академические звания и архаика).
- *
- * Распределение редкости: 22 LEGENDARY + 3 EPIC — два смежных уровня шкалы.
- *
- * Дополняет существующие сеты темы «Образование»:
- *   - Set 279 (WordDataEnglishBatch12.kt) — L1 COMMON/UNCOMMON (школьные предметы и канцелярия).
- *   - Set 27  (WordDataEnglish.kt)         — L2 UNCOMMON (университетская жизнь).
- *   - Set 44  (WordDataEnglish.kt)         — L3 RARE (учебные действия и навыки).
- *   - Set 59  (WordDataEnglish.kt)         — L4 EPIC (академический дискурс).
- *
- * Слова setId=326 не пересекаются ни с одним из этих наборов (проверено grep).
- *
- * SemanticGroups (5 × 5):
- *   education_pedagogy   — pedagogy, andragogy, propaedeutic, mnemonic, catechism
- *   education_titles     — emeritus, valedictorian, salutatorian, baccalaureate, matriculation
- *   education_practices  — disquisition, encyclical, cathedra, tutelage, exegesis
- *   education_theory     — Socratic, scholastic, hermeneutic, sophist, sapience
- *   education_archaic    — preceptor, autodidact, polymath, savant, prodigy
- *
- * Word IDs: 32601..32625 (setId × 100 + position).
- */
 object WordDataEnglishEducationL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -40,9 +15,6 @@ object WordDataEnglishEducationL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── education_pedagogy (5) ────────────────────────────────────────
-
         WordEntity(id = 32601, setId = 326, languagePair = "en-ru", rarity = "EPIC",
             original = "pedagogy", transliteration = "[ˈpɛdəˌgoʊʤi]", translation = "педагогика",
             definition = "The theory and practice of helping others learn: how to plan and give lessons.",
@@ -93,8 +65,6 @@ object WordDataEnglishEducationL5 {
             quizConflicts = listOf(32614L, 32625L),
             fillInBlankDistractors = listOf("nascent", "embryonic", "callow", "incipient", "probationary", "incumbent", "perishable", "prefabricated", "deciduous", "fungible", "indelible", "underage", "fledgling", "budding", "adolescent")),
 
-        // ── education_titles (5) ──────────────────────────────────────────
-
         WordEntity(id = 32606, setId = 326, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "valedictorian", transliteration = "[ˌvælədɪkˈtɔriən]", translation = "лучший выпускник (с прощальной речью)",
             definition = "The student with the best grades, who gives the farewell speech at graduation.",
@@ -142,8 +112,6 @@ object WordDataEnglishEducationL5 {
             pos = "noun", semanticGroup = "edu_texts",
             quizConflicts = listOf(32612L, 32622L, 32624L),
             fillInBlankDistractors = listOf("hiatus", "sabbatical", "pilgrimage", "armistice", "interregnum", "convalescence", "sojourn", "drawdown", "soiree", "regatta", "courtship", "banquet", "siege", "ceasefire", "intermission")),
-
-        // ── education_practices (5) ───────────────────────────────────────
 
         WordEntity(id = 32611, setId = 326, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "tutelage", transliteration = "[ˈtutəlɪʤ]", translation = "наставничество, опека",
@@ -195,8 +163,6 @@ object WordDataEnglishEducationL5 {
             quizConflicts = listOf(32612L, 32613L, 32614L),
             fillInBlankDistractors = listOf("fiscal", "neural", "monetary", "glycemic", "sartorial", "mercantile", "gustatory", "pituitary", "gastronomic", "nautical", "digestive", "respiratory", "hormonal", "botanical", "dermatological")),
 
-        // ── education_theory (5) ──────────────────────────────────────────
-
         WordEntity(id = 32616, setId = 326, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "sophist", transliteration = "[ˈsɑfɪst]", translation = "софист (учитель красноречия Древней Греции)",
             definition = "An ancient Greek teacher of public speaking, paid to argue any side of a question.",
@@ -246,8 +212,6 @@ object WordDataEnglishEducationL5 {
             pos = "noun", semanticGroup = "edu_great_minds",
             quizConflicts = listOf(32602L, 32606L, 32607L, 32616L, 32617L, 32618L, 32619L, 32621L),
             fillInBlankDistractors = listOf("castaway", "bellhop", "sommelier", "seamstress", "damsel", "suitor", "gourmand", "misanthrope", "spendthrift", "courtier", "wayfarer", "vagabond", "florist", "lumberjack", "sleepwalker")),
-
-        // ── education_archaic (5) ─────────────────────────────────────────
 
         WordEntity(id = 32621, setId = 326, languagePair = "en-ru", rarity = "EPIC",
             original = "prodigy", transliteration = "[ˈprɑdəʤi]", translation = "вундеркинд",

@@ -3,40 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Культура и искусство (level 1).
- *
- * Set 321: «Культура и искусство» — основы для повседневных разговоров о музыке,
- * кино, театре, музеях и хобби (L1 / COMMON+UNCOMMON).
- *
- * Дополняет уже существующие сеты темы «Культура и искусство»:
- *   - Set 23  (WordDataEnglish.kt)         — L2 (museum, gallery, concert, novel...).
- *   - Set 60  (WordDataEnglish.kt)         — L4 (нарратив).
- *   - Set 80  (WordDataEnglish.kt)         — L5 (литературные термины).
- *   - Set 202 (WordDataEnglishExpanded.kt) — L2 (праздники).
- *   - Set 205 (WordDataEnglishExpanded.kt) — L3 (музыка и инструменты).
- *   - Set 206 (WordDataEnglishExpanded.kt) — L2 (кино и театр).
- *   - Set 224 (WordDataEnglishExpanded.kt) — L2 (литературные термины).
- *   - Set 225 (WordDataEnglishExpanded.kt) — L3 (приёмы и жанры).
- *   - Set 238 (WordDataEnglishExpanded.kt) — L2 (искусство: основы).
- *   - Set 239 (WordDataEnglishExpanded.kt) — L3 (искусство: углублённо).
- *   - Set 242 (WordDataEnglishExpanded.kt) — L4 (торжества).
- *   - Set 245 (WordDataEnglishExpanded.kt) — L4 (киноязык).
- *   - Set 259 (WordDataEnglishBatch6.kt)   — L2 (фотосъёмка).
- *
- * Слова setId=321 не пересекаются ни с одним из этих наборов (проверено grep).
- *
- * Распределение редкости: 20 COMMON + 5 UNCOMMON — два смежных уровня шкалы (A1+A2).
- *
- * SemanticGroups (5 × 5):
- *   culture_visual_art          — painting, drawing, sketch, pottery, clay
- *   culture_music_instruments   — guitar, piano, violin, drum, flute
- *   culture_show_entertainment  — movie, cartoon, circus, clown, puppet
- *   culture_dance_stage         — ballet, dancer, chorus, spotlight, applause
- *   culture_hobby_media         — hobby, poster, album, fairytale, vinyl
- *
- * Word IDs: 32101..32125 (setId × 100 + position).
- */
 object WordDataEnglishCultureL1 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -49,9 +15,6 @@ object WordDataEnglishCultureL1 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── culture_visual_art (5) ────────────────────────────────────────
-
         WordEntity(id = 32101, setId = 321, languagePair = "en-ru", rarity = "COMMON",
             original = "painting", transliteration = "[ˈpeɪntɪŋ]", translation = "картина",
             definition = "A picture an artist makes with a brush and colours — on canvas or a wall.",
@@ -102,8 +65,6 @@ object WordDataEnglishCultureL1 {
             fillInBlankDistractors = listOf("sand", "paint", "paper", "wool", "cloth", "rubber", "snow", "ice", "butter", "chocolate", "water", "jam", "honey", "grass", "milk", "cream", "cheese"),
             quizConflicts = listOf(32104L)),
 
-        // ── culture_music_instruments (5) ─────────────────────────────────
-
         WordEntity(id = 32106, setId = 321, languagePair = "en-ru", rarity = "COMMON",
             original = "guitar", transliteration = "[ɡɪˈtɑr]", translation = "гитара",
             definition = "A wooden instrument with six strings that you play with your fingers.",
@@ -150,8 +111,6 @@ object WordDataEnglishCultureL1 {
             exampleNative = "Она тихонько дует в свою flute и быстро перебирает пальцами.",
             pos = "noun", semanticGroup = "culture_music_instruments", fillInBlankExclusions = listOf(32106L, 32107L, 32108L, 32109L),
             fillInBlankDistractors = listOf("guitar", "piano", "violin", "drum", "harp", "cello", "banjo", "triangle", "tambourine", "keyboard", "xylophone", "ukulele", "bell", "puppet", "camera", "lamp", "book")),
-
-        // ── culture_show_entertainment (5) ────────────────────────────────
 
         WordEntity(id = 32111, setId = 321, languagePair = "en-ru", rarity = "COMMON",
             original = "movie", transliteration = "[ˈmuvi]", translation = "фильм, кино",
@@ -203,8 +162,6 @@ object WordDataEnglishCultureL1 {
             fillInBlankDistractors = listOf("flute", "violin", "drum", "piano", "bowl", "spoon", "box", "chair", "table", "door", "bridge", "boat", "ladder", "bench", "house", "shelf", "floor", "fence"),
             quizConflicts = listOf(32114L)),
 
-        // ── culture_dance_stage (5) ───────────────────────────────────────
-
         WordEntity(id = 32116, setId = 321, languagePair = "en-ru", rarity = "COMMON",
             original = "ballet", transliteration = "[bæˈleɪ]", translation = "балет",
             definition = "A graceful dance show — performers stand on the tips of their toes.",
@@ -252,8 +209,6 @@ object WordDataEnglishCultureL1 {
             exampleNative = "Когда концерт закончился, зрители наградили пианиста громкими applause.",
             pos = "noun", semanticGroup = "culture_dance_stage", fillInBlankExclusions = listOf(32116L, 32117L, 32118L, 32119L),
             fillInBlankDistractors = listOf("music", "thunder", "silence", "traffic", "rain", "weather", "advice", "help", "money", "food", "homework", "furniture", "luggage", "jewellery", "paint", "clay", "information")),
-
-        // ── culture_hobby_media (5) ───────────────────────────────────────
 
         WordEntity(id = 32121, setId = 321, languagePair = "en-ru", rarity = "COMMON",
             original = "hobby", transliteration = "[ˈhɑbi]", translation = "хобби",

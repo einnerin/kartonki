@@ -3,33 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Кино и сериалы (L2, UNCOMMON+RARE).
- *
- * Set 396: «Кино и сериалы» — продвинутый уровень.
- *          Производство (script, crew, producer), продвинутые жанры
- *          (period drama, slasher, noir), техники (close-up, voiceover,
- *          opening credits) и индустрия (spin-off, art house, super-fan)
- *          уровня A2-B2 (UNCOMMON+RARE). Не пересекается с L1 (set 395)
- *          и со старыми «cinema/entertainment» сетами (23 «Кино», 33
- *          «Развлечения», 51 «Медиа-бизнес», 206/245 Expanded, 351-353
- *          EntertainmentL1L2L3, Batch5).
- *
- * Распределение редкости: 18 UNCOMMON + 7 RARE — два смежных уровня
- * (A2-B1 + B2).
- *
- * SemanticGroups (5 × 5):
- *   cinema_l2_production   — script, crew, producer, location, extras
- *   cinema_l2_genres_pro   — period drama, slasher, rom-com, noir, tear-jerker
- *   cinema_l2_techniques   — close-up, voiceover, opening credits, end credits, teaser
- *   cinema_l2_industry     — spin-off, low-budget, big screen, standalone, art house
- *   cinema_l2_audience     — fanbase, cliché, cult, nominee, super-fan
- *
- * Word IDs: setId × 100 + position (39601..39625).
- *
- * fillInBlankExclusions / isFillInBlankSafe не задаются — заполнятся через
- * FILL_IN_BLANK pipeline централизованно после wave.
- */
 object WordDataEnglishCinemaL2 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -45,13 +18,6 @@ object WordDataEnglishCinemaL2 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 396 — Кино и сериалы: продвинутый (L2, UNCOMMON+RARE)        ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── cinema_l2_production (5) ──────────────────────────────────────
-
         WordEntity(id = 39601, setId = 396, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "script", transliteration = "[skrɪpt]", translation = "сценарий (текст реплик)",
             definition = "The written text of a film with all the words actors must say.",
@@ -98,8 +64,6 @@ object WordDataEnglishCinemaL2 {
             pos = "noun", semanticGroup = "cinema_l2_production", fillInBlankExclusions = listOf(39601L, 39602L, 39603L, 39604L),
             fillInBlankDistractors = listOf("directors", "producers", "critics", "screenwriters", "composers", "cameramen", "editors", "reviewers", "narrators", "investors", "make-up artists", "journalists", "photographers", "translators", "hairdressers", "cameras", "spotlights", "microphones"),
             quizConflicts = listOf(39602L)),
-
-        // ── cinema_l2_genres_pro (5) ──────────────────────────────────────
 
         WordEntity(id = 39606, setId = 396, languagePair = "en-ru", rarity = "RARE",
             original = "period drama", transliteration = "[ˈpɪriəd ˈdrɑmə]", translation = "историческая драма",
@@ -148,8 +112,6 @@ object WordDataEnglishCinemaL2 {
             pos = "noun", semanticGroup = "cinema_l2_genres_pro", fillInBlankExclusions = listOf(39601L, 39606L, 39607L, 39608L, 39609L, 39616L),
             fillInBlankDistractors = listOf("quiz show", "cooking show", "game show", "slapstick comedy", "travel show", "fashion show", "fitness video", "spy film", "kung fu film", "heist film", "stand-up show", "gangster film", "feel-good film", "superhero film", "children's cartoon", "road movie")),
 
-        // ── cinema_l2_techniques (5) ──────────────────────────────────────
-
         WordEntity(id = 39611, setId = 396, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "close-up", transliteration = "[ˈkloʊsˌʌp]", translation = "крупный план",
             definition = "A camera shot taken very near the subject so the face fills the screen.",
@@ -196,8 +158,6 @@ object WordDataEnglishCinemaL2 {
             exampleNative = "Фанаты посмотрели в сети тридцатисекундный teaser и не могли дождаться выхода фильма.",
             pos = "noun", semanticGroup = "cinema_l2_techniques", fillInBlankExclusions = listOf(39611L, 39612L, 39613L, 39614L),
             fillInBlankDistractors = listOf("trilogy", "sequel", "miniseries", "documentary", "biopic", "blockbuster", "musical", "remake", "director's cut", "period drama", "final season", "box set", "premiere", "talk show", "concert", "opera", "football match", "marathon")),
-
-        // ── cinema_l2_industry (5) ────────────────────────────────────────
 
         WordEntity(id = 39616, setId = 396, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "spin-off", transliteration = "[ˈspɪnˌɔf]", translation = "спин-офф (ответвление от сериала)",
@@ -246,8 +206,6 @@ object WordDataEnglishCinemaL2 {
             pos = "noun", semanticGroup = "cinema_l2_industry", fillInBlankExclusions = listOf(39606L, 39609L, 39610L, 39616L, 39617L, 39618L, 39619L, 39623L),
             fillInBlankDistractors = listOf("mainstream cinema", "action cinema", "romantic comedy", "slapstick", "Hollywood", "Bollywood", "family entertainment", "television drama", "children's television", "reality TV", "daytime TV", "stand-up comedy", "advertising", "journalism", "breaking news", "sport", "pop music"),
             quizConflicts = listOf(39623L)),
-
-        // ── cinema_l2_audience (5) ────────────────────────────────────────
 
         WordEntity(id = 39621, setId = 396, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "fanbase", transliteration = "[ˈfænˌbeɪs]", translation = "фан-база (армия поклонников)",

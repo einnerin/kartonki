@@ -3,31 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Политика (level 5, носитель языка).
- *
- * Set 331: «Политика: носитель языка» — высокая политическая лексика
- * (политтеория, дипломатия, формы власти и архаизмы C2+).
- *
- * Распределение редкости: 22 LEGENDARY + 3 EPIC — два смежных уровня шкалы.
- *
- * Дополняет уже существующие сеты темы «Политика»:
- *   - Set 330 (WordDataEnglishPoliticsL1.kt) — L1 COMMON (создаётся параллельно).
- *   - Set 236 (WordDataEnglishExpanded.kt)   — L2 COMMON/UNCOMMON.
- *   - Set 237 (WordDataEnglishExpanded.kt)   — L3 RARE/EPIC.
- *   - Set 75  (WordDataEnglish.kt)           — L4 EPIC (общественно-политические глаголы).
- *
- * Слова setId=331 не пересекаются ни с одним из этих наборов (проверено grep).
- *
- * SemanticGroups (5 × 5):
- *   politics_theory          — demagogue, demagoguery, statecraft, polity, ideologue
- *   politics_diplomacy       — rapprochement, detente, entente, communique, plenipotentiary
- *   politics_forms_of_rule   — tyranny, autocracy, despotism, ochlocracy, kleptocracy
- *   politics_archaic         — fiefdom, satrapy, vassalage, potentate, diktat
- *   politics_rhetoric        — suffrage, partisanship, plenary, junta, demarche
- *
- * Word IDs: 33101..33125 (setId × 100 + position).
- */
 object WordDataEnglishPoliticsL5 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -39,9 +14,6 @@ object WordDataEnglishPoliticsL5 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── politics_theory (5) ───────────────────────────────────────────
-
         WordEntity(id = 33101, setId = 331, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "demagogue", transliteration = "[ˈdɛməˌɡɑɡ]", translation = "демагог (политик-популист)",
             definition = "A leader who whips up the crowd's fears and prejudices to gain power.",
@@ -96,8 +68,6 @@ object WordDataEnglishPoliticsL5 {
             fillInBlankDistractors = listOf("pragmatist", "sceptic", "realist", "mercenary", "vassal", "hedonist", "gourmet", "gambler", "pirate", "peasant", "blacksmith", "goldsmith", "bodyguard", "innkeeper", "huntsman", "gardener", "sailor"),
             quizConflicts = listOf(33122L, 33101L)),
 
-        // ── politics_diplomacy (5) ────────────────────────────────────────
-
         WordEntity(id = 33106, setId = 331, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "rapprochement", transliteration = "[ˌræprɒʃˈmɑ̃]", translation = "сближение (восстановление отношений)",
             definition = "A renewal of friendly ties between two states after a period of coldness.",
@@ -150,8 +120,6 @@ object WordDataEnglishPoliticsL5 {
             pos = "noun", semanticGroup = "politics_diplomacy", fillInBlankExclusions = listOf(33101L, 33106L, 33107L, 33109L, 33119L),
             fillInBlankDistractors = listOf("hostage", "captive", "fugitive", "prisoner", "bodyguard", "falconer", "jester", "minstrel", "juggler", "blacksmith", "gardener", "tailor", "shepherd", "coachman", "cook", "peasant"),
             quizConflicts = listOf(33123L)),
-
-        // ── politics_forms_of_rule (5) ────────────────────────────────────
 
         WordEntity(id = 33111, setId = 331, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "tyranny", transliteration = "[ˈtɪrəni]", translation = "тирания (жестокое единовластие)",
@@ -208,8 +176,6 @@ object WordDataEnglishPoliticsL5 {
             quizConflicts = listOf(33124L, 33111L, 33112L, 33113L, 33114L),
             fillInBlankDistractors = listOf("meritocracy", "theocracy", "matriarchy", "federation", "confederation", "satrapy", "superpower", "utopia", "paradise", "sanctuary", "desert", "wilderness", "monastery", "battlefield", "peninsula")),
 
-        // ── politics_archaic (5) ──────────────────────────────────────────
-
         WordEntity(id = 33116, setId = 331, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "fiefdom", transliteration = "[ˈfifdəm]", translation = "феод (владение вассала)",
             definition = "Land granted by a lord to a vassal in return for service and loyalty.",
@@ -262,8 +228,6 @@ object WordDataEnglishPoliticsL5 {
             pos = "noun", semanticGroup = "politics_archaic", fillInBlankExclusions = listOf(33109L, 33116L, 33117L, 33118L, 33119L, 33125L),
             quizConflicts = listOf(33113L, 33109L, 33125L, 33111L),
             fillInBlankDistractors = listOf("consensus", "debate", "privilege", "favour", "courtesy", "handshake", "reward", "gift", "toast", "banquet", "ballad", "souvenir", "blessing", "compliment", "poem")),
-
-        // ── politics_rhetoric (5) ─────────────────────────────────────────
 
         WordEntity(id = 33121, setId = 331, languagePair = "en-ru", rarity = "EPIC",
             original = "suffrage", transliteration = "[ˈsəfrɪʤ]", translation = "избирательное право",

@@ -3,41 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Городская жизнь и услуги (level 3, углублённый).
- *
- * Set 367: «Городская жизнь и услуги: углублённая лексика».
- * Бытовые услуги современного города: жильё в аренду/ипотека, доставка
- * товаров, работа поликлиники, дорожные нарушения и штрафы, коммунальные
- * счета и провайдеры (B2 — RARE/EPIC).
- *
- * Распределение редкости: 13 RARE + 12 EPIC — два смежных уровня шкалы.
- *
- * Тема «Городская жизнь и услуги» — новая, отдельная от темы «Город» (улицы,
- * заведения, инфраструктура — set 277/288/289/290/291/299). Здесь акцент
- * именно на сервисах и взаимодействии горожанина со службами.
- *
- * Соседние сеты темы (создаются параллельно):
- *   - Set 365 (CityLifeL1) — L1 базовая лексика.
- *   - Set 366 (CityLifeL2) — L2 продвинутая лексика.
- *
- * Слова setId=367 не пересекаются с уже существующими сетами (Финансы,
- * Медицина, Шоппинг, Город, Право) — проверено grep по составным фразам.
- *
- * SemanticGroups (5 × 5):
- *   city_housing       — mortgage, rent agreement, security deposit, landlord, lease term
- *   city_delivery      — same-day delivery, doorstep, pick-up point, signature required, missed delivery
- *   city_clinic        — clinic, primary care, walk-in, referral letter, co-pay
- *   city_traffic_law   — speeding ticket, points on license, parking violation, traffic camera, court summons
- *   city_utilities     — utility bill, water meter, electricity tariff, internet provider, garbage collection
- *
- * Word IDs: 36701..36725 (setId × 100 + position).
- *
- * Все слова помечены isFillInBlankSafe = false: примеры содержат
- * многословные термины с дефисами/пробелами, форма в example может
- * не совпасть буква-в-букву с original — пусть pipeline сначала
- * проанализирует и решит, какие действительно safe.
- */
 object WordDataEnglishCityLifeL3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -52,9 +17,6 @@ object WordDataEnglishCityLifeL3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── city_housing (5) ──────────────────────────────────────────────
-
         WordEntity(id = 36701, setId = 367, languagePair = "en-ru", rarity = "RARE",
             original = "townhouse", transliteration = "[ˈtaʊnˌhaʊs]", translation = "таунхаус",
             definition = "A tall, narrow home that shares its side walls with the homes next to it.",
@@ -105,8 +67,6 @@ object WordDataEnglishCityLifeL3 {
             quizConflicts = listOf(36706L, 36707L, 36723L),
             fillInBlankDistractors = listOf("doorbell", "house key", "phone number", "light switch", "living room", "water bottle", "birthday cake", "front door", "parking spot", "family photo", "kitchen sink", "driver's license", "weather forecast", "swimming pool", "business card")),
 
-        // ── city_delivery (5) ─────────────────────────────────────────────
-
         WordEntity(id = 36706, setId = 367, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "rental agreement", transliteration = "[ˈrɛntəl əˈgrimənt]", translation = "договор аренды",
             definition = "A signed paper with the rules for living in someone else's apartment.",
@@ -155,8 +115,6 @@ object WordDataEnglishCityLifeL3 {
             exampleNative = "Двое детей в костюмах стояли на doorstep и звонили в дверь.",
             pos = "noun", semanticGroup = "housing_places",
             fillInBlankDistractors = listOf("roof", "windowsill", "chimney", "ceiling", "bookshelf", "sofa", "dining table", "refrigerator", "stove", "kitchen sink", "bunk bed", "bathtub", "mailbox", "lampshade", "mattress")),
-
-        // ── city_clinic (5) ───────────────────────────────────────────────
 
         WordEntity(id = 36711, setId = 367, languagePair = "en-ru", rarity = "RARE",
             original = "utility bill", transliteration = "[juˈtɪləti bɪl]", translation = "счёт за коммунальные услуги",
@@ -207,8 +165,6 @@ object WordDataEnglishCityLifeL3 {
             quizConflicts = listOf(36701L, 36702L, 36703L, 36714L, 36716L, 36718L, 36719L, 36722L),
             fillInBlankDistractors = listOf("backpack", "office", "garden", "classroom", "mailbox", "elevator", "laptop", "bathtub", "parking spot", "front yard", "bookshelf", "locker", "swimming pool", "closet", "notebook")),
 
-        // ── city_traffic_law (5) ──────────────────────────────────────────
-
         WordEntity(id = 36716, setId = 367, languagePair = "en-ru", rarity = "RARE",
             original = "storage unit", transliteration = "[ˈstɔrɪʤ ˈjunɪt]", translation = "бокс для хранения вещей",
             definition = "A space you rent to keep furniture and boxes that don't fit at home.",
@@ -258,8 +214,6 @@ object WordDataEnglishCityLifeL3 {
             pos = "noun", semanticGroup = "housing_people",
             quizConflicts = listOf(36721L),
             fillInBlankDistractors = listOf("plumber", "mail carrier", "waiter", "lifeguard", "cashier", "firefighter", "bus driver", "referee", "tour guide", "flight attendant", "salesperson", "pedestrian", "goalkeeper", "passenger", "librarian")),
-
-        // ── city_utilities (5) ────────────────────────────────────────────
 
         WordEntity(id = 36721, setId = 367, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "roommate", transliteration = "[ˈrumˌmeɪt]", translation = "сосед по квартире, сосед по комнате",

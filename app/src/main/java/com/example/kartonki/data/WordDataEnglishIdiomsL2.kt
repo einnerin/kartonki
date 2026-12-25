@@ -3,46 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Идиомы и устойчивые выражения (L2, UNCOMMON+RARE).
- *
- * Set 406: «Идиомы и устойчивые выражения» — продвинутый уровень.
- *          Идиомы про работу/карьеру, отношения, решения, борьбу
- *          и успех/провал. Это второй сет темы (продолжение L1 set 405).
- *          Все 25 фраз — самостоятельные многословные единицы, смысл
- *          которых не складывается из значений отдельных слов.
- *
- * ⚠️ Идиомы по определению редко бывают COMMON по объективному CEFR.
- * На L2 темы COMMON-слов нет: 17 UNCOMMON (B1) + 8 RARE (B2). Это два
- * смежных уровня, правило разброса соблюдено.
- *
- * Дублей с set 405 (L1) и другими английскими сетами нет — проверено
- * grep'ом по `original = "..."` для всех 25 фраз. Базовая лексика
- * (climb, ladder, ropes, towel, viral и т.д.) живёт в других сетах
- * как отдельные слова — наши же фразы — это самостоятельные идиомы.
- *
- * Распределение редкости: 17 UNCOMMON (B1) + 8 RARE (B2).
- *
- * SemanticGroups (5 × 5):
- *   idioms_l2_work_career      — climb the ladder, learn the ropes,
- *                                burn the midnight oil, throw in the
- *                                towel, hit a glass ceiling
- *   idioms_l2_relationships    — see eye to eye, get along, hit it off,
- *                                drift apart, on thin ice
- *   idioms_l2_decisions        — a tough call, a fork in the road,
- *                                sleep on it, weigh the pros and cons,
- *                                in two minds
- *   idioms_l2_struggle         — face the music, take the bull by the
- *                                horns, swim against the tide, in the
- *                                same boat, hit rock bottom
- *   idioms_l2_success_failure  — fall flat, go viral, make ends meet,
- *                                turn the corner, raise the bar
- *
- * Word IDs: setId × 100 + position (40601..40625).
- *
- * Все слова — pos = "phrase". fillInBlankExclusions пустые — заполнятся
- * через FILL_IN_BLANK pipeline централизованно после wave.
- */
 object WordDataEnglishIdiomsL2 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -58,13 +18,6 @@ object WordDataEnglishIdiomsL2 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 406 — Идиомы: продвинутый уровень (L2, UNCOMMON+RARE)        ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── idioms_l2_work_career (5) ─────────────────────────────────────
-
         WordEntity(id = 40601, setId = 406, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "climb the ladder", transliteration = "[klaɪm ðə ˈlædər]", translation = "продвигаться по карьерной лестнице",
             definition = "To move up step by step to better and better jobs.",
@@ -114,8 +67,6 @@ object WordDataEnglishIdiomsL2 {
             fillInBlankDistractors = listOf("hit the jackpot", "get the green light", "steal the show", "make a splash", "have a field day", "turn the corner", "hit the sack", "go viral", "drift apart", "spill the beans", "break the ice", "tie the knot", "paint the town red", "bury the hatchet", "see the sights", "smell a rat", "sleep like a log", "catch a cold", "jump the queue"),
             quizConflicts = listOf(40601L, 40604L)),
 
-        // ── idioms_l2_relationships (5) ───────────────────────────────────
-
         WordEntity(id = 40606, setId = 406, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "see eye to eye", transliteration = "[si aɪ tu aɪ]", translation = "сходиться во мнениях, понимать друг друга",
             definition = "To agree with someone and share the same view.",
@@ -164,8 +115,6 @@ object WordDataEnglishIdiomsL2 {
             pos = "phrase", semanticGroup = "idioms_l2_relationships", fillInBlankExclusions = listOf(40606L, 40607L, 40608L, 40609L, 40615L, 40619L),
             fillInBlankDistractors = listOf("in good hands", "out of the woods", "on the same page", "in two minds", "on a roll", "on the mend", "under the weather", "over the moon", "on cloud nine", "in high spirits", "in full swing", "up to date", "in seventh heaven", "as fit as a fiddle", "on top of the world", "in great demand", "in the pink", "in love"),
             quizConflicts = listOf(40619L, 40620L, 40615L)),
-
-        // ── idioms_l2_decisions (5) ───────────────────────────────────────
 
         WordEntity(id = 40611, setId = 406, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "a tough call", transliteration = "[ə tʌf kɔl]", translation = "трудное решение",
@@ -217,8 +166,6 @@ object WordDataEnglishIdiomsL2 {
             fillInBlankDistractors = listOf("over the moon", "in good hands", "on a roll", "on the same page", "out of the woods", "under the weather", "on the mend", "up to date", "on cloud nine", "in full swing", "in seventh heaven", "on top of the world", "as fit as a fiddle", "in the pink", "as good as gold", "on time", "in luck", "as busy as a bee"),
             quizConflicts = listOf(40610L, 40611L, 40612L, 40613L, 40614L)),
 
-        // ── idioms_l2_struggle (5) ────────────────────────────────────────
-
         WordEntity(id = 40616, setId = 406, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "face the music", transliteration = "[feɪs ðə ˈmjuzɪk]", translation = "ответить за свои поступки",
             definition = "To accept criticism or punishment for something you did.",
@@ -268,8 +215,6 @@ object WordDataEnglishIdiomsL2 {
             pos = "phrase", semanticGroup = "idioms_l2_struggle", fillInBlankExclusions = listOf(40605L, 40608L, 40616L, 40617L, 40618L, 40619L),
             fillInBlankDistractors = listOf("hit the jackpot", "turned the corner", "raised the bar", "climbed the ladder", "learned the ropes", "struck gold", "stolen the show", "gone viral", "broken the ice", "hit it off", "tied the knot", "painted the town red", "saved the day", "jumped the queue", "smelled a rat", "come first", "won the lottery", "caught a cold"),
             quizConflicts = listOf(40610L, 40619L, 40621L, 40623L, 40604L)),
-
-        // ── idioms_l2_success_failure (5) ─────────────────────────────────
 
         WordEntity(id = 40621, setId = 406, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "fall flat", transliteration = "[fɔl flæt]", translation = "провалиться, не иметь успеха",

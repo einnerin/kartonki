@@ -3,11 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English sports vocabulary — level 3 (advanced).
- * Set 308 (en-ru). Covers tactics, competition formats, team roles, match events and results.
- * Word IDs follow formula setId*100+pos → 30801..30825.
- */
 object WordDataEnglishSports2 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -21,9 +16,6 @@ object WordDataEnglishSports2 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── Set 308: Спорт — углублённый уровень (B2) ─────────────────────
-
         WordEntity(id = 30801, setId = 308, languagePair = "en-ru", rarity = "RARE",
             original = "final", translation = "финал",
             definition = "The last and most important game of a tournament.",

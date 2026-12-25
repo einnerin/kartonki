@@ -3,37 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — «Здоровье и фитнес» (level 2, дополнительный сет).
- *
- * Set 453: «Здоровье и фитнес» — виды тренировок и фитнес-форматы (L2 / UNCOMMON+RARE).
- *
- * Расширяет тему «Здоровье и фитнес» (уже 5 сетов: 345 L1, 346 L2, 347 L3, 354 L4, 355 L5).
- * Этот шестой сет фокусируется на ИМЕНОВАННЫХ форматах тренировок и стилях:
- *   - HIIT-протоколы (Tabata, EMOM, AMRAP, fartlek, metcon)
- *   - Боевые единоборства как фитнес (kickboxing, MMA, wrestling, capoeira, sparring)
- *   - Системные дисциплины (CrossFit, powerlifting, bodybuilding, tai chi, qigong)
- *   - Групповые занятия (bootcamp, aerobics, spinning, Zumba, barre)
- *   - Базовые движения с собственным весом (pull-up, push-up, chin-up, muscle-up, box jump)
- *
- * Распределение редкости: 11 UNCOMMON + 14 RARE — два смежных уровня шкалы.
- *
- * Все 25 слов проверены на дубли с уже существующими сетами темы (345/346/347/354/355).
- * Cross-topic дубли: НЕТ — слова не пересекаются ни с одним сетом базы (проверено
- * grep -rFlw по всей директории data/).
- *
- * SemanticGroups (5 × 5):
- *   fitness_training_intervals    — Tabata, EMOM, AMRAP, fartlek, metcon
- *   fitness_training_combat       — kickboxing, MMA, wrestling, capoeira, sparring
- *   fitness_training_disciplines  — CrossFit, powerlifting, bodybuilding, tai chi, qigong
- *   fitness_training_classes      — bootcamp, aerobics, spinning, Zumba, barre
- *   fitness_training_bodyweight   — pull-up, push-up, chin-up, muscle-up, box jump
- *
- * Word IDs: 45301..45325 (setId × 100 + position).
- *
- * fillInBlankExclusions заполнит pipeline (см. fill-in-blank-pipeline.md).
- * Регистрация в WordRegistry / bump WordDataVersion — централизованно.
- */
 object WordDataEnglishHealthFitnessTraining {
 
     val sets: List<WordSetEntity> = listOf(
@@ -46,9 +15,6 @@ object WordDataEnglishHealthFitnessTraining {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── fitness_training_intervals (5) ────────────────────────────────────
-
         WordEntity(id = 45301, setId = 453, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "kickboxing", transliteration = "[ˈkɪkˌbɑksɪŋ]", translation = "кикбоксинг",
             definition = "A sport where you wear gloves and hit with both your hands and feet.",
@@ -98,8 +64,6 @@ object WordDataEnglishHealthFitnessTraining {
             pos = "noun", semanticGroup = "fitness_strength",
             quizConflicts = listOf(45306L, 45316L),
             fillInBlankDistractors = listOf("gymnastics", "fencing", "archery", "rowing", "figure skating", "speed skating", "water polo", "table tennis", "badminton", "handball", "snowboarding", "cycling", "surfing", "diving", "horseback riding")),
-
-        // ── fitness_training_combat (5) ───────────────────────────────────────
 
         WordEntity(id = 45306, setId = 453, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "bodybuilding", transliteration = "[ˈbɑdiˌbɪldɪŋ]", translation = "бодибилдинг",
@@ -151,8 +115,6 @@ object WordDataEnglishHealthFitnessTraining {
             quizConflicts = listOf(45309L, 45311L, 45313L),
             fillInBlankDistractors = listOf("swimming", "judo", "bowling", "archery", "boxing", "tennis", "golf", "wrestling", "gymnastics", "skiing", "karate", "fencing", "surfing", "volleyball", "ballet")),
 
-        // ── fitness_training_disciplines (5) ──────────────────────────────────
-
         WordEntity(id = 45311, setId = 453, languagePair = "en-ru", rarity = "RARE",
             original = "HIIT", transliteration = "[hɪt]", translation = "высокоинтенсивная интервальная тренировка (ВИИТ)",
             definition = "Short bursts of very hard exercise with brief rests in between.",
@@ -203,8 +165,6 @@ object WordDataEnglishHealthFitnessTraining {
             quizConflicts = listOf(45301L, 45302L, 45303L, 45304L, 45314L, 45323L),
             fillInBlankDistractors = listOf("tennis", "golf", "chess", "basketball", "bowling", "cycling", "skiing", "rowing", "ballet", "baseball", "archery", "volleyball", "badminton", "sailing", "surfing")),
 
-        // ── fitness_training_classes (5) ──────────────────────────────────────
-
         WordEntity(id = 45316, setId = 453, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "weightlifting", transliteration = "[ˈweɪtˌlɪftɪŋ]", translation = "тяжёлая атлетика",
             definition = "A strength sport where athletes raise a loaded bar above their heads.",
@@ -253,8 +213,6 @@ object WordDataEnglishHealthFitnessTraining {
             pos = "noun", semanticGroup = "fitness_club",
             quizConflicts = listOf(45322L),
             fillInBlankDistractors = listOf("headache", "storm", "birthday", "harvest", "flood", "haircut", "parade", "festival", "ceremony", "concert", "barbecue", "hurricane", "picnic", "reunion", "snowfall")),
-
-        // ── fitness_training_bodyweight (5) ───────────────────────────────────
 
         WordEntity(id = 45321, setId = 453, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "instructor", transliteration = "[ɪnˈstrʌktər]", translation = "инструктор",

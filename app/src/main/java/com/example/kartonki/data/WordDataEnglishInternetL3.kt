@@ -3,43 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — Интернет и соцсети (L3, RARE+EPIC).
- *
- * Set 392: «Интернет и соцсети» — углублённый.
- *          Алгоритмы платформ, инфраструктура хостинга, сетевые феномены и
- *          бизнес-метрики B2-C1. Лексика обзоров, пресс-релизов и
- *          специализированных статей о работе соцсетей и веба.
- *
- * Тема — продолжение L1 (set 390) и L2 (set 391, создаётся параллельно).
- * L1 покрывает базовые действия (webpage, scroll, swipe, follow, login),
- * L2 — повседневные понятия B1 уровня. L3 строго придерживается B2/C1.
- *
- * Все 25 слов этого сета не пересекаются с уже существующими английскими
- * словами в базе (проверено grep'ом по `original = "..."`). Обойдены, в
- * частности: bandwidth, latency, throughput, encryption, packet, server,
- * cache, protocol, firewall, malware, phishing, metadata, algorithm,
- * cookie (это set 209/235/247/39/72), а также viral, influencer, clickbait,
- * disinformation, paywall, subscription, broadcast, audience (set 51),
- * conversion, retention (Shopping), shadowban, upvote, impressions, reach,
- * curate, engagement (Batch5), trending, notification (set 209) — все они
- * уже есть в других наборах.
- *
- * Распределение редкости: 18 RARE + 7 EPIC — два смежных уровня (B2 + C1).
- *
- * SemanticGroups (5 × 5):
- *   internet_l3_infrastructure — hosting, throttling, indexing, uptime, outage
- *   internet_l3_algorithms     — recommendation, filter bubble, echo chamber, curation, deplatforming
- *   internet_l3_culture        — doxxing, gatekeeping, lurker, memetic, brigading
- *   internet_l3_business       — monetization, click-through, churn, engagement rate, funnel
- *   internet_l3_phenomena      — cyberbullying, catfishing, trolling, ghosting, gaslighting
- *
- * Word IDs: setId × 100 + position (39201..39225).
- *
- * fillInBlankExclusions / isFillInBlankSafe — не выставлены здесь (defaults в
- * WordEntity). FILL_IN_BLANK pipeline инжектит их централизованно после wave;
- * если поставить их заранее, pipeline пропустит запись (известный баг).
- */
 object WordDataEnglishInternetL3 {
 
     val sets: List<WordSetEntity> = listOf(
@@ -55,13 +18,6 @@ object WordDataEnglishInternetL3 {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 392 — Интернет и соцсети: углублённый (L3, RARE+EPIC)        ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── internet_l3_infrastructure (5) ────────────────────────────────
-
         WordEntity(id = 39201, setId = 392, languagePair = "en-ru", rarity = "RARE",
             original = "hosting", transliteration = "[ˈhoʊstɪŋ]", translation = "хостинг",
             definition = "The paid service of keeping a website's files on a computer that's always online.",
@@ -111,8 +67,6 @@ object WordDataEnglishInternetL3 {
             pos = "noun", semanticGroup = "internet_l3_infrastructure", fillInBlankExclusions = listOf(39201L, 39202L, 39203L, 39204L),
             fillInBlankDistractors = listOf("hashtag", "newsletter", "podcast", "webinar", "livestream", "thumbnail", "username", "subscription", "password", "wallpaper", "emoji", "tutorial", "follower", "giveaway", "influencer", "slogan", "logo", "playlist", "bookmark"),
             quizConflicts = listOf(39202L, 39204L)),
-
-        // ── internet_l3_algorithms (5) ────────────────────────────────────
 
         WordEntity(id = 39206, setId = 392, languagePair = "en-ru", rarity = "RARE",
             original = "recommendation", transliteration = "[ˌrɛkəmənˈdeɪʃən]", translation = "рекомендация (алгоритма)",
@@ -164,8 +118,6 @@ object WordDataEnglishInternetL3 {
             fillInBlankDistractors = listOf("blogging", "networking", "crowdfunding", "livestreaming", "podcasting", "vlogging", "phishing", "catfishing", "gaming", "multitasking", "matchmaking", "branding", "marketing", "fundraising", "outsourcing", "speed dating", "brainstorming", "recycling", "upcycling"),
             quizConflicts = listOf(39212L)),
 
-        // ── internet_l3_culture (5) ───────────────────────────────────────
-
         WordEntity(id = 39211, setId = 392, languagePair = "en-ru", rarity = "RARE",
             original = "doxxing", transliteration = "[ˈdɑksɪŋ]", translation = "доксинг (слив личных данных)",
             definition = "Publishing someone's private information online so a crowd can find and harass them.",
@@ -214,8 +166,6 @@ object WordDataEnglishInternetL3 {
             pos = "noun", semanticGroup = "internet_l3_culture", fillInBlankExclusions = listOf(39211L, 39212L, 39213L, 39221L, 39223L, 39225L),
             fillInBlankDistractors = listOf("indexing", "hosting", "blogging", "crowdfunding", "encryption", "throttling", "podcasting", "file sharing", "data mining", "buffering", "web design", "shoplifting", "online dating", "budgeting", "multitasking", "plagiarism", "parking", "insomnia", "catering"),
             quizConflicts = listOf(39211L, 39221L, 39222L, 39223L, 39225L)),
-
-        // ── internet_l3_business (5) ──────────────────────────────────────
 
         WordEntity(id = 39216, setId = 392, languagePair = "en-ru", rarity = "RARE",
             original = "monetisation", transliteration = "[ˌmɑnətəˈzeɪʃən]", translation = "монетизация",
@@ -266,8 +216,6 @@ object WordDataEnglishInternetL3 {
             pos = "noun", semanticGroup = "internet_l3_business", fillInBlankExclusions = listOf(39216L, 39217L, 39218L, 39219L),
             fillInBlankDistractors = listOf("target", "forecast", "report", "contract", "quota", "budget", "invoice", "spreadsheet", "commission", "tax", "meeting", "conference", "receipt", "chart", "bonus", "ledger", "record", "slump", "total", "award"),
             quizConflicts = listOf(39216L, 39217L, 39218L)),
-
-        // ── internet_l3_phenomena (5) ─────────────────────────────────────
 
         WordEntity(id = 39221, setId = 392, languagePair = "en-ru", rarity = "RARE",
             original = "cyberbullying", transliteration = "[ˈsaɪbərˌbʊliɪŋ]", translation = "кибербуллинг",

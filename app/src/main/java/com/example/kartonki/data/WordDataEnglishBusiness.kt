@@ -3,20 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary: «Бизнес и предпринимательство», уровни L1-L5 (5 sets, 125 words).
- *
- * Тема покрывает менеджмент, продажи, маркетинг, контракты, корпоративную
- * стратегию, M&A и продвинутую экономическую лексику. Сознательно не пересекается
- * с темами «Финансы» (личные деньги, банкинг) и «Работа и карьера» (резюме,
- * собеседование, рабочий день).
- *
- *   Set 420 — L1 (COMMON+UNCOMMON):  основы — компания, клиент, продажи
- *   Set 421 — L2 (UNCOMMON+RARE):    маркетинг, прибыль, заказы, склад
- *   Set 422 — L3 (RARE+EPIC):        стратегия, стартапы, agile, метрики
- *   Set 423 — L4 (EPIC+LEGENDARY):   M&A, корпоративная этика, юр. оговорки
- *   Set 424 — L5 (LEGENDARY):        экономика для носителя — арбитраж, рынок
- */
 object WordDataEnglishBusiness {
 
     val sets: List<WordSetEntity> = listOf(
@@ -68,13 +54,6 @@ object WordDataEnglishBusiness {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 420 — L1: основы бизнеса (COMMON+UNCOMMON)                   ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── business_people (5) ───────────────────────────────────────────
-
         WordEntity(id = 42001, setId = 420, languagePair = "en-ru", rarity = "COMMON",
             original = "worker", transliteration = "[ˈwɜːrkər]", translation = "работник",
             definition = "Someone who does a paid job at a company or factory.",
@@ -125,8 +104,6 @@ object WordDataEnglishBusiness {
             fillInBlankDistractors = listOf("customer", "client", "shopper", "buyer", "supplier", "competitor", "visitor", "landlord", "tenant", "dentist", "plumber", "passenger", "patient", "hairdresser", "grandson", "babysitter", "postman"),
             quizConflicts = listOf(42001L, 42004L, 42007L, 42008L, 42009L)),
 
-        // ── business_roles_sales (4) ──────────────────────────────────────
-
         WordEntity(id = 42006, setId = 420, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "shopper", transliteration = "[ˈʃɑːpər]", translation = "покупатель",
             definition = "A person walking through stores to look for things to buy.",
@@ -165,8 +142,6 @@ object WordDataEnglishBusiness {
             pos = "noun", semanticGroup = "business_roles_sales", fillInBlankExclusions = listOf(42001L, 42006L, 42007L, 42008L),
             fillInBlankDistractors = listOf("former boss", "retired director", "company founder", "previous owner", "loyal customer", "regular client", "key supplier", "main competitor", "major shareholder", "long-time partner", "founding member", "old caretaker", "ex-employee", "retired teacher", "regular visitor", "football fan"),
             quizConflicts = listOf(42001L, 42004L, 42005L)),
-
-        // ── business_company_basics (5) ───────────────────────────────────
 
         WordEntity(id = 42010, setId = 420, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "firm", transliteration = "[fɜːrm]", translation = "фирма",
@@ -218,8 +193,6 @@ object WordDataEnglishBusiness {
             fillInBlankDistractors = listOf("hospital", "library", "restaurant", "school", "museum", "bakery", "pharmacy", "hotel", "zoo", "farm", "newspaper", "bookstore", "bank", "theater", "supermarket"),
             quizConflicts = listOf(42010L, 42011L, 42012L, 42013L, 42003L)),
 
-        // ── business_goods_services (3) ───────────────────────────────────
-
         WordEntity(id = 42015, setId = 420, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "goods", transliteration = "[ɡʊdz]", translation = "товары, продукция",
             definition = "Physical things made or grown to be sold to people.",
@@ -247,8 +220,6 @@ object WordDataEnglishBusiness {
             exampleNative = "Мы deliver горячую пиццу к вашей двери меньше чем за тридцать минут.",
             pos = "verb", semanticGroup = "business_goods_services",
             fillInBlankDistractors = listOf("sell", "buy", "cook", "bake", "eat", "make", "taste", "cut", "slice", "heat", "freeze", "choose", "enjoy", "burn", "mix", "fry")),
-
-        // ── business_workspace (4) ────────────────────────────────────────
 
         WordEntity(id = 42018, setId = 420, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "storeroom", transliteration = "[ˈstɔːruːm]", translation = "подсобка",
@@ -287,8 +258,6 @@ object WordDataEnglishBusiness {
             pos = "phrase", semanticGroup = "business_workspace", fillInBlankExclusions = listOf(42019L, 42020L),
             fillInBlankDistractors = listOf("credit card", "gift card", "library card", "birthday card", "Christmas card", "playing card", "price tag", "phone bill", "train ticket", "boarding pass", "parking ticket", "shopping list", "shopping bag", "driving licence", "wedding ring", "coffee cup")),
 
-        // ── business_schedule (3) ─────────────────────────────────────────
-
         WordEntity(id = 42022, setId = 420, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "working week", transliteration = "[wɜːrk wiːk]", translation = "рабочая неделя",
             definition = "The days from Monday to Friday that most people spend at their jobs.",
@@ -324,12 +293,6 @@ object WordDataEnglishBusiness {
             exampleNative = "Мужчина у двери начал свою sales pitch о новом пылесосе.",
             pos = "phrase", semanticGroup = "business_roles_sales",
             fillInBlankDistractors = listOf("job interview", "business trip", "night shift", "lunch break", "staff meeting", "training course", "wedding speech", "acceptance speech", "driving lesson", "maths lesson", "piano lesson", "cooking class", "weather forecast", "love song", "bedtime story", "football match")),
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 421 — L2: маркетинг, прибыль, склад (UNCOMMON+RARE)          ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── business_marketing (5) ────────────────────────────────────────
 
         WordEntity(id = 42101, setId = 421, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "marketing", transliteration = "[ˈmɑːrkɪtɪŋ]", translation = "маркетинг",
@@ -381,8 +344,6 @@ object WordDataEnglishBusiness {
             quizConflicts = listOf(42104L, 42103L),
             fillInBlankDistractors = listOf("complaint", "refund", "invoice", "receipt", "expense", "cancellation", "delivery", "resignation", "warning", "delay", "absence", "mistake", "injury", "question", "password", "shower")),
 
-        // ── business_finance_basics (4) ───────────────────────────────────
-
         WordEntity(id = 42106, setId = 421, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "expense", transliteration = "[ɪkˈspɛns]", translation = "расход",
             definition = "Money spent on something needed to keep the business running.",
@@ -422,8 +383,6 @@ object WordDataEnglishBusiness {
             pos = "phrase", semanticGroup = "business_finance_basics",
             fillInBlankDistractors = listOf("dress code", "front door", "job title", "phone number", "office party", "mission statement", "coffee break", "car park", "price tag", "business card", "waiting list", "staff meeting", "lunch menu", "job interview", "exchange rate", "gift wrap"),
             quizConflicts = listOf(42115L, 42108L, 42110L)),
-
-        // ── business_sales_tactics (5) ────────────────────────────────────
 
         WordEntity(id = 42110, setId = 421, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "sales", transliteration = "[seɪlz]", translation = "продажи",
@@ -473,8 +432,6 @@ object WordDataEnglishBusiness {
             fillInBlankDistractors = listOf("staff meeting", "board meeting", "job interview", "business trip", "training course", "press conference", "night shift", "lunch break", "coffee break", "power cut", "bus strike", "fire drill", "maths exam", "school term", "football match", "tea party"),
             quizConflicts = listOf(42110L)),
 
-        // ── business_targets (3) ──────────────────────────────────────────
-
         WordEntity(id = 42115, setId = 421, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "target", transliteration = "[ˈtɑːrɡɪt]", translation = "цель, план",
             definition = "A number a team aims to reach by the end of a period.",
@@ -505,8 +462,6 @@ object WordDataEnglishBusiness {
             fillInBlankDistractors = listOf("deadline", "meeting", "interview", "invoice", "payment", "expense", "salary", "discount", "refund", "contract", "complaint", "vacancy", "customer", "competitor", "supplier", "shareholder", "warehouse"),
             quizConflicts = listOf(42115L)),
 
-        // ── business_planning (2) ─────────────────────────────────────────
-
         WordEntity(id = 42118, setId = 421, languagePair = "en-ru", rarity = "RARE",
             original = "quarterly", transliteration = "[ˈkwɔːrtərli]", translation = "ежеквартальный",
             definition = "Happening once every three months, so four times a year.",
@@ -524,8 +479,6 @@ object WordDataEnglishBusiness {
             exampleNative = "Через неделю после собеседования я отправил вежливое follow-up, чтобы узнать об их решении.",
             pos = "noun", semanticGroup = "business_planning",
             fillInBlankDistractors = listOf("refusal", "rejection", "resignation", "farewell", "invoice", "receipt", "refund", "payment", "bill", "contract", "order", "discount", "salary", "catalogue", "brochure", "parcel")),
-
-        // ── business_logistics (4) ────────────────────────────────────────
 
         WordEntity(id = 42120, setId = 421, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "warehouse", transliteration = "[ˈwɛərhaʊs]", translation = "склад",
@@ -565,8 +518,6 @@ object WordDataEnglishBusiness {
             pos = "noun", semanticGroup = "business_logistics", fillInBlankExclusions = listOf(42120L),
             fillInBlankDistractors = listOf("repair", "meeting", "complaint", "interview", "promotion", "advert", "contract", "bonus", "pay rise", "warning", "lesson", "massage", "haircut", "coffee", "photo", "phone call", "lunch")),
 
-        // ── business_clients (2) ──────────────────────────────────────────
-
         WordEntity(id = 42124, setId = 421, languagePair = "en-ru", rarity = "RARE",
             original = "client base", transliteration = "[ˈklaɪənt beɪs]", translation = "клиентская база",
             definition = "The full group of people who regularly buy from a firm.",
@@ -585,12 +536,6 @@ object WordDataEnglishBusiness {
             exampleNative = "Она завернула подарок на день рождения в блестящую gift wrap и перевязала его красной лентой.",
             pos = "phrase", semanticGroup = "business_clients", fillInBlankExclusions = listOf(42124L),
             fillInBlankDistractors = listOf("price tags", "business cards", "credit cards", "paper clips", "safety pins", "window glass", "nail polish", "shoe polish", "car paint", "candle wax", "lip gloss", "hair gel", "sun cream", "olive oil", "chocolate sauce", "floor tiles")),
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 422 — L3: стратегия, стартапы, agile (RARE+EPIC)             ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── business_strategy_advanced (5) ────────────────────────────────
 
         WordEntity(id = 42201, setId = 422, languagePair = "en-ru", rarity = "RARE",
             original = "segmentation", transliteration = "[ˌsɛɡmənˈteɪʃən]", translation = "сегментация рынка",
@@ -642,8 +587,6 @@ object WordDataEnglishBusiness {
             fillInBlankDistractors = listOf("stability", "loyalty", "compliance", "continuity", "transparency", "teamwork", "segmentation", "leadership", "expertise", "punctuality", "hospitality", "generosity", "politeness", "certainty", "accuracy", "craftsmanship", "flexibility", "modesty"),
             quizConflicts = listOf(42218L, 42214L)),
 
-        // ── business_metrics (4) ──────────────────────────────────────────
-
         WordEntity(id = 42206, setId = 422, languagePair = "en-ru", rarity = "EPIC",
             original = "KPI", transliteration = "[ˌkeɪ piː ˈaɪ]", translation = "ключевой показатель эффективности",
             definition = "A simple number a team watches to know if work is going well.",
@@ -683,8 +626,6 @@ object WordDataEnglishBusiness {
             pos = "noun", semanticGroup = "business_metrics", fillInBlankExclusions = listOf(42206L, 42207L),
             fillInBlankDistractors = listOf("founder", "workforce", "contract", "patent", "strategy", "supplier", "branding", "roadmap", "logistics", "slogan", "logo", "timetable", "deadline", "warehouse", "accountant", "packaging", "catalogue"),
             quizConflicts = listOf(42215L, 42206L, 42207L)),
-
-        // ── business_startup (6) ──────────────────────────────────────────
 
         WordEntity(id = 42210, setId = 422, languagePair = "en-ru", rarity = "EPIC",
             original = "burn rate", transliteration = "[bɜːrn reɪt]", translation = "темп расходов",
@@ -745,8 +686,6 @@ object WordDataEnglishBusiness {
             fillInBlankDistractors = listOf("charity", "franchise", "cooperative", "supplier", "retailer", "subsidiary", "monopoly", "partnership", "wholesaler", "shareholder", "landlord", "trademark", "takeover", "merger", "competitor", "customer", "dinosaur", "phoenix"),
             quizConflicts = listOf(42209L)),
 
-        // ── business_strategy_terms (3) ───────────────────────────────────
-
         WordEntity(id = 42216, setId = 422, languagePair = "en-ru", rarity = "EPIC",
             original = "go-to-market", transliteration = "[ˌɡoʊ tə ˈmɑːrkɪt]", translation = "связанный с выводом товара на рынок",
             definition = "Describing how a firm will launch a new product and reach its first buyers.",
@@ -776,8 +715,6 @@ object WordDataEnglishBusiness {
             pos = "noun", semanticGroup = "business_strategy_terms", fillInBlankExclusions = listOf(42217L),
             fillInBlankDistractors = listOf("audit", "strike", "rebranding", "launch", "sponsorship", "inspection", "forecast", "recall", "delay", "training", "interview", "advert", "refund", "discount", "conference", "celebration", "breakfast"),
             quizConflicts = listOf(42205L)),
-
-        // ── business_agile (4) ────────────────────────────────────────────
 
         WordEntity(id = 42219, setId = 422, languagePair = "en-ru", rarity = "EPIC",
             original = "agile", transliteration = "[ˈædʒaɪl]", translation = "гибкий",
@@ -819,8 +756,6 @@ object WordDataEnglishBusiness {
             fillInBlankDistractors = listOf("label", "warranty", "packaging", "price", "barcode", "recall", "logo", "shortage", "supplier", "refund", "tester", "sample", "buyer", "discount", "invoice", "receipt"),
             quizConflicts = listOf(42216L, 42220L)),
 
-        // ── business_legal_basics (3) ─────────────────────────────────────
-
         WordEntity(id = 42223, setId = 422, languagePair = "en-ru", rarity = "RARE",
             original = "proprietary", transliteration = "[prəˈpraɪəˌtɛri]", translation = "проприетарный, принадлежащий компании",
             definition = "Owned by one firm and not free for others to copy or sell.",
@@ -848,12 +783,6 @@ object WordDataEnglishBusiness {
             exampleNative = "Из-за избытка red tape открытие маленького кафе требует нескольких месяцев возни с бланками и разрешениями.",
             pos = "phrase", semanticGroup = "business_legal_basics",
             fillInBlankDistractors = listOf("customer loyalty", "office equipment", "job satisfaction", "team spirit", "paid leave", "word of mouth", "sticky tape", "free time", "pocket money", "junk food", "fresh air", "body language", "public transport", "small talk", "hand luggage", "street art", "first aid")),
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 423 — L4: M&A, корпоративная этика (EPIC+LEGENDARY)          ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── business_ma (5) ───────────────────────────────────────────────
 
         WordEntity(id = 42301, setId = 423, languagePair = "en-ru", rarity = "EPIC",
             original = "synergy", transliteration = "[ˈsɪnərdʒi]", translation = "синергия",
@@ -905,8 +834,6 @@ object WordDataEnglishBusiness {
             fillInBlankDistractors = listOf("expansion", "founding", "launch", "growth", "management", "valuation", "ownership", "registration", "success", "modernisation", "sponsorship", "reputation", "promotion", "profitability", "popularity", "inspection"),
             quizConflicts = listOf(42303L)),
 
-        // ── business_market_structure (4) ─────────────────────────────────
-
         WordEntity(id = 42306, setId = 423, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "oligopoly", transliteration = "[ˌɒlɪˈɡɒpəli]", translation = "олигополия",
             definition = "A market where only a few large sellers control most of the trade.",
@@ -946,8 +873,6 @@ object WordDataEnglishBusiness {
             pos = "phrase", semanticGroup = "business_market_structure",
             fillInBlankDistractors = listOf("press release", "sales pitch", "product launch", "mission statement", "bank loan", "credit note", "job title", "price tag", "tax return", "business card", "market stall", "user manual", "charity auction", "pay rise", "dress code", "gift voucher", "public holiday"),
             quizConflicts = listOf(42314L, 42311L)),
-
-        // ── business_corp_finance (5) ─────────────────────────────────────
 
         WordEntity(id = 42310, setId = 423, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "amortisation", transliteration = "[əˌmɔːrtəˈzeɪʃən]", translation = "амортизация",
@@ -997,8 +922,6 @@ object WordDataEnglishBusiness {
             pos = "phrase", semanticGroup = "business_corp_finance",
             quizConflicts = listOf(42309L, 42310L, 42311L),
             fillInBlankDistractors = listOf("bank loan", "board member", "regular customer", "trade fair", "tax return", "business trip", "sales assistant", "delivery van", "job applicant", "staff canteen", "spare part", "power tool", "paper invoice", "shop window", "warehouse worker", "conference room")),
-
-        // ── business_legal_advanced (5) ───────────────────────────────────
 
         WordEntity(id = 42315, setId = 423, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "indemnity", transliteration = "[ɪnˈdɛmnɪti]", translation = "гарантия возмещения убытков",
@@ -1050,8 +973,6 @@ object WordDataEnglishBusiness {
             quizConflicts = listOf(42316L),
             fillInBlankDistractors = listOf("salary", "payslip", "job title", "expense account", "overtime", "commute", "hairstyle", "lunch break", "business card", "handshake", "desk", "work ethic", "punctuality", "shopping list", "parking space", "coffee mug")),
 
-        // ── business_governance (3) ───────────────────────────────────────
-
         WordEntity(id = 42320, setId = 423, languagePair = "en-ru", rarity = "EPIC",
             original = "proxy", transliteration = "[ˈprɒksi]", translation = "доверенное лицо",
             definition = "A person allowed to vote at a meeting on behalf of someone else.",
@@ -1079,8 +1000,6 @@ object WordDataEnglishBusiness {
             exampleNative = "После многих лет на заводе он нашёл white-collar работу за письменным столом.",
             pos = "adjective", semanticGroup = "business_governance",
             fillInBlankDistractors = listOf("blue-collar", "manual", "physical", "dangerous", "nautical", "culinary", "theatrical", "botanical", "muddy", "rural", "rhythmic")),
-
-        // ── business_ethics (3) ───────────────────────────────────────────
 
         WordEntity(id = 42323, setId = 423, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "golden parachute", transliteration = "[ˈɡoʊldən ˈpærəʃuːt]", translation = "золотой парашют",
@@ -1111,12 +1030,6 @@ object WordDataEnglishBusiness {
             pos = "noun", semanticGroup = "business_ethics",
             fillInBlankDistractors = listOf("promotion", "pay rise", "salary", "pension", "dividend", "subsidy", "discount", "sponsorship", "handshake", "holiday", "advert", "logo", "reward", "lunch break", "invitation", "farewell party", "forecast", "compliment"),
             quizConflicts = listOf(42323L, 42315L)),
-
-        // ╔══════════════════════════════════════════════════════════════════╗
-        // ║ Set 424 — L5: лексика для носителей (LEGENDARY)                  ║
-        // ╚══════════════════════════════════════════════════════════════════╝
-
-        // ── business_market_advanced (5) ──────────────────────────────────
 
         WordEntity(id = 42401, setId = 424, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "monopsony", transliteration = "[məˈnɒpsəni]", translation = "монопсония",
@@ -1166,8 +1079,6 @@ object WordDataEnglishBusiness {
             fillInBlankDistractors = listOf("fair competition", "economic growth", "price stability", "free trade", "brand loyalty", "market research", "working capital", "job security", "public awareness", "legal advice", "quality control", "staff training", "customer loyalty", "remote work", "online shopping", "heavy traffic", "public transport"),
             quizConflicts = listOf(42408L, 42407L)),
 
-        // ── business_econ_theory (5) ──────────────────────────────────────
-
         WordEntity(id = 42406, setId = 424, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "stagflation", transliteration = "[stæɡˈfleɪʃən]", translation = "стагфляция",
             definition = "A painful mix of rising prices and a sluggish, struggling economy.",
@@ -1214,8 +1125,6 @@ object WordDataEnglishBusiness {
             exampleNative = "Напечатать банкноту стоит недорого, а разрыв между этой суммой и её номиналом — это seigniorage.",
             pos = "noun", semanticGroup = "business_econ_theory", fillInBlankExclusions = listOf(42406L, 42409L),
             fillInBlankDistractors = listOf("inflation", "depreciation", "hypothecation", "contango", "backwardation", "collateral", "bankruptcy", "insurance", "debt", "autarky", "overtime", "outsourcing", "bookkeeping", "unemployment", "rent", "sponsorship", "payroll")),
-
-        // ── business_policy (5) ───────────────────────────────────────────
 
         WordEntity(id = 42411, setId = 424, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "dirigisme", transliteration = "[diˌriːˈʒiːzəm]", translation = "дирижизм",
@@ -1266,8 +1175,6 @@ object WordDataEnglishBusiness {
             fillInBlankDistractors = listOf("laissez-faire", "globalisation", "deregulation", "privatisation", "deflation", "bankruptcy", "free trade", "outsourcing", "unemployment", "liquidation", "franchising", "crowdfunding", "sponsorship", "philanthropy", "generosity", "hospitality", "feudalism"),
             quizConflicts = listOf(42411L, 42412L, 42413L)),
 
-        // ── business_finance_advanced (5) ─────────────────────────────────
-
         WordEntity(id = 42416, setId = 424, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "hypothecation", transliteration = "[haɪˌpɒθɪˈkeɪʃən]", translation = "залог без передачи имущества",
             definition = "Pledging property as security for a loan while keeping daily use of it.",
@@ -1312,8 +1219,6 @@ object WordDataEnglishBusiness {
             exampleNative = "Он угрожал захватом, пока фирма не выкупила его акции втридорога: классический greenmail.",
             pos = "noun", semanticGroup = "business_finance_advanced", fillInBlankExclusions = listOf(42416L, 42417L, 42418L, 42419L),
             fillInBlankDistractors = listOf("protectionism", "hypothecation", "tax evasion", "money laundering", "counterfeiting", "crowdfunding", "franchising", "insurance", "bankruptcy", "bookkeeping", "outsourcing", "sponsorship", "taxation", "smuggling", "shoplifting", "plagiarism", "telemarketing", "philanthropy")),
-
-        // ── business_culture (5) ──────────────────────────────────────────
 
         WordEntity(id = 42421, setId = 424, languagePair = "en-ru", rarity = "LEGENDARY",
             original = "zaibatsu", transliteration = "[zaɪˈbɑːtsuː]", translation = "дзайбацу",

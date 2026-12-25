@@ -3,51 +3,6 @@ package com.example.kartonki.data
 import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.db.entity.WordSetEntity
 
-/**
- * English vocabulary — set 472.
- * Образование: онлайн-обучение и EdTech (L4 / RARE + EPIC).
- *
- * Расширение темы «Образование». Дополняет существующие en-ru сеты:
- *   - 7, 15, 27    — школьная лексика (L1-L2): teacher, lesson, exam, homework,
- *                    classroom, blackboard, chalk.
- *   - 43, 44       — учебные навыки (L2-L3): essay, research, study, summarise,
- *                    outline, citation.
- *   - 59           — академический дискурс (L3): paradigm, hypothesise, premise,
- *                    refute, posit, methodology.
- *   - 326 (L5)     — архаика и теория педагогики: pedagogy, didactic, Socratic,
- *                    andragogy, scholastic, hermeneutic.
- *
- * Подтема — современная цифровая педагогика 2020-х:
- *   онлайн-форматы (MOOC, webinar, blended learning, self-paced, cohort-based),
- *   инструменты EdTech (LMS, virtual classroom, breakout room, whiteboard,
- *     captioning),
- *   современные методики (flipped classroom, gamification, adaptive learning,
- *     scaffolding, mastery learning),
- *   проектная и оценочная педагогика (project-based learning, inquiry-based
- *     learning, formative assessment, summative assessment, differentiation),
- *   контент и сертификация (OER, modular curriculum, learning path, digital
- *     badge, microcredential).
- *
- * НЕ дубли (проверено grep по всем WordDataEnglish*.kt):
- *   polling (Expanded — другая тема), peer review (Entertainment L5), andragogy
- *   и Socratic (EducationL5), milestone (Holidays/Work). Все эти слова
- *   исключены и заменены. Остальные 25 — впервые в базе.
- *
- * Распределение редкости (2 смежных уровня по `validate_rarity_spread`):
- *   RARE — 13 слов (отраслевой стандарт онлайн-обучения, узнаваем большинством
- *          практиков EdTech).
- *   EPIC — 12 слов (профлексика методиста: формативное/суммативное оценивание,
- *          scaffolding, mastery learning, OER, microcredential).
- *
- * Пять семантических подгрупп (по 5 слов):
- *   edu_edtech_formats   — онлайн-форматы курсов
- *   edu_edtech_tools     — инструменты виртуального класса
- *   edu_edtech_methods   — современные методики преподавания
- *   edu_edtech_pedagogy  — проектная и оценочная педагогика
- *   edu_edtech_content   — контент и сертификация
- *
- * Word IDs: 47201..47225 (setId × 100 + position).
- */
 object WordDataEnglishEducationEdTech {
 
     val sets: List<WordSetEntity> = listOf(
@@ -63,8 +18,6 @@ object WordDataEnglishEducationEdTech {
     )
 
     val words: List<WordEntity> = listOf(
-
-        // ── edu_edtech_formats (онлайн-форматы курсов) ────────────────────────
         WordEntity(id = 47201, setId = 472, languagePair = "en-ru", rarity = "EPIC",
             original = "MOOC", transliteration = "[muk]", translation = "массовый открытый онлайн-курс",
             definition = "An internet class that thousands of people anywhere can join, usually for free.",
@@ -111,7 +64,6 @@ object WordDataEnglishEducationEdTech {
             quizConflicts = listOf(47201L, 47206L, 47223L),
             fillInBlankDistractors = listOf("IPO", "ETF", "SUV", "NPC", "DNA", "MVP", "KPI", "RFQ", "ROI", "VAR", "DLC", "ATM", "GIF", "PIN", "NIMBY")),
 
-        // ── edu_edtech_tools (инструменты виртуального класса) ────────────────
         WordEntity(id = 47206, setId = 472, languagePair = "en-ru", rarity = "RARE",
             original = "breakout room", transliteration = "[ˈbreɪkˌaʊt rum]", translation = "комната для работы в группах",
             definition = "A separate video space where a few students talk apart from the whole class.",
@@ -157,7 +109,6 @@ object WordDataEnglishEducationEdTech {
             fillInBlankDistractors = listOf("airplane mode", "spell check", "screen sharing", "money laundering", "online banking", "file sharing", "data entry", "video editing", "cookie consent", "spam filtering", "dark mode", "word processing", "cloud storage", "digital marketing", "identity theft"),
             quizConflicts = listOf(47203L, 47204L, 47208L, 47209L, 47211L, 47212L, 47213L, 47215L)),
 
-        // ── edu_edtech_methods (современные методики преподавания) ────────────
         WordEntity(id = 47211, setId = 472, languagePair = "en-ru", rarity = "EPIC",
             original = "scaffolding", transliteration = "[ˈskæfəldɪŋ]", translation = "временная поддержка в обучении, скаффолдинг",
             definition = "Temporary hints and models a teacher gives, then takes away bit by bit.",
@@ -204,7 +155,6 @@ object WordDataEnglishEducationEdTech {
             quizConflicts = listOf(47210L, 47211L, 47212L, 47213L),
             fillInBlankDistractors = listOf("insulation", "irrigation", "procurement", "seasoning", "refrigeration", "catering", "metabolism", "fermentation", "ventilation", "lodging", "taxidermy", "sanitation", "reforestation", "upholstery", "choreography")),
 
-        // ── edu_edtech_pedagogy (проектная и оценочная педагогика) ────────────
         WordEntity(id = 47216, setId = 472, languagePair = "en-ru", rarity = "RARE",
             original = "elective", transliteration = "[ɪˈlɛktɪv]", translation = "курс по выбору, факультатив",
             definition = "A class you pick yourself, not one every student has to take.",
@@ -249,7 +199,6 @@ object WordDataEnglishEducationEdTech {
             fillInBlankDistractors = listOf("perishable", "biennial", "deciduous", "malignant", "landlocked", "monetary", "colloquial", "haggard", "amphibious", "culpable", "extinct", "biodegradable", "residential", "carnivorous", "inaugural"),
             quizConflicts = listOf(47203L, 47204L)),
 
-        // ── edu_edtech_content (контент и сертификация) ───────────────────────
         WordEntity(id = 47221, setId = 472, languagePair = "en-ru", rarity = "RARE",
             original = "hands-on", transliteration = "[ˌhændzˈɑn]", translation = "практический",
             definition = "Letting you do the thing yourself instead of only reading or hearing about it.",
