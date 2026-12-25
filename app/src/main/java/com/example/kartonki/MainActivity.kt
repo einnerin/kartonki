@@ -4,6 +4,7 @@ import android.content.pm.ActivityInfo
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.runtime.CompositionLocalProvider
@@ -45,6 +46,13 @@ class MainActivity : ComponentActivity() {
                 } else {
                     ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
                 }
+            }
+            // Status/navigation bar icons follow the app theme, not the system one.
+            LaunchedEffect(isDarkTheme) {
+                val transparent = android.graphics.Color.TRANSPARENT
+                val style = if (isDarkTheme) SystemBarStyle.dark(transparent)
+                            else SystemBarStyle.light(transparent, transparent)
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
             KartonkiTheme(darkTheme = isDarkTheme) {
                 CompositionLocalProvider(
