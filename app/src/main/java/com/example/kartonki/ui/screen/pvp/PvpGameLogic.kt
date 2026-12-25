@@ -38,23 +38,6 @@ object PvpGameLogic {
     }
 
     /**
-     * Returns distractor candidates ordered by semantic similarity:
-     *  tier1 = same pos + same semanticGroup (best distractors)
-     *  tier2 = same pos, different semanticGroup
-     *  tier3 = different pos (fallback)
-     */
-    fun pickDistractors(word: Word, allWords: List<Word>): List<Word> {
-        // Other senses of the same word and synonyms are never distractors (two correct
-        // answers) — see QuizBuilder.canDistract.
-        val candidates = allWords.filter { QuizBuilder.canDistract(word, it) }
-        if (word.pos == null && word.semanticGroup == null) return candidates.shuffled()
-        val tier1 = candidates.filter { it.pos == word.pos && it.semanticGroup == word.semanticGroup }.shuffled()
-        val tier2 = candidates.filter { it.pos == word.pos && it.semanticGroup != word.semanticGroup }.shuffled()
-        val tier3 = candidates.filter { it.pos != word.pos }.shuffled()
-        return QuizBuilder.varietyWindow(tier1 + tier2 + tier3)
-    }
-
-    /**
      * Builds a quiz for [word] using [allWords] as the distractor pool.
      * Randomly picks from translation / definition / fill_blank based on available data.
      * Returns null if fewer than 3 distractors are available.
@@ -71,13 +54,15 @@ object PvpGameLogic {
      *    visually identical (and both-correct) choices.
      */
     fun buildQuiz(word: Word, allWords: List<Word>): PvpQuiz {
-        val others = pickDistractors(word, allWords)
+        val others = QuizBuilder.pickDistractors(word, allWords)
+        // Too few words of the same part of speech → only questions with foreign-word options.
+        val wordListOnly = QuizBuilder.needsWordListOptions(word, allWords)
         // A tiny distractor pool can't fill a multiple-choice/definition/fill-blank
         // question, but translationQuiz pads with placeholders and always builds a
         // playable 4-option quiz. Falling back here (instead of returning null) keeps
         // the PvP game from freezing — a null forced the caller to stop the timer and
         // bail mid-turn with no recovery (local + online).
-        if (others.size < 3) return translationQuiz(word, others)
+        if (others.size < 3 && !wordListOnly) return translationQuiz(word, others)
 
         // Same guard as the single-player pipeline: only offer fill_blank when it's
         // flagged safe and the blank can actually be formed.
@@ -86,7 +71,7 @@ object PvpGameLogic {
 
         val candidates = buildList {
             if (!QuizBuilder.translationRevealsHeadword(word)) add("translation")
-            if (word.definition != null && others.count { it.definition != null } >= 3) add("definition")
+            if (!wordListOnly && word.definition != null && others.count { it.definition != null } >= 3) add("definition")
             if (blankSentence != null && QuizBuilder.fillBlankWrongOptions(word).size >= 3) add("fill_blank")
         }
 
@@ -119,9 +104,18 @@ object PvpGameLogic {
                     correctAnswer = word.original,
                 )
             }
-            else -> translationQuiz(word, others)
+            else -> if (wordListOnly) reverseTranslationQuiz(word, allWords) else translationQuiz(word, others)
         }
     }
+
+    /** Native translation → pick the foreign word; options from the word's whitelist. */
+    private fun reverseTranslationQuiz(word: Word, allWords: List<Word>) = PvpQuiz(
+        playedCard = word,
+        question = word.translation,
+        questionLabel = "Выберите слово:",
+        options = (QuizBuilder.wordListOptions(word, allWords).shuffled().take(3) + word.original).shuffled(),
+        correctAnswer = word.original,
+    )
 
     fun translationQuiz(word: Word, others: List<Word>): PvpQuiz {
         val wrongs = uniqueDistractorTexts(others, correct = word.translation, blocked = word.disputedOptions) { it.translation }

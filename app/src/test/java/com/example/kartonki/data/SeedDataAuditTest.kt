@@ -4,6 +4,7 @@ import com.example.kartonki.data.db.entity.WordEntity
 import com.example.kartonki.data.repository.toDomain
 import com.example.kartonki.domain.model.DeckLevel
 import com.example.kartonki.domain.model.Rarity
+import com.example.kartonki.domain.quiz.QuizBuilder
 import org.junit.Assert.*
 import org.junit.Ignore
 import org.junit.Test
@@ -77,7 +78,11 @@ class SeedDataAuditTest {
                     val tr = (1..40).flatMap {
                         com.example.kartonki.domain.quiz.QuizBuilder.buildQuizStep(w, com.example.kartonki.domain.model.StudyQuizType.MULTIPLE_CHOICE_TRANSLATION, pool).options
                     }.toSet() - w.translation
-                    if (tr.size < 5) add("$tag: translation task shows only ${tr.size} different wrong options in 40 builds")
+                    // Options are the word's own part of speech only, so a word with 3–4 such
+                    // set-mates cannot show more than those; with fewer than 3 the task isn't asked.
+                    val mates = pool.count { it.pos == w.pos && QuizBuilder.canDistract(w, it) }
+                    if (com.example.kartonki.domain.model.StudyQuizType.MULTIPLE_CHOICE_TRANSLATION in types && tr.size < minOf(5, mates))
+                        add("$tag: translation task shows only ${tr.size} different wrong options in 40 builds")
                     if (com.example.kartonki.domain.model.StudyQuizType.FILL_IN_BLANK in types) {
                         val fib = (1..40).flatMap {
                             com.example.kartonki.domain.quiz.QuizBuilder.buildQuizStep(w, com.example.kartonki.domain.model.StudyQuizType.FILL_IN_BLANK, pool).options
@@ -95,6 +100,18 @@ class SeedDataAuditTest {
      * options for «вставь слово». Mechanical guards; the semantic «doesn't fit» check is
      * done by two independent judges in the pipeline (docs/claude/fill-in-blank-pipeline.md).
      */
+    @Test fun `EN — wrong options are the same part of speech as the answer`() {
+        val mixed = WordRegistry.allWords.filter { it.languagePair == "en-ru" }.groupBy { it.setId }.flatMap { (setId, es) ->
+            val pool = es.map { it.toDomain() }
+            // setId 0 — helper words outside any set: never in a lesson
+            if (setId == 0L) return@flatMap emptyList<String>()
+            pool.filter { w ->
+                !QuizBuilder.needsWordListOptions(w, pool) && QuizBuilder.pickDistractors(w, pool).take(3).any { it.pos != w.pos }
+            }.map { "Set $setId '${it.original}' (${it.pos})" }
+        }
+        fail("Words with neither 3 set-mates of their part of speech nor a whitelist", mixed)
+    }
+
     @Test fun `EN — FILL_IN_BLANK whitelist is well-formed`() {
         val vowelStart = Regex("^([aeiou]|x-|hour|honest|heir)", RegexOption.IGNORE_CASE) // vowel SOUND: an x-ray, an hour
         val consonantSoundExceptions = Regex("^(u[nr]i|use|usu|ubiq|utop|unanim|ukul|eu|one|once)", RegexOption.IGNORE_CASE)

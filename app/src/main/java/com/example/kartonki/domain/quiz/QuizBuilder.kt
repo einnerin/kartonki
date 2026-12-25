@@ -86,8 +86,11 @@ object QuizBuilder {
 
         // A translation that contains the headword («de facto (фактически)», «USB») gives
         // the answer away in both translation directions.
+        // Too few set-mates of the same part of speech → only types whose options are
+        // foreign words (taken from the whitelist, see needsWordListOptions).
+        val wordListOnly = needsWordListOptions(word, allWords)
         if ("translation" in enabledTypes && cands.size >= 3 && !translationRevealsHeadword(word)) {
-            available.add(StudyQuizType.MULTIPLE_CHOICE_TRANSLATION)
+            if (!wordListOnly) available.add(StudyQuizType.MULTIPLE_CHOICE_TRANSLATION)
             available.add(StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION)
         }
 
@@ -97,11 +100,11 @@ object QuizBuilder {
             val foreignDefCount = cands.count { it.definition != null }
             val nativeDefCount  = cands.count { it.definitionNative != null }
             if (defForeign && word.definition != null && foreignDefCount >= 3) {
-                available.add(StudyQuizType.MULTIPLE_CHOICE_DEFINITION)
+                if (!wordListOnly) available.add(StudyQuizType.MULTIPLE_CHOICE_DEFINITION)
                 available.add(StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF)
             }
             if (defNative && word.definitionNative != null && nativeDefCount >= 3) {
-                available.add(StudyQuizType.MULTIPLE_CHOICE_DEFINITION_NATIVE)
+                if (!wordListOnly) available.add(StudyQuizType.MULTIPLE_CHOICE_DEFINITION_NATIVE)
                 available.add(StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF_NATIVE)
             }
         }
@@ -199,6 +202,9 @@ object QuizBuilder {
         distractorPool: List<Word> = allWords,
     ): StudyStep.Quiz {
         val others = pickDistractors(word, distractorPool)
+        // Non-null → the three «pick the foreign word» types take their options from here.
+        val wordList = if (needsWordListOptions(word, distractorPool))
+            wordListOptions(word, distractorPool).shuffled().take(3) else null
         return when (type) {
             StudyQuizType.MULTIPLE_CHOICE_TRANSLATION -> {
                 val wrongs = uniqueDistractorTexts(others, correct = word.translation, count = 3, blocked = word.disputedOptions) {
@@ -213,7 +219,7 @@ object QuizBuilder {
                 // Native translation → pick the foreign word. Distractors with the SAME
                 // translation are skipped: for "большой" both "big" and "large" would be
                 // correct, and the user couldn't know which one the app expects.
-                val wrongs = uniqueDistractorTexts(
+                val wrongs = wordList ?: uniqueDistractorTexts(
                     others.filter { !it.translation.trim().equals(word.translation.trim(), ignoreCase = true) },
                     correct = word.original, count = 3, blocked = word.disputedOptions,
                 ) { it.original }
@@ -241,7 +247,7 @@ object QuizBuilder {
                     correctAnswer = word.definitionNative!!)
             }
             StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF -> {
-                val wrongs = uniqueDistractorTexts(
+                val wrongs = wordList ?: uniqueDistractorTexts(
                     others.filter { it.definition != null }, correct = word.original, count = 3, blocked = word.disputedOptions,
                 ) { it.original }
                 if (wrongs.size < 3) return fallbackTranslation(word, distractorPool)
@@ -250,7 +256,7 @@ object QuizBuilder {
                     correctAnswer = word.original)
             }
             StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF_NATIVE -> {
-                val wrongs = uniqueDistractorTexts(
+                val wrongs = wordList ?: uniqueDistractorTexts(
                     others.filter { it.definitionNative != null }, correct = word.original, count = 3, blocked = word.disputedOptions,
                 ) { it.original }
                 if (wrongs.size < 3) return fallbackTranslation(word, distractorPool)
@@ -298,16 +304,6 @@ object QuizBuilder {
         return result
     }
 
-    /**
-     * Returns distractor words ranked by semantic proximity.
-     *
-     * Closest first — makes the quiz harder:
-     *  Tier 1 — same pos AND semanticGroup (closest, trickiest distractors)
-     *  Tier 2 — same pos only
-     *  Tier 3 — everything else
-     * Not used by FILL_IN_BLANK: that type draws only from the word's own verified
-     * whitelist ([fillBlankWrongOptions]).
-     */
     /**
      * Variety: shuffle the closest [VARIETY_WINDOW] candidates instead of always taking the
      * first 3. 14% of words have exactly 3 same-group set-mates, so the options were the
@@ -369,6 +365,17 @@ object QuizBuilder {
         Regex("(?<!\\p{L})" + Regex.escape(word.original.trim()) + "(?!\\p{L})", RegexOption.IGNORE_CASE)
             .containsMatchIn(word.translation)
 
+    /**
+     * Returns distractor words ranked by semantic proximity. Shared by the lesson and PvP.
+     *
+     * Closest first — makes the quiz harder:
+     *  Tier 1 — same pos AND semanticGroup (closest, trickiest distractors)
+     *  Tier 2 — same pos only
+     *  Tier 3 — other pos: last resort, never mixed into the variety window. A lone verb
+     *           among nouns gives itself away («усыновить» → relative, divorce, adopt).
+     * Not used by FILL_IN_BLANK: that type draws only from the word's own verified
+     * whitelist ([fillBlankWrongOptions]).
+     */
     internal fun pickDistractors(
         word: Word,
         allWords: List<Word>,
@@ -378,7 +385,25 @@ object QuizBuilder {
         val sameSem = candidates.filter { it.pos == word.pos && it.semanticGroup == word.semanticGroup }.shuffled()
         val diffSem = candidates.filter { it.pos == word.pos && it.semanticGroup != word.semanticGroup }.shuffled()
         val diffPos = candidates.filter { it.pos != word.pos }.shuffled()
-        return varietyWindow(sameSem + diffSem + diffPos)
+        return varietyWindow(sameSem + diffSem) + diffPos
+    }
+
+    /**
+     * Fewer than 3 usable set-mates of the word's part of speech, but its whitelist can fill
+     * a question. Then only «pick the foreign word» questions are asked, with options from
+     * the whitelist — it holds words of the same part of speech and form.
+     */
+    internal fun needsWordListOptions(word: Word, allWords: List<Word>): Boolean =
+        word.pos != null &&
+            allWords.count { it.pos == word.pos && canDistract(word, it) } < 3 &&
+            wordListOptions(word, allWords).size >= 3
+
+    /** The whitelist without set-mates that may not stand next to [word] (synonyms, quizConflicts). */
+    internal fun wordListOptions(word: Word, allWords: List<Word>): List<String> {
+        val barred = allWords
+            .filter { it.id != word.id && it.setId == word.setId && !canDistract(word, it) }
+            .mapTo(HashSet()) { optionKey(it.original) }
+        return fillBlankWrongOptions(word).filter { optionKey(it) !in barred }
     }
 
     /**

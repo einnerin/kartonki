@@ -31,3 +31,4 @@ Known pitfalls (found by editors in earlier sets; check each one)
 - definitionNative must not use the translation of a set-mate, and must not call a plant, animal or thing by a wrong gender: give it a noun to lean on, or agree with the translation.
 - Do not put a garment, animal or dish into a place, era or on a wearer that contradicts its definition.
 - Check every pair of set-mates once: could the definition of one describe the other?
+Options must be the same part of speech as the headword: for an adjective give adjectives, not nouns used before a noun (nuclear: not kitchen, golf). The app also uses them for translation and definition questions, so an option must not be a synonym either.

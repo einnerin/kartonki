@@ -641,4 +641,42 @@ class QuizBuilderTest {
             assertFalse(disputedTr in com.example.kartonki.ui.screen.pvp.PvpGameLogic.buildQuiz(target, p2).options)
         }
     }
+
+    // ── Wrong options are always the same part of speech ───────────────────────
+
+    @Test fun `exactly 3 same-pos set-mates - other parts of speech never mix in`() {
+        val verb = makeWord(1, pos = "verb")
+        val verbs = (2L..4L).map { makeWord(it, pos = "verb", semanticGroup = "groupB") }
+        val nouns = (5L..25L).map { makeWord(it, pos = "noun") }
+        val pool = listOf(verb) + verbs + nouns
+        repeat(100) {
+            assertEquals(verbs.map { it.id }.toSet(), QuizBuilder.pickDistractors(verb, pool).take(3).map { it.id }.toSet())
+            val step = QuizBuilder.buildQuizStep(verb, StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION, pool)
+            assertEquals(verbs.map { it.original }.toSet(), step.options.toSet() - verb.original)
+        }
+    }
+
+    @Test fun `fewer than 3 same-pos set-mates - options come from the whitelist, in lesson and PvP`() {
+        val list = listOf("hire", "scold", "visit", "obey", "take in")
+        val verb = makeWord(1, original = "adopt", pos = "verb", example = "They want to adopt a boy.",
+            fillInBlankDistractors = list).copy(quizConflicts = listOf(2L))
+        val synonym = makeWord(2, original = "take in", pos = "verb")
+        val pool = listOf(verb, synonym, makeWord(3, pos = "verb")) + (5L..25L).map { makeWord(it) }
+        val types = QuizBuilder.availableQuizTypesFor(verb, pool)
+        assertEquals(setOf(StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION, StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF,
+            StudyQuizType.MULTIPLE_CHOICE_WORD_FROM_DEF_NATIVE, StudyQuizType.FILL_IN_BLANK), types)
+        repeat(100) {
+            (types - StudyQuizType.FILL_IN_BLANK).forEach { type ->
+                val step = QuizBuilder.buildQuizStep(verb, type, pool)
+                assertEquals(type, step.type)
+                assertEquals(4, step.options.toSet().size)
+                assertTrue("${step.options}", (step.options - "adopt").all { it in list && it != "take in" })
+            }
+            val pvp = com.example.kartonki.ui.screen.pvp.PvpGameLogic.buildQuiz(verb, pool)
+            assertEquals("adopt", pvp.correctAnswer)
+            assertTrue("${pvp.options}", (pvp.options - "adopt").all { it in list })
+        }
+        // A brand-new word (level 0) still gets a translation question.
+        assertEquals(StudyQuizType.MULTIPLE_CHOICE_REVERSE_TRANSLATION, QuizBuilder.pickQuizType(verb, pool, wordLevel = 0))
+    }
 }
