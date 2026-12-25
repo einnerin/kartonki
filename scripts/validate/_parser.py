@@ -265,7 +265,8 @@ def find_file_for_set_id(set_id, data_dir=None):
     search_dir = Path(data_dir) if data_dir else ROOT
     for kt in sorted(search_dir.glob("WordData*.kt")):
         content = kt.read_text(encoding="utf-8")
-        if re.search(rf'\bsetId\s*=\s*{set_id}\b', content):
+        # именно поле слова: номер набора встречается и в комментариях пресет-колод (// setId=284)
+        if re.search(rf'\bsetId\s*=\s*{set_id}\s*,\s*languagePair', content):
             return kt
     return None
 

@@ -86,7 +86,7 @@ cd scripts/validate/quiz_review
 python audit_dump.py --applied <setId>     # → _work/<setId>/audit_in.jsonl
 ```
 
-Два независимых агента: аудитор и лексикограф (`prompts/lexicographer.md` — переводы, произношение и факты по источникам; вход готовит `batch/batch.py audit new <setId>`), затем арбитр `prompts/skeptic.md` сводит их замечания в `audit.json`. Аудитору: «Работай в `scripts/validate/quiz_review`. Прочитай `prompts/auditor.md` и выполни для набора `<setId>` (папка `_work/<setId>`). Других файлов не открывай». Автор текстов себя не проверяет. Прочитай замечания, потом:
+Два независимых агента: аудитор и лексикограф (`prompts/lexicographer.md` — переводы, произношение и факты по источникам; вход готовит `batch/batch.py audit new <setId>`), затем арбитр `prompts/skeptic.md` сводит их замечания в `audit.json`. Аудитору: «Работай в `scripts/validate/quiz_review`. Прочитай `prompts/auditor_deep.md` и выполни для набора `<setId>` (папка `_work/<setId>`). Других файлов не открывай». Автор текстов себя не проверяет. Прочитай замечания, потом:
 
 ```bash
 python apply_audit.py <setId> [--reject <id>:<номер>="причина"]
