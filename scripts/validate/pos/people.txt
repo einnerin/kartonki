@@ -30,6 +30,7 @@ delegate
 demagogue
 dictator
 dignitary
+empiricist
 enemy
 explorer
 fireman
@@ -46,12 +47,15 @@ grandfather
 grandmother
 gym rat
 gymnast
+hedonist
 heiress
 hermit
 homeowner
+hostage
 hypochondriac
 ignoramus
 impostor
+infant
 jockey
 jogger
 kidnapper
@@ -73,6 +77,7 @@ newborn
 newcomer
 newlywed
 niece
+nihilist
 novice
 obstetrician
 ombudsman
@@ -81,6 +86,7 @@ orthodontist
 outsider
 party animal
 patriarch
+pedant
 peddler
 pensioner
 pessimist
@@ -91,6 +97,7 @@ plaintiff
 playwright
 policeman
 potentate
+pragmatist
 prankster
 predecessor
 preschooler

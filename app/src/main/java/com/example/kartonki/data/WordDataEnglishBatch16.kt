@@ -39,7 +39,7 @@ object WordDataEnglishBatch16 {
             pos = "noun", semanticGroup = "law_legal_concepts", fillInBlankExclusions = listOf(29601L, 29603L, 29616L, 29620L, 29621L, 29624L),
             fillInBlankDistractors = listOf("document", "passport", "copy", "stamp", "certificate", "licence", "clerk", "contract", "signature", "letter", "form", "card", "question", "answer", "mistake", "holiday", "name"),
             quizConflicts = listOf(29601L, 29605L, 29621L, 29624L)),
-        WordEntity(id = 29603, setId = 296, languagePair = "en-ru", rarity = "COMMON",
+        WordEntity(id = 29603, setId = 296, languagePair = "en-ru", rarity = "UNCOMMON",
             original = "right", transliteration = "[raɪt]", translation = "право (на что-то)",
             definition = "Something you are allowed to do or to have by law.",
             definitionNative = "То, что тебе разрешено по закону — работа, учёба, голос.",

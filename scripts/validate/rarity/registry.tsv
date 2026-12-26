@@ -2021,6 +2021,7 @@ cleaver	тяжёлый нож-секач	EPIC	3,3,3	calib-2026-12
 cleft	ямочка (на подбородке)	EPIC	3,4,3	calib-2026-12
 cleft palate	расщелина нёба	EPIC	4,4,3	calib-2026-12
 clement	погожий, благоприятный	LEGENDARY	4,4,4	weather
+clerestory	клеристорий, верхний ряд окон	LEGENDARY	4,4,4	calib-2026-12
 clerestory	световой ярус (верхний ряд окон)	LEGENDARY	4,4,4	calib-2026-12
 clerical error	канцелярская ошибка	EPIC	3,3,3	n1
 clerk	продавец в магазине	UNCOMMON	1,2,1	n2
@@ -3224,6 +3225,7 @@ dissociation	диссоциация (отрыв от самого себя)	EPIC
 dissociation	диссоциация (психол.)	EPIC	3,3,3	calib-2026-12
 dissolution	ликвидация компании	EPIC	3,3,3	calib-2026-12
 dissolve	растворять(ся)	RARE	2,2,2	calib-2026-12
+dissolve	растворяться	RARE	2,2,2	calib-2026-12
 dissonance	диссонанс	EPIC	3,3,3	calib-2026-12
 distance	расстояние	UNCOMMON	1,1,1	batch50
 distance learning	дистанционное обучение	UNCOMMON	1,1,1	n2
@@ -3728,6 +3730,7 @@ entertain	развлекать	UNCOMMON	1,2,1	n6
 entertainer	артист (на празднике)	UNCOMMON	1,2,2	n3
 enthalpy	энтальпия	LEGENDARY	4,4,4	calib-2026-12
 entice	заманивать, соблазнять	EPIC	3,3,2	n2
+entitlement	уверенность в своих особых правах	EPIC	3,3,2;3,3,3	calib-2026-12; переоценка n4
 entitlement	чувство, что тебе все должны	EPIC	3,3,2;3,3,3	calib-2026-12; переоценка n4
 entrance	вход	UNCOMMON	1,1,1	batch50
 entrench	укоренять/закреплять	EPIC	3,3,3	calib-2026-12
@@ -4555,6 +4558,7 @@ fugue	фуга	LEGENDARY	4,4,4	calib-2026-12
 fulfilment	выполнение заказа (логистика)	EPIC	2,3,2	calib-2026-12
 fulfilment center	центр обработки заказов (фулфилмент-центр)	RARE	2,2,2	calib-2026-12
 full	полный	COMMON	0,0,0	calib-2026-12
+full moon	полная луна	UNCOMMON	1,1,1	n4
 full moon	полнолуние	UNCOMMON	1,1,1	n4
 full-bodied	насыщенный, с полным вкусом (о вине)	EPIC	3,2,3	batch50
 full-time	полный рабочий день	UNCOMMON	0,1,1;1,0,1	calib-2026-12; переоценка n1
@@ -5773,6 +5777,7 @@ intake	потребление (пищи, жидкости)	RARE	2,2,2	n2
 intangible asset	нематериальный актив	EPIC	3,3,3	calib-2026-12
 integer	целое число	EPIC	3,3,3	calib-2026-12
 integrate	интегрировать(ся)	RARE	2,1,2	calib-2026-12
+integrate	интегрироваться, вливаться	RARE	2,1,2	calib-2026-12
 integration	интеграция	RARE	2,2,2	calib-2026-12
 integrity	порядочность / неподкупность	RARE	2,2,2	calib-2026-12
 integrity	честность/порядочность	RARE	2,2,2	calib-2026-12
@@ -6333,6 +6338,7 @@ lexicographer	лексикограф	EPIC	4,3,4	calib-2026-12
 liability	ответственность (правовая)	RARE	2,2,2	calib-2026-12
 liability waiver	отказ от ответственности	EPIC	3,3,3	calib-2026-12
 liable	несущий ответственность (по закону)	EPIC	2,3,3	calib-2026-12
+liable	ответственный (по закону)	EPIC	2,3,3	calib-2026-12
 liaise	взаимодействовать/поддерживать связь	EPIC	3,3,3	calib-2026-12
 liaison	любовная связь	EPIC	3,3,3	calib-2026-12
 liaison	связующее звено (между отделами)	EPIC	3,3,3	n1
@@ -6915,6 +6921,7 @@ metronome	метроном	EPIC	3,3,3	n3
 metropolis	мегаполис	RARE	2,2,2	calib-2026-12
 mews	мьюс (бывший конюшенный двор)	LEGENDARY	4,4,4	calib-2026-12
 mezzanine	антресоль (в помещении)	EPIC	3,4,3	calib-2026-12
+mezzanine	антресольный этаж	EPIC	3,4,3	calib-2026-12
 mezzanine finance	мезонинное финансирование	LEGENDARY	3,4,4	calib-2026-12
 mica	слюда	LEGENDARY	4,4,4	calib-2026-12
 Michaelmas	Михайлов день (29 сентября)	LEGENDARY	4,4,4	calib-2026-12
@@ -7869,6 +7876,7 @@ parade	парад	UNCOMMON	1,1,1	calib-2026-12
 paradigm	парадигма	EPIC	3,2,3	calib-2026-12
 paradigm shift	смена парадигмы	EPIC	3,3,3	calib-2026-12
 paradigmatic	парадигмальный (задающий образец мышления)	LEGENDARY	4,3,4	calib-2026-12
+paradigmatic	хрестоматийный, образцовый	LEGENDARY	4,3,4	calib-2026-12
 paradox	парадокс	RARE	2,2,2	calib-2026-12
 paradoxical	парадоксальный	RARE	2,2,2	calib-2026-12
 paragraph	абзац	UNCOMMON	1,1,1	calib-2026-12
@@ -7922,7 +7930,7 @@ partake of	отведать, вкусить	EPIC	4,3,3	n6
 participatory planning	соучаствующее проектирование	EPIC	2,2,3	calib-2026-12
 particle	частица	RARE	2,2,2	calib-2026-12
 partisan	партийный/предвзятый	EPIC	3,3,3	calib-2026-12
-partisanship	партийная предвзятость	EPIC	3,3,3	calib-2026-12
+partisanship	приверженность своей партии	EPIC	3,3,3	calib-2026-12
 partition	раздел (территории)	EPIC	3,3,3	calib-2026-12
 partlet	партлет (вставка на грудь)	LEGENDARY	4,4,4	calib-2026-12
 partner	напарник	UNCOMMON	1,1,1	calib-2026-12
@@ -8112,6 +8120,7 @@ perpendicular	перпендикулярный	RARE	3,2,2	calib-2026-12
 perpetrator	преступник, исполнитель преступления	EPIC	3,3,3	n6
 perpetual	вечный, постоянный	EPIC	3,2,3	n5
 perpetuate	сохранять/закреплять (надолго)	EPIC	3,3,3	calib-2026-12
+perpetuate	увековечивать	EPIC	3,3,3	calib-2026-12
 perpetuity	вечность, бессрочность	EPIC	4,3,3	calib-2026-12
 perplex	приводить в замешательство	EPIC	3,3,3	calib-2026-12
 perplexity	перплексия	EPIC	4,3,3	calib-2026-12
@@ -11809,6 +11818,7 @@ uninhabited	необитаемый	RARE	2,2,2	n4
 union	союз, объединение	RARE	2,2,2	n4
 unit price	цена за единицу товара	UNCOMMON	1,1,1	calib-2026-12
 unite	объединять(ся)	UNCOMMON	2,2,1	n4
+unite	объединяться, сплачиваться	UNCOMMON	2,2,1	n4
 unity	единство	RARE	2,2,2	calib-2026-12
 universe	вселенная	UNCOMMON	1,1,1	calib-2026-12
 university	университет	COMMON	0,0,0	calib-2026-12
@@ -12313,6 +12323,7 @@ windswept	открытый всем ветрам	EPIC	3,3,3	batch50
 windy	ветреный	COMMON	0,1,0	weather
 wine	вино	COMMON	0,0,0	batch50
 wing	крыло	UNCOMMON	1,1,1	batch50
+wing	крыло (здания)	RARE	2,2,2	calib-2026-12
 wing	крыло здания	RARE	2,2,2	calib-2026-12
 wing of a building	боковой корпус	UNCOMMON	2,1,2	calib-2026-12
 winger	вингер, крайний нападающий	RARE	2,3,2	calib-2026-12
