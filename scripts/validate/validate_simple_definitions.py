@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Простое слово нельзя объяснять трудными: «mouse» через «rodent».
+"""Простое слово нельзя объяснять трудными: «mouse» через «rodent»; пример к нему тоже простой.
 
-COMMON: в definition 0 трудных слов, в example ≤1. UNCOMMON: ≤1 и ≤2.
-Трудное = нет в словаре A1–B1 (rarity/simple_words.py). Строгие наборы — блок, старые пропускаются.
+Слов труднее B1 — COMMON: 0 в definition и в example. UNCOMMON: ≤1 и ≤2.
+Слов труднее A2 — COMMON: ≤1 в example (новичок знает A1–A2). Словари — rarity/simple_words.py. Строгие наборы — блок, старые пропускаются.
 """
 import io
 import sys
@@ -15,7 +15,9 @@ from _parser import words_for_set_id  # noqa: E402
 import registry as G  # noqa: E402
 from simple_words import hard_words  # noqa: E402
 
-LIMIT = {"COMMON": (0, 1), "UNCOMMON": (1, 2)}
+# (поле, самый трудный «простой» уровень, сколько слов труднее него можно)
+LIMIT = {"COMMON": (("definition", "B1", 0), ("example", "B1", 0), ("example", "A2", 1)),
+         "UNCOMMON": (("definition", "B1", 1), ("example", "B1", 2))}
 
 
 def validate(set_id, force=False):
@@ -24,12 +26,10 @@ def validate(set_id, force=False):
         return 0
     bad = []
     for w in words_for_set_id(set_id):
-        if w["rarity"] not in LIMIT:
-            continue
-        for field, limit in zip(("definition", "example"), LIMIT[w["rarity"]]):
-            hard = hard_words(w[field], w["original"])
+        for field, top, limit in LIMIT.get(w["rarity"], ()):
+            hard = hard_words(w[field], w["original"], top)
             if len(hard) > limit:
-                bad.append(f'{w["id"]} {w["original"]} ({w["rarity"]}) {field}: {", ".join(hard)} (можно ≤{limit}) — {w[field]}')
+                bad.append(f'{w["id"]} {w["original"]} ({w["rarity"]}) {field}: труднее {top}: {", ".join(hard)} (можно ≤{limit}) — {w[field]}')
     if bad:
         print(f"❌ setId={set_id}: текст труднее самого слова ({len(bad)})")
         print("\n".join("    " + b for b in bad))

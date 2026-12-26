@@ -30,6 +30,8 @@ from simple_words import hard_words  # noqa: E402
 _out = [sys.stdout]                          # валидаторы подменяют stdout при импорте; старый нельзя терять
 from validate_american_english import scan  # noqa: E402
 _out.append(sys.stdout)
+from validate_simple_definitions import LIMIT  # noqa: E402
+_out.append(sys.stdout)
 _out.append(sys.stdout)
 from validate_ipa import exceptions, problems as ipa_problems  # noqa: E402
 _out.append(sys.stdout)
@@ -40,7 +42,6 @@ from validate_option_pos import problems as pos_problems  # noqa: E402
 sys.stdout.reconfigure(encoding="utf-8")
 PAIRS = {1: [(0, 1)], 2: [(0, 1), (1, 2)], 3: [(1, 2), (2, 3)], 4: [(2, 3), (3, 4)], 5: [(3, 4)]}
 MAX_CONFLICTS = 17          # меньше 7 возможных вариантов — слову не место в этом наборе
-LIMIT = {"COMMON": (0, 1), "UNCOMMON": (1, 2)}
 STOP = {"the", "and", "that", "for", "with", "off", "out", "one", "not", "from", "into", "over", "down"}
 FIELDS = ["original", "transliteration", "translation", "definition", "definitionNative", "example", "exampleNative", "pos", "group"]
 
@@ -296,10 +297,10 @@ def text_errors(b, sid):
             v = bool(re.match(r"[aeiou]|hour|honest|heir", x.lower())) and not re.match(r"u[nr]i|use|usu|uten|ukul|eu|one|once", x.lower())
             if v != (m[1].lower() == "an"):
                 say(f"option {x} clashes with article {m[1]}")
-        for k, lim in zip(("definition", "example"), LIMIT.get(r, ())):
-            h = hard_words(o[k], w)
+        for k, top, lim in LIMIT.get(r, ()):
+            h = hard_words(o[k], w, top)
             if len(h) > lim:
-                say(f"{k} has words harder than allowed (max {lim}): {h}")
+                say(f"{k} has words above {top}, more than allowed (max {lim}): {h}")
         for p in ipa_problems(w, o["transliteration"], exc):
             say(f"transliteration: {p}")
         if len(conf[n]) > MAX_CONFLICTS:

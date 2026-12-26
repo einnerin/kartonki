@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Какие слова поймёт ученик уровня A1–B1: словарь CEFR-J + слова базы с редкостью COMMON/UNCOMMON."""
+"""Какие слова поймёт ученик: до B1 (словари CEFR + COMMON/UNCOMMON базы) или только до A2 (словари + COMMON)."""
 import re
 import sys
 from pathlib import Path
@@ -17,16 +17,20 @@ threw thrown took taken tore torn woke bent blown blew bound broke broken chose 
 frozen hidden hid hung laid lain led lent lit rode ridden shot shut slept slid spun spread stuck struck swung wound got gotten
 came became began begun heard forgot forgotten rang rung sank sunk born lying beaten children women men feet teeth people mice
 geese tail better best worse worst less least more most further onto upon whose whom cannot""".split())
-_easy = None
+# имена, народы и страны: в начале предложения их не отличить от обычного слова по заглавной букве
+NAMES = set("""anna tom ben emma kate alice russian russia spanish spain italy italian chicago canada canadian mexico mexican
+picasso norway""".split())
+_easy = {}
 
 
-def easy():
-    global _easy
-    if _easy is None:
-        _easy = {w for w, p in G.lexicon().items() if min(G.CEFR[c] for c in p.values()) <= 1}
-        _easy |= {t for w, v in G.load().items() if min(G.RARITY.index(r["rarity"]) for r in v) <= 1
-                  for t in re.findall("[a-z]+", w)}
-    return _easy
+def easy(top="B1"):
+    """Слова не труднее top: "B1" или "A2"."""
+    if top not in _easy:
+        levels, rarity = (("A1", "A2"), 0) if top == "A2" else (("A1", "A2", "B1"), 1)
+        _easy[top] = {w for w, p in G.lexicon().items() if set(p.values()) & set(levels)}
+        _easy[top] |= {t for w, v in G.load().items() if min(G.RARITY.index(r["rarity"]) for r in v) <= rarity
+                       for t in re.findall("[a-z]+", w)}
+    return _easy[top]
 
 
 def forms(t):
@@ -39,8 +43,8 @@ def forms(t):
                 yield x[:-1]
 
 
-def hard_words(text, headword):
-    """Слова текста, которых ученик A1–B1, скорее всего, не знает (имена собственные не считаются)."""
+def hard_words(text, headword, top="B1"):
+    """Слова текста труднее top (имена собственные не считаются)."""
     own = {f for t in re.findall("[a-z]+", headword.lower()) for f in forms(t)}
     text = re.sub(r"[’']\w+|n[’']t\b", "", text or "")
     out = []
@@ -50,7 +54,7 @@ def hard_words(text, headword):
         if t[0].isupper() and not start:
             continue
         t = t.lower()
-        if len(t) < 3 or t in IRREGULAR or not t.isascii() or own & set(forms(t)) or any(f in easy() for f in forms(t)):
+        if len(t) < 3 or t in IRREGULAR or not t.isascii() or own & set(forms(t)) or t in NAMES or any(f in easy(top) for f in forms(t)):
             continue
         out.append(t)
     return out

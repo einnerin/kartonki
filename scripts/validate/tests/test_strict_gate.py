@@ -40,6 +40,10 @@ checks = {
     "неоценённое значение — блок": run(R, translation="компьютерная периферия") == 1,
     "простое определение — проходит": run(S) == 0,
     "трудное определение — блок": run(S, definition="A small rodent with a long tail.") == 1,
+    "трудный пример к COMMON — блок": run(S, example="The mouse squirmed in the box.") == 1,
+    "два слова труднее A2 в примере к COMMON — блок": run(S, example="The ripe mango and the mouse had a pit.") == 1,
+    "одно слово труднее A2 в примере — проходит": run(S, example="The mouse ate a ripe apple.") == 0,
+    "имя в начале предложения не трудное": run(S, example="Anna saw a mouse in the kitchen.") == 0,
     "американское — проходит": run(A) == 0,
     "colour — блок": run(A, example="The colour of the mouse is brown.") == 1,
     "lorry в вариантах — блок": run(A, fillInBlankDistractors=["lorry"]) == 1,
@@ -74,7 +78,7 @@ sys.exit(0 if same and not diff else 1)
 checks["разная редкость: ловит одно значение, пропускает разные"] = subprocess.run(
     [sys.executable, "-c", _code], cwd=Path(__file__).resolve().parents[3]).returncode == 0
 # одно слово в одном значении = одна редкость во всём списке (исключения — разные значения с общим словом в переводе)
-DIFFERENT = {"hand", "column", "epoch", "cloud", "funnel", "wing"}
+DIFFERENT = {"hand", "column", "epoch", "cloud", "funnel", "wing", "story"}
 clash = {w for w, v in G.load().items() for a in v for b in v
          if a["rarity"] != b["rarity"] and G.senses(a["translation"]) & G.senses(b["translation"])} - DIFFERENT
 checks[f"список без противоречий {sorted(clash)}"] = not clash
