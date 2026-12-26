@@ -2,6 +2,7 @@
 adventurer
 adversary
 amateur
+antagonist
 archbishop
 aristocrat
 assailant
@@ -24,10 +25,12 @@ cellist
 commentator
 coroner
 courtier
+cynic
 daredevil
 daydreamer
 delegate
 demagogue
+detractor
 dictator
 dignitary
 empiricist
@@ -47,15 +50,18 @@ grandfather
 grandmother
 gym rat
 gymnast
+heckler
 hedonist
 heiress
 hermit
 homeowner
 hostage
 hypochondriac
+iconoclast
 ignoramus
 impostor
 infant
+ingrate
 jockey
 jogger
 kidnapper
@@ -64,13 +70,16 @@ kleptomaniac
 klutz
 magistrate
 magnate
+malcontent
 matriarch
+maverick
 mercenary
 millionaire
 miser
 monarch
 mother
 mountain climber
+naysayer
 nemesis
 nephew
 newborn
@@ -78,6 +87,7 @@ newcomer
 newlywed
 niece
 nihilist
+nonconformist
 novice
 obstetrician
 ombudsman
@@ -106,6 +116,7 @@ prisoner
 pyromaniac
 queen
 quitter
+recluse
 retiree
 rival
 robber

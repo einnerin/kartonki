@@ -643,6 +643,7 @@ asymptotic	асимптотический (приближающийся к пр�
 async	асинхронный	EPIC	4,3,3	calib-2026-12
 asynchronous	асинхронный (не в реальном времени)	EPIC	3,2,3	n2
 asyndeton	асиндетон, бессоюзие	LEGENDARY	4,4,4	calib-2026-12
+at	на, в (место, событие)	COMMON	0,0,0	calib-2026-12
 at	у / при / в / на (место)	COMMON	0,0,0	calib-2026-12
 atavism	атавизм / возврат к предку	LEGENDARY	4,4,4	calib-2026-12
 atavistic	атавистический, унаследованный от далёких предков	LEGENDARY	4,4,4	calib-2026-12
@@ -671,6 +672,7 @@ attack	нападать, атаковать	UNCOMMON	1,1,1	n4
 attainder	лишение прав состояния (ист.)	LEGENDARY	4,4,4	calib-2026-12
 attainder	лишение прав состояния (по приговору)	LEGENDARY	4,4,4	calib-2026-12
 attempt	попытаться	UNCOMMON	1,1,1	calib-2026-12
+attempt	пытаться, пробовать	UNCOMMON	1,1,1	calib-2026-12
 attend	посещать (занятия)	UNCOMMON	1,2,1	n2
 attendance	посещаемость	RARE	2,2,1	n2
 attention	внимание	UNCOMMON	1,1,1	calib-2026-12
@@ -1325,6 +1327,7 @@ break	перемена	COMMON	0,1,0	calib-2026-12
 break	перемена (между уроками)	COMMON	0,1,0	calib-2026-12
 break a leg	ни пуха ни пера	UNCOMMON	1,2,1	calib-2026-12
 break down	сломаться, выйти из строя	UNCOMMON	1,1,1	calib-2026-12
+break room	комната для сотрудников	UNCOMMON	1,1,1	n5
 break the bank	разорить, ударить по карману	UNCOMMON	2,3,1	calib-2026-12
 break up	расставаться	UNCOMMON	1,1,1	calib-2026-12
 break-even	точка безубыточности	RARE	2,2,2	calib-2026-12
@@ -2401,6 +2404,7 @@ continent	континент	UNCOMMON	1,1,1	calib-2026-12
 continental	континентальный	RARE	2,2,2	calib-2026-12
 contingency	непредвиденное обстоятельство	EPIC	3,3,3	calib-2026-12
 contingent	зависимый (от чего-л.)/обусловленный	EPIC	3,3,3	calib-2026-12
+contingent	зависящий (от условий)	EPIC	3,3,3	calib-2026-12
 continue	продолжать	COMMON	1,0,0	n6
 continuity	монтажная непрерывность	RARE	3,2,3	calib-2026-12
 contortionist	человек-змея (гибкий артист цирка)	EPIC	4,3,3	n3
@@ -2502,6 +2506,7 @@ correlation	корреляция	EPIC	3,2,3	calib-2026-12
 correspondence	переписка	RARE	2,2,2	calib-2026-12
 correspondent	корреспондент	RARE	2,2,2	n6
 corridor	коридор	UNCOMMON	1,1,1	calib-2026-12
+corroborate	подтвердить (чужие слова)	EPIC	3,3,3	calib-2026-12
 corroborate	подтверждать (свидетельствами)	EPIC	3,3,3	calib-2026-12
 corroborate	подтверждать, подкреплять (доказательствами)	EPIC	3,3,3	calib-2026-12
 corrosion	коррозия	RARE	3,2,3	calib-2026-12
@@ -3205,10 +3210,12 @@ dismiss	увольнять	RARE	2,2,2	calib-2026-12
 disparity	разрыв, неравенство, несоответствие	EPIC	3,3,3	calib-2026-12
 dispatcher	диспетчер	RARE	2,3,2	calib-2026-12
 dispense with	обойтись без, отказаться от	EPIC	3,3,3	n6
+displacement	вымещение (эмоций)	EPIC	3,2,3	calib-2026-12
 displacement	смещение	EPIC	3,2,3	calib-2026-12
 disposal	утилизация / удаление (отходов)	RARE	2,2,2	batch50
 dispossession	лишение собственности	EPIC	4,3,3	n1
 disprove	опровергать, доказывать ложность	RARE	2,2,2	n5
+disprove	опровергнуть	RARE	2,2,2	n5
 dispute	спор, разногласие	RARE	2,2,2	n6
 disqualify	дисквалифицировать	RARE	2,2,2	n6
 disquieting	тревожащий	EPIC	3,3,3	n3
@@ -3470,6 +3477,7 @@ duty-free	беспошлинный	UNCOMMON	1,1,1	calib-2026-12
 dwarf planet	карликовая планета	RARE	2,2,2	n4
 dwell time	время пребывания (в магазине, у товара)	EPIC	3,3,3	calib-2026-12
 dwell upon	зацикливаться на, подолгу размышлять о	EPIC	3,3,3	calib-2026-12
+dwindle	убывать, сокращаться	EPIC	3,3,3	calib-2026-12
 dwindle	уменьшаться	EPIC	3,3,3	calib-2026-12
 dyed	крашеный (о волосах)	RARE	2,2,1	batch10
 dynamic pricing	динамическое ценообразование	RARE	2,1,2	calib-2026-12
@@ -3670,6 +3678,7 @@ encoder	кодировщик, энкодер	EPIC	3,3,3	calib-2026-12
 encomium	панегирик, хвалебная речь	LEGENDARY	4,4,4	calib-2026-12
 encore	номер на бис	RARE	2,3,2	calib-2026-12
 encounter	встречать/сталкиваться	RARE	2,2,2	calib-2026-12
+encourage	подбодрить, поощрить	UNCOMMON	1,1,1	calib-2026-12
 encourage	поощрять/подбадривать	UNCOMMON	1,1,1	calib-2026-12
 encroachment	захват чужой территории	EPIC	4,3,3	n1
 encryption	шифрование	EPIC	3,2,3	calib-2026-12
@@ -3813,6 +3822,7 @@ erudite	эрудированный, начитанный	EPIC	4,3,3	n2
 erudite	эрудированный, учёный	EPIC	4,3,3	n2
 eruption	извержение (вулкана)	RARE	2,2,2	batch50
 escalate	обострять(ся)	RARE	2,2,2	calib-2026-12
+escalate	обостряться	RARE	2,2,2	calib-2026-12
 escalation	эскалация, передача вопроса руководству	RARE	2,2,2	calib-2026-12
 escalator	эскалатор	UNCOMMON	2,2,1	n1
 escapade	авантюра, рискованная выходка	EPIC	3,3,2	calib-2026-12
@@ -7298,6 +7308,7 @@ nefarious	гнусный / преступный	LEGENDARY	4,4,3	n5
 negate	сводить на нет/отрицать	EPIC	3,3,3	calib-2026-12
 negative	негатив	RARE	2,2,2	n3
 negativity bias	склонность к негативу	RARE	2,2,2	calib-2026-12
+negativity bias	эффект негативности	RARE	2,2,2	calib-2026-12
 neglect	пренебрегать	RARE	2,2,2	calib-2026-12
 negligence	халатность	RARE	3,3,2	calib-2026-12
 negligible	ничтожно малый	EPIC	3,3,3	n4
@@ -7725,6 +7736,7 @@ overalls	комбинезон	RARE	2,2,2	calib-2026-12
 overboard	за борт, за бортом	RARE	3,2,2	n1
 overcast	пасмурный	RARE	2,3,2	calib-2026-12
 overcome	преодолевать	UNCOMMON	1,1,1	calib-2026-12
+overcome	преодолеть	UNCOMMON	1,1,1	calib-2026-12
 overconfidence	самонадеянность	RARE	2,2,2	n5
 overcrowded	перенаселённый	RARE	2,2,2	n1
 overcrowding	перенаселённость, скученность	RARE	2,2,2	n4
@@ -9045,6 +9057,7 @@ rebrand	провести ребрендинг	RARE	2,2,2	calib-2026-12
 rebuke	отчитывать	EPIC	3,3,3	calib-2026-12
 rebut	опровергать	EPIC	3,3,3	calib-2026-12
 rebuttal	возражение, опровержение	EPIC	3,3,3	n5
+recalibrate	перенастраивать, повторно калибровать	EPIC	3,2,3	calib-2026-12
 recalibrate	перенастроить	EPIC	3,2,3	calib-2026-12
 recall notice	уведомление об отзыве (бракованного товара)	RARE	2,2,2	calib-2026-12
 recall notice	уведомление об отзыве (товара)	RARE	2,2,2	calib-2026-12
@@ -9156,6 +9169,7 @@ refute	опровергать (доказательно)	RARE	3,3,3	calib-2026-1
 regale	потчевать, угощать (на широкую ногу)	LEGENDARY	4,4,3	calib-2026-12
 regalia	регалии	LEGENDARY	4,4,3	n3
 regardless	независимо от	RARE	2,2,2	calib-2026-12
+regardless	несмотря ни на что, всё равно	RARE	2,2,2	calib-2026-12
 regatta	регата	EPIC	3,4,3	calib-2026-12
 Regency	в стиле регентства	EPIC	3,4,3	calib-2026-12
 regenerate	регенерировать	EPIC	3,2,3	calib-2026-12
@@ -9862,7 +9876,7 @@ self-knowledge	самопознание	UNCOMMON	1,2,1	n5
 self-paced	в своём темпе	RARE	2,2,2	calib-2026-12
 self-pity	жалость к себе	RARE	2,2,2	n6
 self-portrait	автопортрет	RARE	2,2,2	n3
-self-serving bias	искажение в свою пользу	EPIC	2,2,3	calib-2026-12
+self-serving bias	эгоистическая погрешность	EPIC	2,2,3	calib-2026-12
 self-soothing	самоуспокоение	RARE	2,2,2	calib-2026-12
 self-sufficient	самодостаточный, обеспечивающий себя	RARE	2,2,2	calib-2026-12
 self-sufficient	самодостаточный, обеспечивающий себя сам	RARE	2,2,2	calib-2026-12
@@ -10926,6 +10940,7 @@ surveillance capitalism	надзорный капитализм	RARE	2,2,3	calib
 surveyor	геодезист / инспектор зданий	RARE	2,3,3	calib-2026-12
 survival	выживание	RARE	2,2,2	n5
 survive	выживать	UNCOMMON	1,1,1	n5
+survive	выжить	UNCOMMON	1,1,1	n5
 survivor	выживший / уцелевший	RARE	2,2,2	batch50
 survivorship bias	ошибка выжившего	EPIC	3,3,3	calib-2026-12
 susceptible	восприимчивый	EPIC	3,3,3	calib-2026-12
@@ -11267,6 +11282,7 @@ theodicy	теодицея	LEGENDARY	4,4,4	n5
 theorbo	теорба (большая басовая лютня)	LEGENDARY	4,4,4	calib-2026-12
 theorem	теорема	RARE	2,2,3	calib-2026-12
 theory	теория	UNCOMMON	1,1,1	calib-2026-12
+therapy	психотерапия	RARE	2,2,2	n5
 therapy	терапия	RARE	2,2,2	n5
 there	там / туда	COMMON	0,0,0	calib-2026-12
 thereafter	после этого, в дальнейшем	RARE	3,2,3	calib-2026-12
@@ -11552,6 +11568,7 @@ transgress	нарушать (правила/нормы)	EPIC	3,3,3	calib-2026-12
 transhumanism	трансгуманизм	LEGENDARY	4,3,4	n6
 transience	быстротечность, недолговечность	EPIC	4,3,3	calib-2026-12
 transient	временный/непостоянный	EPIC	3,3,3	calib-2026-12
+transient	преходящий, скоротечный	EPIC	3,3,3	calib-2026-12
 transit	транзит	RARE	2,2,2	calib-2026-12
 transit hub	транспортный узел	RARE	2,2,2	calib-2026-12
 transit lounge	зал ожидания для транзитных пассажиров	RARE	2,2,2	calib-2026-12
@@ -12062,6 +12079,7 @@ voice message	голосовое сообщение	UNCOMMON	0,0,1	calib-2026-12
 voice-over	закадровый голос	RARE	2,2,2	calib-2026-12
 voiceover	закадровый голос	RARE	2,2,2	calib-2026-12
 voir dire	отбор присяжных	LEGENDARY	4,4,4	calib-2026-12
+volatile	изменчивый, неустойчивый	EPIC	2,2,3	calib-2026-12
 volatile	нестабильный/взрывоопасный	EPIC	2,2,3	calib-2026-12
 volatility	волатильность (изменчивость цены)	EPIC	3,3,3	calib-2026-12
 volcano	вулкан	UNCOMMON	1,1,1	calib-2026-12

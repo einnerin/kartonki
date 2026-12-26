@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE / "rarity"), str(HERE / "ipa")]
 import cmu  # noqa: E402
 import registry as G  # noqa: E402
-from _parser import find_file_for_set_id, words_for_set_id  # noqa: E402
+from _parser import ROOT, words_for_set_id  # noqa: E402
 
 EXC = HERE / "ipa" / "exceptions.tsv"
 # запрещено: долгота, британские и фонетические знаки, tʃ/dʒ вместо ʧ/ʤ, одиночные e/a/o
@@ -50,8 +50,10 @@ def validate(set_id, force=False):
     if not force and not G.is_strict(set_id):
         print(f"✅ setId={set_id}: не проверяется (иврит или ещё не доведённый набор)")
         return 0
-    text, exc, bad = Path(find_file_for_set_id(set_id)).read_text(encoding="utf-8"), exceptions(), []
-    for w in words_for_set_id(set_id):
+    exc, bad = exceptions(), []
+    texts = [t for p in sorted(ROOT.glob("WordData*.kt")) if re.search(rf"\bsetId = {set_id},", t := p.read_text(encoding="utf-8"))]
+    for w in words_for_set_id(set_id):   # слова набора могут лежать в двух файлах (87)
+        text = next(t for t in texts if re.search(rf"\bid = {w['id']},", t))
         i = re.search(rf"\bid = {w['id']},", text).start()
         nxt = text.find("WordEntity(", i)
         m = re.search(r'\btransliteration = "([^"]*)"', text[i:nxt if nxt > 0 else None])
