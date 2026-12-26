@@ -325,8 +325,9 @@ def build(b, ids):
     from merge_apply import kstr
     data, new = Data(), {}
     slots = defaultdict(list)
-    for i, *_ in data.blocks():
-        slots[i // 100].append(i)
+    for i, *_, block in data.blocks():
+        if re.search(rf"\bsetId = {i // 100}\b", block):   # карточки достижений (setId = 0) стоят в чужом блоке номеров
+            slots[i // 100].append(i)
     for s in ids:
         src, words, sl = rd(b.d / "w" / str(s) / "in.json"), rd(b.d / "w" / str(s) / "out.json"), sorted(slots[s])
         assert len(sl) == 25 == len(words), (s, len(sl), len(words))

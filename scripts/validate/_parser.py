@@ -310,7 +310,7 @@ def get_staged_files():
     try:
         r = subprocess.run(
             ["git", "diff", "--cached", "--name-only"],
-            capture_output=True, text=True, timeout=5,
+            capture_output=True, encoding="utf-8", errors="replace", timeout=5,
         )
         return {Path(p).name for p in r.stdout.splitlines() if p.endswith(".kt")}
     except Exception:
@@ -332,7 +332,7 @@ def get_new_set_ids(staged_files):
     try:
         r = subprocess.run(
             ["git", "diff", "--cached"],
-            capture_output=True, text=True, timeout=10,
+            capture_output=True, encoding="utf-8", errors="replace", timeout=10,
         )
         for line in r.stdout.splitlines():
             if line.startswith('+++') or line.startswith('---'):

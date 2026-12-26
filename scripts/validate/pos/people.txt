@@ -3,6 +3,7 @@ adventurer
 adversary
 amateur
 antagonist
+appellant
 archbishop
 aristocrat
 assailant
@@ -10,6 +11,7 @@ athlete
 aunt
 baby
 backpacker
+bailiff
 ballerina
 beggar
 bigamist
@@ -35,6 +37,7 @@ dictator
 dignitary
 empiricist
 enemy
+executor
 explorer
 fireman
 foundling
@@ -68,6 +71,7 @@ kidnapper
 king
 kleptomaniac
 klutz
+litigant
 magistrate
 magnate
 malcontent
@@ -99,6 +103,7 @@ patriarch
 pedant
 peddler
 pensioner
+persona non grata
 pessimist
 philanthropist
 pickpocket
